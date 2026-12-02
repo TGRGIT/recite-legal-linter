@@ -15,8 +15,9 @@ application, live at [recite.cooney.be](https://recite.cooney.be);
 
 ## Quick start
 
-Get the binary from a [release](https://github.com/TGRGIT/recite-legal-linter/releases/latest), with cargo, or from a
-checkout. [Install](#install) has the other systems and the details.
+Get the binary from a
+[release](https://github.com/TGRGIT/recite-legal-linter/releases/latest), with cargo, or
+from a checkout. [Install](#install) has the other systems and the details.
 
 ```bash
 # a release, here for Linux on x86_64; aarch64, macOS and Windows are beside it
@@ -87,8 +88,8 @@ non-negotiable can promote it, and one that does not care can switch it off.
 An archive unpacks to one directory, `recite-VERSION-TARGET/`, holding the binary, this
 README, `recite.example.toml`, both licences and the third-party notices; put the binary
 somewhere on your `PATH`. The Linux binaries are linked statically, so one runs on any
-distribution and in any container. The macOS binaries are not signed: one downloaded by
-a browser is quarantined until `xattr -d com.apple.quarantine recite` releases it, and
+distribution and in any container. The macOS binaries are not notarised: one downloaded
+by a browser is quarantined until `xattr -d com.apple.quarantine recite` releases it, and
 one fetched with `curl` is not. `SHA256SUMS`, published beside the archives, has the
 checksum of each:
 

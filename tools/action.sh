@@ -65,11 +65,14 @@ runner_target() {
   esac
 }
 
+# The file is given on standard input, not by name. Handed a name with a backslash in
+# it, which is every name on a Windows runner, sha256sum escapes the name and marks the
+# line by putting a backslash in front of the checksum.
 sha256() {
   if command -v sha256sum > /dev/null; then
-    sha256sum "$1" | cut -d ' ' -f 1
+    sha256sum < "$1" | cut -d ' ' -f 1
   else
-    shasum -a 256 "$1" | cut -d ' ' -f 1
+    shasum -a 256 < "$1" | cut -d ' ' -f 1
   fi
 }
 
@@ -102,6 +105,8 @@ esac
 work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/recite-action"
 rm -rf "$work"
 mkdir -p "$work"
+# As bash spells it: on Windows RUNNER_TEMP is D:\a\_temp, and this is /d/a/_temp.
+work=$(cd "$work" && pwd)
 
 if [ "$version" = source ]; then
   command -v cargo > /dev/null \
