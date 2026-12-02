@@ -909,6 +909,28 @@ fn json_carries_per_file_timings() {
     }
 }
 
+/// `recite … | head`: the reader takes what it wants and closes the pipe. Far more is
+/// written than a pipe holds, so the run is still writing, or blocked writing, when the
+/// reader goes, whichever of the two gets there first.
+#[cfg(unix)]
+#[test]
+fn a_reader_that_closes_the_pipe_ends_the_run_quietly() {
+    let input = "Doe vs. Roe, 400 F.2d 100, 90 (S.D.N.Y. 2005).\n\n".repeat(4000);
+    let mut child = command(&["--stdin", "--no-config"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("spawn recite");
+    drop(child.stdout.take());
+    let mut stdin = child.stdin.take().expect("stdin was piped");
+    stdin.write_all(input.as_bytes()).expect("write stdin");
+    drop(stdin);
+    let o = child.wait_with_output().expect("wait for recite");
+    assert_eq!(stderr(&o), "", "a closed pipe is not an error to report");
+    assert_eq!(code(&o), 141, "the status of a process a closed pipe ended");
+}
+
 #[test]
 fn an_unreadable_subdirectory_does_not_abort_the_run() {
     let d = TempDir::new("lockeddir");
