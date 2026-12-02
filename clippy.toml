@@ -1,0 +1,61 @@
+# The calls that compile for the browser and then panic in it.
+#
+# recite-core is compiled to wasm32-unknown-unknown and run inside a visitor's tab. On
+# that target every method below **compiles**. It panics when called, with
+# `unreachable executed` and no stack. So `cargo check --target wasm32-unknown-unknown`
+# is green, CI is green, and the page is dead — which is exactly what happened, and is
+# why this file exists rather than a paragraph asking people to remember.
+#
+# This is a lint, so it fires in CI's `checks` job, on the host, across all targets, on
+# every pull request. `RUSTFLAGS: -D warnings` does not help on its own: rustc does not
+# evaluate `clippy::` tool lints at all, so `cargo test` and `cargo check` ignore them.
+#
+# The adapters are allowed to do all of this — it is their entire job. They say so with
+# a file-level `#![expect(clippy::disallowed_methods, reason = "…")]`, the reason saying
+# what they reach for. `make check` fails if that attribute appears anywhere it has not
+# been accounted for, so the allowance stays a deliberate act rather than a habit.
+#
+# See AGENTS.md and docs/ARCHITECTURE.md.
+
+disallowed-methods = [
+  # `elapsed` is `now()` with a subtraction — same panic, different spelling, and the one
+  # somebody reaches for when they already hold a start time.
+  { path = "std::time::Instant::elapsed", reason = "the core does not read a clock; this calls Instant::now() internally" },
+  { path = "std::time::SystemTime::elapsed", reason = "the core does not read a clock; this calls SystemTime::now() internally" },
+  { path = "std::time::Instant::now", reason = "the core does not read a clock; take the measurement at the edge and pass a recite::Timings (see Linter::read/scan/check/assemble)" },
+  { path = "std::time::SystemTime::now", reason = "the core does not read a clock; take the year as a recite::Host, or the time through the lookup::Clock port" },
+  { path = "std::thread::sleep", reason = "the core does not block; a browser cannot. Return the duration, or wait through the lookup::Clock port" },
+  { path = "std::thread::spawn", reason = "the core is single-threaded; wasm32-unknown-unknown has no threads. The command line parallelises over files instead" },
+  { path = "std::env::var", reason = "the core does not read the environment; the host reads it and passes the value in" },
+  { path = "std::env::var_os", reason = "the core does not read the environment; the host reads it and passes the value in" },
+  { path = "std::env::current_dir", reason = "the core has no working directory; the host resolves paths before calling in" },
+  { path = "std::env::args", reason = "the core is not a program; the host parses its own arguments" },
+  { path = "std::env::current_exe", reason = "the core is not a program" },
+  { path = "std::fs::read", reason = "the core has no filesystem; take &[u8]" },
+  { path = "std::fs::read_to_string", reason = "the core has no filesystem; take &str (see Config::parse_str)" },
+  { path = "std::fs::write", reason = "the core has no filesystem; write to a &mut dyn Write (see report::write_reports)" },
+  { path = "std::fs::metadata", reason = "the core has no filesystem; the host stats the file and passes the bytes" },
+  { path = "std::fs::read_dir", reason = "the core has no filesystem; the host walks the tree and passes the bytes" },
+  { path = "std::fs::create_dir_all", reason = "the core has no filesystem" },
+  { path = "std::fs::remove_file", reason = "the core has no filesystem" },
+  { path = "std::fs::File::open", reason = "the core has no filesystem; take &[u8]" },
+  { path = "std::fs::File::create", reason = "the core has no filesystem; write to a &mut dyn Write" },
+  # These two are the reason a deny-list beats a crate boundary: they are std::path, not
+  # std::fs, so the project's own `std::fs` grep never saw them, and no dependency list
+  # can keep them out.
+  { path = "std::path::Path::is_dir", reason = "touches the filesystem; the host answers this before calling in" },
+  { path = "std::path::Path::is_file", reason = "touches the filesystem; the host answers this before calling in" },
+  { path = "std::path::Path::exists", reason = "touches the filesystem; the host answers this before calling in" },
+  { path = "std::path::Path::metadata", reason = "touches the filesystem; the host answers this before calling in" },
+]
+
+# The Google Rust style guide's lints, which the root Cargo.toml's [workspace.lints] turns
+# on; docs/STYLE.md says which rule each holds. These are the two that need a setting.
+#
+# `expect` with a reason rather than `unwrap`, except in a test, where a panic is the
+# assertion.
+allow-unwrap-in-tests = true
+# A type is named bare and a function through its module, so no path in code needs more
+# than two segments: `mem::take`, `io::Result`, `Severity::Error`. (This is the lint's
+# default, written down so that loosening it is a visible change.)
+absolute-paths-max-segments = 2

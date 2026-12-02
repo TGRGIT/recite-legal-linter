@@ -1,0 +1,29 @@
+# The document-interchange format, between the two browser modules.
+#
+# `recite-pdf` reads a PDF and writes this; `recite-wasm` reads it and builds a
+# `recite::source::Document`. They are separate WebAssembly modules on purpose — a
+# visitor checking a `.docx` should not be made to download half a megabyte of PDF reader
+# — so the only thing they share is this, and both compile against it: a change to the
+# shape is a compile error on whichever side did not follow, rather than a failure at
+# runtime in a visitor's tab.
+#
+# A crate of its own rather than a module of the core, because `recite-pdf` must not link
+# the core: half a megabyte of tables it has no use for, in a module the page may never
+# fetch. Nothing here but serde.
+[package]
+name = "recite-reading"
+description = "The JSON a document reader hands to the linter"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

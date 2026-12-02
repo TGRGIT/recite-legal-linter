@@ -1,0 +1,3244 @@
+# ---------------------------------------------------------------------------
+# Court table.
+#
+# `class` drives two rules: reporter-court-mismatch (which classes of court may
+# appear with which reporter) and string-cite-order (the order authorities take
+# within one signal). `rank` is the ordering key: lower is cited first.
+#
+# Bankruptcy courts and bankruptcy appellate panels are not listed; they are
+# recognised by the `Bankr.` / `B.A.P.` prefix on a district or circuit.
+#
+# Users extend this table with `[[courts]]` in recite.toml.
+# ---------------------------------------------------------------------------
+
+[class.scotus]
+rank = 10
+label = "Supreme Court of the United States"
+[class.circuit]
+rank = 20
+label = "federal court of appeals"
+[class.district]
+rank = 30
+label = "federal district court"
+[class.specialized]
+rank = 33
+label = "specialised federal court"
+[class.bankruptcy]
+rank = 35
+label = "federal bankruptcy court"
+[class.state-high]
+rank = 50
+label = "state court of last resort"
+[class.state-inter]
+rank = 60
+label = "state intermediate appellate court"
+[class.state-trial]
+rank = 70
+label = "state trial court"
+
+# --- Supreme Court of the United States ---
+
+[[court]]
+abbrev = "U.S."
+name = "Supreme Court of the United States"
+class = "scotus"
+jurisdiction = "federal"
+
+
+# --- Federal courts of appeals ---
+
+[[court]]
+abbrev = "1st Cir."
+name = "United States Court of Appeals for the First Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "1st Cir."
+
+[[court]]
+abbrev = "2d Cir."
+name = "United States Court of Appeals for the Second Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "2d Cir."
+
+[[court]]
+abbrev = "3d Cir."
+name = "United States Court of Appeals for the Third Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "3d Cir."
+
+[[court]]
+abbrev = "4th Cir."
+name = "United States Court of Appeals for the Fourth Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "5th Cir."
+name = "United States Court of Appeals for the Fifth Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "6th Cir."
+name = "United States Court of Appeals for the Sixth Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "7th Cir."
+name = "United States Court of Appeals for the Seventh Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "7th Cir."
+
+[[court]]
+abbrev = "8th Cir."
+name = "United States Court of Appeals for the Eighth Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "9th Cir."
+name = "United States Court of Appeals for the Ninth Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "10th Cir."
+name = "United States Court of Appeals for the Tenth Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "10th Cir."
+
+[[court]]
+abbrev = "11th Cir."
+name = "United States Court of Appeals for the Eleventh Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "D.C. Cir."
+name = "United States Court of Appeals for the District of Columbia Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "D.C. Cir."
+
+[[court]]
+abbrev = "Fed. Cir."
+name = "United States Court of Appeals for the Federal Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "Fed. Cir."
+
+[[court]]
+abbrev = "C.C.P.A."
+name = "United States Court of Customs and Patent Appeals"
+class = "circuit"
+jurisdiction = "federal"
+adopted_by = ["Fed. Cir."]
+
+[[court]]
+abbrev = "D.C.Z."
+name = "United States District Court for the District of the Canal Zone"
+class = "district"
+jurisdiction = "federal"
+# The Canal Zone was not the District of Columbia: its appeals went to the Fifth
+# Circuit until the court was abolished in 1982.
+place = "cz"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "D.N. Mar. I."
+name = "United States District Court for the District of the Northern Mariana Islands"
+class = "district"
+jurisdiction = "federal"
+place = "mp"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "C.G. Ct. Crim. App."
+name = "Coast Guard Court of Criminal Appeals"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "C.A.A.F."
+
+[[court]]
+abbrev = "Comm. Ct."
+name = "Commerce Court"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "Ct. Cust. App."
+name = "United States Court of Customs Appeals"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "Fed. Cir."
+
+[[court]]
+abbrev = "Reg’l Rail Reorg. Ct."
+name = "Special Court, Regional Rail Reorganization Act"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "Emer. Ct. App."
+name = "Emergency Court of Appeals"
+class = "circuit"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "Temp. Emer. Ct. App."
+name = "Temporary Emergency Court of Appeals"
+class = "circuit"
+jurisdiction = "federal"
+
+
+# --- Specialised federal courts ---
+
+[[court]]
+abbrev = "Ct. Cl."
+name = "United States Court of Claims"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "Fed. Cir."
+adopted_by = ["Fed. Cir."]
+
+[[court]]
+abbrev = "Cl. Ct."
+name = "United States Claims Court"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "Fed. Cir."
+
+[[court]]
+abbrev = "Fed. Cl."
+name = "United States Court of Federal Claims"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "Fed. Cir."
+
+[[court]]
+abbrev = "T.C."
+name = "United States Tax Court"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "B.T.A."
+name = "United States Board of Tax Appeals"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "Ct. Int'l Trade"
+name = "United States Court of International Trade"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "Fed. Cir."
+
+[[court]]
+abbrev = "Cust. Ct."
+name = "United States Customs Court"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "Fed. Cir."
+
+# Appendix 4(A) prints it among the military courts, written without periods. Its
+# decisions go to the Federal Circuit (41 U.S.C. § 7107(a)).
+[[court]]
+abbrev = "ASBCA"
+name = "Armed Services Board of Contract Appeals"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "Fed. Cir."
+
+[[court]]
+# Appendix 1(A) abbreviates the court "Vet. App."; Appendix 4(A) prints "Ct. Vet. App."
+# Rule 19.6(a) allows either appendix, so both are the guide's own.
+abbrev = "Vet. App."
+name = "United States Court of Appeals for Veterans Claims"
+class = "specialized"
+jurisdiction = "federal"
+aliases = ["Ct. Vet. App."]
+
+[[court]]
+abbrev = "C.A.A.F."
+name = "United States Court of Appeals for the Armed Forces"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "C.M.A."
+name = "United States Court of Military Appeals"
+class = "specialized"
+jurisdiction = "federal"
+adopted_by = ["C.A.A.F."]
+
+[[court]]
+abbrev = "A.F. Ct. Crim. App."
+name = "Air Force Court of Criminal Appeals"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "C.A.A.F."
+
+[[court]]
+abbrev = "A. Ct. Crim. App."
+name = "Army Court of Criminal Appeals"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "C.A.A.F."
+
+[[court]]
+# Appendix 4(A) prints the abbreviation with a period after the N and an en dash. A hyphen
+# is folded onto the dash for lookup, so the plain-keyboard spelling still resolves.
+abbrev = "N.–M. Ct. Crim. App."
+name = "Navy-Marine Corps Court of Criminal Appeals"
+class = "specialized"
+jurisdiction = "federal"
+# Appendix 1(A) prints it "N-M Ct. Crim. App.", with no period; the two appendices
+# disagree, and both are the guide's.
+aliases = ["N-M Ct. Crim. App."]
+
+[[court]]
+abbrev = "J.P.M.L."
+name = "Judicial Panel on Multidistrict Litigation"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "F.I.S.C."
+name = "United States Foreign Intelligence Surveillance Court"
+class = "specialized"
+jurisdiction = "federal"
+place = "dc"
+
+[[court]]
+abbrev = "F.I.S.C.R."
+name = "United States Foreign Intelligence Surveillance Court of Review"
+class = "specialized"
+jurisdiction = "federal"
+
+# The rest of Appendix 4(A)'s list of other federal courts and boards of special
+# jurisdiction. They were missing, so a citation that names one of them — the
+# ordinary form for an immigration or a trademark decision — was reported as an
+# unrecognised court. `B.T.A.` above is the shape they follow: a board of special
+# jurisdiction, classed with the specialised federal courts because that is what the
+# hierarchy makes of it, and binding nothing.
+
+[[court]]
+abbrev = "B.I.A."
+name = "Board of Immigration Appeals"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "B.C.A."
+name = "Board of Contract Appeals"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "B.P.A.I."
+name = "Board of Patent Appeals and Interferences"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "T.T.A.B."
+name = "Trademark Trial and Appeal Board"
+class = "specialized"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "Reg'l Rail Reorg. Ct."
+name = "Special Court, Regional Rail Reorganization Act"
+class = "specialized"
+jurisdiction = "federal"
+
+
+# --- Federal district courts ---
+
+[[court]]
+abbrev = "N.D. Ala."
+name = "United States District Court (N.D. Ala.)"
+class = "district"
+jurisdiction = "federal"
+place = "al"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "M.D. Ala."
+name = "United States District Court (M.D. Ala.)"
+class = "district"
+jurisdiction = "federal"
+place = "al"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "S.D. Ala."
+name = "United States District Court (S.D. Ala.)"
+class = "district"
+jurisdiction = "federal"
+place = "al"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "D. Alaska"
+name = "United States District Court (D. Alaska)"
+class = "district"
+jurisdiction = "federal"
+place = "ak"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "D. Ariz."
+name = "United States District Court (D. Ariz.)"
+class = "district"
+jurisdiction = "federal"
+place = "az"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "E.D. Ark."
+name = "United States District Court (E.D. Ark.)"
+class = "district"
+jurisdiction = "federal"
+place = "ar"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "W.D. Ark."
+name = "United States District Court (W.D. Ark.)"
+class = "district"
+jurisdiction = "federal"
+place = "ar"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "N.D. Cal."
+name = "United States District Court (N.D. Cal.)"
+class = "district"
+jurisdiction = "federal"
+place = "ca"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "E.D. Cal."
+name = "United States District Court (E.D. Cal.)"
+class = "district"
+jurisdiction = "federal"
+place = "ca"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "C.D. Cal."
+name = "United States District Court (C.D. Cal.)"
+class = "district"
+jurisdiction = "federal"
+place = "ca"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "S.D. Cal."
+name = "United States District Court (S.D. Cal.)"
+class = "district"
+jurisdiction = "federal"
+place = "ca"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "D. Colo."
+name = "United States District Court (D. Colo.)"
+class = "district"
+jurisdiction = "federal"
+place = "co"
+circuit = "10th Cir."
+
+[[court]]
+abbrev = "D. Conn."
+name = "United States District Court (D. Conn.)"
+class = "district"
+jurisdiction = "federal"
+place = "ct"
+circuit = "2d Cir."
+
+[[court]]
+abbrev = "D.D.C."
+name = "United States District Court (D.D.C.)"
+class = "district"
+jurisdiction = "federal"
+place = "dc"
+circuit = "D.C. Cir."
+
+[[court]]
+abbrev = "D. Del."
+name = "United States District Court (D. Del.)"
+class = "district"
+jurisdiction = "federal"
+place = "de"
+circuit = "3d Cir."
+
+[[court]]
+abbrev = "N.D. Fla."
+name = "United States District Court (N.D. Fla.)"
+class = "district"
+jurisdiction = "federal"
+place = "fl"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "M.D. Fla."
+name = "United States District Court (M.D. Fla.)"
+class = "district"
+jurisdiction = "federal"
+place = "fl"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "S.D. Fla."
+name = "United States District Court (S.D. Fla.)"
+class = "district"
+jurisdiction = "federal"
+place = "fl"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "N.D. Ga."
+name = "United States District Court (N.D. Ga.)"
+class = "district"
+jurisdiction = "federal"
+place = "ga"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "M.D. Ga."
+name = "United States District Court (M.D. Ga.)"
+class = "district"
+jurisdiction = "federal"
+place = "ga"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "S.D. Ga."
+name = "United States District Court (S.D. Ga.)"
+class = "district"
+jurisdiction = "federal"
+place = "ga"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "D. Guam"
+name = "United States District Court (D. Guam)"
+class = "district"
+jurisdiction = "federal"
+place = "gu"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "D. Haw."
+name = "United States District Court (D. Haw.)"
+class = "district"
+jurisdiction = "federal"
+place = "hi"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "D. Idaho"
+name = "United States District Court (D. Idaho)"
+class = "district"
+jurisdiction = "federal"
+place = "id"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "N.D. Ill."
+name = "United States District Court (N.D. Ill.)"
+class = "district"
+jurisdiction = "federal"
+place = "il"
+circuit = "7th Cir."
+
+[[court]]
+abbrev = "C.D. Ill."
+name = "United States District Court (C.D. Ill.)"
+class = "district"
+jurisdiction = "federal"
+place = "il"
+circuit = "7th Cir."
+
+[[court]]
+abbrev = "S.D. Ill."
+name = "United States District Court (S.D. Ill.)"
+class = "district"
+jurisdiction = "federal"
+place = "il"
+circuit = "7th Cir."
+
+[[court]]
+abbrev = "N.D. Ind."
+name = "United States District Court (N.D. Ind.)"
+class = "district"
+jurisdiction = "federal"
+place = "in"
+circuit = "7th Cir."
+
+[[court]]
+abbrev = "S.D. Ind."
+name = "United States District Court (S.D. Ind.)"
+class = "district"
+jurisdiction = "federal"
+place = "in"
+circuit = "7th Cir."
+
+[[court]]
+abbrev = "N.D. Iowa"
+name = "United States District Court (N.D. Iowa)"
+class = "district"
+jurisdiction = "federal"
+place = "ia"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "S.D. Iowa"
+name = "United States District Court (S.D. Iowa)"
+class = "district"
+jurisdiction = "federal"
+place = "ia"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "D. Kan."
+name = "United States District Court (D. Kan.)"
+class = "district"
+jurisdiction = "federal"
+place = "ks"
+circuit = "10th Cir."
+
+[[court]]
+abbrev = "E.D. Ky."
+name = "United States District Court (E.D. Ky.)"
+class = "district"
+jurisdiction = "federal"
+place = "ky"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "W.D. Ky."
+name = "United States District Court (W.D. Ky.)"
+class = "district"
+jurisdiction = "federal"
+place = "ky"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "E.D. La."
+name = "United States District Court (E.D. La.)"
+class = "district"
+jurisdiction = "federal"
+place = "la"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "M.D. La."
+name = "United States District Court (M.D. La.)"
+class = "district"
+jurisdiction = "federal"
+place = "la"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "W.D. La."
+name = "United States District Court (W.D. La.)"
+class = "district"
+jurisdiction = "federal"
+place = "la"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "D. Mass."
+name = "United States District Court (D. Mass.)"
+class = "district"
+jurisdiction = "federal"
+place = "ma"
+circuit = "1st Cir."
+
+[[court]]
+abbrev = "D. Md."
+name = "United States District Court (D. Md.)"
+class = "district"
+jurisdiction = "federal"
+place = "md"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "D. Me."
+name = "United States District Court (D. Me.)"
+class = "district"
+jurisdiction = "federal"
+place = "me"
+circuit = "1st Cir."
+
+[[court]]
+abbrev = "E.D. Mich."
+name = "United States District Court (E.D. Mich.)"
+class = "district"
+jurisdiction = "federal"
+place = "mi"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "W.D. Mich."
+name = "United States District Court (W.D. Mich.)"
+class = "district"
+jurisdiction = "federal"
+place = "mi"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "D. Minn."
+name = "United States District Court (D. Minn.)"
+class = "district"
+jurisdiction = "federal"
+place = "mn"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "N.D. Miss."
+name = "United States District Court (N.D. Miss.)"
+class = "district"
+jurisdiction = "federal"
+place = "ms"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "S.D. Miss."
+name = "United States District Court (S.D. Miss.)"
+class = "district"
+jurisdiction = "federal"
+place = "ms"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "E.D. Mo."
+name = "United States District Court (E.D. Mo.)"
+class = "district"
+jurisdiction = "federal"
+place = "mo"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "W.D. Mo."
+name = "United States District Court (W.D. Mo.)"
+class = "district"
+jurisdiction = "federal"
+place = "mo"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "D. Mont."
+name = "United States District Court (D. Mont.)"
+class = "district"
+jurisdiction = "federal"
+place = "mt"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "E.D.N.C."
+name = "United States District Court (E.D.N.C.)"
+class = "district"
+jurisdiction = "federal"
+place = "nc"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "M.D.N.C."
+name = "United States District Court (M.D.N.C.)"
+class = "district"
+jurisdiction = "federal"
+place = "nc"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "W.D.N.C."
+name = "United States District Court (W.D.N.C.)"
+class = "district"
+jurisdiction = "federal"
+place = "nc"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "D.N.D."
+name = "United States District Court (D.N.D.)"
+class = "district"
+jurisdiction = "federal"
+place = "nd"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "D.N.H."
+name = "United States District Court (D.N.H.)"
+class = "district"
+jurisdiction = "federal"
+place = "nh"
+circuit = "1st Cir."
+
+[[court]]
+abbrev = "D.N.J."
+name = "United States District Court (D.N.J.)"
+class = "district"
+jurisdiction = "federal"
+place = "nj"
+circuit = "3d Cir."
+
+[[court]]
+abbrev = "D.N.M."
+name = "United States District Court (D.N.M.)"
+class = "district"
+jurisdiction = "federal"
+place = "nm"
+circuit = "10th Cir."
+
+[[court]]
+abbrev = "N.D.N.Y."
+name = "United States District Court (N.D.N.Y.)"
+class = "district"
+jurisdiction = "federal"
+place = "ny"
+circuit = "2d Cir."
+
+[[court]]
+abbrev = "S.D.N.Y."
+name = "United States District Court (S.D.N.Y.)"
+class = "district"
+jurisdiction = "federal"
+place = "ny"
+circuit = "2d Cir."
+
+[[court]]
+abbrev = "E.D.N.Y."
+name = "United States District Court (E.D.N.Y.)"
+class = "district"
+jurisdiction = "federal"
+place = "ny"
+circuit = "2d Cir."
+
+[[court]]
+abbrev = "W.D.N.Y."
+name = "United States District Court (W.D.N.Y.)"
+class = "district"
+jurisdiction = "federal"
+place = "ny"
+circuit = "2d Cir."
+
+[[court]]
+abbrev = "D. Neb."
+name = "United States District Court (D. Neb.)"
+class = "district"
+jurisdiction = "federal"
+place = "ne"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "D. Nev."
+name = "United States District Court (D. Nev.)"
+class = "district"
+jurisdiction = "federal"
+place = "nv"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "N.D. Ohio"
+name = "United States District Court (N.D. Ohio)"
+class = "district"
+jurisdiction = "federal"
+place = "oh"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "S.D. Ohio"
+name = "United States District Court (S.D. Ohio)"
+class = "district"
+jurisdiction = "federal"
+place = "oh"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "N.D. Okla."
+name = "United States District Court (N.D. Okla.)"
+class = "district"
+jurisdiction = "federal"
+place = "ok"
+circuit = "10th Cir."
+
+[[court]]
+abbrev = "E.D. Okla."
+name = "United States District Court (E.D. Okla.)"
+class = "district"
+jurisdiction = "federal"
+place = "ok"
+circuit = "10th Cir."
+
+[[court]]
+abbrev = "W.D. Okla."
+name = "United States District Court (W.D. Okla.)"
+class = "district"
+jurisdiction = "federal"
+place = "ok"
+circuit = "10th Cir."
+
+[[court]]
+abbrev = "D. Or."
+name = "United States District Court (D. Or.)"
+class = "district"
+jurisdiction = "federal"
+place = "or"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "D.P.R."
+name = "United States District Court (D.P.R.)"
+class = "district"
+jurisdiction = "federal"
+place = "pr"
+circuit = "1st Cir."
+
+[[court]]
+abbrev = "E.D. Pa."
+name = "United States District Court (E.D. Pa.)"
+class = "district"
+jurisdiction = "federal"
+place = "pa"
+circuit = "3d Cir."
+
+[[court]]
+abbrev = "M.D. Pa."
+name = "United States District Court (M.D. Pa.)"
+class = "district"
+jurisdiction = "federal"
+place = "pa"
+circuit = "3d Cir."
+
+[[court]]
+abbrev = "W.D. Pa."
+name = "United States District Court (W.D. Pa.)"
+class = "district"
+jurisdiction = "federal"
+place = "pa"
+circuit = "3d Cir."
+
+[[court]]
+abbrev = "D.R.I."
+name = "United States District Court (D.R.I.)"
+class = "district"
+jurisdiction = "federal"
+place = "ri"
+circuit = "1st Cir."
+
+[[court]]
+abbrev = "D.S.C."
+name = "United States District Court (D.S.C.)"
+class = "district"
+jurisdiction = "federal"
+place = "sc"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "D.S.D."
+name = "United States District Court (D.S.D.)"
+class = "district"
+jurisdiction = "federal"
+place = "sd"
+circuit = "8th Cir."
+
+[[court]]
+abbrev = "E.D. Tenn."
+name = "United States District Court (E.D. Tenn.)"
+class = "district"
+jurisdiction = "federal"
+place = "tn"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "M.D. Tenn."
+name = "United States District Court (M.D. Tenn.)"
+class = "district"
+jurisdiction = "federal"
+place = "tn"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "W.D. Tenn."
+name = "United States District Court (W.D. Tenn.)"
+class = "district"
+jurisdiction = "federal"
+place = "tn"
+circuit = "6th Cir."
+
+[[court]]
+abbrev = "N.D. Tex."
+name = "United States District Court (N.D. Tex.)"
+class = "district"
+jurisdiction = "federal"
+place = "tx"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "S.D. Tex."
+name = "United States District Court (S.D. Tex.)"
+class = "district"
+jurisdiction = "federal"
+place = "tx"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "E.D. Tex."
+name = "United States District Court (E.D. Tex.)"
+class = "district"
+jurisdiction = "federal"
+place = "tx"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "W.D. Tex."
+name = "United States District Court (W.D. Tex.)"
+class = "district"
+jurisdiction = "federal"
+place = "tx"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "D. Utah"
+name = "United States District Court (D. Utah)"
+class = "district"
+jurisdiction = "federal"
+place = "ut"
+circuit = "10th Cir."
+
+[[court]]
+abbrev = "D.V.I."
+name = "United States District Court (D.V.I.)"
+class = "district"
+jurisdiction = "federal"
+place = "vi"
+circuit = "3d Cir."
+
+[[court]]
+abbrev = "E.D. Va."
+name = "United States District Court (E.D. Va.)"
+class = "district"
+jurisdiction = "federal"
+place = "va"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "W.D. Va."
+name = "United States District Court (W.D. Va.)"
+class = "district"
+jurisdiction = "federal"
+place = "va"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "D. Vt."
+name = "United States District Court (D. Vt.)"
+class = "district"
+jurisdiction = "federal"
+place = "vt"
+circuit = "2d Cir."
+
+[[court]]
+abbrev = "N.D.W. Va."
+name = "United States District Court (N.D. W. Va.)"
+class = "district"
+jurisdiction = "federal"
+place = "wv"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "S.D.W. Va."
+name = "United States District Court (S.D. W. Va.)"
+class = "district"
+jurisdiction = "federal"
+place = "wv"
+circuit = "4th Cir."
+
+[[court]]
+abbrev = "E.D. Wash."
+name = "United States District Court (E.D. Wash.)"
+class = "district"
+jurisdiction = "federal"
+place = "wa"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "W.D. Wash."
+name = "United States District Court (W.D. Wash.)"
+class = "district"
+jurisdiction = "federal"
+place = "wa"
+circuit = "9th Cir."
+
+[[court]]
+abbrev = "E.D. Wis."
+name = "United States District Court (E.D. Wis.)"
+class = "district"
+jurisdiction = "federal"
+place = "wi"
+circuit = "7th Cir."
+
+[[court]]
+abbrev = "W.D. Wis."
+name = "United States District Court (W.D. Wis.)"
+class = "district"
+jurisdiction = "federal"
+place = "wi"
+circuit = "7th Cir."
+
+[[court]]
+abbrev = "D. Wyo."
+name = "United States District Court (D. Wyo.)"
+class = "district"
+jurisdiction = "federal"
+place = "wy"
+circuit = "10th Cir."
+
+
+# --- State courts of last resort ---
+
+[[court]]
+abbrev = "Ala."
+name = "Supreme Court of Alabama"
+class = "state-high"
+jurisdiction = "state"
+place = "al"
+
+[[court]]
+abbrev = "Alaska"
+name = "Supreme Court of Alaska"
+class = "state-high"
+jurisdiction = "state"
+place = "ak"
+
+[[court]]
+abbrev = "Ariz."
+name = "Supreme Court of Arizona"
+class = "state-high"
+jurisdiction = "state"
+place = "az"
+
+[[court]]
+abbrev = "Ark."
+name = "Supreme Court of Arkansas"
+class = "state-high"
+jurisdiction = "state"
+place = "ar"
+
+[[court]]
+abbrev = "Cal."
+name = "Supreme Court of California"
+class = "state-high"
+jurisdiction = "state"
+place = "ca"
+
+[[court]]
+abbrev = "Colo."
+name = "Supreme Court of Colorado"
+class = "state-high"
+jurisdiction = "state"
+place = "co"
+
+[[court]]
+abbrev = "Conn."
+name = "Supreme Court of Connecticut"
+class = "state-high"
+jurisdiction = "state"
+place = "ct"
+
+[[court]]
+abbrev = "Del."
+name = "Supreme Court of Delaware"
+class = "state-high"
+jurisdiction = "state"
+place = "de"
+
+[[court]]
+abbrev = "D.C."
+name = "District of Columbia Court of Appeals"
+class = "state-high"
+jurisdiction = "state"
+place = "dc"
+
+[[court]]
+abbrev = "Fla."
+name = "Supreme Court of Florida"
+class = "state-high"
+jurisdiction = "state"
+place = "fl"
+
+[[court]]
+abbrev = "Ga."
+name = "Supreme Court of Georgia"
+class = "state-high"
+jurisdiction = "state"
+place = "ga"
+
+[[court]]
+abbrev = "Haw."
+name = "Supreme Court of Hawaii"
+class = "state-high"
+jurisdiction = "state"
+place = "hi"
+
+[[court]]
+abbrev = "Idaho"
+name = "Supreme Court of Idaho"
+class = "state-high"
+jurisdiction = "state"
+place = "id"
+
+[[court]]
+abbrev = "Ill."
+name = "Supreme Court of Illinois"
+class = "state-high"
+jurisdiction = "state"
+place = "il"
+
+[[court]]
+abbrev = "Ind."
+name = "Supreme Court of Indiana"
+class = "state-high"
+jurisdiction = "state"
+place = "in"
+
+[[court]]
+abbrev = "Iowa"
+name = "Supreme Court of Iowa"
+class = "state-high"
+jurisdiction = "state"
+place = "ia"
+
+[[court]]
+abbrev = "Kan."
+name = "Supreme Court of Kansas"
+class = "state-high"
+jurisdiction = "state"
+place = "ks"
+
+[[court]]
+abbrev = "Ky."
+name = "Supreme Court of Kentucky"
+class = "state-high"
+jurisdiction = "state"
+place = "ky"
+
+[[court]]
+abbrev = "La."
+name = "Supreme Court of Louisiana"
+class = "state-high"
+jurisdiction = "state"
+place = "la"
+
+[[court]]
+abbrev = "Me."
+name = "Supreme Judicial Court of Maine"
+class = "state-high"
+jurisdiction = "state"
+place = "me"
+
+[[court]]
+abbrev = "Md."
+name = "Supreme Court of Maryland"
+class = "state-high"
+jurisdiction = "state"
+place = "md"
+
+[[court]]
+abbrev = "Mass."
+name = "Supreme Judicial Court of Massachusetts"
+class = "state-high"
+jurisdiction = "state"
+place = "ma"
+
+[[court]]
+abbrev = "Mich."
+name = "Supreme Court of Michigan"
+class = "state-high"
+jurisdiction = "state"
+place = "mi"
+
+[[court]]
+abbrev = "Minn."
+name = "Supreme Court of Minnesota"
+class = "state-high"
+jurisdiction = "state"
+place = "mn"
+
+[[court]]
+abbrev = "Miss."
+name = "Supreme Court of Mississippi"
+class = "state-high"
+jurisdiction = "state"
+place = "ms"
+
+[[court]]
+abbrev = "Mo."
+name = "Supreme Court of Missouri"
+class = "state-high"
+jurisdiction = "state"
+place = "mo"
+
+[[court]]
+abbrev = "Mont."
+name = "Supreme Court of Montana"
+class = "state-high"
+jurisdiction = "state"
+place = "mt"
+
+[[court]]
+abbrev = "Neb."
+name = "Supreme Court of Nebraska"
+class = "state-high"
+jurisdiction = "state"
+place = "ne"
+
+[[court]]
+abbrev = "Nev. Ct. App."
+name = "Nevada Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "nv"
+
+[[court]]
+abbrev = "Nev."
+name = "Supreme Court of Nevada"
+class = "state-high"
+jurisdiction = "state"
+place = "nv"
+
+[[court]]
+abbrev = "N.H."
+name = "Supreme Court of New Hampshire"
+class = "state-high"
+jurisdiction = "state"
+place = "nh"
+
+[[court]]
+abbrev = "N.J."
+name = "Supreme Court of New Jersey"
+class = "state-high"
+jurisdiction = "state"
+place = "nj"
+
+[[court]]
+abbrev = "N.M."
+name = "Supreme Court of New Mexico"
+class = "state-high"
+jurisdiction = "state"
+place = "nm"
+
+[[court]]
+abbrev = "N.Y."
+name = "New York Court of Appeals"
+class = "state-high"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.C."
+name = "Supreme Court of North Carolina"
+class = "state-high"
+jurisdiction = "state"
+place = "nc"
+
+[[court]]
+abbrev = "N.D."
+name = "Supreme Court of North Dakota"
+class = "state-high"
+jurisdiction = "state"
+place = "nd"
+
+[[court]]
+abbrev = "Ohio"
+name = "Supreme Court of Ohio"
+class = "state-high"
+jurisdiction = "state"
+place = "oh"
+
+[[court]]
+abbrev = "Okla."
+name = "Supreme Court of Oklahoma"
+class = "state-high"
+jurisdiction = "state"
+place = "ok"
+subject = "civil"
+
+[[court]]
+abbrev = "Okla. Crim. App."
+name = "Oklahoma Court of Criminal Appeals"
+class = "state-high"
+jurisdiction = "state"
+place = "ok"
+subject = "criminal"
+
+[[court]]
+abbrev = "Or."
+name = "Supreme Court of Oregon"
+class = "state-high"
+jurisdiction = "state"
+place = "or"
+
+[[court]]
+abbrev = "Pa."
+name = "Supreme Court of Pennsylvania"
+class = "state-high"
+jurisdiction = "state"
+place = "pa"
+
+[[court]]
+abbrev = "R.I."
+name = "Supreme Court of Rhode Island"
+class = "state-high"
+jurisdiction = "state"
+place = "ri"
+
+[[court]]
+abbrev = "S.C."
+name = "Supreme Court of South Carolina"
+class = "state-high"
+jurisdiction = "state"
+place = "sc"
+
+[[court]]
+abbrev = "S.D."
+name = "Supreme Court of South Dakota"
+class = "state-high"
+jurisdiction = "state"
+place = "sd"
+
+[[court]]
+abbrev = "Tenn."
+name = "Supreme Court of Tennessee"
+class = "state-high"
+jurisdiction = "state"
+place = "tn"
+
+[[court]]
+abbrev = "Tex."
+name = "Supreme Court of Texas"
+class = "state-high"
+jurisdiction = "state"
+place = "tx"
+subject = "civil"
+
+[[court]]
+abbrev = "Tex. Crim. App."
+name = "Texas Court of Criminal Appeals"
+class = "state-high"
+jurisdiction = "state"
+place = "tx"
+subject = "criminal"
+
+[[court]]
+abbrev = "Utah"
+name = "Supreme Court of Utah"
+class = "state-high"
+jurisdiction = "state"
+place = "ut"
+
+[[court]]
+abbrev = "Vt."
+name = "Supreme Court of Vermont"
+class = "state-high"
+jurisdiction = "state"
+place = "vt"
+
+[[court]]
+abbrev = "Va."
+name = "Supreme Court of Virginia"
+class = "state-high"
+jurisdiction = "state"
+place = "va"
+
+[[court]]
+abbrev = "Wash."
+name = "Supreme Court of Washington"
+class = "state-high"
+jurisdiction = "state"
+place = "wa"
+
+[[court]]
+abbrev = "W. Va. Ct. App."
+name = "West Virginia Intermediate Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "wv"
+
+[[court]]
+abbrev = "W. Va."
+name = "Supreme Court of Appeals of West Virginia"
+class = "state-high"
+jurisdiction = "state"
+place = "wv"
+
+[[court]]
+abbrev = "Wis."
+name = "Supreme Court of Wisconsin"
+class = "state-high"
+jurisdiction = "state"
+place = "wi"
+
+[[court]]
+abbrev = "Wyo."
+name = "Supreme Court of Wyoming"
+class = "state-high"
+jurisdiction = "state"
+place = "wy"
+
+
+# --- State intermediate appellate courts ---
+
+[[court]]
+abbrev = "Ala. Civ. App."
+name = "Alabama Court of Civil Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "al"
+
+[[court]]
+abbrev = "Ala. Crim. App."
+name = "Alabama Court of Criminal Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "al"
+
+[[court]]
+abbrev = "Alaska Ct. App."
+name = "Alaska Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ak"
+
+[[court]]
+abbrev = "Ariz. Ct. App."
+name = "Arizona Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "az"
+
+[[court]]
+abbrev = "Ark. Ct. App."
+name = "Arkansas Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ar"
+
+[[court]]
+abbrev = "Cal. Ct. App."
+name = "California Court of Appeal"
+class = "state-inter"
+jurisdiction = "state"
+place = "ca"
+
+[[court]]
+abbrev = "Cal. App. Dep't Super. Ct."
+name = "Appellate Department of the California Superior Court"
+class = "state-inter"
+jurisdiction = "state"
+place = "ca"
+
+[[court]]
+abbrev = "Colo. App."
+name = "Colorado Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "co"
+
+[[court]]
+abbrev = "Conn. App. Ct."
+name = "Connecticut Appellate Court"
+class = "state-inter"
+jurisdiction = "state"
+place = "ct"
+
+[[court]]
+abbrev = "Fla. Dist. Ct. App."
+name = "Florida District Court of Appeal"
+class = "state-inter"
+jurisdiction = "state"
+place = "fl"
+
+[[court]]
+abbrev = "Ga. Ct. App."
+name = "Georgia Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ga"
+
+[[court]]
+abbrev = "Haw. Ct. App."
+name = "Hawaii Intermediate Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "hi"
+
+[[court]]
+abbrev = "Idaho Ct. App."
+name = "Idaho Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "id"
+
+[[court]]
+abbrev = "Ill. App. Ct."
+name = "Illinois Appellate Court"
+class = "state-inter"
+jurisdiction = "state"
+place = "il"
+
+[[court]]
+abbrev = "Ind. Ct. App."
+name = "Indiana Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "in"
+
+[[court]]
+abbrev = "Iowa Ct. App."
+name = "Iowa Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ia"
+
+[[court]]
+abbrev = "Kan. Ct. App."
+name = "Kansas Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ks"
+
+[[court]]
+abbrev = "Ky. Ct. App."
+name = "Kentucky Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ky"
+
+[[court]]
+abbrev = "La. Ct. App."
+name = "Louisiana Court of Appeal"
+class = "state-inter"
+jurisdiction = "state"
+place = "la"
+inter_binds_statewide = false
+
+[[court]]
+abbrev = "Md. Ct. Spec. App."
+name = "Maryland Court of Special Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "md"
+
+[[court]]
+abbrev = "Md. Ct. App."
+name = "Appellate Court of Maryland"
+class = "state-inter"
+jurisdiction = "state"
+place = "md"
+
+[[court]]
+abbrev = "N.Y. Sur. Ct."
+name = "New York Surrogate's Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "Mass. App. Ct."
+name = "Massachusetts Appeals Court"
+class = "state-inter"
+jurisdiction = "state"
+place = "ma"
+
+[[court]]
+abbrev = "Mich. Ct. App."
+name = "Michigan Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "mi"
+prior_panels_bind = true
+
+[[court]]
+abbrev = "Minn. Ct. App."
+name = "Minnesota Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "mn"
+
+[[court]]
+abbrev = "Miss. Ct. App."
+name = "Mississippi Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ms"
+
+[[court]]
+abbrev = "Mo. Ct. App."
+name = "Missouri Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "mo"
+
+[[court]]
+abbrev = "Neb. Ct. App."
+name = "Nebraska Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ne"
+
+[[court]]
+abbrev = "N.J. Super. Ct. App. Div."
+name = "New Jersey Superior Court, Appellate Division"
+class = "state-inter"
+jurisdiction = "state"
+place = "nj"
+
+[[court]]
+abbrev = "N.M. Ct. App."
+name = "New Mexico Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "nm"
+
+[[court]]
+abbrev = "N.Y. App. Div."
+name = "New York Appellate Division"
+class = "state-inter"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.C. Ct. App."
+name = "North Carolina Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "nc"
+prior_panels_bind = true
+
+[[court]]
+abbrev = "Ohio Ct. App."
+name = "Ohio Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "oh"
+inter_binds_statewide = false
+
+[[court]]
+abbrev = "Okla. Civ. App."
+name = "Oklahoma Court of Civil Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ok"
+
+[[court]]
+abbrev = "Or. Ct. App."
+name = "Oregon Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "or"
+
+[[court]]
+abbrev = "Pa. Super. Ct."
+name = "Pennsylvania Superior Court"
+class = "state-inter"
+jurisdiction = "state"
+place = "pa"
+
+[[court]]
+abbrev = "Pa. Commw. Ct."
+name = "Pennsylvania Commonwealth Court"
+class = "state-inter"
+jurisdiction = "state"
+place = "pa"
+
+[[court]]
+abbrev = "S.C. Ct. App."
+name = "South Carolina Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "sc"
+
+[[court]]
+abbrev = "Tenn. Ct. App."
+name = "Tennessee Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "tn"
+
+[[court]]
+abbrev = "Tenn. Crim. App."
+name = "Tennessee Court of Criminal Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "tn"
+
+[[court]]
+abbrev = "Tex. App."
+name = "Texas Courts of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "tx"
+inter_binds_statewide = false
+
+# Appendix 1(B): the Texas Court of Criminal Appeals (Tex. Crim. App.) was earlier the
+# Texas Court of Appeals (Tex. Ct. App.), the 1876–1891 court of last resort in criminal
+# matters, not today's intermediate courts.
+[[court]]
+abbrev = "Tex. Ct. App."
+name = "Texas Court of Appeals"
+class = "state-high"
+jurisdiction = "state"
+place = "tx"
+
+[[court]]
+abbrev = "Utah Ct. App."
+name = "Utah Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "ut"
+
+[[court]]
+abbrev = "Va. Ct. App."
+name = "Court of Appeals of Virginia"
+class = "state-inter"
+jurisdiction = "state"
+place = "va"
+
+[[court]]
+abbrev = "Wash. Ct. App."
+name = "Washington Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "wa"
+
+[[court]]
+abbrev = "Wis. Ct. App."
+name = "Wisconsin Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "wi"
+prior_panels_bind = true
+
+
+# --- Selected state trial courts ---
+
+[[court]]
+abbrev = "N.Y. App. Term"
+name = "New York Supreme Court, Appellate Term"
+class = "state-inter"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.Y. Sup. Ct."
+name = "New York Supreme Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.Y. Fam. Ct."
+name = "New York Family Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.Y. Crim. Ct."
+name = "New York Criminal Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.Y. City Ct."
+name = "New York City Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.J. Super. Ct. Law Div."
+name = "New Jersey Superior Court, Law Division"
+class = "state-trial"
+jurisdiction = "state"
+place = "nj"
+
+[[court]]
+abbrev = "N.J. Super. Ct. Ch. Div."
+name = "New Jersey Superior Court, Chancery Division"
+class = "state-trial"
+jurisdiction = "state"
+place = "nj"
+
+[[court]]
+abbrev = "Del. Ch."
+name = "Delaware Court of Chancery"
+class = "state-trial"
+jurisdiction = "state"
+place = "de"
+
+[[court]]
+abbrev = "Del. Super. Ct."
+name = "Delaware Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "de"
+
+[[court]]
+abbrev = "Conn. Super. Ct."
+name = "Connecticut Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ct"
+
+[[court]]
+abbrev = "Mass. Super. Ct."
+name = "Massachusetts Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ma"
+
+# Appendix 1(B) names the Boston Municipal Court; Appendix 4(B) has no entry for it, the
+# same footing as the Massachusetts Superior Court above. It is a department of the Trial
+# Court of the Commonwealth (G.L. c. 211B, § 1) whose criminal jurisdiction runs concurrent
+# with the District Court within Boston, so it is classed with the trial courts and not
+# with the Appellate Division that reviews its civil judgments.
+[[court]]
+abbrev = "Bos. Mun. Ct."
+name = "Boston Municipal Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ma"
+
+[[court]]
+abbrev = "Ohio Ct. Cl."
+name = "Ohio Court of Claims"
+class = "state-trial"
+jurisdiction = "state"
+place = "oh"
+
+[[court]]
+abbrev = "Ohio Ct. C.P."
+name = "Ohio Court of Common Pleas"
+class = "state-trial"
+jurisdiction = "state"
+place = "oh"
+
+[[court]]
+abbrev = "Pa. C.P."
+name = "Pennsylvania Court of Common Pleas"
+class = "state-trial"
+jurisdiction = "state"
+place = "pa"
+
+# ---------------------------------------------------------------------------
+# Appendix 1 only. 19.6(a) sends the writer to Appendices 1 and 4 alike, and each
+# court's heading in Appendix 1 gives its abbreviation in parentheses; these are the
+# ones Appendix 4 does not repeat, mostly the courts that came before today's.
+# ---------------------------------------------------------------------------
+
+# App. 1(B) Indiana: the Indiana Court of Appeals (Ind. Ct. App.) was earlier called the
+# Indiana Appellate Court (Ind. App.).
+[[court]]
+abbrev = "Ind. App."
+name = "Indiana Appellate Court"
+class = "state-inter"
+jurisdiction = "state"
+place = "in"
+
+# App. 1(B) lists two predecessors of the Louisiana Supreme Court: the Superior Court of
+# the Territory of Orleans (Orleans) and the Superior Court of Louisiana (La.). Orleans is
+# classed with the high court it preceded; the other is cited as La., an abbreviation the
+# table already has for the present court, so only Orleans needs an entry here.
+[[court]]
+abbrev = "Orleans"
+name = "Superior Court of the Territory of Orleans"
+class = "state-high"
+jurisdiction = "state"
+place = "la"
+
+# App. 1(B) New Jersey: before 1948 the New Jersey Supreme Court (N.J. Sup. Ct.) sat
+# below the Court of Errors and Appeals, and Appendix 1 lists it as a predecessor.
+[[court]]
+abbrev = "N.J. Sup. Ct."
+name = "New Jersey Supreme Court (before 1948)"
+class = "state-inter"
+jurisdiction = "state"
+place = "nj"
+
+# App. 1(B) New York names three courts before the Court of Appeals and one before the
+# Appellate Division. Three of those four need entries here: the Court for the Correction
+# of Errors (N.Y. Errors), the Court of Chancery (N.Y. Ch.) and the Supreme Court, General
+# Term (N.Y. Gen. Term). The fourth, the Supreme Court of Judicature, was cited N.Y., the
+# abbreviation the Court of Appeals still uses, so it has no entry of its own.
+[[court]]
+abbrev = "N.Y. Errors"
+name = "New York Court for the Correction of Errors"
+class = "state-high"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.Y. Ch."
+name = "New York Court of Chancery"
+class = "state-trial"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.Y. Gen. Term"
+name = "New York Supreme Court, General Term"
+class = "state-inter"
+jurisdiction = "state"
+place = "ny"
+
+# App. 1(B) Oklahoma: among Oklahoma's earlier courts, the one for the Indian Territory
+# is abbreviated Indian Terr.
+[[court]]
+abbrev = "Indian Terr."
+name = "Court of Appeals for the Indian Territory"
+class = "state-high"
+jurisdiction = "state"
+place = "ok"
+
+# App. 1(B) Tennessee: before today's Court of Appeals there was a Court of Civil Appeals,
+# abbreviated Tenn. Civ. Ct. App.
+[[court]]
+abbrev = "Tenn. Civ. Ct. App."
+name = "Tennessee Court of Civil Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "tn"
+
+# App. 1(B) Florida: the Public Service Commission, abbreviated Fla. P.S.C., is one of the
+# lower tribunals whose decisions Florida Supplement reports.
+[[court]]
+abbrev = "Fla. P.S.C."
+name = "Florida Public Service Commission"
+class = "state-trial"
+jurisdiction = "state"
+place = "fl"
+
+# App. 1(A) gives the courts of criminal appeals' predecessors, the Courts of Military
+# Review (A.C.M.R. and the like) and, before them, the Boards of Review (A.B.R. and the
+# like).
+[[court]]
+abbrev = "A.C.M.R."
+name = "Army Court of Military Review"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "C.M.A."
+
+[[court]]
+abbrev = "A.B.R."
+name = "Army Board of Review"
+class = "specialized"
+jurisdiction = "federal"
+appeals_to = "C.M.A."
+
+# App. 1(C), the territories. Each heading gives the court's abbreviation.
+[[court]]
+abbrev = "Am. Samoa"
+name = "High Court of American Samoa"
+class = "state-high"
+jurisdiction = "state"
+place = "as"
+
+[[court]]
+abbrev = "Guam"
+name = "Supreme Court of Guam"
+class = "state-high"
+jurisdiction = "state"
+place = "gu"
+
+# The Trial and Appellate Division (D. Guam App. Div.) is part of the District Court of
+# Guam, but one Appendix 1 names as a court of its own, so 19.6(c)(1)'s rule for the
+# divisions of federal district courts does not reach it.
+# Appendix 1(C) lists the Federal Supplement among its reporters, which no court class
+# here can say of a territorial court; so the entry names the court and claims
+# nothing about which reporters print it or what reviews it.
+[[court]]
+abbrev = "D. Guam App. Div."
+name = "District Court of Guam, Trial and Appellate Division"
+class = "state-inter"
+jurisdiction = "state"
+place = "gu"
+curated = false
+
+[[court]]
+abbrev = "N. Mar."
+name = "Supreme Court of the Commonwealth of the Northern Mariana Islands"
+class = "state-high"
+jurisdiction = "state"
+place = "mp"
+
+# Appendix 1(C) lists the Federal Supplement among its reporters, which no court class
+# here can say of a territorial court; so the entry names the court and claims
+# nothing about which reporters print it or what reviews it.
+[[court]]
+abbrev = "N. Mar. I. Commw. Super. Ct."
+name = "Commonwealth Superior Court of the Northern Mariana Islands"
+class = "state-trial"
+jurisdiction = "state"
+place = "mp"
+curated = false
+
+# Appendix 1(C) lists the Federal Supplement among its reporters, which no court class
+# here can say of a territorial court; so the entry names the court and claims
+# nothing about which reporters print it or what reviews it.
+[[court]]
+abbrev = "N. Mar. Commw. Trial Ct."
+name = "Commonwealth Trial Court of the Northern Mariana Islands"
+class = "state-trial"
+jurisdiction = "state"
+place = "mp"
+curated = false
+
+[[court]]
+abbrev = "P.R."
+name = "Puerto Rico Supreme Court"
+class = "state-high"
+jurisdiction = "state"
+place = "pr"
+
+[[court]]
+abbrev = "P.R. Cir."
+name = "Puerto Rico Circuit Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "pr"
+
+[[court]]
+abbrev = "V.I."
+name = "Supreme Court of the Virgin Islands"
+class = "state-high"
+jurisdiction = "state"
+place = "vi"
+
+# Appendix 1(C) lists the Federal Supplement among its reporters, which no court class
+# here can say of a territorial court; so the entry names the court and claims
+# nothing about which reporters print it or what reviews it.
+[[court]]
+abbrev = "Super. Ct. V.I."
+name = "Superior Court of the Virgin Islands"
+class = "state-trial"
+jurisdiction = "state"
+place = "vi"
+curated = false
+
+# ---------------------------------------------------------------------------
+# Appendix 4(C), read backwards.
+#
+# Appendix 4(C) gives the abbreviation for a word or phrase in a court's name.
+# This table is that map reversed: a court spelled out in a parenthetical is
+# rewritten with these before being looked up above, so `Ohio Court of Appeals`
+# and the half-abbreviated `Ohio Court of App.` both reach `Ohio Ct. App.` and
+# the writer is told what to write instead of being told the court is unknown.
+#
+# The longest phrase wins, so `Court of Appeals` is applied before `Court`. The
+# connecting words `of`, `for` and `the` are dropped once no phrase claims them.
+# A word with no entry — a state, a city — is kept as written. An empty value
+# deletes the phrase: what belongs in the parenthetical is only the part of the
+# court's name that varies.
+#
+# Rewriting only ever produces a suggestion, never a new court: the result has
+# to match an abbreviation above or nothing is reported.
+# ---------------------------------------------------------------------------
+
+# Rule 19.6(c)(2): the Fifth Circuit split of 1 October 1981.
+[[court]]
+abbrev = "5th Cir. Unit A"
+name = "United States Court of Appeals for the Fifth Circuit, Unit A"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "5th Cir."
+
+[[court]]
+abbrev = "5th Cir. Unit B"
+name = "United States Court of Appeals for the Fifth Circuit, Unit B"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "11th Cir."
+
+[[court]]
+abbrev = "Former 5th Cir."
+name = "Former United States Court of Appeals for the Fifth Circuit"
+class = "circuit"
+jurisdiction = "federal"
+circuit = "5th Cir."
+adopted_by = ["5th Cir.", "11th Cir."]
+
+# The New York Appellate Division without its state, which is how it is written when the
+# reporter already names New York (19.6(c)(5)).
+[[court]]
+abbrev = "App. Div."
+name = "Appellate Division"
+class = "state-inter"
+jurisdiction = "state"
+
+# 19.6(c)(3): the old federal circuit courts, abolished in 1912.
+[[court]]
+abbrev = "C.C.D. Va."
+name = "United States Circuit Court (D. Va.)"
+class = "circuit"
+jurisdiction = "federal"
+
+[[court]]
+abbrev = "C.C.D.C."
+name = "United States Circuit Court (D.C.)"
+class = "circuit"
+jurisdiction = "federal"
+
+# --- Appendix 4(B), in full -------------------------------------------------
+#
+# Every court the appendix prints for a state. Most of these are trial courts:
+# without them a writer citing a state superior, circuit, chancery or family
+# court was told the court was unrecognised and sent to extend the table, for a
+# court the guide itself names.
+
+[[court]]
+abbrev = "Ala. Ct. App."
+name = "Alabama Court of Appeals (through 1969)"
+class = "state-inter"
+jurisdiction = "state"
+place = "al"
+
+[[court]]
+abbrev = "Ala. Cir. Ct."
+name = "Alabama Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "al"
+
+[[court]]
+abbrev = "Alaska Super. Ct."
+name = "Alaska Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ak"
+
+[[court]]
+# Appendix 4(B) prints "Ariz. Tax C."; Appendix 1(B) prints "Ariz. Tax Ct." Both are the
+# guide's own.
+abbrev = "Ariz. Tax C."
+aliases = ["Ariz. Tax Ct."]
+name = "Arizona Tax Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "az"
+
+[[court]]
+abbrev = "Ariz. Super. Ct."
+name = "Arizona Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "az"
+
+[[court]]
+abbrev = "Ark. Cir. Ct."
+name = "Arkansas Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ar"
+
+[[court]]
+abbrev = "Ark. Ch. Ct."
+name = "Arkansas Chancery Court (through 2001)"
+class = "state-trial"
+jurisdiction = "state"
+place = "ar"
+
+[[court]]
+abbrev = "Cal. Dist. Ct. App."
+name = "California District Court of Appeal"
+class = "state-inter"
+jurisdiction = "state"
+place = "ca"
+
+[[court]]
+abbrev = "Cal. Super. Ct."
+name = "California Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ca"
+
+[[court]]
+abbrev = "Colo. Dist. Ct."
+name = "Colorado District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "co"
+
+[[court]]
+abbrev = "Conn. Dist. Ct."
+name = "Connecticut District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ct"
+
+[[court]]
+abbrev = "Conn. C.P."
+name = "Connecticut Court of Common Pleas"
+class = "state-trial"
+jurisdiction = "state"
+place = "ct"
+
+[[court]]
+abbrev = "Conn. Cir. Ct."
+name = "Connecticut Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ct"
+
+[[court]]
+abbrev = "Del. Super. Ct. & Orphans’ Ct."
+name = "Delaware Superior Court and Orphans’ Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "de"
+
+[[court]]
+abbrev = "Del. Fam. Ct."
+name = "Delaware Family Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "de"
+
+[[court]]
+abbrev = "D.C. Super. Ct."
+name = "District of Columbia Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "dc"
+
+[[court]]
+abbrev = "Fla. Cir. Ct."
+name = "Florida Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "fl"
+
+[[court]]
+abbrev = "Ga. Super. Ct."
+name = "Georgia Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ga"
+
+[[court]]
+abbrev = "Haw. Cir. Ct."
+name = "Hawaii Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "hi"
+
+[[court]]
+abbrev = "Idaho Dist. Ct."
+name = "Idaho District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "id"
+
+[[court]]
+abbrev = "Ill. Ct. Cl."
+name = "Illinois Court of Claims"
+class = "state-trial"
+jurisdiction = "state"
+place = "il"
+
+[[court]]
+abbrev = "Ill. Cir. Ct."
+name = "Illinois Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "il"
+
+[[court]]
+abbrev = "Ind. T.C."
+name = "Indiana Tax Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "in"
+
+[[court]]
+abbrev = "Ind. Super. Ct."
+name = "Indiana Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "in"
+
+[[court]]
+abbrev = "Iowa Dist. Ct."
+name = "Iowa District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ia"
+
+[[court]]
+abbrev = "Kan. Dist. Ct."
+name = "Kansas District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ks"
+
+[[court]]
+abbrev = "Ky. Cir. Ct."
+name = "Kentucky Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ky"
+
+[[court]]
+abbrev = "La. Dist. Ct."
+name = "Louisiana District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "la"
+
+[[court]]
+abbrev = "Me. Super. Ct."
+name = "Maine Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "me"
+
+[[court]]
+abbrev = "Md. Cir. Ct."
+name = "Maryland Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "md"
+
+[[court]]
+abbrev = "Mass. Commw. Ct."
+name = "Trial Court of the Commonwealth"
+class = "state-trial"
+jurisdiction = "state"
+place = "ma"
+
+# Appendix 4(B) prints "Massachusetts District Court"; Appendix 1(B) prints the same
+# abbreviation for "Massachusetts District Court, Appellate Division", pairing it with
+# "Bos. Mun. Ct." over the Mass. App. Div. reporter. The two appendices name different
+# courts, and 19.6(a) allows either, so this follows Appendix 4(B) — the appendix of court
+# abbreviations — and keeps the trial department. The Appellate Division hears civil
+# appeals only (G.L. c. 231, § 108) and is reviewed by the Appeals Court (§ 109), so a
+# citation meant for it classifies as a trial court that binds nobody rather than as the
+# court that reviews one.
+[[court]]
+abbrev = "Mass. Dist. Ct."
+name = "Massachusetts District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ma"
+
+[[court]]
+abbrev = "Mich. Ct. Cl."
+name = "Michigan Court of Claims"
+class = "state-trial"
+jurisdiction = "state"
+place = "mi"
+
+[[court]]
+abbrev = "Mich. Cir. Ct."
+name = "Michigan Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "mi"
+
+[[court]]
+abbrev = "Minn. Dist. Ct."
+name = "Minnesota District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "mn"
+
+[[court]]
+abbrev = "Miss. Cir. Ct."
+name = "Mississippi Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ms"
+
+[[court]]
+abbrev = "Miss. Ch. Ct."
+name = "Mississippi Chancery Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ms"
+
+[[court]]
+abbrev = "Mo. Cir. Ct."
+name = "Missouri Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "mo"
+
+[[court]]
+abbrev = "Mont. Dist. Ct."
+name = "Montana District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "mt"
+
+[[court]]
+abbrev = "Neb. Dist. Ct."
+name = "Nebraska District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ne"
+
+[[court]]
+abbrev = "Nev. Dist. Ct."
+name = "Nevada District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "nv"
+
+[[court]]
+abbrev = "N.H. Super. Ct."
+name = "New Hampshire Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "nh"
+
+[[court]]
+abbrev = "N.J. Tax C."
+name = "New Jersey Tax Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "nj"
+
+[[court]]
+abbrev = "N.J. Ch."
+name = "New Jersey Court of Chancery"
+class = "state-trial"
+jurisdiction = "state"
+place = "nj"
+
+[[court]]
+abbrev = "N.J. Prerog. Ct."
+name = "New Jersey Prerogative Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "nj"
+
+[[court]]
+abbrev = "N.M. Dist. Ct."
+name = "New Mexico District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "nm"
+
+[[court]]
+abbrev = "N.Y. Ct. Cl."
+name = "New York Court of Claims"
+class = "state-trial"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.Y. Civ. Ct."
+name = "New York Civil Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ny"
+
+[[court]]
+abbrev = "N.C. Super. Ct."
+name = "North Carolina Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "nc"
+
+[[court]]
+abbrev = "N.D. Ct. App."
+name = "North Dakota Court of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "nd"
+
+[[court]]
+abbrev = "N.D. Dist. Ct."
+name = "North Dakota District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "nd"
+
+[[court]]
+abbrev = "Okla. Dist. Ct."
+name = "Oklahoma District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ok"
+
+[[court]]
+abbrev = "Or. T.C."
+name = "Oregon Tax Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "or"
+
+[[court]]
+abbrev = "Or. Cir. Ct."
+name = "Oregon Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "or"
+
+[[court]]
+abbrev = "Pa. Dist. & County Ct."
+name = "Pennsylvania District and County Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "pa"
+
+[[court]]
+abbrev = "R.I. Super. Ct."
+name = "Rhode Island Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ri"
+
+[[court]]
+abbrev = "S.C. Cir. Ct."
+name = "South Carolina Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "sc"
+
+[[court]]
+abbrev = "S.D. Cir. Ct."
+name = "South Dakota Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "sd"
+
+[[court]]
+abbrev = "Tenn. Cir. Ct."
+name = "Tennessee Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "tn"
+
+[[court]]
+abbrev = "Tenn. Crim. Ct."
+name = "Tennessee Criminal Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "tn"
+
+[[court]]
+abbrev = "Tenn. Ch. Ct."
+name = "Tennessee Chancery Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "tn"
+
+[[court]]
+# An appellate commission whose opinions the Supreme Court adopted (1918–1945).
+abbrev = "Tex. Comm’n App."
+name = "Texas Commission of Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "tx"
+
+[[court]]
+abbrev = "Tex. Civ. App."
+name = "Texas Courts of Civil Appeals"
+class = "state-inter"
+jurisdiction = "state"
+place = "tx"
+
+[[court]]
+abbrev = "Tex. Dist. Ct."
+name = "Texas District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "tx"
+
+[[court]]
+abbrev = "Tex. Crim. Dist. Ct."
+name = "Texas Criminal District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "tx"
+
+[[court]]
+abbrev = "Utah Dist. Ct."
+name = "Utah District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "ut"
+
+[[court]]
+abbrev = "Vt. Super. Ct."
+name = "Vermont Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "vt"
+
+[[court]]
+abbrev = "Vt. Dist. Ct."
+name = "Vermont District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "vt"
+
+[[court]]
+abbrev = "Va. Cir. Ct."
+name = "Virginia Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "va"
+
+[[court]]
+abbrev = "Wash. Super. Ct."
+name = "Washington Superior Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "wa"
+
+[[court]]
+abbrev = "W. Va. Cir. Ct."
+name = "West Virginia Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "wv"
+
+[[court]]
+abbrev = "Wis. Cir. Ct."
+name = "Wisconsin Circuit Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "wi"
+
+[[court]]
+abbrev = "Wyo. Dist. Ct."
+name = "Wyoming District Court"
+class = "state-trial"
+jurisdiction = "state"
+place = "wy"
+
+[abbrev]
+"United States Supreme Court" = "U.S."
+"Supreme Court of the United States" = "U.S."
+"United States Court of Appeals" = ""
+"United States District Court" = ""
+"United States Court of Federal Claims" = "Fed. Cl."
+"United States Court of International Trade" = "Ct. Int'l Trade"
+
+"Administrative Court" = "Admin. Ct."
+"Aldermen's Court" = "Alder. Ct."
+"Borough Court" = "Bor. Ct."
+# Appendix 3(B)(2), not 4(C): the one place name that appears in a court's abbreviation here.
+# Without it "Boston Mun. Ct." rewrites to itself and the writer is told the court is
+# unknown, when every other half-abbreviated court name reaches its form and a suggestion.
+"Boston" = "Bos."
+"Central District" = "C.D."
+"Children's Court" = "Child. Ct."
+"City Court" = "City Ct."
+"Civil Appeals" = "Civ. App."
+"Civil Court of Record" = "Civ. Ct. Rec."
+"Civil District Court" = "Civ. Dist. Ct."
+"Commerce Court" = "Comm. Ct."
+"Common Pleas" = "C.P."
+"Commonwealth Court" = "Commw. Ct."
+"Conciliation Court" = "Concil. Ct."
+"County Court" = "Cnty. Ct."
+"County Judge's Court" = "Cnty. J. Ct."
+"Court of Appeal" = "Ct. App."
+"Court of Appeals" = "Ct. App."
+"Court of Civil Appeals" = "Civ. App."
+"Court of Common Pleas" = "C.P."
+"Court of Errors and Appeals" = "Ct. Err. & App."
+"Court of Special Appeals" = "Ct. Spec. App."
+"Criminal Appeals" = "Crim. App."
+"Criminal District Court" = "Crim. Dist. Ct."
+"District Court of Appeal" = "Dist. Ct. App."
+"District Court of Appeals" = "Dist. Ct. App."
+"District of Columbia" = "D.C."
+"Domestic Relations Court" = "Dom. Rel. Ct."
+"Eastern District" = "E.D."
+"Family Court" = "Fam. Ct."
+"High Court" = "High Ct."
+"Judicial District" = "Jud. Dist."
+"Judicial Division" = "Jud. Div."
+"Justice of the Peace's Court" = "J.P. Ct."
+"Juvenile Court" = "Juv. Ct."
+"Land Court" = "Land Ct."
+"Law Court" = "Law Ct."
+"Law Division" = "Law Div."
+"Middle District" = "M.D."
+"Northern District" = "N.D."
+"Orphans' Court" = "Orphans' Ct."
+"Parish Court" = "Parish Ct."
+"Police Justice's Court" = "Police J. Ct."
+"Prerogative Court" = "Prerog. Ct."
+"Probate Court" = "Prob. Ct."
+"Public Utilities Commission" = "P.U.C."
+"Real Estate Commission" = "Real Est. Comm'n"
+"Recorder's Court" = "Rec's Ct."
+"Southern District" = "S.D."
+"Superior Court" = "Super. Ct."
+"Supreme Court" = "Sup. Ct."
+"Supreme Court, Appellate Division" = "App. Div."
+"Supreme Court, Appellate Term" = "App. Term"
+"Supreme Court of Errors" = "Sup. Ct. Err."
+"Supreme Judicial Court" = "Sup. Jud. Ct."
+"Tax Appeal Court" = "Tax App. Ct."
+"Tax Court" = "T.C."
+"Teen Court" = "Teen Ct."
+"Traffic Court" = "Traffic Ct."
+"Tribal Court" = "Tribal Ct."
+"Water Court" = "Water Ct."
+"Western District" = "W.D."
+"Workers' Compensation" = "Workers' Comp."
+"Youth Court" = "Youth Ct."
+
+# Appendix 3(B)(1), the states: the other words of a court's name a writer spells out.
+# `Texas Ct. of Crim. App.` reaches `Tex. Crim. App.` with them, and a court written
+# out in full is told its abbreviation instead of being reported as unknown.
+"Alabama" = "Ala."
+"Arizona" = "Ariz."
+"Arkansas" = "Ark."
+"California" = "Cal."
+"Colorado" = "Colo."
+"Connecticut" = "Conn."
+"Delaware" = "Del."
+"Florida" = "Fla."
+"Georgia" = "Ga."
+"Hawaii" = "Haw."
+"Illinois" = "Ill."
+"Indiana" = "Ind."
+"Kansas" = "Kan."
+"Kentucky" = "Ky."
+"Louisiana" = "La."
+"Maine" = "Me."
+"Maryland" = "Md."
+"Massachusetts" = "Mass."
+"Michigan" = "Mich."
+"Minnesota" = "Minn."
+"Mississippi" = "Miss."
+"Missouri" = "Mo."
+"Montana" = "Mont."
+"Nebraska" = "Neb."
+"Nevada" = "Nev."
+"New Hampshire" = "N.H."
+"New Jersey" = "N.J."
+"New Mexico" = "N.M."
+"New York" = "N.Y."
+"North Carolina" = "N.C."
+"North Dakota" = "N.D."
+"Oklahoma" = "Okla."
+"Oregon" = "Or."
+"Pennsylvania" = "Pa."
+"Rhode Island" = "R.I."
+"South Carolina" = "S.C."
+"South Dakota" = "S.D."
+"Tennessee" = "Tenn."
+"Texas" = "Tex."
+"Vermont" = "Vt."
+"Virginia" = "Va."
+"Washington" = "Wash."
+"West Virginia" = "W. Va."
+"Wisconsin" = "Wis."
+"Wyoming" = "Wyo."
+# Appendix 4(B) abbreviates every state's Court of Criminal Appeals `Crim. App.`, with no
+# `Ct.`: `Tenn. Crim. App.`, `Tex. Crim. App.`, `Okla. Crim. App.`.
+"Court of Criminal Appeals" = "Crim. App."
+"Ct. of Crim. App." = "Crim. App."
+
+# Not Appendix 4(C): an en banc sitting is not part of the court's name, and 19.10(b)
+# gives it a parenthetical of its own. Missouri's local rule writes `(Mo. banc 1976)`
+# (Appendix 2(B)); ALWD's form is `(Mo. 1976)`, which is what this arrives at.
+"en banc" = ""
+"banc" = ""
+
+"Admiralty" = "Adm."
+"Appeals" = "App."
+"Appellate" = "App."
+"Bankruptcy" = "Bankr."
+"Bankruptcy Court" = "Bankr."
+"United States Bankruptcy Court" = "Bankr."
+"Chancery" = "Ch."
+"Circuit" = "Cir."
+"Civil" = "Civ."
+"Commission" = "Comm'n"
+"Court" = "Ct."
+"Department" = "Dep't"
+"District" = "Dist."
+# Appendix 4(C): "District Court (federal)" is D., so that "District of Alaska" resolves.
+"District of" = "D."
+"Workmen's Compensation Division" = "Workmen's Comp. Div."
+"Division" = "Div."
+"Equity" = "Eq."
+"Errors" = "Err."
+"Estate" = "Est."
+"Federal" = "Fed."
+"General" = "Gen."
+"Magistrate" = "Magis."
+"Municipal" = "Mun."
+"Regular" = "Reg."
+"Session" = "Sess."
+"Sessions" = "Sess."
+"Special" = "Spec."
+"Surrogate's" = "Sur."
+"Territorial" = "Terr."
+"Territory" = "Terr."
+"Tribunal" = "Trib."
+"and" = "&"
+
+# Rule 11.3(b): a circuit's ordinal is written as a numeral.
+"First" = "1st"
+"Second" = "2d"
+"Third" = "3d"
+"Fourth" = "4th"
+"Fifth" = "5th"
+"Sixth" = "6th"
+"Seventh" = "7th"
+"Eighth" = "8th"
+"Ninth" = "9th"
+"Tenth" = "10th"
+"Eleventh" = "11th"
+
+# ---------------------------------------------------------------------------
+# Appendix 4(A) and 4(B) by name: the court as the appendix names it, against the
+# abbreviation it gives. A parenthetical that spells a court out the way the guide
+# does is told the abbreviation, rather than being reported as an unknown court or,
+# worse, read as no court at all and its year as missing. A name the appendix gives
+# to two courts in different eras is left out, since nothing here says which one a
+# writer meant: `Kentucky Court of Appeals` (`Ky.` before 1976, as 19.6(a)'s own
+# example has it, `Ky. Ct. App.` after) and `Texas Court of Appeals`.
+# ---------------------------------------------------------------------------
+[names]
+"United States Supreme Court" = "U.S."
+"First Circuit" = "1st Cir."
+"Second Circuit" = "2d Cir."
+"Third Circuit" = "3d Cir."
+"Fourth Circuit" = "4th Cir."
+"Fifth Circuit" = "5th Cir."
+"Sixth Circuit" = "6th Cir."
+"Seventh Circuit" = "7th Cir."
+"Eighth Circuit" = "8th Cir."
+"Ninth Circuit" = "9th Cir."
+"Tenth Circuit" = "10th Cir."
+"Eleventh Circuit" = "11th Cir."
+"District of Columbia Circuit" = "D.C. Cir."
+"Federal Circuit" = "Fed. Cir."
+"Middle District of Alabama" = "M.D. Ala."
+"Northern District of Alabama" = "N.D. Ala."
+"Southern District of Alabama" = "S.D. Ala."
+"District of Alaska" = "D. Alaska"
+"District of Arizona" = "D. Ariz."
+"Eastern District of Arkansas" = "E.D. Ark."
+"Western District of Arkansas" = "W.D. Ark."
+"Central District of California" = "C.D. Cal."
+"Eastern District of California" = "E.D. Cal."
+"Northern District of California" = "N.D. Cal."
+"Southern District of California" = "S.D. Cal."
+"District of the Canal Zone" = "D.C.Z."
+"District of Colorado" = "D. Colo."
+"District of Connecticut" = "D. Conn."
+"District of Delaware" = "D. Del."
+"District of the District of Columbia" = "D.D.C."
+"Middle District of Florida" = "M.D. Fla."
+"Northern District of Florida" = "N.D. Fla."
+"Southern District of Florida" = "S.D. Fla."
+"Middle District of Georgia" = "M.D. Ga."
+"Northern District of Georgia" = "N.D. Ga."
+"Southern District of Georgia" = "S.D. Ga."
+"District of Guam" = "D. Guam"
+"District of Hawaii" = "D. Haw."
+"District of Idaho" = "D. Idaho"
+"Central District of Illinois" = "C.D. Ill."
+"Northern District of Illinois" = "N.D. Ill."
+"Southern District of Illinois" = "S.D. Ill."
+"Northern District of Indiana" = "N.D. Ind."
+"Southern District of Indiana" = "S.D. Ind."
+"Northern District of Iowa" = "N.D. Iowa"
+"Southern District of Iowa" = "S.D. Iowa"
+"District of Kansas" = "D. Kan."
+"Eastern District of Kentucky" = "E.D. Ky."
+"Western District of Kentucky" = "W.D. Ky."
+"Eastern District of Louisiana" = "E.D. La."
+"Middle District of Louisiana" = "M.D. La."
+"Western District of Louisiana" = "W.D. La."
+"District of Maine" = "D. Me."
+"District of Maryland" = "D. Md."
+"District of Massachusetts" = "D. Mass."
+"Eastern District of Michigan" = "E.D. Mich."
+"Western District of Michigan" = "W.D. Mich."
+"District of Minnesota" = "D. Minn."
+"Northern District of Mississippi" = "N.D. Miss."
+"Southern District of Mississippi" = "S.D. Miss."
+"Eastern District of Missouri" = "E.D. Mo."
+"Western District of Missouri" = "W.D. Mo."
+"District of Montana" = "D. Mont."
+"District of Nebraska" = "D. Neb."
+"District of Nevada" = "D. Nev."
+"District of New Hampshire" = "D.N.H."
+"District of New Jersey" = "D.N.J."
+"District of New Mexico" = "D.N.M."
+"Eastern District of New York" = "E.D.N.Y."
+"Northern District of New York" = "N.D.N.Y."
+"Southern District of New York" = "S.D.N.Y."
+"Western District of New York" = "W.D.N.Y."
+"Eastern District of North Carolina" = "E.D.N.C."
+"Middle District of North Carolina" = "M.D.N.C."
+"Western District of North Carolina" = "W.D.N.C."
+"District of North Dakota" = "D.N.D."
+"District of the Northern Mariana Islands" = "D.N. Mar. I."
+"Northern District of Ohio" = "N.D. Ohio"
+"Southern District of Ohio" = "S.D. Ohio"
+"Eastern District of Oklahoma" = "E.D. Okla."
+"Northern District of Oklahoma" = "N.D. Okla."
+"Western District of Oklahoma" = "W.D. Okla."
+"District of Oregon" = "D. Or."
+"Eastern District of Pennsylvania" = "E.D. Pa."
+"Middle District of Pennsylvania" = "M.D. Pa."
+"Western District of Pennsylvania" = "W.D. Pa."
+"District of Puerto Rico" = "D.P.R."
+"District of Rhode Island" = "D.R.I."
+"District of South Carolina" = "D.S.C."
+"District of South Dakota" = "D.S.D."
+"Eastern District of Tennessee" = "E.D. Tenn."
+"Middle District of Tennessee" = "M.D. Tenn."
+"Western District of Tennessee" = "W.D. Tenn."
+"Eastern District of Texas" = "E.D. Tex."
+"Northern District of Texas" = "N.D. Tex."
+"Southern District of Texas" = "S.D. Tex."
+"Western District of Texas" = "W.D. Tex."
+"District of Utah" = "D. Utah"
+"District of Vermont" = "D. Vt."
+"Eastern District of Virginia" = "E.D. Va."
+"Western District of Virginia" = "W.D. Va."
+"District of the Virgin Islands" = "D.V.I."
+"Eastern District of Washington" = "E.D. Wash."
+"Western District of Washington" = "W.D. Wash."
+"Northern District of West Virginia" = "N.D.W. Va."
+"Southern District of West Virginia" = "S.D.W. Va."
+"Eastern District of Wisconsin" = "E.D. Wis."
+"Western District of Wisconsin" = "W.D. Wis."
+"District of Wyoming" = "D. Wyo."
+"Air Force Court of Criminal Appeals" = "A.F. Ct. Crim. App."
+"Armed Services Board of Contract Appeals" = "ASBCA"
+"Army Court of Criminal Appeals" = "A. Ct. Crim. App."
+"Coast Guard Court of Criminal Appeals" = "C.G. Ct. Crim. App."
+"Court of Veterans Appeals" = "Vet. App."
+"Navy–Marine Court of Criminal Appeals" = "N.–M.Ct.Crim.App."
+"United States Court of Appeals for the Armed Forces" = "C.A.A.F."
+"United States Court of Military Appeals" = "C.M.A."
+"Board of Immigration Appeals" = "B.I.A."
+"Board of Patent Appeals and Interferences" = "B.P.A.I."
+"Board of Tax Appeals" = "B.T.A."
+"Commerce Court" = "Comm. Ct."
+"Emergency Court of Appeals" = "Emer. Ct. App."
+"Foreign Intelligence Surveillance Court" = "F.I.S.C."
+"Foreign Intelligence Surveillance Court of Review" = "F.I.S.C.R."
+"Judicial Panel on Multidistrict Litigation" = "J.P.M.L."
+"Special Court, Regional Rail Reorganization Act" = "Reg'l Rail Reorg. Ct."
+"Temporary Emergency Court of Appeals" = "Temp. Emer. Ct. App."
+"Trademark Trial and Appeal Board" = "T.T.A.B."
+"United States Claims Court" = "Cl. Ct."
+"United States Court of Customs and Patent Appeals" = "C.C.P.A."
+"United States Court of Customs Appeals" = "Ct. Cust. App."
+"United States Court of Federal Claims" = "Fed. Cl."
+"United States Court of International Trade" = "Ct. Int'l Trade"
+"United States Customs Court" = "Cust. Ct."
+"United States Tax Court" = "T.C."
+"Alabama Supreme Court" = "Ala."
+"Alabama Court of Civil Appeals" = "Ala. Civ. App."
+"Alabama Court of Criminal Appeals" = "Ala. Crim. App."
+"Alabama Court of Appeals" = "Ala. Ct. App."
+"Alabama Circuit Court" = "Ala. Cir. Ct."
+"Alaska Supreme Court" = "Alaska"
+"Alaska Court of Appeals" = "Alaska Ct. App."
+"Alaska Superior Court" = "Alaska Super. Ct."
+"Arizona Supreme Court" = "Ariz."
+"Arizona Court of Appeals" = "Ariz. Ct. App."
+"Arizona Tax Court" = "Ariz. Tax C."
+"Arizona Superior Court" = "Ariz. Super. Ct."
+"Arkansas Supreme Court" = "Ark."
+"Arkansas Court of Appeals" = "Ark. Ct. App."
+"Arkansas Circuit Court" = "Ark. Cir. Ct."
+"Arkansas Chancery Court" = "Ark. Ch. Ct."
+"California Supreme Court" = "Cal."
+"California Court of Appeal" = "Cal. Ct. App."
+"California District Court of Appeal" = "Cal. Dist. Ct. App."
+"California Superior Court Appellate Department" = "Cal. App. Dep't Super. Ct."
+"California Superior Court" = "Cal. Super. Ct."
+"Colorado Supreme Court" = "Colo."
+"Colorado Court of Appeals" = "Colo. App."
+"Colorado District Court" = "Colo. Dist. Ct."
+"Connecticut Supreme Court" = "Conn."
+"Connecticut Appellate Court" = "Conn. App. Ct."
+"Connecticut Superior Court" = "Conn. Super. Ct."
+"Connecticut District Court" = "Conn. Dist. Ct."
+"Connecticut Court of Common Pleas" = "Conn. C.P."
+"Connecticut Circuit Court" = "Conn.Cir. Ct."
+"Delaware Supreme Court" = "Del."
+"Delaware Court of Chancery" = "Del. Ch."
+"Delaware Superior Court" = "Del. Super. Ct."
+"Delaware Superior Court and Orphans' Court" = "Del. Super. Ct. & Orphans' Ct."
+"Delaware Family Court" = "Del. Fam. Ct."
+"District of Columbia Court of Appeals" = "D.C."
+"District of Columbia Superior Court" = "D.C. Super. Ct."
+"Florida Supreme Court" = "Fla."
+"Florida District Court of Appeal" = "Fla. Dist. Ct. App."
+"Florida Circuit Court" = "Fla. Cir. Ct."
+"Georgia Supreme Court" = "Ga."
+"Georgia Court of Appeals" = "Ga. Ct. App."
+"Georgia Superior Court" = "Ga. Super. Ct."
+"Hawaii Supreme Court" = "Haw."
+"Hawaii Intermediate Court of Appeals" = "Haw. Ct. App."
+"Hawaii Circuit Court" = "Haw. Cir. Ct."
+"Idaho Supreme Court" = "Idaho"
+"Idaho Court of Appeals" = "Idaho Ct. App."
+"Idaho District Court" = "Idaho Dist. Ct."
+"Illinois Supreme Court" = "Ill."
+"Illinois Appellate Court" = "Ill. App. Ct."
+"Illinois Court of Claims" = "Ill. Ct. Cl."
+"Illinois Circuit Court" = "Ill. Cir. Ct."
+"Indiana Supreme Court" = "Ind."
+"Indiana Court of Appeals" = "Ind. Ct. App."
+"Indiana Tax Court" = "Ind. T.C."
+"Indiana Superior Court" = "Ind. Super. Ct."
+"Iowa Supreme Court" = "Iowa"
+"Iowa Court of Appeals" = "Iowa Ct. App."
+"Iowa District Court" = "Iowa Dist. Ct."
+"Kansas Supreme Court" = "Kan."
+"Kansas Court of Appeals" = "Kan. Ct. App."
+"Kansas District Court" = "Kan. Dist. Ct."
+"Kentucky Supreme Court" = "Ky."
+"Kentucky Circuit Court" = "Ky. Cir. Ct."
+"Louisiana Supreme Court" = "La."
+"Louisiana Court of Appeal" = "La. Ct. App."
+"Louisiana District Court" = "La. Dist. Ct."
+"Maine Supreme Judicial Court" = "Me."
+"Maine Superior Court" = "Me. Super. Ct."
+"Maryland Court of Appeals" = "Md."
+"Maryland Court of Special Appeals" = "Md. Ct. Spec. App."
+"Maryland Circuit Court" = "Md. Cir. Ct."
+"Massachusetts Supreme Judicial Court" = "Mass."
+"Massachusetts Appeals Court" = "Mass. App. Ct."
+"Trial Court of the Commonwealth" = "Mass. Commw. Ct."
+"Massachusetts District Court" = "Mass. Dist. Ct."
+"Michigan Supreme Court" = "Mich."
+"Michigan Court of Appeals" = "Mich. Ct. App."
+"Michigan Court of Claims" = "Mich. Ct. Cl."
+"Michigan Circuit Court" = "Mich. Cir. Ct."
+"Minnesota Supreme Court" = "Minn."
+"Minnesota Court of Appeals" = "Minn. Ct. App."
+"Minnesota District Court" = "Minn. Dist. Ct."
+"Mississippi Supreme Court" = "Miss."
+"Mississippi Court of Appeals" = "Miss. Ct. App."
+"Mississippi Circuit Court" = "Miss. Cir. Ct."
+"Mississippi Chancery Court" = "Miss. Ch. Ct."
+"Missouri Supreme Court" = "Mo."
+"Missouri Court of Appeals" = "Mo. Ct. App."
+"Missouri Circuit Court" = "Mo. Cir. Ct."
+"Montana Supreme Court" = "Mont."
+"Montana District Court" = "Mont. Dist. Ct."
+"Nebraska Supreme Court" = "Neb."
+"Nebraska Court of Appeals" = "Neb. Ct. App."
+"Nebraska District Court" = "Neb. Dist. Ct."
+"Nevada Supreme Court" = "Nev."
+"Nevada District Court" = "Nev. Dist. Ct."
+"New Hampshire Supreme Court" = "N.H."
+"New Hampshire Superior Court" = "N.H. Super. Ct."
+"New Jersey Supreme Court" = "N.J."
+"New Jersey Superior Court, Appellate Division" = "N.J. Super. Ct. App. Div."
+"New Jersey Superior Court, Chancery Division" = "N.J. Super. Ct. Ch. Div."
+"New Jersey Superior Court, Law Division" = "N.J. Super. Ct. Law Div."
+"New Jersey Tax Court" = "N.J. Tax C."
+"New Jersey Court of Chancery" = "N.J. Ch."
+"New Jersey Prerogative Court" = "N.J. Prerog. Ct."
+"New Mexico Supreme Court" = "N.M."
+"New Mexico Court of Appeals" = "N.M. Ct. App."
+"New Mexico District Court" = "N.M. Dist. Ct."
+"New York Court of Appeals" = "N.Y."
+"New York Supreme Court, Appellate Division" = "N.Y. App. Div."
+"New York Supreme Court" = "N.Y. Sup. Ct."
+"New York Court of Claims" = "N.Y. Ct. Cl."
+"New York Civil Court" = "N.Y. Civ. Ct."
+"New York Criminal Court" = "N.Y. Crim. Ct."
+"New York Family Court" = "N.Y. Fam. Ct."
+"North Carolina Supreme Court" = "N.C."
+"North Carolina Court of Appeals" = "N.C. Ct. App."
+"North Carolina Superior Court" = "N.C. Super. Ct."
+"North Dakota Supreme Court" = "N.D."
+"North Dakota Court of Appeals" = "N.D. Ct. App."
+"North Dakota District Court" = "N.D. Dist. Ct."
+"Ohio Supreme Court" = "Ohio"
+"Ohio Court of Appeals" = "Ohio Ct. App."
+"Ohio Court of Common Pleas" = "Ohio Ct. C.P."
+"Oklahoma Supreme Court" = "Okla."
+"Oklahoma Court of Criminal Appeals" = "Okla. Crim. App."
+"Oklahoma Court of Civil Appeals" = "Okla. Civ. App."
+"Oklahoma District Court" = "Okla. Dist. Ct."
+"Oregon Supreme Court" = "Or."
+"Oregon Court of Appeals" = "Or. Ct. App."
+"Oregon Tax Court" = "Or. T.C."
+"Oregon Circuit Court" = "Or. Cir. Ct."
+"Pennsylvania Supreme Court" = "Pa."
+"Pennsylvania Superior Court" = "Pa. Super. Ct."
+"Pennsylvania Commonwealth Court" = "Pa. Commw. Ct."
+"Pennsylvania District and County Court" = "Pa. Dist. & County Ct."
+"Rhode Island Supreme Court" = "R.I."
+"Rhode Island Superior Court" = "R.I. Super. Ct."
+"South Carolina Supreme Court" = "S.C."
+"South Carolina Court of Appeals" = "S.C. Ct. App."
+"South Carolina Circuit Court" = "S.C. Cir. Ct."
+"South Dakota Supreme Court" = "S.D."
+"South Dakota Circuit Court" = "S.D. Cir. Ct."
+"Tennessee Supreme Court" = "Tenn."
+"Tennessee Court of Appeals" = "Tenn. Ct. App."
+"Tennessee Court of Criminal Appeals" = "Tenn. Crim. App."
+"Tennessee Circuit Court" = "Tenn. Cir. Ct."
+"Tennessee Criminal Court" = "Tenn. Crim. Ct."
+"Tennessee Chancery Court" = "Tenn. Ch. Ct."
+"Texas Supreme Court" = "Tex."
+"Texas Court of Criminal Appeals" = "Tex. Crim. App."
+"Texas Commission of Appeals" = "Tex. Comm'n App."
+"Texas Courts of Appeals" = "Tex. App."
+"Texas Courts of Civil Appeals" = "Tex. Civ. App."
+"Texas District Court" = "Tex. Dist. Ct."
+"Texas Criminal District Court" = "Tex. Crim. Dist. Ct."
+"Utah Supreme Court" = "Utah"
+"Utah Court of Appeals" = "Utah Ct. App."
+"Utah District Court" = "Utah Dist. Ct."
+"Vermont Supreme Court" = "Vt."
+"Vermont Superior Court" = "Vt. Super. Ct."
+"Vermont District Court" = "Vt. Dist. Ct."
+"Virginia Supreme Court" = "Va."
+"Virginia Court of Appeals" = "Va. Ct. App."
+"Virginia Circuit Court" = "Va. Cir. Ct."
+"Washington Supreme Court" = "Wash."
+"Washington Court of Appeals" = "Wash. Ct. App."
+"Washington Superior Court" = "Wash. Super. Ct."
+"West Virginia Supreme Court of Appeals" = "W. Va."
+"West Virginia Circuit Court" = "W. Va. Cir. Ct."
+"Wisconsin Supreme Court" = "Wis."
+"Wisconsin Court of Appeals" = "Wis. Ct. App."
+"Wisconsin Circuit Court" = "Wis. Cir. Ct."
+"Wyoming Supreme Court" = "Wyo."
+"Wyoming District Court" = "Wyo. Dist. Ct."

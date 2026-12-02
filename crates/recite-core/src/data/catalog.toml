@@ -1,0 +1,1484 @@
+# ---------------------------------------------------------------------------
+# recite rule catalog
+#
+# This file is the single source of truth for:
+#   * the set of rule identifiers recite can emit,
+#   * their default severity,
+#   * their mapping onto a citation manual's rule numbers.
+#
+# It is embedded into the binary at compile time, but every field can be
+# overridden from a user `recite.toml` (see README, "Correcting the rule
+# mapping"). `recite --list-rules` prints the effective table.
+#
+# NUMBERING NOTE
+# --------------
+# `alwd` numbers are EIGHTH-edition numbers. The eighth edition renumbers the guide from
+# end to end, so they do not hold for the seventh. Case Western Reserve's law-library ALWD
+# guide, which is written for the seventh, gives cases as Rule 12, statutes as Rule 14,
+# short forms as Rule 11, typeface as Rule 1 and signals as Rules 35-36; the eighth puts
+# them at Chapters 19, 21, 18, 8 and 3. A reader holding the seventh will find nothing at
+# 19.4(a).
+#
+# Every number was checked against the text of the eighth edition. No rule here points
+# into its Chapter 1, its Chapters 40-42 — interpersonal communication, tangible and
+# cloud storage, generative artificial intelligence — or its Appendix 8. The chapters
+# that govern these rules are:
+#
+#   Ch. 2   citation placement            Ch. 13  sections and paragraphs
+#   Ch. 3   signals                       Ch. 18  full and short citation formats
+#   Ch. 4   order of cited authorities    Ch. 19  cases
+#   Ch. 6   quotations                    Ch. 21  statutory codes and session laws
+#   Ch. 7   omissions and alterations     Ch. 25  administrative materials
+#   Ch. 8   typeface                      Ch. 38  internet sites and social media
+#   Ch. 9   abbreviations
+#   Ch. 11  numbers
+#   Ch. 12  page numbers
+#
+# The numbers pointing into Chapters 2, 3, 6, 7, 8, 11 and 25 were at first inferred
+# from cross-references. All seven chapters have since been read: 3.6, 8.3, 11.3, 25.1
+# and Chapter 7 were right, while
+# the signal, quotation and ellipsis rules pointed at a chapter rather than a rule and
+# have been given the rule. Every rule was then re-read against the full text of the
+# guide, including Appendices 1, 3 and 4.
+#
+# `indigo` numbers were checked against the full text of the second edition, and
+# `mcgill` against the ninth. Each schema below names the edition its numbers belong
+# to, in its `edition` field.
+#
+# Override any number per rule with [schema_rules] in recite.toml rather than
+# editing this file; `topic` is edition-independent and prints alongside the number.
+
+# ===========================================================================
+# Reporters — volume / reporter / page
+# ===========================================================================
+
+[[rule]]
+id = "reporter-unknown"
+default = "warning"
+topic = "cases — reporter abbreviation"
+title = "Unrecognised reporter abbreviation"
+summary = "The reporter abbreviation is in none of the reporter tables recite ships for this manual — ALWD Appendix 1 and the Free Law Project table beside it under the American schemas, the McGill Guide's Appendix C under the Canadian one. It may be a typo, or a reporter no table knows; add it under [[reporters]] in recite.toml. A reporter that IS known under another name is reported as reporter-nonstandard-name instead."
+alwd = "19.4(a)"
+bluebook = "R10.3.2, T1"
+indigo = "R11.6.2, T1, T3"
+mcgill = "3.7.2, App C"
+bad = ["Roe v. Wade, 410 Zq. Rptr. 113 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+# The Indigo Book does not state this rule, nor the one below it. It has no
+# abbreviation-spacing or abbreviation-punctuation rule at all: R7.1 is a pointer to
+# the tables, and T1 is a table of federal materials rather than a rule on point.
+[[rule]]
+id = "reporter-spacing"
+default = "warning"
+topic = "abbreviations — spacing"
+title = "Reporter abbreviation spaced incorrectly"
+summary = "Adjacent single capitals close up (S.W.2d, N.E.2d); an abbreviation of two or more letters is set off by a space (S. Ct., F. Supp., L. Ed. 2d). Both American manuals let a writer close those spaces up to save words — ALWD 9.2(e) in a document filed with a court, Bluepages B6 since 2020 — which is what document_type = \"court\" switches off."
+alwd = "9.2(a)-(c), 9.2(e)"
+bluebook = "R6.1(a), B6"
+mcgill = "3.7, App C"
+applies_to = ["alwd", "bluebook", "mcgill"]
+bad = ["Doe v. Roe, 300 F.App'x 1 (9th Cir. 2008)", "Smith v. Jones, 100 F.Supp.2d 1 (D. Mass. 2000)"]
+good = ["Doe v. Roe, 300 F. App'x 1 (9th Cir. 2008)", "Smith v. Jones, 100 F. Supp. 2d 1 (D. Mass. 2000)"]
+
+
+[[rule]]
+id = "reporter-nonstandard-name"
+default = "warning"
+topic = "cases — reporter abbreviation"
+title = "Reporter named by a spelling that is not the citation form"
+summary = "Reporters pick up other names over their lifetime — the Atlantic Reporter has been printed as Atl. Rep. and At. Rep., the Supreme Court Reporter as Sup. Ct. Rep. Those are the same reporter, and recite recognises them, but the manual's reporter table gives one abbreviation for each — ALWD Appendix 1, Bluebook T1, McGill Appendix C — and that is the one to cite. Reported apart from spacing and punctuation, which are about how an abbreviation is typed rather than which abbreviation it is."
+alwd = "9.1(a), App 1"
+bluebook = "R10.3.2, T1"
+indigo = "R11.6.2, T1, T3"
+mcgill = "3.7.2, App C"
+applies_to = ["alwd", "bluebook", "indigo", "mcgill"]
+bad = ["Smith v. Jones, 10 Atl. Rep. 39 (Pa. 1887)", "Doe v. Roe, 42 Sup. Ct. Rep. 483 (1922)"]
+good = ["Smith v. Jones, 10 A. 39 (Pa. 1887)"]
+
+
+[[rule]]
+id = "reporter-abbreviation-form"
+default = "warning"
+topic = "cases — reporter abbreviation"
+title = "Reporter abbreviation punctuated incorrectly"
+summary = "A reporter abbreviation takes exactly the periods the table gives it. An ordinal contraction such as 2d or 3d takes none at all."
+alwd = "9.1(a), 11.3(b)"
+bluebook = "R6.1(b), R6.2(b), T1"
+mcgill = "3.7.2, App C"
+applies_to = ["alwd", "bluebook", "mcgill"]
+bad = ["Caron, 294 A.3d. at 243"]
+good = ["Caron, 294 A.3d at 243"]
+[[rule]]
+id = "reporter-ordinal-form"
+default = "error"
+topic = "numbers — ordinal contractions"
+title = "Reporter series ordinal written incorrectly"
+summary = "Reporter series use the contracted ordinals 2d, 3d and 4th — never 2nd, 3rd, or an upper-case D."
+alwd = "11.3(b)"
+bluebook = "R6.2(b)(i)"
+indigo = "R7.2"
+mcgill = "3.7.3"
+bad = ["Doe v. Roe, 12 F.3rd 45 (2d Cir. 1993)", "State v. Lee, 5 P.2D 9 (Cal. 1931)"]
+good = ["Doe v. Roe, 12 F.3d 45 (2d Cir. 1993)", "State v. Lee, 5 P.2d 9 (Cal. 1931)"]
+
+[[rule]]
+id = "reporter-series-year"
+default = "warning"
+topic = "cases — reporter series"
+title = "Reporter series inconsistent with the year of decision"
+summary = "The year in the court-and-date parenthetical falls outside the years the cited reporter series was published, but inside the range of a sibling series — usually a transcription slip such as F.2d for F.3d. Check the volume number as well as the series: recite cannot tell whether the volume belongs to the series it suggests."
+alwd = "19.4(a); App. 1"
+bluebook = "R10.3.2, T1"
+indigo = "R11.6.2, T1, T3"
+mcgill = "3.7.3"
+bad = ["Doe v. Roe, 400 F.2d 100 (7th Cir. 2005)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)"]
+
+[[rule]]
+id = "reporter-year-before-series"
+default = "error"
+topic = "cases — reporter series"
+title = "Decision predates the reporter series"
+summary = "The year of decision is before the reporter series began publication by more than the configured tolerance, and no sibling series covers it. The citation cannot be correct as written."
+alwd = "19.4(a); App. 1"
+bluebook = "R10.3.2, T1"
+indigo = "R11.6.2, T1, T3"
+mcgill = "3.7.3"
+bad = ["Doe v. Roe, 10 F.4th 1 (9th Cir. 1850)"]
+good = ["Doe v. Roe, 10 F.4th 1 (9th Cir. 2021)"]
+
+[[rule]]
+id = "reporter-series-volume"
+default = "error"
+topic = "cases — reporter volume"
+title = "Volume number beyond the end of a closed reporter series"
+summary = "The reporter series stopped at a known final volume; the cited volume does not exist."
+alwd = "19.4(a)"
+bluebook = "R10.3.2, T1"
+indigo = "R11.6, T1, T3"
+mcgill = "3.7.3"
+bad = ["Doe v. Roe, 1200 F.2d 1 (7th Cir. 1993)"]
+good = ["Doe v. Roe, 12 F.3d 1 (7th Cir. 1993)"]
+
+# Indigo states no rule forbidding a court/reporter mismatch in terms; R11.6.2 and the
+# court-to-reporter lines of T1 and T3 are what make one wrong. Do NOT reach for R12.3.1:
+# the second edition numbers two separate rules R12.3, and both of their R12.3.1s
+# ("General rule of omission", "Court indicated by reporter") are about omitting
+# information the reporter already carries, not about matching a court to its reporter.
+[[rule]]
+id = "reporter-court-mismatch"
+default = "error"
+topic = "cases — court and date parenthetical"
+title = "Court cannot publish in the cited reporter"
+summary = "The court named in the parenthetical does not report to the cited reporter — for example a district court cited to F.3d, or a court of appeals cited to F. Supp. 3d."
+alwd = "19.4(b); App. 1"
+bluebook = "R10.4, T1"
+indigo = "R11.6.2, T1, T3"
+mcgill = "3.9, App B"
+bad = ["Doe v. Roe, 400 F.3d 100 (S.D.N.Y. 2005)"]
+good = ["Doe v. Roe, 400 F. Supp. 2d 100 (S.D.N.Y. 2005)"]
+
+[[rule]]
+id = "reporter-prefer-official"
+default = "warning"
+topic = "cases — choosing a reporter"
+title = "Supreme Court case not cited to United States Reports"
+summary = "Cite a Supreme Court case decided after 1874 to a single reporter, preferring United States Reports, then the Supreme Court Reporter, then Lawyers' Edition, then United States Law Week."
+alwd = "19.4(b)(3)"
+bluebook = "R10.3.1, T1.1"
+indigo = "R11.6.2, T1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Miranda v. Arizona, 86 S. Ct. 1602 (1966)"]
+good = ["Miranda v. Arizona, 384 U.S. 436 (1966)"]
+
+[[rule]]
+id = "nominative-reporter-missing"
+default = "warning"
+topic = "cases — nominative reporters"
+title = "Early U.S. Reports volume cited without its nominative reporter"
+summary = "Volumes 1 to 90 of the United States Reports (decisions through 1874) are known by the names of the editors who reported them. A citation to one of those volumes puts the nominative reporter's volume and abbreviation in a parenthetical right after U.S.: 5 U.S. (1 Cranch) 137. ALWD Sidebar 19.4 and Bluebook T1.1 give the table."
+alwd = "19.4(b)(4)"
+bluebook = "R10.3.2, T1.1"
+indigo = "T1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Marbury v. Madison, 5 U.S. 137, 177 (1803)"]
+good = ["Marbury v. Madison, 5 U.S. (1 Cranch) 137, 177 (1803)"]
+
+[[rule]]
+id = "nominative-reporter-mismatch"
+default = "error"
+topic = "cases — nominative reporters"
+title = "Nominative reporter does not match the U.S. Reports volume"
+summary = "Each nominative reporter covers a fixed run of United States Reports volumes (ALWD Sidebar 19.4; Bluebook T1.1): Dallas 1–4, Cranch 5–13, Wheaton 14–25, Peters 26–41, Howard 42–65, Black 66–67, Wallace 68–90. The parenthetical names a different reporter or volume, or appears on a volume after 90."
+alwd = "19.4(b)(4)"
+bluebook = "R10.3.2, T1.1"
+indigo = "T1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Marbury v. Madison, 5 U.S. (1 Wheat.) 137, 177 (1803)", "Roe v. Wade, 410 U.S. (1 Wall.) 113 (1973)"]
+good = ["Marbury v. Madison, 5 U.S. (1 Cranch) 137, 177 (1803)"]
+
+[[rule]]
+id = "reporter-volume-year-anchor"
+default = "warning"
+topic = "cases — reporter volume"
+title = "U.S. Reports volume inconsistent with the year of decision"
+summary = "United States Reports volumes advance at a steady rate; the cited volume and the parenthetical year are further apart than the configured tolerance allows. ALWD 19.3 is the reporter-volume rule; Sidebar 19.4, under 19.4(b)(4), pairs volumes 1-90 with their years; and recite carries its own anchors for the volumes after that."
+alwd = "19.3; 19.4(b)(4), Sidebar 19.4"
+bluebook = "R10.3.2, T1.1"
+indigo = "R11.6, T1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113 (1873)"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+# ===========================================================================
+# Case names
+# ===========================================================================
+
+# The Indigo Book does not state this rule. R11.5.2 governs which parties are named on
+# each side of the `v.`, not the form the separator takes, and no rule of the second
+# edition prescribes `v.` over `vs.` or `versus`.
+[[rule]]
+id = "case-name-versus"
+default = "error"
+topic = "cases — case name"
+title = "\"v.\" written incorrectly"
+summary = "The versus separator in a case name is a lower-case v, written as the manual gives it: `v.` with a period under ALWD, the Bluebook and the Indigo Book, a bare `v` under the McGill Guide. Never `vs.`, `V.` or `versus`."
+alwd = "19.2(c)"
+bluebook = "R10.2.1(a)"
+mcgill = "3.3"
+applies_to = ["alwd", "bluebook", "mcgill"]
+bad = ["Roe vs. Wade, 410 U.S. 113 (1973)", "Roe V. Wade, 410 U.S. 113 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+[[rule]]
+id = "case-name-missing"
+default = "warning"
+topic = "cases — case name"
+title = "Full citation without a case name"
+summary = "A full citation opens with the case name. A bare volume-reporter-page with a court-and-date parenthetical is a full citation with the name omitted."
+alwd = "19.1"
+bluebook = "R10.2"
+indigo = "R11.1"
+mcgill = "3.2"
+bad = ["410 U.S. 113 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+[[rule]]
+id = "case-name-not-italic"
+default = "warning"
+topic = "typeface — case names"
+title = "Case name is not italicised"
+summary = "Case names in citations are italicised (or underlined). Under document_type = \"academic\", ALWD 19.2(a)(2)FN sets a full citation's case name in ordinary type, so the rule is then checked only on short-form case-name references. Only checked for inputs that carry character formatting, such as .docx and Markdown."
+alwd = "19.2(a)(1), 19.2(a)(2)FN"
+bluebook = "R2.1(a), B2"
+indigo = "R2.1"
+mcgill = "3.3"
+bad = ["Roe v. Wade, 410 U.S. 113 (1973)  [case name in roman type]"]
+good = ["*Roe v. Wade*, 410 U.S. 113 (1973)"]
+
+[[rule]]
+id = "case-name-et-al"
+default = "warning"
+topic = "cases — case name"
+title = "\"et al.\" in a case name"
+summary = "Omit all parties other than the first on each side; do not carry `et al.` into the case name."
+alwd = "19.2(c)"
+bluebook = "R10.2.1(a)"
+indigo = "R11.5.5"
+mcgill = "3.3"
+bad = ["Smith et al. v. Jones, 100 F.3d 1 (1st Cir. 1996)"]
+good = ["Smith v. Jones, 100 F.3d 1 (1st Cir. 1996)"]
+
+[[rule]]
+id = "case-name-abbreviation"
+default = "warning"
+topic = "cases — case name"
+title = "Word in the case name should be abbreviated"
+summary = "Words in the name of an organisation that is a party are abbreviated as the manual's own case-name table gives them — ALWD Appendix 3(E), Bluebook and Indigo T6, and for the McGill Guide the corporate designations at 3.3. A person's name is not abbreviated. ALWD 9.3 generally does not abbreviate a case name that is part of a textual sentence, apart from well-known acronyms and the Chart 9.1 words (not at the start of a party's name); the other manuals abbreviate less there than in a citation."
+alwd = "19.2(e)(2)"
+bluebook = "R10.2.1(c), R10.2.2, T6"
+indigo = "R11.3.1"
+mcgill = "3.3"
+bad = ["Acme Corporation v. Jones, 100 F.3d 1 (1st Cir. 1996)"]
+good = ["Acme Corp. v. Jones, 100 F.3d 1 (1st Cir. 1996)"]
+
+# ===========================================================================
+# Pincites and page ranges
+# ===========================================================================
+
+
+[[rule]]
+id = "case-name-abbreviation-form"
+default = "warning"
+topic = "cases — case name"
+title = "Non-standard abbreviation in a case name"
+summary = "The word is abbreviated, but not the way the manual abbreviates it. The American manuals close several of the forms with an apostrophe rather than a period — Dep't, Ass'n, Nat'l — and the lay spelling drops it. The McGill Guide writes its abbreviations with no final period at all."
+alwd = "19.2(e)(2), 9.1(a)"
+bluebook = "R10.2.1(c), R10.2.2, T6"
+indigo = "R11.3.1, T11"
+mcgill = "3.3"
+bad = ["Caron v. N.H. Dept. of Emp. Sec., 294 A.3d 238 (N.H. 2022)"]
+good = ["Caron v. N.H. Dep't of Emp. Sec., 294 A.3d 238 (N.H. 2022)"]
+
+[[rule]]
+id = "case-name-local-government"
+default = "warning"
+topic = "cases — case name"
+title = "Local government party name abbreviated"
+summary = "When a city, county, township or other local government is itself a party, its name is set out in full. The appendix abbreviations do not apply to it."
+alwd = "19.2(j)"
+bluebook = "R10.2.2"
+indigo = "R11.3.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Bielanski v. Cnty. of Kane, 550 F.3d 632 (7th Cir. 2008)"]
+good = ["Bielanski v. County of Kane, 550 F.3d 632 (7th Cir. 2008)"]
+
+[[rule]]
+id = "case-name-united-states"
+default = "error"
+topic = "cases — case name"
+title = "The United States as a party written \"U.S.\" or \"United States of America\""
+summary = "When the government of the United States is a party it is written \"United States\" — never \"U.S.\" or \"US\", and without \"of America\". The abbreviation U.S. is for the words inside a longer name, such as U.S. Dep't of Agric. or U.S. Term Limits, Inc."
+alwd = "19.2(h)"
+bluebook = "R10.2.2"
+indigo = "R11.5.8"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["U.S. v. Nixon, 418 U.S. 683 (1974)", "United States of America v. Abbas, 560 F.3d 660 (7th Cir. 2009)"]
+good = ["United States v. Nixon, 418 U.S. 683 (1974)", "U.S. Term Limits, Inc. v. Thornton, 514 U.S. 779 (1995)"]
+
+[[rule]]
+id = "case-name-leading-the"
+default = "warning"
+topic = "cases — case name"
+title = "\"The\" kept as the first word of a party's name"
+summary = "A party's name drops a leading \"The\". The article survives in three places only: the name of the thing an in rem action is brought against, an established popular name, and a party that is \"The King\" or \"The Queen\"."
+alwd = "19.2(r)"
+bluebook = "R10.2.1(d)"
+indigo = "R11.5.12"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["The Dow Chem. Co. v. United States, 476 U.S. 227 (1986)"]
+good = ["Dow Chem. Co. v. United States, 476 U.S. 227 (1986)", "The King v. Angee, 8 Haw. 259 (1891)"]
+
+[[rule]]
+id = "case-name-surname-suffix"
+default = "warning"
+topic = "cases — case name"
+title = "Surname suffix kept in a party's name"
+summary = "An individual is named by surname alone; suffixes such as Jr., Sr. and III are omitted."
+alwd = "19.2(d)(1)"
+bluebook = "R10.2.1(g)"
+indigo = "R11.5.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Drohan v. Vaughn, Jr., 176 F.3d 17 (1st Cir. 1999)"]
+good = ["Drohan v. Vaughn, 176 F.3d 17 (1st Cir. 1999)"]
+
+[[rule]]
+id = "case-name-comma-italic"
+default = "warning"
+topic = "typeface — case names"
+title = "The comma after a case name is italicised"
+summary = "The case name and its internal punctuation are italicised; the comma that separates the name from the rest of the citation is not. The rule holds in an academic footnote too, where the case name itself is roman: ALWD repeats it word for word at 19.2(a)(2)FN. Underlining may be used instead of italics (8.3(a)), though never in an academic footnote. Only checked for inputs that carry character formatting."
+alwd = "19.2(a)(1); 8.3(b)"
+bluebook = "R2.1(a), B2"
+indigo = "R11.2, R15.2.2"
+mcgill = "3.3"
+bad = ["*Carman,* 749 F.3d at 199.  [the comma inside the italics]"]
+good = ["*Carman*, 749 F.3d at 199.  [the comma in roman type]"]
+[[rule]]
+id = "case-name-stray-period"
+default = "error"
+topic = "cases — case name"
+title = "Case name ends in a period that closes no abbreviation"
+summary = "A period at the end of a case name belongs to an abbreviation — `Co.`, `Inc.`, `Ass'n`. Reported where the word is one Appendix 3(E) knows spelled out and gives an abbreviation for, so the period closes nothing: `A Juvenile., 334 N.E.2d 617` is the name and the citation's comma back to back. `double-punctuation` cannot report this, because `.,` is correct after every `Inc.` in a brief. The correction is to drop the period. Abbreviating the word would give the period something to close, and is the edit 19.2(e)(2) requires in an organisation's name; but `A Juvenile` is the court's name for a person, which 19.2(e)(2) leaves spelled out — \"apart from a person's name\" — so the form to write is `Commonwealth v. A Juvenile, 334 N.E.2d 617`."
+alwd = "19.1, 19.2(e)"
+bluebook = "R10.2"
+indigo = "R8"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Commonwealth v. A Juvenile., 334 N.E.2d 617, 625 (Mass. 1975)"]
+good = ["Commonwealth v. A Juvenile, 334 N.E.2d 617, 625 (Mass. 1975)", "Sanders v. Brown Co., 123 F.3d 4 (5th Cir. 1997)"]
+
+[[rule]]
+id = "pincite-before-first-page"
+default = "error"
+topic = "cases — pinpoint citation"
+title = "Pincite precedes the first page of the opinion"
+summary = "A pinpoint page cannot be lower than the page on which the opinion begins."
+alwd = "12.2(b)"
+bluebook = "R3.2(a)"
+indigo = "R11.7"
+mcgill = "3.6"
+bad = ["Roe v. Wade, 410 U.S. 113, 98 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 164 (1973)"]
+
+[[rule]]
+id = "pincite-inverted-range"
+default = "error"
+topic = "page numbers — spans"
+title = "Page range runs backwards"
+summary = "The second page of a span is lower than the first, and the digits given cannot be read as an elided repetition."
+alwd = "12.3"
+bluebook = "R3.2(a)"
+indigo = "R5.1.2"
+mcgill = "3.6"
+bad = ["Roe v. Wade, 410 U.S. 113, 170-164 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 164-70 (1973)"]
+
+[[rule]]
+id = "page-range-abbreviated"
+default = "warning"
+topic = "page numbers — elision in a span"
+title = "Repetitious digits not dropped from a page span"
+summary = "In a span of pages numbered 100 or higher, drop the repetitious digits from the concluding number and retain only its last two. Every manual that states this rule requires the contraction."
+alwd = "12.3"
+bluebook = "R3.2(a)"
+indigo = "R5.1.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113, 164-170 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 164-70 (1973)"]
+
+[[rule]]
+id = "page-range-over-elided"
+default = "warning"
+topic = "page numbers — elision in a span"
+title = "Too many digits dropped from a page span"
+summary = "The concluding number of a span keeps its last two digits. Dropping to a single digit leaves the span ambiguous."
+alwd = "12.3"
+bluebook = "R3.2(a)"
+indigo = "R5.1.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113, 164-7 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 164-70 (1973)"]
+
+[[rule]]
+id = "page-span-em-dash"
+default = "warning"
+topic = "page numbers — spans"
+title = "Page span joined by an em dash"
+summary = "Join the first and last pages of a span with a hyphen or an en dash, or with \"to\" where a hyphen or an en dash would be ambiguous. The em dash belongs to prose, not to a span of numbers."
+alwd = "12.3"
+bluebook = "R3.2(a)"
+indigo = "R5.1.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113, 164\u201470 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 164-70 (1973)"]
+
+[[rule]]
+id = "consecutive-pages-listed"
+default = "warning"
+topic = "page numbers — spans"
+title = "Consecutive pages listed instead of written as a span"
+summary = "Pages that run consecutively are written as a span. The comma list is reserved for pages that do not."
+alwd = "12.3"
+bluebook = "R3.2(a)"
+indigo = "R11.7.1, R11.7.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113, 164, 165 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 164-65 (1973)"]
+[[rule]]
+id = "pincite-missing-at"
+default = "error"
+topic = "cases — short form"
+title = "Short-form citation missing \"at\""
+summary = "In a short-form case citation the pinpoint page follows `at`."
+alwd = "19.16(b)"
+bluebook = "R10.9(a)"
+indigo = "R15.2.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe, 410 U.S. 164"]
+good = ["Roe, 410 U.S. at 164"]
+
+[[rule]]
+id = "pincite-at-in-full-cite"
+default = "error"
+topic = "cases — pinpoint citation"
+title = "\"at\" used in a full citation"
+summary = "In a full case citation the pinpoint page follows the first page after a comma, with no `at`."
+alwd = "19.5(b)"
+bluebook = "R3.2(a)"
+indigo = "R11.7"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113, at 164 (1973)", "Roe v. Wade, 410 U.S. 113 at 164 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 164 (1973)"]
+
+[[rule]]
+id = "shortform-initial-page"
+default = "error"
+topic = "cases — short form"
+title = "Short-form case citation keeps the initial page"
+summary = "A short-form case citation gives the reporter volume, the reporter abbreviation, `at` and the pinpoint page; the page on which the case begins is dropped. Reported where a short form — a bare party name and no date — keeps that page beside its pinpoint: `617 at 629` with or without an earlier full citation, and `522, 525` where an earlier full citation begins at page 522 of the same volume. A short form that keeps the first page and gives no pinpoint is not reported, nor is a database short form, which keeps its whole identifier."
+alwd = "19.16(b)"
+bluebook = "R10.9(a)"
+indigo = "R15.2.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113 (1973). ... Roe, 410 U.S. 113 at 164.", "Roe v. Wade, 410 U.S. 113 (1973). ... Roe, 410 U.S. 113, 164."]
+good = ["Roe v. Wade, 410 U.S. 113 (1973). ... Roe, 410 U.S. at 164."]
+
+[[rule]]
+id = "pincite-star-page"
+default = "warning"
+topic = "page numbers — star pagination"
+title = "Star page written incorrectly"
+summary = "A pinpoint to a case in a commercial database, which has no print pages, is a star page: \"at\", one asterisk and the number, with the star dropped before the concluding number of a span and kept before each scattered page. A pinpoint to a print reporter omits the asterisks a database displays for its pages."
+alwd = "12.5(d), 12.3, 12.4, 12.5(b)"
+bluebook = "R10.8.1(a), B10.1.4"
+indigo = "R12.4.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Doe v. Roe, No. 04-1234, 2005 WL 123456, at 3 (N.D. Ill. Jan. 5, 2005)", "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *4\u2013*5 (N.D. Ill. Jan. 5, 2005)", "Ker v. California, 374 U.S. 23, *33 (1963)"]
+good = ["Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 5, 2005)", "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *4\u20135 (N.D. Ill. Jan. 5, 2005)", "Ker v. California, 374 U.S. 23, 33 (1963)"]
+
+[[rule]]
+id = "pincite-page-abbreviation"
+default = "warning"
+topic = "page numbers — pinpoint pages"
+title = "\"p.\" or \"pp.\" before a pinpoint page"
+summary = "A citation gives the page number alone. The abbreviations p. and pp. are used only in a document's cross-references to its own pages."
+alwd = "12.1(c)"
+bluebook = "R3.2(a)"
+indigo = "R5.1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113, p. 164 (1973)", "Roe v. Wade, 410 U.S. 113, 152 (1973). Id. at p. 164."]
+good = ["Roe v. Wade, 410 U.S. 113, 164 (1973)", "Roe v. Wade, 410 U.S. 113, 152 (1973). Id. at 164."]
+
+[[rule]]
+id = "pincite-missing-for-quotation"
+default = "warning"
+topic = "cases — pinpoint citation"
+title = "Quotation cited without a pinpoint page"
+summary = "A citation that supports a direct quotation must give the page the quotation appears on."
+alwd = "12.2(b)"
+bluebook = "R3.2(a), B10.1.2"
+indigo = "R11.7"
+mcgill = "3.6"
+bad = ["The Court called it \"a fundamental right rooted in liberty.\" Roe v. Wade, 410 U.S. 113 (1973)."]
+good = ["The Court called it \"a fundamental right rooted in liberty.\" Roe v. Wade, 410 U.S. 113, 152 (1973)."]
+
+# ===========================================================================
+# Court and date parenthetical
+# ===========================================================================
+
+[[rule]]
+id = "court-parenthetical-missing"
+default = "error"
+topic = "cases — court and date parenthetical"
+title = "Court omitted from the parenthetical"
+summary = "When the reporter alone does not identify the deciding court, the court's abbreviation precedes the year."
+alwd = "19.6(a)"
+bluebook = "R10.4"
+indigo = "R12.1"
+mcgill = "3.9, App B"
+bad = ["Doe v. Roe, 400 F.3d 100 (2005)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)"]
+
+# Indigo R12.3.1 is ambiguous: the second edition numbers two separate rules R12.3,
+# each with its own R12.3.1 — "General rule of omission" and "Court indicated by
+# reporter". The number below means the second.
+[[rule]]
+id = "court-parenthetical-redundant"
+default = "error"
+topic = "cases — court and date parenthetical"
+title = "Court named although a Supreme Court reporter already identifies it"
+summary = "United States Reports and the other Supreme Court reporters identify the Court on their own, so ALWD 19.6(b) prints a court parenthetical on such a citation as Incorrect. Any other reporter that names its court is handled by court-parenthetical-unnecessary."
+alwd = "19.6(b)"
+bluebook = "R10.4"
+indigo = "R12.3.1"
+# Not a McGill rule. The hard/soft split is ALWD's: 19.6(b) prints the Supreme Court case
+# as Incorrect while 19.6(a) calls every other one merely unnecessary, and the McGill Guide
+# draws no such line at 3.9. It was listed here and could never fire in any event — the
+# rule selects on the American `scotus` court class, which no row of `courts_ca.toml`
+# carries — so a Canadian reader was shown a rule in `--list-rules` that did not exist.
+# `court-parenthetical-unnecessary` does the whole job under McGill.
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113 (U.S. 1973)"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+
+# Indigo R12.3.1 is ambiguous: the second edition numbers two separate rules R12.3,
+# each with its own R12.3.1 — "General rule of omission" and "Court indicated by
+# reporter". The number below means the second.
+[[rule]]
+id = "court-parenthetical-unnecessary"
+default = "warning"
+topic = "cases — court and date parenthetical"
+title = "Court named although the reporter already identifies it and need not be repeated"
+summary = "The reporter names the court on its own, so ALWD 19.6(a) makes the court abbreviation unnecessary and 19.6(c)(5) directs that all or part of it be omitted. Unlike a Supreme Court reporter, where 19.6(b) prints the court parenthetical as Incorrect, the guide here says only that it is not needed."
+alwd = "19.6(a), 19.6(c)(5)"
+bluebook = "R10.4(b)"
+indigo = "R12.3.1"
+mcgill = "3.9, App B"
+bad = ["Lopez v. Tarana, 270 A.D.2d 397 (N.Y. App. Div. 2000)"]
+good = ["Lopez v. Tarana, 270 A.D.2d 397 (2000)"]
+[[rule]]
+id = "court-unknown"
+default = "warning"
+topic = "cases — court abbreviation"
+title = "Unrecognised court abbreviation"
+summary = "The court in the parenthetical is neither an abbreviation in the court table nor a name the manual's court table abbreviates into one — ALWD Appendix 4, Bluebook T1 and T7, Indigo T9, McGill Appendix B. Extend the table with [[courts]] if the court is one your jurisdiction uses."
+alwd = "19.6(a), 19.6(c)(4)"
+bluebook = "R10.4, T1, T7"
+indigo = "R12.2, T9"
+mcgill = "3.9, App B"
+bad = ["Doe v. Roe, 800 N.E.2d 100 (Cleveland Mun. Ct. 2005)"]
+good = ["Doe v. Roe, 800 N.E.2d 100 (Ohio Ct. App. 2005)"]
+
+[[rule]]
+id = "court-abbreviation-form"
+default = "warning"
+topic = "cases — court abbreviation"
+title = "Court not written in its table form"
+summary = "The parenthetical names a court recite recognises, but not in the form the appendices give. Court abbreviations take their table form exactly, including the manual's own punctuation and internal spacing — the McGill Guide writes them with no periods; a court name is abbreviated rather than written out; and a federal court is cited without its division or the state a circuit case came from (ALWD 19.6(c)(1))."
+alwd = "19.6(a), 19.6(c)"
+bluebook = "R10.4, T1"
+indigo = "R12.2, T9"
+mcgill = "3.9, App B"
+bad = [
+  "United States v. Doe, 100 F. Supp. 2d 1 (S.D.N.Y 2000)",
+  "Bielanski v. County of Kane, 550 F.3d 632 (Seventh Circuit 2008)",
+  "Morse, LLC v. United Wis. Life Ins. Co., 356 F. Supp. 2d 1296 (S.D. Fla. Miami Div. 2005)",
+]
+good = [
+  "United States v. Doe, 100 F. Supp. 2d 1 (S.D.N.Y. 2000)",
+  "Bielanski v. County of Kane, 550 F.3d 632 (7th Cir. 2008)",
+]
+
+[[rule]]
+id = "date-missing"
+default = "error"
+topic = "cases — court and date parenthetical"
+title = "Year of decision missing"
+summary = "Every full case citation ends with a parenthetical containing the year of decision."
+alwd = "19.7"
+bluebook = "R10.5"
+indigo = "R12.1"
+mcgill = "3.4"
+bad = ["Doe v. Roe, 400 F.3d 100 (7th Cir.)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)"]
+
+[[rule]]
+id = "date-future"
+default = "error"
+topic = "cases — court and date parenthetical"
+title = "Year of decision is in the future"
+summary = "The parenthetical year is later than the current year."
+alwd = "19.7"
+bluebook = "R10.5"
+indigo = "R12.1"
+mcgill = "3.4"
+bad = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2205)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)"]
+
+[[rule]]
+id = "date-implausible"
+default = "error"
+topic = "cases — court and date parenthetical"
+title = "Year of decision is implausible"
+summary = "The year of decision is before 1600 — too early to be a real year of decision, and almost always a digit dropped from the parenthetical."
+alwd = "19.7"
+bluebook = "R10.5"
+indigo = "R12.1"
+mcgill = "3.4"
+bad = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 205)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)"]
+
+[[rule]]
+id = "date-form"
+default = "warning"
+topic = "cases — court and date parenthetical"
+title = "Year alone or exact date used where the other is required"
+summary = "A case cited to a print reporter, the Federal Appendix included, gives only the year of decision. A case not published in a reporter — cited to a commercial database — gives the exact date, Month Day, Year, with the month abbreviated. A looseleaf service such as United States Law Week takes the exact date."
+alwd = "19.7, 31.1(h)"
+bluebook = "R10.5(a), R10.5(b), R10.8.1"
+indigo = "R12.1, R12.4.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Doe v. Roe, 400 F.3d 100 (7th Cir. Jan. 5, 2005)", "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. 2005)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)", "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 5, 2005)"]
+
+[[rule]]
+id = "history-same-year"
+default = "warning"
+topic = "cases — subsequent history"
+title = "Year repeated where the history is from the same year"
+summary = "When a case has subsequent history from the same year, the year is given only once, in the history citation's parenthetical: 749 F.3d 192 (3d Cir.), rev'd, 574 U.S. 13 (2014)."
+alwd = "19.8(d)"
+bluebook = "R10.5(d)"
+applies_to = ["alwd", "bluebook"]
+bad = ["Carman v. Carroll, 749 F.3d 192 (3d Cir. 2014), rev'd, 574 U.S. 13 (2014)"]
+good = ["Carman v. Carroll, 749 F.3d 192 (3d Cir.), rev'd, 574 U.S. 13 (2014)"]
+
+[[rule]]
+id = "history-year-order"
+default = "error"
+topic = "cases \u2014 subsequent history"
+title = "Subsequent history dated before the decision, or prior history dated after it"
+summary = "Subsequent history is what happened to the decision afterwards \u2014 aff'd, rev'd, cert. denied \u2014 so the history citation's year cannot be earlier than the decision's; prior history (aff'g, rev'g) is what came before, so it cannot be later. One of the two years is wrong, and the citation cannot be correct as written. recite reads the years only, so history from the same year is never reported."
+alwd = "19.8, 19.9"
+bluebook = "R10.7"
+applies_to = ["alwd", "bluebook"]
+bad = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005), aff'd, 550 U.S. 1 (2003)", "Salinger v. Random House, Inc., 811 F.2d 90 (2d Cir. 1987), rev'g, 650 F. Supp. 413 (S.D.N.Y. 1989)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005), aff'd, 550 U.S. 1 (2007)", "Salinger v. Random House, Inc., 811 F.2d 90 (2d Cir. 1987), rev'g, 650 F. Supp. 413 (S.D.N.Y. 1986)"]
+
+[[rule]]
+id = "history-court-mismatch"
+default = "warning"
+topic = "cases \u2014 subsequent history"
+title = "History attributed to a court that does not review the cited one"
+summary = "A decision is affirmed, reversed or vacated, and certiorari or review is granted or denied, by a court that hears appeals from the one that decided it: the Supreme Court from every court, a court of appeals from the district and bankruptcy courts of its circuit (the Federal Circuit from every district court), a state's court of last resort from the courts of that state. The history citation names a court that does not review the cited court \u2014 a district court affirming a court of appeals, a Seventh Circuit decision affirming a Ninth Circuit one \u2014 so either the history belongs to another case or one of the two courts is misnamed. Silent where either court cannot be placed, and for the phrases that do not imply review, such as reh'g denied, modified, or overruled by."
+alwd = "19.8, 19.9"
+bluebook = "R10.7"
+applies_to = ["alwd", "bluebook"]
+bad = ["Doe v. Roe, 400 F.3d 100 (9th Cir. 2005), aff'd, 500 F.3d 1 (7th Cir. 2007)", "Doe v. Roe, 400 F.3d 100 (7th Cir. 2005), cert. denied, 300 F. Supp. 2d 1 (N.D. Ill. 2006)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005), aff'd, 550 U.S. 1 (2007)", "Doe v. Roe, 300 F. Supp. 2d 1 (N.D. Ill. 2004), aff'd, 400 F.3d 100 (7th Cir. 2005)"]
+
+# ===========================================================================
+# Short forms: id., supra, case short form
+# ===========================================================================
+
+[[rule]]
+id = "id-no-antecedent"
+default = "error"
+topic = "short citations — id."
+title = "\"Id.\" with no preceding authority"
+summary = "`Id.` refers to the immediately preceding authority; there is none."
+alwd = "18.3(c)"
+bluebook = "R4.1, B4"
+indigo = "R6.2.2"
+mcgill = "1.4.2"
+bad = ["Id. at 164."]
+good = ["Roe v. Wade, 410 U.S. 113, 164 (1973)."]
+
+[[rule]]
+id = "id-after-string-cite"
+default = "error"
+topic = "short citations — id."
+title = "\"Id.\" after a citation to more than one authority"
+summary = "`Id.` may not be used when the immediately preceding citation contains more than one authority, because the referent is ambiguous."
+alwd = "18.3(c)"
+bluebook = "R4.1"
+indigo = "R15.3.3"
+mcgill = "1.4.2"
+bad = ["See Roe, 410 U.S. at 164; Casey, 505 U.S. at 846. Id. at 850."]
+good = ["See Roe, 410 U.S. at 164; Casey, 505 U.S. at 846. Casey, 505 U.S. at 850."]
+
+[[rule]]
+id = "id-stale"
+default = "warning"
+topic = "short citations — id."
+title = "\"Id.\" separated from its antecedent"
+summary = "The authority `Id.` refers to was cited too far back for the reference to be clear; repeat the short form instead."
+alwd = "18.2"
+bluebook = "R4.1"
+indigo = "R6.2.2"
+mcgill = "1.4.2"
+bad = ["[full cite] ... 8 paragraphs of text ... Id. at 164."]
+good = ["[full cite] ... 8 paragraphs of text ... Roe, 410 U.S. at 164."]
+
+[[rule]]
+id = "id-form"
+default = "error"
+topic = "short citations — id."
+title = "Short-form keyword written incorrectly"
+summary = "The keyword is the one the manual uses for the same source again — `Id.` under ALWD, the Bluebook and the Indigo Book, `ibid` under the McGill Guide. It is one word, capitalised when it begins a citation sentence and lower case after a signal, carrying the period its manual gives it and nothing between it and `at`. Under the American manuals `Ibid.`, `ID.`, `id`, `Id..` and `Id., at` are all wrong."
+alwd = "18.3(b), 18.3(d)"
+bluebook = "R4.1"
+indigo = "R6.2.2"
+mcgill = "1.4.2"
+bad = ["Ibid. at 164.", "Id at 164.", "ID. at 164.", "Id., at 164."]
+good = ["Id. at 164."]
+
+[[rule]]
+id = "id-not-italic"
+default = "warning"
+topic = "typeface — short citations"
+title = "Short-form keyword is not italicised"
+summary = "The short-form keyword is italicised or underlined: `Id.` including its period under the American manuals, `ibid` under the McGill Guide, which prints no period. Only checked for inputs that carry character formatting."
+alwd = "18.3(b)"
+bluebook = "R4.1, B2"
+indigo = "R2.1"
+mcgill = "1.4.2"
+bad = ["Id. at 164.  [roman type]"]
+good = ["*Id.* at 164."]
+
+[[rule]]
+id = "supra-no-antecedent"
+default = "error"
+topic = "short citations — supra"
+title = "\"supra\" with no earlier full citation"
+summary = "`supra` refers back to an authority given in full earlier in the document; no such authority was found."
+alwd = "18.4(b)"
+bluebook = "R4.2"
+indigo = "R6.2.3"
+mcgill = "1.4.3"
+bad = ["Tribe, supra, at 42."]
+good = ["Laurence H. Tribe, American Constitutional Law 42 (3d ed. 2000)."]
+
+[[rule]]
+id = "supra-for-case"
+default = "error"
+topic = "short citations — supra"
+title = "\"supra\" used for a case, statute, or constitution"
+summary = "`supra` does not stand for a case, a constitution, a statute, a regulation, a restatement, a model code or a uniform law. Those take their own short forms; a legislative hearing is the one legislative material supra may stand for."
+alwd = "18.4(b)"
+bluebook = "R4.2(a)"
+indigo = "R6.2.3"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe, supra, at 164."]
+good = ["Roe, 410 U.S. at 164."]
+
+[[rule]]
+id = "supra-not-italic"
+default = "warning"
+topic = "typeface — short citations"
+title = "\"supra\" is not italicised"
+summary = "`supra` and `infra` are italicised or underlined, both as a short citation (18.4) and as an internal cross-reference (17.2FN). Only checked for inputs that carry character formatting."
+alwd = "8.3(a); 17.2(a)FN; 18.4"
+bluebook = "R4.2, B2"
+indigo = "R2.1"
+mcgill = "1.4.3"
+bad = ["Tribe, supra, at 42.  [roman type]"]
+good = ["Tribe, *supra*, at 42."]
+
+[[rule]]
+id = "shortform-before-full"
+default = "error"
+topic = "short citations — cases"
+title = "Short-form case citation used before the full citation"
+summary = "A case must be cited in full before a short form may be used for it."
+alwd = "18.2"
+bluebook = "R10.9, B10.2"
+indigo = "R15.2.1"
+mcgill = "1.4.1"
+bad = ["Roe, 410 U.S. at 164. ... Roe v. Wade, 410 U.S. 113 (1973)."]
+good = ["Roe v. Wade, 410 U.S. 113 (1973). ... Roe, 410 U.S. at 164."]
+
+[[rule]]
+id = "shortform-unknown-antecedent"
+default = "warning"
+topic = "short citations — cases"
+title = "Short-form case citation with no matching full citation"
+summary = "No full citation earlier in the document carries the volume and reporter this short form names. recite matches on the volume and the reporter only, not on the party name, so a short form that names the wrong case but the right volume and reporter passes."
+alwd = "18.1(c), 18.2, 19.16(b)"
+bluebook = "R10.9"
+indigo = "R15.2.1"
+mcgill = "1.4.1"
+bad = ["Casey, 505 U.S. at 846.  [Casey never cited in full]"]
+good = ["Planned Parenthood of Se. Pa. v. Casey, 505 U.S. 833, 846 (1992)."]
+
+# ===========================================================================
+# Signals and order of authorities
+# ===========================================================================
+
+[[rule]]
+id = "signal-unknown"
+default = "warning"
+topic = "signals"
+title = "Unrecognised introductory signal"
+summary = "The word introducing the citation looks like a signal but is not one of the recognised signals."
+alwd = "3.3"
+bluebook = "R1.2"
+indigo = "R4.2"
+mcgill = "1.3.6"
+bad = ["Viz. Roe v. Wade, 410 U.S. 113 (1973)."]
+good = ["See Roe v. Wade, 410 U.S. 113 (1973)."]
+
+[[rule]]
+id = "signal-not-italic"
+default = "warning"
+topic = "typeface — signals"
+title = "Introductory signal is not italicised"
+summary = "Signals are italicised or underlined. A signal word used as the verb of a textual sentence is not a signal and is not reported (ALWD 3.4). recite tells the two apart by grammar — prose leads in and the citation ends the sentence — so a lower-case signal opening a citation clause that happens to end its sentence is missed rather than reported."
+alwd = "3.4"
+bluebook = "R2.1(d), B2"
+indigo = "R2.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["See *Roe v. Wade*, 410 U.S. 113, 164 (1973).  [signal in roman type]"]
+good = ["*See* *Roe v. Wade*, 410 U.S. 113, 164 (1973)."]
+
+[[rule]]
+id = "signal-punctuation"
+default = "warning"
+topic = "signals"
+title = "Signal punctuated incorrectly"
+summary = "`e.g.,` carries its comma, on its own and when combined with another signal: `See, e.g.,`. `Cf.` keeps its period. A signal that begins a citation sentence is capitalised; one that begins a citation clause, or follows a semicolon in a string citation, is lower case (ALWD 2.1(b), 3.4; Indigo R4.5)."
+alwd = "3.3, 3.4"
+bluebook = "R1.2"
+indigo = "R4.5, R4.6.2"
+mcgill = "1.3.6"
+bad = ["See e.g. Roe v. Wade, 410 U.S. 113 (1973).", "E.g. Roe v. Wade, 410 U.S. 113 (1973).", "See Roe v. Wade, 410 U.S. 113 (1973); See also Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)."]
+good = ["See, e.g., Roe v. Wade, 410 U.S. 113 (1973).", "E.g., Roe v. Wade, 410 U.S. 113 (1973).", "See Roe v. Wade, 410 U.S. 113 (1973); see also Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)."]
+
+[[rule]]
+id = "signal-order"
+default = "warning"
+topic = "signals — order"
+title = "Signals out of order in a string citation"
+summary = "Authorities carrying different signals are ordered by signal, in the order the manual's signal table gives — ALWD Chart 3.1, Bluebook R1.3, Indigo R4.2: [none], e.g., accord, see, see also, cf., compare, contra, but see, but cf., see generally. `contrast` is ALWD's alone."
+alwd = "3.6(b)"
+bluebook = "R1.3"
+indigo = "R4.3"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["See also Casey, 505 U.S. at 846; see Roe, 410 U.S. at 164."]
+good = ["See Roe, 410 U.S. at 164; see also Casey, 505 U.S. at 846."]
+
+[[rule]]
+id = "string-cite-order"
+default = "warning"
+topic = "order of cited authorities"
+title = "Authorities out of order within a signal"
+summary = "A default ordering: federal before state, higher court before lower, and within one court the most recent first. ALWD 4.1 and Bluebook R1.4 make ordering within a signal flexible — a more significant or more helpful authority comes first regardless — so this is a prompt to check, not a rule the guide imposes."
+alwd = "4.2, 4.3"
+bluebook = "R1.4"
+applies_to = ["alwd", "bluebook"]
+bad = ["See Doe v. Roe, 400 F.3d 100 (7th Cir. 2005); Roe v. Wade, 410 U.S. 113 (1973)."]
+good = ["See Roe v. Wade, 410 U.S. 113 (1973); Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)."]
+
+# ===========================================================================
+# Statutes and regulations
+# ===========================================================================
+
+[[rule]]
+id = "section-symbol-missing"
+default = "error"
+topic = "statutes — section symbol"
+title = "Section symbol omitted"
+summary = "A citation to a section of a code uses the section symbol: 42 U.S.C. § 1983."
+alwd = "13.1"
+bluebook = "R12.3, R3.3"
+indigo = "R5.2.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["42 U.S.C. 1983"]
+good = ["42 U.S.C. § 1983"]
+
+[[rule]]
+id = "section-symbol-spacing"
+default = "error"
+topic = "sections and paragraphs — symbol spacing"
+title = "No space after the section symbol"
+summary = "A space separates the section symbol from the number it introduces."
+alwd = "13.1(b)"
+bluebook = "R6.2(c)"
+indigo = "R5.2.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["42 U.S.C. §1983"]
+good = ["42 U.S.C. § 1983"]
+
+[[rule]]
+id = "section-symbol-plural"
+default = "error"
+topic = "sections and paragraphs — one symbol or two"
+title = "Wrong number of section symbols"
+summary = "Use `§` for one section and `§§` for a span or list of sections. Consecutive or scattered subdivisions within a single section take the single symbol (13.2(c), 13.3(b)): § 22(a)–(c)."
+alwd = "13.1, 13.2(a), 13.2(c), 13.3(b)"
+bluebook = "R3.3(b)"
+indigo = "R5.2.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["42 U.S.C. § 1981-1983", "42 U.S.C. §§ 1983", "See §§ 22(a)–(c)."]
+good = ["42 U.S.C. §§ 1981-1983", "42 U.S.C. § 1983", "See § 22(a)–(c)."]
+
+[[rule]]
+id = "usc-title-invalid"
+default = "error"
+topic = "statutes — United States Code"
+title = "United States Code title does not exist"
+summary = "The United States Code runs to Title 54; Title 53 is reserved and has never been used. ALWD 21.2(b) counts fifty-three titles, which is the number in use. A title number outside that range cannot be right."
+alwd = "21.2(b)"
+bluebook = "R12.3"
+indigo = "R16.1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["87 U.S.C. § 1983", "53 U.S.C. § 1"]
+good = ["42 U.S.C. § 1983", "34 U.S.C. § 12601"]
+
+[[rule]]
+id = "usc-date-parenthetical"
+default = "warning"
+topic = "statutes — United States Code"
+title = "Date parenthetical on a current U.S.C. citation"
+summary = "For a statute currently in force the publication date of the U.S.C. edition is optional under ALWD 21.2(f) — include it or omit it. Off by default under ALWD and the Indigo Book, whose R16.1.2 makes the year optional as well; on under the Bluebook. Note the contrast with the C.F.R., where ALWD 25.1(d) requires the year."
+alwd = "21.2(f)"
+bluebook = "R12.3.2"
+indigo = "R16.1.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["42 U.S.C. § 1983 (2018)"]
+good = ["42 U.S.C. § 1983"]
+
+[[rule]]
+id = "cfr-title-invalid"
+default = "error"
+topic = "regulations — Code of Federal Regulations"
+title = "Code of Federal Regulations title does not exist"
+summary = "The C.F.R. has titles 1 through 50."
+alwd = "25.1(b), Sidebar 25.1"
+bluebook = "R14.2"
+indigo = "R19.1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["87 C.F.R. § 1.1"]
+good = ["17 C.F.R. § 240.10b-5 (2025)"]
+
+[[rule]]
+id = "code-abbreviation-form"
+default = "warning"
+topic = "statutes — code abbreviation"
+title = "Code abbreviation punctuated incorrectly"
+summary = "The United States Code is abbreviated `U.S.C.`, with periods and no internal spaces; its annotated editions `U.S.C.A.` and `U.S.C.S.`, and the Code of Federal Regulations `C.F.R.`, the same way."
+alwd = "21.2(c), 25.1(b), 9.2(b)"
+bluebook = "R12.3, T1"
+indigo = "R16.1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["42 USC § 1983", "42 U. S. C. § 1983"]
+good = ["42 U.S.C. § 1983"]
+
+[[rule]]
+id = "nonconsecutive-pages-conjunction"
+default = "error"
+topic = "page numbers — non-consecutive pages"
+title = "\"and\" or an ampersand between non-consecutive pages"
+summary = "List pinpoint pages that do not run on from one another with a comma and a space between each. The last of them takes no \"and\" and no ampersand before it."
+alwd = "12.4"
+bluebook = "R3.2(a)"
+indigo = "R11.7.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113, 152, 164 & 170 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 152, 164, 170 (1973)"]
+
+[[rule]]
+id = "section-et-seq"
+default = "warning"
+topic = "sections and paragraphs — spans"
+title = "\"et seq.\" used instead of the actual span"
+summary = "Give the first and last section of a span instead of relying on \"et seq.\", which tells the reader only that more sections follow."
+alwd = "13.2(b)"
+bluebook = "R3.3(b)"
+indigo = "R5.2.3"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["See 42 U.S.C. \u00a7\u00a7 12101 et seq."]
+good = ["See 42 U.S.C. \u00a7\u00a7 12101-12213."]
+
+# The Indigo Book states this twice. R6.2.2: "Use “at” to indicate a pincite to a page. Do
+# not use “at” with Id. followed by a section or paragraph pincite", with the examples
+# `Id. at 1512`, `Id. § 9`, `Id. ¶ 12`. R5.3 states the paragraph half on its own: "Do not use
+# “at” with ¶ citations."
+[[rule]]
+id = "section-at-before-symbol"
+default = "error"
+topic = "sections and paragraphs — short citations"
+title = "\"at\" before a section or paragraph symbol"
+summary = "The preposition \"at\" goes before a page number, never before a section or paragraph symbol, and least of all in a short citation."
+alwd = "13.1(c)"
+bluebook = "R3.3, R4.1"
+indigo = "R6.2.2, R5.3"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Id. at \u00a7 35."]
+good = ["Id. \u00a7 35."]
+
+# ===========================================================================
+# Quotations, typography, internet
+# ===========================================================================
+
+[[rule]]
+id = "section-subdivision-spacing"
+default = "error"
+topic = "sections and paragraphs — symbol spacing"
+title = "Space between a section number and its own subdivision"
+summary = "ALWD 13.1(b) sets three spacing rules: a space follows the section symbol, a subdivision sits flush against the section it divides, and two section symbols stand together with no space. This rule is the second of them — `§ 250.2 (a)` is `§ 250.2(a)`. `section-symbol-spacing` is the first; no rule checks the third."
+alwd = "13.1(b)"
+bluebook = "R3.3, R6.2(c)"
+indigo = "R5.2.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Model Penal Code § 250.2 (1)(a) (A.L.I. 1962)", "17 U.S.C. § 107 (a)"]
+good = ["Model Penal Code § 250.2(1)(a) (A.L.I. 1962)", "17 U.S.C. § 107(a)"]
+
+[[rule]]
+id = "code-divider-comma"
+default = "error"
+topic = "statutes — state codes"
+title = "No comma between a code's chapter and its section"
+summary = "Massachusetts, Vermont, Maine, Delaware, Oklahoma, Texas, Puerto Rico and the Virgin Islands address a section through a chapter, title or article, and ALWD Appendix 1 puts a comma between that subdivision and the section symbol in all fifteen templates that give both: `Mass. Gen. Laws ch. 272, § 53`. Louisiana is NOT among them — its five codes stop at the article and take no section, so the rule has nothing to say about them."
+alwd = "App. 1"
+bluebook = "T1"
+indigo = "R16.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Mass. Gen. Laws Ann. ch. 272 § 53 (West 2026)", "Vt. Stat. Ann. tit. 13 § 1026 (2024)"]
+good = ["Mass. Gen. Laws Ann. ch. 272, § 53 (West 2026)", "Vt. Stat. Ann. tit. 13, § 1026 (2024)"]
+
+[[rule]]
+id = "code-publisher-comma"
+default = "error"
+topic = "statutes — publication parenthetical"
+title = "Comma between the publisher and the year"
+summary = "ALWD 21.2(f) puts one space between a publisher's name and the year: `(West 2026)`. The comma form belongs to the same rule's paragraph on commercial databases, where what follows the publisher is the database's currency rather than a year — `(West, Westlaw through 2025)`. Writing `(West, 2026)` mixes the two."
+alwd = "21.2(f)"
+bluebook = "R12.3.1(d)"
+indigo = "R16.1.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Mass. Gen. Laws Ann. ch. 272, § 53 (West, 2026)"]
+good = ["Mass. Gen. Laws Ann. ch. 272, § 53 (West 2026)", "U.C.C. § 9-109 (A.L.I. & Unif. L. Comm'n, Westlaw through 2025)"]
+
+[[rule]]
+id = "model-code-parenthetical"
+default = "error"
+topic = "model codes — publication parenthetical"
+title = "Model code cited without its publication parenthetical"
+summary = "ALWD 30.3(a) requires it, and names what goes in it: the promulgator and the year of adoption — `Model Penal Code § 250.2(1)(a) (A.L.I. 1962)`. Reported on the first reference only, because 30.4(a) drops the parenthetical from every short citation after it."
+alwd = "30.3(a), 30.5(a), 30.6(a)"
+bluebook = "R12.9.5"
+indigo = "R18"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Model Penal Code § 250.2(1)(a)"]
+good = ["Model Penal Code § 250.2(1)(a) (A.L.I. 1962)", "Model Rules of Pro. Conduct r. 1.7 (A.B.A. 1983)"]
+
+[[rule]]
+id = "code-prefer-official"
+default = "warning"
+topic = "statutes — choosing a code"
+title = "Unofficial code cited where the jurisdiction has an official one"
+summary = "ALWD 21.1 prefers the official code without requiring it, and excuses it most of all where the official code is hard to reach. Off under ALWD and the Indigo Book for that reason — a preference a guide states and then declines to require is not a defect, and the annotated code is what most writers can actually reach. On under the Bluebook, whose R12.2.1 the catalogue records as requiring the official code; that reading is second-hand, like every Bluebook value here. Turn it on or off with [severity]."
+alwd = "21.1, App. 1"
+bluebook = "R12.2.1"
+indigo = "R16.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Mass. Gen. Laws Ann. ch. 272, § 53 (West 2026)"]
+good = ["Mass. Gen. Laws ch. 272, § 53 (2026)"]
+
+[[rule]]
+id = "quotation-block-required"
+default = "warning"
+topic = "quotations — block quotations"
+title = "Quotation of fifty or more words must be blocked"
+summary = "A quotation of fifty words or more is set as an indented block without quotation marks."
+alwd = "6.5(a)"
+bluebook = "R5.1(a)"
+indigo = "R9.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["The court wrote that \"...fifty-plus words run inline in quotation marks...\""]
+good = ["The court wrote:\n\n    [fifty-plus words, indented, no quotation marks]"]
+
+[[rule]]
+id = "ellipsis-form"
+default = "warning"
+topic = "quotations — omissions"
+title = "Ellipsis written without spaced periods"
+summary = "An omission inside a quotation is shown by three periods separated by spaces, with a space before and after."
+alwd = "7.8"
+bluebook = "R5.3"
+indigo = "R8.3.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["\"a fundamental right...rooted in liberty\""]
+good = ["\"a fundamental right . . . rooted in liberty\""]
+
+[[rule]]
+id = "url-missing-date"
+default = "warning"
+topic = "internet sources"
+title = "Internet source without a date parenthetical"
+summary = "A citation to an internet source gives the date of the source; a \"last visited\" date is the fallback for a page carrying no ascertainable date, and follows the URL and the permanent preservation location."
+alwd = "38.1(e)"
+bluebook = "R18.2.2"
+indigo = "R33.5"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Nat'l Ctr. for St. Cts., https://www.ncsc.org"]
+good = ["Nat'l Ctr. for St. Cts., https://www.ncsc.org [https://perma.cc/AB12-CD34] (last visited Mar. 4, 2024)"]
+
+# ===========================================================================
+# Structural
+# ===========================================================================
+
+[[rule]]
+id = "year-bracket-form"
+default = "error"
+topic = "cases \u2014 year of decision"
+title = "Year bracketed the wrong way"
+summary = "A reporter whose volume numbers restart each year carries its year in square brackets, where the year is part of the citation and cannot be dropped. A reporter whose volumes run on independently of the year carries it in round brackets, where it is a comment on the citation rather than part of it."
+mcgill = "3.4, 3.7"
+applies_to = ["mcgill"]
+bad = ["Smith v Jones (2003), 5 WWR 421 (Sask CA)."]
+good = ["Smith v Jones, [2003] 5 WWR 421 (Sask CA)."]
+
+[[rule]]
+id = "year-bracket-comma"
+default = "warning"
+topic = "cases \u2014 year of decision"
+title = "Comma on the wrong side of the bracketed year"
+summary = "The comma that separates the style of cause from the citation goes before a square-bracketed year, which is part of the citation, and after a round-bracketed one, which is not."
+mcgill = "3.4"
+applies_to = ["mcgill"]
+bad = ["Smith v Jones (1990) 74 DLR (4th) 321 (Ont CA)."]
+good = ["Smith v Jones (1990), 74 DLR (4th) 321 (Ont CA)."]
+
+[[rule]]
+id = "statute-section-symbol"
+default = "error"
+topic = "statutes \u2014 sections"
+title = "Section symbol used where the manual writes \"s\""
+summary = "A statutory section is written `s 745`, and several are written `ss 745, 746`. The section symbol belongs to the American manuals."
+mcgill = "2.1"
+applies_to = ["mcgill"]
+bad = ["Criminal Code, RSC 1985, c C-46, \u00a7 745."]
+good = ["Criminal Code, RSC 1985, c C-46, s 745."]
+
+[[rule]]
+id = "cfr-date-missing"
+default = "warning"
+topic = "regulations \u2014 Code of Federal Regulations"
+title = "Code of Federal Regulations citation without a year"
+summary = "Unlike the United States Code, whose publication date is optional, a citation to the Code of Federal Regulations gives the year of the edition cited. ALWD 25.1(d) requires it; Indigo R19.1.1 prints it in every example."
+alwd = "25.1(d)"
+bluebook = "R14.2"
+indigo = "R19.1.1"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["See 17 C.F.R. \u00a7 240.10b-5."]
+good = ["See 17 C.F.R. \u00a7 240.10b-5 (2025)."]
+
+[[rule]]
+id = "citation-sentence-period"
+default = "warning"
+topic = "citation structure"
+title = "Citation sentence does not end with a period"
+summary = "A citation standing as its own sentence closes with a period, exactly as a textual sentence does. A citation clause set off inside a sentence is punctuated differently — a comma, or the sentence's own final period where the clause ends it (ALWD 2.1(b)) — and is not checked."
+alwd = "2.1(a)"
+bluebook = "B1.1"
+indigo = "R3.2"
+applies_to = ["alwd", "bluebook", "indigo"]
+bad = ["Roe v. Wade, 410 U.S. 113, 164 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113, 164 (1973)."]
+[[rule]]
+id = "citation-unbalanced-parens"
+default = "error"
+topic = "citation structure"
+title = "Unclosed parenthesis in a citation"
+summary = "A parenthetical opened inside the citation is never closed."
+alwd = "19.1, 19.6(a)"
+bluebook = "R10.1"
+indigo = "R11.1"
+mcgill = "3.2"
+bad = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005 (per curiam)"]
+good = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005) (per curiam)"]
+
+[[rule]]
+id = "double-punctuation"
+default = "error"
+topic = "citation structure"
+title = "Doubled punctuation inside a citation"
+summary = "A repeated comma or period inside a citation is a typographical error."
+alwd = "19.1"
+bluebook = "R10.1"
+indigo = "R11.1"
+mcgill = "3.2"
+bad = ["Roe v. Wade,, 410 U.S. 113 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+# ===========================================================================
+# Verification — CourtListener
+#
+# Not manual rules. These are produced by looking each full case citation up in
+# CourtListener's database, which happens only when COURT_LISTENER_API_KEY is
+# set in the environment (see README, "Verifying citations against
+# CourtListener"). `source` marks them as external: they carry no manual rule
+# number, print the database's name in its place, and the offline test suites
+# skip them.
+# ===========================================================================
+
+[[rule]]
+id = "lookup-not-found"
+default = "warning"
+source = "courtlistener"
+applies_to = ["alwd", "bluebook", "indigo"]
+topic = "verification — citation not found"
+title = "No opinion at this citation in CourtListener"
+summary = "CourtListener recognises the reporter but has no opinion at this volume and page. Either the volume or the page is mistyped, or the opinion is not in CourtListener's database; check the citation against the reporter itself before relying on it."
+bad = ["Roe v. Wade, 410 U.S. 999 (1973)"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+[[rule]]
+id = "lookup-ambiguous"
+default = "warning"
+source = "courtlistener"
+applies_to = ["alwd", "bluebook", "indigo"]
+topic = "verification — citation ambiguous"
+title = "Citation matches more than one opinion in CourtListener"
+summary = "More than one opinion in CourtListener carries this volume, reporter and page — typically a page on which one opinion ends and another begins, or a parallel citation recorded against two records. The candidates are listed so the right one can be confirmed."
+bad = ["Smith v. Jones, 100 F.3d 1 (1st Cir. 1996)  [when two opinions begin on that page]"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+[[rule]]
+id = "lookup-reporter-unknown"
+default = "warning"
+source = "courtlistener"
+applies_to = ["alwd", "bluebook", "indigo"]
+topic = "verification — reporter not carried"
+title = "Reporter not carried by CourtListener"
+summary = "CourtListener does not carry this reporter, so the citation could not be verified. Silent wherever recite's own reporter-unknown rule has actually reported this citation, which is not the same as wherever recite knows the reporter: the finding also appears for a reporter recite does not know, whenever that rule is switched off, excluded by --only, or withheld for want of the context it needs."
+bad = ["Doe v. Roe, 12 Tribal Ct. Rptr. 34 (1999)  [a reporter your recite.toml adds]"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+[[rule]]
+id = "lookup-year-mismatch"
+default = "warning"
+source = "courtlistener"
+applies_to = ["alwd", "bluebook", "indigo"]
+topic = "verification — year of decision"
+title = "Year of decision differs from CourtListener's record"
+summary = "CourtListener found exactly one opinion at this citation, and the year it records for the decision is not the year in the parenthetical. The opinion's name and filing date are given so the parenthetical can be corrected — or the citation, if it points at the wrong case."
+bad = ["Roe v. Wade, 410 U.S. 113 (1975)"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+[[rule]]
+id = "lookup-case-name-mismatch"
+default = "warning"
+source = "courtlistener"
+applies_to = ["alwd", "bluebook", "indigo"]
+topic = "verification \u2014 case name"
+title = "Case name differs from CourtListener's record"
+summary = "CourtListener found exactly one opinion at this citation, and the name it records for that opinion is not the name written before the citation: allowing for abbreviations, given names, \u201cet al.\u201d, acronyms, the order of the parties and the styling of a public party (State, People, Ohio), a party of the written name is not found in the record. Either the citation points at a different case from the one named \u2014 the shape of an invented or misremembered citation, whose volume and page are real and belong to someone else's case \u2014 or the caption changed between stages and the decision is cited under an earlier name, or the name is written in a form the comparison does not recognise. The recorded name is given so all three can be checked against the reporter."
+bad = ["Doe v. Roe, 410 U.S. 113 (1973)  [410 U.S. 113 is Roe v. Wade]"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)"]
+
+# ===========================================================================
+# Authority — mandatory or persuasive in a named forum
+#
+# Not a manual rule either. This one comes from the judicial hierarchy, and it
+# is silent until [authority] court names the court the document is going to.
+# ===========================================================================
+
+[[rule]]
+id = "authority-persuasive"
+default = "warning"
+source = "hierarchy"
+applies_to = ["alwd", "bluebook", "indigo"]
+topic = "authority \u2014 precedential weight"
+title = "Authority is persuasive, not mandatory, in the forum"
+summary = "The cited court does not bind the court named in [authority] court, so the decision is persuasive only. Citing persuasive authority is perfectly proper \u2014 this rule exists so that you know which of your authorities are which, and it says nothing at all until you name your forum."
+bad = ["Doe v. Roe, 400 F.3d 100 (7th Cir. 2005)  [in a document filed in the Ninth Circuit]"]
+good = ["Roe v. Wade, 410 U.S. 113 (1973)  [the Supreme Court binds every court]"]
+
+# ===========================================================================
+# Schema profiles: per-schema severity overlays.
+# ===========================================================================
+
+# ===========================================================================
+# Schemas.
+#
+# A schema is a manual. It carries the rule-number field to print, the citation
+# system whose reporter and court tables apply, the conventions the rules read,
+# and a severity overlay.
+#
+# Cross-contamination is prevented in three places, and all three are needed:
+#
+#   * `system` selects the tables. A Canadian reporter is not in the American
+#     table and cannot be matched under an American schema, or the reverse.
+#   * `applies_to` on a rule says which manuals state it. A rule outside that
+#     list does not exist for the schema: it is absent from --list-rules, it
+#     cannot fire, and --only cannot resurrect it.
+#   * the convention fields below carry the differences small enough to be a
+#     parameter — the versus separator, whether abbreviations take periods,
+#     which word means "the same source again", whether supra may cite a case.
+# ===========================================================================
+
+[schema.alwd]
+name = "ALWD Guide to Legal Citation"
+edition = "ALWD Guide to Legal Citation (8th ed.)"
+rule_field = "alwd"
+system = "us"
+versus = "v."
+abbreviation_periods = true
+id_keyword = "Id."
+# ALWD 18.4(b): supra never points back to primary authority — a case, enacted law,
+# legislative material.
+supra_may_cite_case = false
+# ALWD 6.5(a): a quotation of fifty words or more is set as a block.
+block_quote_words = 50
+# Rule 21.2(f): the year of a code is optional for a statute in force, in the official
+# United States Code or an unofficial one, and the rule's own examples give the
+# citation both with and without it. The check is therefore off under ALWD. Turn it on
+# with
+#   [severity]
+#   "usc-date-parenthetical" = "warning"
+severity.usc-date-parenthetical = "off"
+# Rule 21.1: the official code is preferred, not required, and the less so where it is
+# hard to reach. A preference the guide states and then declines to require is not a
+# defect, and the annotated code is what most writers can reach. Turn it on with
+#   [severity]
+#   "code-prefer-official" = "warning"
+severity.code-prefer-official = "off"
+# The 21st edition is the deliberate target. A 22nd was published at the end of May 2025
+# and renumbers parts of the book; the numbers below were not checked against it, and
+# saying "21st ed." is what stops a reader assuming they were. Retargeting means
+# re-reading every `bluebook` value, not relabelling the field.
+#
+# Read every `bluebook` value as second-hand. The Bluebook is not free, this repository
+# holds no copy, and the values were checked against law-library guides, Anthon's The
+# Bluebook Uncovered and the Indigo Book, which implements the same system. That is
+# weaker evidence than the `alwd` and `indigo` values carry, where the text itself was
+# read. Correct any that your own copy contradicts, with [schema_rules] in recite.toml.
+[schema.bluebook]
+name = "The Bluebook (21st ed.)"
+edition = "The Bluebook: A Uniform System of Citation (21st ed.)"
+rule_field = "bluebook"
+system = "us"
+versus = "v."
+abbreviation_periods = true
+id_keyword = "Id."
+supra_may_cite_case = false
+block_quote_words = 50
+
+# The Indigo Book is a free, public-domain implementation of the same citation system as
+# the Bluebook, so it shares the American tables and nearly every rule. Where it differs
+# it does so deliberately, and those places are marked in the rules below.
+[schema.indigo]
+name = "The Indigo Book (2d ed.)"
+# The second edition ships as 2.0 (August 2022) and 2.0 with 2023 updates (August 2023).
+# The 2023 update adds six subdivisions and moves R23.3; every rule number above is the
+# same in both, and all of them were checked against the 2023 update.
+#
+# They do NOT hold for the 2016 first edition — the copy at
+# law.resource.org/pub/us/code/blue/IndigoBook.html. That is the trap: seventeen of the
+# numbers above also exist there, meaning something else. First-edition R11.2 is case-name
+# truncation, not the italics rule; R12.3.1 is about following state courts' local rules,
+# not about omitting a court the reporter already names; R15.3.3 is a short-form rule, not
+# the bar on `id.` after a string citation. Reading these numbers against the first
+# edition gives a wrong answer rather than no answer.
+edition = "The Indigo Book: A Manual of Legal Citation (2d ed., 2.0, 2023 update)"
+rule_field = "indigo"
+system = "us"
+versus = "v."
+abbreviation_periods = true
+id_keyword = "Id."
+supra_may_cite_case = false
+block_quote_words = 50
+
+# The Indigo Inkling that opens R16 (Federal Statutes) — not R5.2.1's own commentary, which
+# states the space flatly — submits that closing up the space after a section symbol "may
+# be an equivalent acceptable deviation from traditional citation mechanics, for writers
+# facing word-count pressure". So what is an error under ALWD is a warning here. R16.1.2
+# makes the U.S.C. publication year optional, as ALWD 21.2(f) does.
+[schema.indigo.severity]
+section-symbol-spacing = "warning"
+section-subdivision-spacing = "warning"
+usc-date-parenthetical = "off"
+code-prefer-official = "off"
+
+# The Canadian Guide to Uniform Legal Citation. A different citation system, not a
+# dialect of the American one: its own reporters, its own courts, no periods in
+# abbreviations, `ibid` where the American manuals write `Id.`, and `supra` for cases,
+# which the American manuals forbid.
+# The 9th edition (2018) is the deliberate target. A 10th was published in June 2023;
+# chapter 1 and chapter 3 appear to keep their numbering across the two, but the guide is
+# not free and nothing below was checked against the 10th, so the field says 9th.
+#
+# Read every `mcgill` value as second-hand, for the same reason as the Bluebook above.
+# The chapter and section headings come from Thomson Reuters' published table of contents
+# for the 9th edition, which is edition-pinned and reliable for WHAT a section is called;
+# the rule text behind each heading was not read.
+[schema.mcgill]
+name = "Canadian Guide to Uniform Legal Citation (McGill Guide)"
+edition = "Canadian Guide to Uniform Legal Citation (9th ed.)"
+rule_field = "mcgill"
+system = "ca"
+versus = "v"
+abbreviation_periods = false
+id_keyword = "ibid"
+supra_may_cite_case = true
+# McGill measures a long quotation in lines, not words, which a linter reading a
+# character stream cannot count; the rule is off rather than guessed at.
+block_quote_words = 0
+# McGill 1.3.6: nothing separates the signal from the authority. `See e.g.` is the
+# Canadian form of what the American manuals write `See, e.g.,`.
+signal_comma = false

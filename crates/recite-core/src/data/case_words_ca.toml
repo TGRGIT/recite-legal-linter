@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Words in the style of cause, for the McGill Guide.
+#
+# This table is deliberately small, and it is a different table from the
+# American one rather than a variant of it.
+#
+# The McGill Guide drops the period from abbreviations that end in the last letter of
+# the word they shorten: "Ltd", "Co", "Inc", "Bros", "Assn". The American
+# appendices do the opposite. Sharing one table between the two systems would
+# make every entry wrong for one of them, so `system = "ca"` in a schema selects
+# this file and the American table is not loaded at all.
+#
+# McGill 3.3 also leaves most of the style of cause alone: it takes the parties
+# as the reporter prints them, so there is no equivalent of Appendix 3(E)'s
+# several hundred required abbreviations. What is listed here is what McGill
+# names explicitly.
+# ---------------------------------------------------------------------------
+
+# Words McGill abbreviates in a style of cause (3.3.4), spelled out against the
+# form to use. The plural rule of the American appendix does not apply here, so
+# both forms are listed where both occur.
+[abbrev]
+"Limited" = "Ltd"
+"Limitee" = "Ltee"
+"Incorporated" = "Inc"
+"Corporation" = "Corp"
+"Company" = "Co"
+"Brothers" = "Bros"
+"Compagnie" = "Cie"
+"Societe" = "Ste"
+"and" = "&"
+
+# The American forms, which carry a period McGill does not use. A writer moving
+# between systems types these, and 1.1 is explicit that the period comes off.
+[wrong]
+"Ltd." = "Ltd"
+"Ltee." = "Ltee"
+"Inc." = "Inc"
+"Corp." = "Corp"
+"Co." = "Co"
+"Bros." = "Bros"
+"Cie." = "Cie"
+"Ste." = "Ste"
+"Assn." = "Assn"
+"Ass'n" = "Assn"
+"Dep't" = "Dept"
+"Nat'l" = "Natl"
+"Int'l" = "Intl"
+"Comm'n" = "Commn"
+
+[not_first_word]
+
+# 3.3 keeps a municipality's name as the reporter gives it; there is no McGill
+# equivalent of ALWD 19.2(j), so this table is empty rather than shared.
+[local_government]
+
+[entity_designation]
+words = []
+
+# McGill 3.11: the history of a case, appended to the citation.
+[history]
+phrases = [
+  "aff'd",
+  "aff'g",
+  "rev'd",
+  "rev'g",
+  "var'd",
+  "varying",
+  "leave to appeal refused",
+  "leave to appeal granted",
+  "leave to appeal to SCC refused",
+  "leave to appeal to SCC granted",
+  "quashed",
+  "quashing",
+  "restored",
+  "restoring",
+]

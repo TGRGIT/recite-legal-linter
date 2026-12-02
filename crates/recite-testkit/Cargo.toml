@@ -1,0 +1,19 @@
+# Test fixtures shared by the core's tests and the command line's.
+#
+# A crate rather than a `tests/common/mod.rs` because two packages need it, and because
+# a `.docx` writer that builds fixtures in the test — rather than checking opaque
+# binaries into the repository — is worth having once.
+[package]
+name = "recite-testkit"
+description = "Fixtures for recite's tests: a minimal .docx writer, scratch directories, synthetic documents"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+zip.workspace = true
+
+[lints]
+workspace = true

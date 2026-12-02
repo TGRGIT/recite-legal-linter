@@ -1,0 +1,101 @@
+# recite — a linter for legal citations, and the two hosts that run it.
+#
+# The workspace is the architecture. `crates/recite-core` is the hexagon: it holds every
+# rule, every table, the document model and the CourtListener protocol, and it names no
+# clock, no filesystem, no socket and no thread. The other crates are the adapters that
+# give it those things — a terminal, a browser tab, a PDF reader — and each one may
+# depend on the core, never on another adapter.
+#
+# `recite-connect` is a fourth kind of thing: pure protocol — which link is which
+# document in Google Drive or Microsoft 365, what to ask for, what came back — shared by
+# the terminal and the browser, with the socket left to each. See docs/ARCHITECTURE.md.
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/TGRGIT/recite-legal-linter"
+
+[workspace.dependencies]
+# A version as well as a path: `recite-cli` is published, and a packaged crate cannot
+# depend on a path. Keep it equal to `workspace.package.version` above — cargo does not,
+# and `cargo package -p recite-cli` is what notices.
+recite-core = { path = "crates/recite-core", version = "0.1.0" }
+# The same version, for the same reason: `recite-cli` depends on it. (It is still
+# `publish = false`, so packaging `recite-cli` needs that decided first; the version
+# here is what cargo-deny asks of a published crate's dependency, and it is true.)
+recite-connect = { path = "crates/recite-connect", version = "0.1.0" }
+recite-reading = { path = "crates/recite-reading" }
+recite-testkit = { path = "crates/recite-testkit" }
+
+console_error_panic_hook = "0.1"
+criterion = { version = "0.7", features = ["html_reports"] }
+proptest = "1"
+quick-xml = "0.41"
+# Unicode support trimmed to what the patterns actually use. `unicode-perl` keeps
+# `\b`, `\s`, `\d` and `\w` Unicode-aware, which matters in a document full of curly
+# quotation marks and section symbols, and `unicode-case` keeps the two `(?i)` patterns
+# folding properly. What goes is the `\p{...}` class tables -- age, script, general
+# category, segmentation -- which no pattern in this workspace names, and which are pure
+# data in a binary a visitor downloads.
+regex = { version = "1", default-features = false, features = [
+  "std",
+  "perf",
+  "unicode-case",
+  "unicode-perl",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+toml = "1.1"
+wasm-bindgen = "0.2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# The Google Rust style guide (https://google.github.io/styleguide/rustguide.html), as far
+# as a lint can hold it. docs/STYLE.md says which rule each line enforces and which rules
+# are kept by review instead. CI runs clippy with `-D warnings`, so each is an error there.
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+absolute_paths = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+fn_params_excessive_bools = "warn"
+format_push_string = "warn"
+missing_assert_message = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+must_use_candidate = "warn"
+needless_for_each = "warn"
+ref_option = "warn"
+return_self_not_must_use = "warn"
+undocumented_unsafe_blocks = "warn"
+unwrap_used = "warn"
+wildcard_imports = "warn"
+
+# The linter's speed is part of its point — a brief should lint between one keystroke and
+# the next — so this optimises for speed in both hosts and lets `wasm-opt -Oz` claw the
+# size back for the browser.
+#
+# There is deliberately no `panic = "abort"`. It cannot go here, because the test and
+# bench profiles inherit from this one and the harness needs to unwind — and it is not
+# needed for the browser either: `wasm32-unknown-unknown` already has
+# `"panic-strategy": "abort"` in its target spec, and the `panic_unwind` crate does not
+# exist for it at all. Setting it, here or in `.cargo/config.toml`, produces a
+# byte-identical module.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.bench]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

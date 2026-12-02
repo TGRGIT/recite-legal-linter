@@ -1,0 +1,831 @@
+{
+ "split": "all",
+ "documents": 5527,
+ "gold_auto": 124111,
+ "gold_unplaced": 3,
+ "annotated_items": 20874,
+ "tools": {
+  "recite": {
+   "categories": {
+    "supra": {
+     "gold": 4776,
+     "found": 4401,
+     "pred": 4538,
+     "pred_ok": 4399,
+     "typed": 4396,
+     "pred_typed": 4396
+    },
+    "all": {
+     "gold": 148366,
+     "found": 143171,
+     "pred": 143588,
+     "pred_ok": 143171,
+     "typed": 142689,
+     "pred_typed": 142689
+    },
+    "case": {
+     "gold": 109924,
+     "found": 106721,
+     "pred": 106874,
+     "pred_ok": 106792,
+     "typed": 106565,
+     "pred_typed": 106565
+    },
+    "statute": {
+     "gold": 14015,
+     "found": 13031,
+     "pred": 12983,
+     "pred_ok": 12950,
+     "typed": 12943,
+     "pred_typed": 12943
+    },
+    "url": {
+     "gold": 309,
+     "found": 286,
+     "pred": 292,
+     "pred_ok": 285,
+     "typed": 285,
+     "pred_typed": 285
+    },
+    "id": {
+     "gold": 17498,
+     "found": 17230,
+     "pred": 17323,
+     "pred_ok": 17206,
+     "typed": 17189,
+     "pred_typed": 17189
+    },
+    "secondary": {
+     "gold": 1844,
+     "found": 1502,
+     "pred": 1578,
+     "pred_ok": 1539,
+     "typed": 1311,
+     "pred_typed": 1311
+    }
+   },
+   "fields": {
+    "case form": [
+     0.9991179092572608,
+     106565
+    ],
+    "case name": [
+     0.7749053542455381,
+     9245
+    ],
+    "case page": [
+     0.9991532693828894,
+     89757
+    ],
+    "case pinpoint": [
+     0.9633169488439832,
+     10986
+    ],
+    "case reporter": [
+     0.9986950684854345,
+     106519
+    ],
+    "case volume": [
+     0.9989109719575279,
+     106517
+    ],
+    "case year": [
+     0.9068814855270344,
+     10986
+    ],
+    "statute section": [
+     0.9335006273525721,
+     3985
+    ],
+    "statute section, codes": [
+     0.9294053760521314,
+     3683
+    ],
+    "statute section, public laws": [
+     0.9834437086092715,
+     302
+    ],
+    "statute title": [
+     0.9763453577764636,
+     3382
+    ]
+   },
+   "resolution": {
+    "resolve all": [
+     0.7225891677675033,
+     757
+    ],
+    "resolve id": [
+     0.5864022662889519,
+     353
+    ],
+    "resolve short": [
+     0.9360902255639098,
+     266
+    ],
+    "resolve supra": [
+     0.6594202898550725,
+     138
+    ]
+   }
+  },
+  "eyecite": {
+   "categories": {
+    "supra": {
+     "gold": 4776,
+     "found": 4699,
+     "pred": 6087,
+     "pred_ok": 4693,
+     "typed": 4692,
+     "pred_typed": 4692
+    },
+    "all": {
+     "gold": 148366,
+     "found": 139362,
+     "pred": 141088,
+     "pred_ok": 139362,
+     "typed": 138818,
+     "pred_typed": 138818
+    },
+    "case": {
+     "gold": 109924,
+     "found": 107941,
+     "pred": 108263,
+     "pred_ok": 108148,
+     "typed": 107784,
+     "pred_typed": 107784
+    },
+    "statute": {
+     "gold": 14015,
+     "found": 10504,
+     "pred": 10453,
+     "pred_ok": 10290,
+     "typed": 10270,
+     "pred_typed": 10270
+    },
+    "url": {
+     "gold": 309
+    },
+    "id": {
+     "gold": 17498,
+     "found": 15674,
+     "pred": 15836,
+     "pred_ok": 15783,
+     "typed": 15624,
+     "pred_typed": 15624
+    },
+    "secondary": {
+     "gold": 1844,
+     "found": 544,
+     "pred": 449,
+     "pred_ok": 448,
+     "typed": 448,
+     "pred_typed": 448
+    }
+   },
+   "fields": {
+    "case form": [
+     0.999007273806873,
+     107784
+    ],
+    "case name": [
+     0.7351559564073656,
+     10644
+    ],
+    "case page": [
+     0.9992007707635376,
+     91338
+    ],
+    "case pinpoint": [
+     0.9441212617779599,
+     12205
+    ],
+    "case reporter": [
+     0.9990905378818813,
+     107756
+    ],
+    "case volume": [
+     0.9985613380484318,
+     107739
+    ],
+    "case year": [
+     0.8702171241294552,
+     12205
+    ],
+    "statute section": [
+     0.6956521739130435,
+     1311
+    ],
+    "statute section, codes": [
+     0.9056603773584906,
+     1007
+    ],
+    "statute section, public laws": [
+     0.0,
+     304
+    ],
+    "statute title": [
+     0.9382566585956417,
+     826
+    ]
+   },
+   "resolution": {
+    "resolve all": [
+     0.5323645970937912,
+     757
+    ],
+    "resolve id": [
+     0.38526912181303113,
+     353
+    ],
+    "resolve short": [
+     0.8195488721804511,
+     266
+    ],
+    "resolve supra": [
+     0.35507246376811596,
+     138
+    ]
+   }
+  }
+ },
+ "by_genre": {
+  "brief": {
+   "documents": 40,
+   "recite": {
+    "statute": {
+     "gold": 1339,
+     "found": 1291,
+     "pred": 1292,
+     "pred_ok": 1291,
+     "typed": 1290,
+     "pred_typed": 1290
+    },
+    "all": {
+     "gold": 5523,
+     "found": 5351,
+     "pred": 5359,
+     "pred_ok": 5351,
+     "typed": 5341,
+     "pred_typed": 5341
+    },
+    "secondary": {
+     "gold": 142,
+     "found": 60,
+     "pred": 58,
+     "pred_ok": 56,
+     "typed": 54,
+     "pred_typed": 54
+    },
+    "id": {
+     "gold": 1213,
+     "found": 1210,
+     "pred": 1210,
+     "pred_ok": 1210,
+     "typed": 1210,
+     "pred_typed": 1210
+    },
+    "url": {
+     "gold": 20,
+     "found": 14,
+     "pred": 14,
+     "pred_ok": 13,
+     "typed": 13,
+     "pred_typed": 13
+    },
+    "case": {
+     "gold": 2772,
+     "found": 2740,
+     "pred": 2745,
+     "pred_ok": 2745,
+     "typed": 2738,
+     "pred_typed": 2738
+    },
+    "supra": {
+     "gold": 37,
+     "found": 36,
+     "pred": 40,
+     "pred_ok": 36,
+     "typed": 36,
+     "pred_typed": 36
+    }
+   },
+   "eyecite": {
+    "statute": {
+     "gold": 1339,
+     "found": 334,
+     "pred": 386,
+     "pred_ok": 338,
+     "typed": 333,
+     "pred_typed": 333
+    },
+    "all": {
+     "gold": 5523,
+     "found": 4216,
+     "pred": 4317,
+     "pred_ok": 4216,
+     "typed": 4204,
+     "pred_typed": 4204
+    },
+    "secondary": {
+     "gold": 142,
+     "found": 26,
+     "pred": 18,
+     "pred_ok": 18,
+     "typed": 18,
+     "pred_typed": 18
+    },
+    "id": {
+     "gold": 1213,
+     "found": 1132,
+     "pred": 1133,
+     "pred_ok": 1132,
+     "typed": 1132,
+     "pred_typed": 1132
+    },
+    "url": {
+     "gold": 20
+    },
+    "case": {
+     "gold": 2772,
+     "found": 2687,
+     "pred": 2691,
+     "pred_ok": 2691,
+     "typed": 2684,
+     "pred_typed": 2684
+    },
+    "supra": {
+     "gold": 37,
+     "found": 37,
+     "pred": 89,
+     "pred_ok": 37,
+     "typed": 37,
+     "pred_typed": 37
+    }
+   }
+  },
+  "memo": {
+   "documents": 40,
+   "recite": {
+    "statute": {
+     "gold": 669,
+     "found": 627,
+     "pred": 629,
+     "pred_ok": 627,
+     "typed": 625,
+     "pred_typed": 625
+    },
+    "all": {
+     "gold": 2149,
+     "found": 2005,
+     "pred": 2017,
+     "pred_ok": 2005,
+     "typed": 1996,
+     "pred_typed": 1996
+    },
+    "id": {
+     "gold": 387,
+     "found": 380,
+     "pred": 380,
+     "pred_ok": 378,
+     "typed": 378,
+     "pred_typed": 378
+    },
+    "case": {
+     "gold": 810,
+     "found": 798,
+     "pred": 799,
+     "pred_ok": 799,
+     "typed": 796,
+     "pred_typed": 796
+    },
+    "secondary": {
+     "gold": 176,
+     "found": 102,
+     "pred": 110,
+     "pred_ok": 103,
+     "typed": 99,
+     "pred_typed": 99
+    },
+    "supra": {
+     "gold": 106,
+     "found": 97,
+     "pred": 98,
+     "pred_ok": 97,
+     "typed": 97,
+     "pred_typed": 97
+    },
+    "url": {
+     "gold": 1,
+     "found": 1,
+     "pred": 1,
+     "pred_ok": 1,
+     "typed": 1,
+     "pred_typed": 1
+    }
+   },
+   "eyecite": {
+    "statute": {
+     "gold": 669,
+     "found": 531,
+     "pred": 524,
+     "pred_ok": 506,
+     "typed": 506,
+     "pred_typed": 506
+    },
+    "all": {
+     "gold": 2149,
+     "found": 1723,
+     "pred": 1782,
+     "pred_ok": 1723,
+     "typed": 1691,
+     "pred_typed": 1691
+    },
+    "id": {
+     "gold": 387,
+     "found": 366,
+     "pred": 366,
+     "pred_ok": 361,
+     "typed": 361,
+     "pred_typed": 361
+    },
+    "case": {
+     "gold": 810,
+     "found": 705,
+     "pred": 742,
+     "pred_ok": 737,
+     "pred_typed": 705,
+     "typed": 705
+    },
+    "secondary": {
+     "gold": 176,
+     "found": 19,
+     "pred": 17,
+     "pred_ok": 17,
+     "typed": 17,
+     "pred_typed": 17
+    },
+    "supra": {
+     "gold": 106,
+     "found": 102,
+     "pred": 133,
+     "pred_ok": 102,
+     "typed": 102,
+     "pred_typed": 102
+    },
+    "url": {
+     "gold": 1
+    }
+   }
+  },
+  "opinion": {
+   "documents": 5274,
+   "recite": {
+    "statute": {
+     "gold": 10494,
+     "found": 10038,
+     "pred": 9996,
+     "pred_ok": 9967,
+     "typed": 9966,
+     "pred_typed": 9966
+    },
+    "all": {
+     "gold": 138068,
+     "found": 133738,
+     "pred": 134119,
+     "pred_ok": 133738,
+     "typed": 133293,
+     "pred_typed": 133293
+    },
+    "case": {
+     "gold": 105938,
+     "found": 102781,
+     "pred": 102924,
+     "pred_ok": 102843,
+     "typed": 102631,
+     "pred_typed": 102631
+    },
+    "id": {
+     "gold": 15569,
+     "found": 15346,
+     "pred": 15436,
+     "pred_ok": 15327,
+     "typed": 15310,
+     "pred_typed": 15310
+    },
+    "secondary": {
+     "gold": 1456,
+     "found": 1325,
+     "pred": 1383,
+     "pred_ok": 1355,
+     "typed": 1143,
+     "pred_typed": 1143
+    },
+    "supra": {
+     "gold": 4557,
+     "found": 4194,
+     "pred": 4326,
+     "pred_ok": 4192,
+     "typed": 4189,
+     "pred_typed": 4189
+    },
+    "url": {
+     "gold": 54,
+     "found": 54,
+     "pred": 54,
+     "pred_ok": 54,
+     "typed": 54,
+     "pred_typed": 54
+    }
+   },
+   "eyecite": {
+    "statute": {
+     "gold": 10494,
+     "found": 9049,
+     "pred": 8962,
+     "pred_ok": 8872,
+     "typed": 8858,
+     "pred_typed": 8858
+    },
+    "all": {
+     "gold": 138068,
+     "found": 132120,
+     "pred": 133614,
+     "pred_ok": 132120,
+     "typed": 131641,
+     "pred_typed": 131641
+    },
+    "case": {
+     "gold": 105938,
+     "found": 104155,
+     "pred": 104405,
+     "pred_ok": 104307,
+     "typed": 104002,
+     "pred_typed": 104002
+    },
+    "id": {
+     "gold": 15569,
+     "found": 13903,
+     "pred": 14063,
+     "pred_ok": 14020,
+     "typed": 13861,
+     "pred_typed": 13861
+    },
+    "secondary": {
+     "gold": 1456,
+     "found": 498,
+     "pred": 413,
+     "pred_ok": 412,
+     "typed": 412,
+     "pred_typed": 412
+    },
+    "supra": {
+     "gold": 4557,
+     "found": 4515,
+     "pred": 5771,
+     "pred_ok": 4509,
+     "typed": 4508,
+     "pred_typed": 4508
+    },
+    "url": {
+     "gold": 54
+    }
+   }
+  },
+  "report": {
+   "documents": 40,
+   "recite": {
+    "supra": {
+     "gold": 71,
+     "found": 71,
+     "pred": 71,
+     "pred_ok": 71,
+     "typed": 71,
+     "pred_typed": 71
+    },
+    "all": {
+     "gold": 1165,
+     "found": 1028,
+     "pred": 1033,
+     "pred_ok": 1028,
+     "typed": 1022,
+     "pred_typed": 1022
+    },
+    "case": {
+     "gold": 337,
+     "found": 337,
+     "pred": 337,
+     "pred_ok": 337,
+     "typed": 337,
+     "pred_typed": 337
+    },
+    "statute": {
+     "gold": 332,
+     "found": 279,
+     "pred": 279,
+     "pred_ok": 279,
+     "typed": 276,
+     "pred_typed": 276
+    },
+    "url": {
+     "gold": 131,
+     "found": 128,
+     "pred": 132,
+     "pred_ok": 128,
+     "typed": 128,
+     "pred_typed": 128
+    },
+    "id": {
+     "gold": 235,
+     "found": 200,
+     "pred": 198,
+     "pred_ok": 197,
+     "typed": 197,
+     "pred_typed": 197
+    },
+    "secondary": {
+     "gold": 59,
+     "found": 13,
+     "pred": 16,
+     "pred_ok": 16,
+     "typed": 13,
+     "pred_typed": 13
+    }
+   },
+   "eyecite": {
+    "supra": {
+     "gold": 71,
+     "found": 40,
+     "pred": 75,
+     "pred_ok": 40,
+     "typed": 40,
+     "pred_typed": 40
+    },
+    "all": {
+     "gold": 1165,
+     "found": 773,
+     "pred": 820,
+     "pred_ok": 773,
+     "typed": 767,
+     "pred_typed": 767
+    },
+    "case": {
+     "gold": 337,
+     "found": 329,
+     "pred": 343,
+     "pred_ok": 335,
+     "typed": 329,
+     "pred_typed": 329
+    },
+    "statute": {
+     "gold": 332,
+     "found": 216,
+     "pred": 214,
+     "pred_ok": 213,
+     "typed": 213,
+     "pred_typed": 213
+    },
+    "url": {
+     "gold": 131
+    },
+    "id": {
+     "gold": 235,
+     "found": 187,
+     "pred": 187,
+     "pred_ok": 184,
+     "typed": 184,
+     "pred_typed": 184
+    },
+    "secondary": {
+     "gold": 59,
+     "found": 1,
+     "pred": 1,
+     "pred_ok": 1,
+     "typed": 1,
+     "pred_typed": 1
+    }
+   }
+  },
+  "rule": {
+   "documents": 133,
+   "recite": {
+    "statute": {
+     "gold": 1181,
+     "found": 796,
+     "pred": 787,
+     "pred_ok": 786,
+     "typed": 786,
+     "pred_typed": 786
+    },
+    "all": {
+     "gold": 1461,
+     "found": 1049,
+     "pred": 1060,
+     "pred_ok": 1049,
+     "typed": 1037,
+     "pred_typed": 1037
+    },
+    "url": {
+     "gold": 103,
+     "found": 89,
+     "pred": 91,
+     "pred_ok": 89,
+     "typed": 89,
+     "pred_typed": 89
+    },
+    "case": {
+     "gold": 67,
+     "found": 65,
+     "pred": 69,
+     "pred_ok": 68,
+     "typed": 63,
+     "pred_typed": 63
+    },
+    "secondary": {
+     "gold": 11,
+     "pred": 11,
+     "pred_ok": 9,
+     "pred_typed": 2,
+     "found": 2,
+     "typed": 2
+    },
+    "id": {
+     "gold": 94,
+     "found": 94,
+     "pred": 99,
+     "pred_ok": 94,
+     "typed": 94,
+     "pred_typed": 94
+    },
+    "supra": {
+     "gold": 5,
+     "found": 3,
+     "pred": 3,
+     "pred_ok": 3,
+     "typed": 3,
+     "pred_typed": 3
+    }
+   },
+   "eyecite": {
+    "statute": {
+     "gold": 1181,
+     "found": 374,
+     "pred": 367,
+     "pred_ok": 361,
+     "typed": 360,
+     "pred_typed": 360
+    },
+    "all": {
+     "gold": 1461,
+     "found": 530,
+     "pred": 555,
+     "pred_ok": 530,
+     "typed": 515,
+     "pred_typed": 515
+    },
+    "url": {
+     "gold": 103
+    },
+    "case": {
+     "gold": 67,
+     "found": 65,
+     "pred": 82,
+     "pred_ok": 78,
+     "typed": 64,
+     "pred_typed": 64
+    },
+    "secondary": {
+     "gold": 11
+    },
+    "id": {
+     "gold": 94,
+     "found": 86,
+     "pred": 87,
+     "pred_ok": 86,
+     "typed": 86,
+     "pred_typed": 86
+    },
+    "supra": {
+     "gold": 5,
+     "found": 5,
+     "pred": 19,
+     "pred_ok": 5,
+     "typed": 5,
+     "pred_typed": 5
+    }
+   }
+  }
+ },
+ "agreement": {
+  "items": 20874,
+  "identical": 0.9362843729040912,
+  "kappa": 0.9486048048720607
+ },
+ "sweep": {
+  "gold": 2173,
+  "neither": 471,
+  "recite": 1564,
+  "eyecite": 1405,
+  "both": 1267
+ }
+}

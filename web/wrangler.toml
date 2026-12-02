@@ -1,0 +1,76 @@
+name = "recite-web"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+
+# A hostname of your own, on a zone in your Cloudflare account: `custom_domain = true`
+# makes `wrangler deploy` create its DNS record and route. A single-level subdomain is
+# covered by the zone's free Universal SSL certificate. DEPLOY.md, "First deploy", says
+# what to check. Until it is set, the Worker answers at its workers.dev address.
+#
+# routes = [
+#   { pattern = "recite.example.com", custom_domain = true },
+# ]
+
+# One canonical hostname: once `routes` names yours, set this to false, or the same
+# application stays reachable at recite-web.<subdomain>.workers.dev as well, which
+# search engines will find and which is one more URL to keep straight.
+workers_dev = true
+preview_urls = false
+
+# `run_worker_first` sends every request through the Worker, which then pulls the file
+# out of the ASSETS binding. Letting the asset server answer directly would be one hop
+# shorter, but the headers below — the content security policy above all — are the thing
+# that makes "nothing leaves your browser" a property of the deployment rather than a
+# claim in the copy, and they have to be attached somewhere.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+# No Smart Placement: it exists to move a Worker next to a database, and this one has
+# nothing behind it. Turning it on would drag every asset request to a single region.
+
+# Guards the shared CourtListener key against one visitor spending everyone's quota.
+# Not an attempt to mirror CourtListener's own throttle — theirs is the authority, and
+# when it fires the relay passes its 429 back rather than retrying. Twenty requests a
+# minute is far more than reading a report takes and far less than a script wants.
+#
+# The binding is optional by design: with no `[[ratelimits]]` block the relay still
+# works, just unguarded, which is the right behaviour for a local `wrangler dev`.
+[[ratelimits]]
+name = "LOOKUP_RATE"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+# Opening a document from Google Drive, OneDrive or SharePoint. Each provider is behind
+# its own flag, off by default, and is live only with its flag "on" and its OAuth client
+# bound. Off, the page renders no control for it, its routes answer 404 and the content
+# security policy is byte-for-byte what it is without this. The secrets go in
+# with `wrangler secret put`; the public ids and the tenant are plain vars. See
+# DEPLOY.md, "Google Drive and Microsoft 365".
+#
+# [vars]
+# CONNECT_GOOGLE = "on"            # Google Drive — off unless "on"
+# CONNECT_MICROSOFT = "on"         # OneDrive and SharePoint — off unless "on"
+# GOOGLE_OAUTH_CLIENT_ID = "…apps.googleusercontent.com"
+# MS_OAUTH_CLIENT_ID = "…"
+# MS_TENANT = "contoso.onmicrosoft.com"
+# MS_DOWNLOAD_HOSTS = "https://contoso.sharepoint.com https://contoso-my.sharepoint.com"
+# CONNECT_REMEMBER = "on"          # "off" withholds "Stay signed in on this device"
+# MS_AUTHORITY = "https://login.microsoftonline.com"   # .us for GCC High
+# MS_GRAPH = "https://graph.microsoft.com"             # graph.microsoft.us likewise
+#
+# Secrets: GOOGLE_OAUTH_CLIENT_SECRET, MS_OAUTH_CLIENT_SECRET.
+
+# The sign-in broker's own budget, separate from LOOKUP_RATE so that citation lookups
+# and sign-ins from one office's shared address do not starve each other. A sign-in is
+# one exchange and a refresh one more an hour per reader; sixty a minute per address is
+# a firm's worth of both, and far short of a script.
+[[ratelimits]]
+name = "CONNECT_RATE"
+namespace_id = "1002"
+simple = { limit = 60, period = 60 }
+
+[observability]
+enabled = true

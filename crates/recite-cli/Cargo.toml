@@ -1,0 +1,40 @@
+# The terminal adapter.
+#
+# Everything the core is not allowed to do, this crate does: read files, walk
+# directories, read the environment, read the clock, run a thread pool, open a socket.
+# It is the only crate in the workspace that names clap, rayon or an HTTP client.
+[package]
+name = "recite-cli"
+description = "The recite command-line linter for legal citations (ALWD, Bluebook, Indigo Book, McGill), with native .docx support"
+readme = "../../README.md"
+keywords = ["legal", "citation", "linter", "alwd", "docx"]
+categories = ["command-line-utilities", "text-processing"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "recite"
+path = "src/main.rs"
+
+[dependencies]
+recite-core.workspace = true
+recite-connect.workspace = true
+clap = { version = "4", features = ["derive", "wrap_help"] }
+rayon = "1"
+ureq = { version = "3", default-features = false, features = [
+  "rustls",
+  "platform-verifier",
+] }
+# `--list-rules --format json`. The core renders its own JSON reports; this is for the one
+# place the command line builds one itself.
+serde_json.workspace = true
+
+[dev-dependencies]
+recite-testkit.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

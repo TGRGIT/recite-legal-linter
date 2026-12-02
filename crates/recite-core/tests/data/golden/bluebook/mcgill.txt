@@ -1,0 +1,296 @@
+== mcgill.toml :: neutral-scc
+  stats: 1 blocks, 24 bytes, 0 citations
+
+== mcgill.toml :: neutral-onca
+  stats: 1 blocks, 47 bytes, 0 citations
+
+== mcgill.toml :: neutral-bcca
+  stats: 1 blocks, 27 bytes, 0 citations
+
+== mcgill.toml :: neutral-abca
+  stats: 1 blocks, 50 bytes, 0 citations
+
+== mcgill.toml :: neutral-nspc
+  stats: 1 blocks, 28 bytes, 0 citations
+
+== mcgill.toml :: neutral-bcsc
+  stats: 1 blocks, 40 bytes, 0 citations
+
+== mcgill.toml :: neutral-scc-accent
+  stats: 1 blocks, 34 bytes, 0 citations
+
+== mcgill.toml :: neutral-skca
+  stats: 1 blocks, 24 bytes, 0 citations
+
+== mcgill.toml :: neutral-abkb
+  stats: 1 blocks, 26 bytes, 0 citations
+
+== mcgill.toml :: neutral-abqb
+  stats: 1 blocks, 42 bytes, 0 citations
+
+== mcgill.toml :: neutral-pinpoint
+  stats: 1 blocks, 57 bytes, 0 citations
+
+== mcgill.toml :: neutral-para-span
+  stats: 1 blocks, 42 bytes, 0 citations
+
+== mcgill.toml :: neutral-para-list
+  stats: 1 blocks, 41 bytes, 0 citations
+
+== mcgill.toml :: neutral-fca
+  stats: 1 blocks, 39 bytes, 0 citations
+
+== mcgill.toml :: neutral-scc-para
+  stats: 1 blocks, 34 bytes, 0 citations
+
+== mcgill.toml :: neutral-agency-party
+  stats: 1 blocks, 46 bytes, 0 citations
+
+== mcgill.toml :: neutral-parallel-scr
+  stats: 1 blocks, 46 bytes, 0 citations
+
+== mcgill.toml :: neutral-parallel-pinpoint
+  stats: 1 blocks, 61 bytes, 0 citations
+
+== mcgill.toml :: neutral-parallel-dlr
+  stats: 1 blocks, 57 bytes, 0 citations
+
+== mcgill.toml :: neutral-parallel-arsenault
+  stats: 1 blocks, 69 bytes, 0 citations
+
+== mcgill.toml :: square-scr-parallel
+  stats: 1 blocks, 48 bytes, 0 citations
+
+== mcgill.toml :: square-scr-alone
+  stats: 1 blocks, 29 bytes, 0 citations
+
+== mcgill.toml :: square-scr-kmart
+  stats: 1 blocks, 74 bytes, 0 citations
+
+== mcgill.toml :: square-wwr
+  stats: 1 blocks, 59 bytes, 0 citations
+
+== mcgill.toml :: square-scr-page-pinpoint
+  stats: 1 blocks, 60 bytes, 0 citations
+
+== mcgill.toml :: square-fc
+  stats: 1 blocks, 50 bytes, 0 citations
+
+== mcgill.toml :: round-sask-r
+  stats: 1 blocks, 40 bytes, 0 citations
+
+== mcgill.toml :: round-sask-r-ca
+  stats: 1 blocks, 62 bytes, 0 citations
+
+== mcgill.toml :: round-bclr
+  stats: 1 blocks, 50 bytes, 0 citations
+
+== mcgill.toml :: round-bclr-span
+  stats: 1 blocks, 53 bytes, 0 citations
+
+== mcgill.toml :: round-bclr-first-series
+  stats: 1 blocks, 42 bytes, 0 citations
+
+== mcgill.toml :: round-or-2d
+  stats: 1 blocks, 47 bytes, 0 citations
+
+== mcgill.toml :: round-dlr-4th
+  stats: 1 blocks, 71 bytes, 0 citations
+
+== mcgill.toml :: round-er
+  stats: 1 blocks, 47 bytes, 0 citations
+
+== mcgill.toml :: round-dlr-ont-hc
+  stats: 1 blocks, 65 bytes, 0 citations
+
+== mcgill.toml :: canlii-onca
+  stats: 1 blocks, 36 bytes, 0 citations
+
+== mcgill.toml :: canlii-scc
+  stats: 1 blocks, 51 bytes, 0 citations
+
+== mcgill.toml :: canlii-para
+  stats: 1 blocks, 51 bytes, 0 citations
+
+== mcgill.toml :: ibid-after-full
+  stats: 1 blocks, 41 bytes, 1 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 25..29 line 1 col 26
+    msg: this manual's short form for the same source is "Id.", not "Ibid"
+    snippet: "Ibid"
+    suggest: "Id."
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 0 (paragraph 1) 25..29 line 1 col 26
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Ibid"
+
+== mcgill.toml :: ibid-bare-ends-the-sentence
+  stats: 1 blocks, 29 bytes, 1 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 24..29 line 1 col 25
+    msg: this manual's short form for the same source is "Id.", not "Ibid."
+    snippet: "Ibid."
+    suggest: "Id."
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 0 (paragraph 1) 24..29 line 1 col 25
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Ibid."
+
+== mcgill.toml :: supra-for-a-case
+  stats: 1 blocks, 99 bytes, 1 citations
+
+== mcgill.toml :: supra-for-a-case-bare
+  stats: 1 blocks, 96 bytes, 1 citations
+
+== mcgill.toml :: signal-see
+  stats: 1 blocks, 28 bytes, 0 citations
+
+== mcgill.toml :: signal-see-eg
+  stats: 1 blocks, 37 bytes, 0 citations
+
+== mcgill.toml :: signal-but-see
+  stats: 1 blocks, 32 bytes, 0 citations
+
+== mcgill.toml :: signal-contra
+  stats: 1 blocks, 31 bytes, 0 citations
+
+== mcgill.toml :: signal-cf
+  stats: 1 blocks, 27 bytes, 0 citations
+
+== mcgill.toml :: signal-see-generally
+  stats: 1 blocks, 38 bytes, 0 citations
+
+== mcgill.toml :: statute-criminal-code
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== mcgill.toml :: statute-multiple-sections
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== mcgill.toml :: statute-dotted-chapter
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== mcgill.toml :: statute-annual
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== mcgill.toml :: statute-supplement
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== mcgill.toml :: prose-not-a-neutral-citation
+  stats: 1 blocks, 34 bytes, 0 citations
+
+== mcgill.toml :: prose-plain
+  stats: 1 blocks, 67 bytes, 0 citations
+
+== mcgill.toml :: square-year-on-a-volume-reporter
+  stats: 1 blocks, 48 bytes, 0 citations
+
+== mcgill.toml :: round-year-on-a-yearly-reporter
+  stats: 1 blocks, 42 bytes, 0 citations
+
+== mcgill.toml :: missing-comma-after-a-round-year
+  stats: 1 blocks, 47 bytes, 0 citations
+
+== mcgill.toml :: american-versus-separator
+  stats: 1 blocks, 25 bytes, 0 citations
+
+== mcgill.toml :: american-id-keyword
+  stats: 1 blocks, 39 bytes, 1 citations
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 0 (paragraph 1) 25..28 line 1 col 26
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Id."
+
+== mcgill.toml :: ibid-with-a-period
+  stats: 1 blocks, 41 bytes, 1 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 25..30 line 1 col 26
+    msg: this manual's short form for the same source is "Id.", not "Ibid."
+    snippet: "Ibid."
+    suggest: "Id."
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 0 (paragraph 1) 25..30 line 1 col 26
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Ibid."
+
+== mcgill.toml :: american-section-symbol
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== mcgill.toml :: american-signal-commas
+  stats: 1 blocks, 35 bytes, 0 citations
+
+== mcgill.toml :: canlii-without-a-court
+  stats: 1 blocks, 29 bytes, 0 citations
+
+== mcgill.toml :: american-corporate-period
+  stats: 1 blocks, 33 bytes, 0 citations
+
+== mcgill.toml :: ibid-after-a-statute
+  stats: 1 blocks, 52 bytes, 2 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 40..44 line 1 col 41
+    msg: this manual's short form for the same source is "Id.", not "Ibid"
+    snippet: "Ibid"
+    suggest: "Id."
+
+== mcgill.toml :: statute-regulation
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== mcgill.toml :: statute-sor
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== mcgill.toml :: statute-manitoba
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== mcgill.toml :: statute-session
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== mcgill.toml :: supra-after-a-statute
+  stats: 1 blocks, 75 bytes, 2 citations
+
+== mcgill.toml :: square-year-missing-its-comma
+  stats: 1 blocks, 30 bytes, 0 citations
+
+== mcgill.toml :: clean-square-year-with-its-comma
+  stats: 1 blocks, 31 bytes, 0 citations
+
+== mcgill.toml :: clean-leading-year-and-court-parenthetical
+  stats: 1 blocks, 51 bytes, 0 citations
+
+== mcgill.toml :: clean-non-breaking-space-before-the-year
+  stats: 1 blocks, 41 bytes, 0 citations
+
+== mcgill.toml :: squashed-court-identifier-is-reported-not-dropped
+  stats: 1 blocks, 26 bytes, 1 citations
+  - case-name-versus [error] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 2..3 line 1 col 3
+    msg: case names use "v.", not "v"
+    snippet: "v"
+    suggest: "v."
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..25 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "R v Smith, 2015 SUPCT 123"
+  - reporter-nonstandard-name [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 16..21 line 1 col 17
+    msg: "SUPCT" names the same reporter as "S. Ct.", which is the citation form
+    snippet: "SUPCT"
+    suggest: "S. Ct."
+
+== mcgill.toml :: clean-section-symbol-inside-a-quotation
+  stats: 1 blocks, 68 bytes, 0 citations
+
+== mcgill.toml :: section-symbol-on-a-canadian-statute
+  stats: 1 blocks, 33 bytes, 0 citations
+
+== mcgill.toml :: ontario-reports-third-series
+  stats: 1 blocks, 64 bytes, 0 citations
+
+== mcgill.toml :: ontario-reports-written-the-american-way
+  stats: 1 blocks, 61 bytes, 1 citations
+  - reporter-spacing [warning] Bluebook R6.1(a), B6
+    at: block 0 (paragraph 1) 47..51 line 1 col 48
+    msg: "O.R." should be written "Or."
+    snippet: "O.R."
+    suggest: "Or."
+    note: Adjacent single capitals close up (S.W.2d); abbreviations of two or more letters are set off by a space (S. Ct., F. Supp.).
+

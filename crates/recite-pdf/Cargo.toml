@@ -1,0 +1,45 @@
+[package]
+name = "recite-pdf"
+version.workspace = true
+edition.workspace = true
+# Not the workspace's 1.85. `lopdf`'s chain declares 1.88 and 1.89, and cargo refuses to
+# build a package whose dependencies want a newer toolchain than the one running — so
+# claiming 1.85 here would be a promise this crate cannot keep. It is `publish = false`
+# and only ever built for wasm32; the `msrv` CI job excludes it for this reason.
+rust-version = "1.89"
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+recite-reading.workspace = true
+# The object layer: cross-reference tables and streams, object streams, stream filters,
+# and — the part worth not writing twice — font encodings, from `/Differences` glyph
+# names to the `/ToUnicode` CMap that is the only way to read a subsetted Identity-H
+# font. Default features off: they are `chrono`, `jiff`, `time` and `rayon`, none of
+# which exist on this target. `wasm_js` picks getrandom's browser backend, which lopdf's
+# encryption needs in order to compile even though nothing here ever encrypts anything.
+#
+# It is also why this is a crate of its own: lopdf and its dependencies come to half a
+# megabyte compressed, which is most of what the linter itself weighs, and a visitor
+# checking a `.docx` should not be made to download a PDF reader.
+lopdf = { version = "0.44", default-features = false, features = ["wasm_js"] }
+wasm-bindgen.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+console_error_panic_hook.workspace = true
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = [
+  "-Oz",
+  "--enable-bulk-memory",
+  "--enable-sign-ext",
+  "--enable-mutable-globals",
+  "--enable-nontrapping-float-to-int",
+  "--enable-reference-types",
+]
+
+[lints]
+workspace = true

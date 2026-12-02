@@ -1,0 +1,26 @@
+/target
+**/*.rs.bk
+*.pdb
+__pycache__/
+.DS_Store
+
+# The browser application.
+web/node_modules/
+web/.wrangler/
+# Built by ./web/build.sh from crates/recite-wasm and crates/recite-pdf.
+web/public/pkg/
+# Wrangler reads this for `wrangler dev`. It is where a real CourtListener API key goes
+# when running the Worker locally; the deployed key lives in a Cloudflare secret
+# (`wrangler secret put COURT_LISTENER_API_KEY`) and never in the repository.
+web/.dev.vars
+web/.dev.vars.*
+
+# Keys for local tools. Nothing in the build reads these; they are never committed.
+.env
+.env.*
+# Claude Code's per-machine state: its worktrees and its local settings.
+.claude/worktrees/
+.claude/settings.local.json
+
+# merge_passes.py rewrites these on every run; empty once the gold is finished.
+bench/eyecite/gold-v*/pending-*.txt

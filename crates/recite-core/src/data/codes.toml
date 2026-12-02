@@ -1,0 +1,831 @@
+# ---------------------------------------------------------------------------
+# recite code table — statutory compilations and model codes
+#
+# WHERE THIS COMES FROM
+# ---------------------
+# The state entries are ALWD Appendix 1 ("Primary Sources by Jurisdiction"),
+# eighth edition, read row by row out of the appendix's own "Statutory
+# compilations" tables. The model-code entries are the titles Chapter 30 names
+# in its own examples (30.3, 30.5 and 30.6).
+#
+# The appendix marks a required space inside an abbreviation with a red
+# triangle, a mark of typography rather than a character, so the spacing of
+# each abbreviation here was set under ALWD 9.2(b) — consecutive single letters
+# close up, everything else takes a space — and then checked against the
+# printed page: `Mass. Gen. Laws Ann.`, not `Mass.Gen.LawsAnn.`
+#
+# WHAT recite DOES WITH IT
+# ------------------------
+# Two things, and it is worth being clear that it is only two.
+#
+#   1. It decides whether a run of text is a citation to a code at all. An
+#      abbreviation not in this table is not extracted, and no rule fires on it.
+#   2. It supplies the three facts the rules need: whether the code addresses
+#      its sections through a chapter, title or article (`divider`), whether the
+#      publication parenthetical names a publisher (`publishers`), and which
+#      source the appendix stars (`prefer`), and the publishers and promulgators a
+#      publication parenthetical may open with (`publishers`, `promulgator`,
+#      `promulgator_spelled`).
+#
+# It is NOT a claim about which codes exist. A missing or misspelt entry makes
+# recite quieter, never wronger: the citation is left unparsed, exactly as every
+# state citation was before this table existed.
+#
+# FIELDS
+# ------
+#   abbrev          the citation form, as the appendix prints it
+#   jurisdiction    for the message, not for matching
+#   divider         `ch.`, `tit.` or `art.` — the subdivision that precedes the
+#                   section symbol. Every appendix template that carries both a
+#                   divider and a section puts a comma between them; all fifteen
+#                   of them do, which is what `code-divider-comma` rests on.
+#   publishers      the publishers the appendix names for this compilation. Read: the
+#                   publication-parenthetical pattern is built from this column and from
+#                   `promulgator`/`promulgator_spelled`, so a code added here is one the
+#                   parenthetical rules can see. It used to be a hardcoded alternation in
+#                   `patterns.rs` that nothing tied to the table, and the two could drift
+#                   apart silently — a publisher in one and not the other makes
+#                   `model-code-parenthetical` raise a false error on a citation that
+#                   carries its parenthetical, and `code-publisher-comma` go blind.
+#   official        the appendix marks it with a red star. Read only to word
+#                   `code-prefer-official`'s message, which calls `prefer` official
+#                   only where it carries this mark.
+#   preferred       the appendix marks it with a red asterisk. Not read. Both are
+#                   kept as the provenance of `prefer`, which IS read — `prefer` names
+#                   the starred source for the jurisdiction and these two record which
+#                   mark it carried. Deleting them would leave `prefer` asserting a
+#                   preference with nothing behind it.
+#   prefer          the starred source for the same jurisdiction, named by a
+#                   warning when an unofficial one is cited
+#   leading_number  the title or chapter number comes BEFORE the abbreviation —
+#                   `42 Pa. Cons. Stat. § 8542`, `765 Ill. Comp. Stat. 1005/1`
+#   subject         a subject abbreviation sits between the jurisdiction and the
+#                   rest — `Cal. Penal Code`, `N.Y. Penal Law`
+#   subject_suffix  the fixed word that closes such a citation, where there is one:
+#                   `Code` for California, `Law` for New York. Maryland has none —
+#                   its subject runs to the section symbol
+#   subjects        the subject abbreviations that code actually uses. The citation
+#                   templates in Appendix 1 print only the words "Subject abbreviation",
+#                   but the California, Maryland, New York and Texas entries each follow
+#                   them with a table of subject abbreviations, and every abbreviation in
+#                   those tables is here. Other spellings writers use are kept beside them.
+#
+#                   It replaced a shape test (one to four capitalised words) that matched
+#                   far more than a subject. `He was convicted in Cal. Under Model Penal
+#                   Code § 210.2 it would be murder.` parsed as a California statute
+#                   called "Cal. Under Model Penal Code", which `--toa` then printed as an
+#                   authority in a document filed in court. An enumeration cannot do that.
+#
+#                   Incompleteness is the safe direction and is why this is a list rather
+#                   than a shape: a subject missing here means the citation is not
+#                   extracted and no rule fires on it, which is the same silence every
+#                   state citation had before this table existed. A shape loose enough to
+#                   catch them all catches sentences too.
+#   subject_comma   that subject follows a comma — `Md. Code Ann., Crim. Law`
+#   kind            "state" (the default) or "model"
+#   promulgator     model codes only: the abbreviation the publication
+#                   parenthetical begins with (ALWD 30.3(a), 30.5(a), 30.6(a))
+#   promulgator_spelled
+#                   the same, as the Bluebook (R12.9.5) and the Indigo Book write it:
+#                   `Am. L. Inst.` where ALWD has `A.L.I.`. Absent where they agree
+#   pinpoint        model codes only: the prefix its pinpoint takes, where it is
+#                   not a section symbol — `r.` for the Model Rules
+#   rule            model codes only: the Chapter 30 rule governing it where that is
+#                   not 30.3 — "30.5" for the A.B.A.'s professional-responsibility
+#                   codes, "30.6" for uniform laws. 30.3(a) asks for the year of
+#                   adoption; 30.5(a) and 30.6(a) for the year of publication
+# ---------------------------------------------------------------------------
+
+[[code]]
+abbrev = "Ala. Code"
+jurisdiction = "Alabama"
+publishers = ["Michie", "LexisNexis"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Alaska Stat."
+jurisdiction = "Alaska"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Alaska Stat. Ann."
+jurisdiction = "Alaska"
+publishers = ["West"]
+prefer = "Alaska Stat."
+
+[[code]]
+abbrev = "Ariz. Rev. Stat. Ann."
+jurisdiction = "Arizona"
+official = true
+
+[[code]]
+abbrev = "Ariz. Rev. Stat."
+jurisdiction = "Arizona"
+publishers = ["LexisNexis"]
+prefer = "Ariz. Rev. Stat. Ann."
+
+[[code]]
+abbrev = "Ark. Code Ann."
+jurisdiction = "Arkansas"
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Cal."
+jurisdiction = "California"
+subject = true
+subjects = ["Bus. & Prof.", "Civ.", "Civ. Proc.", "Com.", "Corp.", "Educ.", "Elec.",
+  "Evid.", "Fam.", "Fin.", "Fish & G.", "Food & Agric.", "Gov't", "Harb. & Nav.",
+  "Health & Safety", "Ins.", "Lab.", "Mil. & Vet.", "Penal", "Prob.", "Pub. Cont.",
+  "Pub. Res.", "Pub. Util.", "Rev. & Tax.", "Sts. & High.", "Unemp. Ins.", "Veh.", "Water",
+  "Welf. & Inst.",
+  # From ALWD App. 1's own California table, which the list above lacked.
+  "Agric.", "Fish & Game"]
+subject_suffix = "Code"
+publishers = ["West", "Deering"]
+preferred = true
+
+[[code]]
+abbrev = "Colo. Rev. Stat."
+jurisdiction = "Colorado"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Colo. Rev. Stat. Ann."
+jurisdiction = "Colorado"
+publishers = ["West"]
+prefer = "Colo. Rev. Stat."
+
+[[code]]
+abbrev = "Conn. Gen. Stat."
+jurisdiction = "Connecticut"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Conn. Gen. Stat. Ann."
+jurisdiction = "Connecticut"
+publishers = ["West"]
+prefer = "Conn. Gen. Stat."
+
+[[code]]
+abbrev = "Del. Code Ann."
+jurisdiction = "Delaware"
+divider = "tit."
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "D.C. Code"
+jurisdiction = "District of Columbia"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "D.C. Code Ann."
+jurisdiction = "District of Columbia"
+publishers = ["West"]
+prefer = "D.C. Code"
+
+[[code]]
+abbrev = "Fla. Stat."
+jurisdiction = "Florida"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Fla. Stat. Ann."
+jurisdiction = "Florida"
+publishers = ["West", "LexisNexis"]
+prefer = "Fla. Stat."
+
+[[code]]
+abbrev = "Ga. Code Ann."
+jurisdiction = "Georgia"
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Haw. Rev. Stat."
+jurisdiction = "Hawai’i"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Haw. Rev. Stat. Ann."
+jurisdiction = "Hawai’i"
+publishers = ["LexisNexis", "West"]
+prefer = "Haw. Rev. Stat."
+
+[[code]]
+abbrev = "Idaho Code"
+jurisdiction = "Idaho"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Idaho Code Ann."
+jurisdiction = "Idaho"
+publishers = ["West"]
+prefer = "Idaho Code"
+
+[[code]]
+abbrev = "Ind. Code"
+jurisdiction = "Indiana"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Ind. Code Ann."
+jurisdiction = "Indiana"
+publishers = ["West", "LexisNexis"]
+prefer = "Ind. Code"
+
+[[code]]
+abbrev = "Iowa Code"
+jurisdiction = "Iowa"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Iowa Code Ann."
+jurisdiction = "Iowa"
+publishers = ["West"]
+prefer = "Iowa Code"
+
+[[code]]
+abbrev = "Kan. Stat. Ann."
+jurisdiction = "Kansas"
+publishers = ["West"]
+preferred = true
+
+[[code]]
+abbrev = "Ky. Rev. Stat. Ann."
+jurisdiction = "Kentucky"
+publishers = ["Michie", "West", "LexisNexis"]
+
+[[code]]
+abbrev = "La. Rev. Stat. Ann."
+jurisdiction = "Louisiana"
+preferred = true
+
+[[code]]
+abbrev = "La. Child. Code Ann."
+jurisdiction = "Louisiana"
+divider = "art."
+divider_terminal = true
+
+[[code]]
+abbrev = "La. Civ. Code Ann."
+jurisdiction = "Louisiana"
+divider = "art."
+divider_terminal = true
+
+[[code]]
+abbrev = "La. Code Civ. Proc. Ann."
+jurisdiction = "Louisiana"
+divider = "art."
+divider_terminal = true
+
+[[code]]
+abbrev = "La. Code Crim. Proc. Ann."
+jurisdiction = "Louisiana"
+divider = "art."
+divider_terminal = true
+
+[[code]]
+abbrev = "La. Code Evid. Ann."
+jurisdiction = "Louisiana"
+divider = "art."
+divider_terminal = true
+
+[[code]]
+abbrev = "Me. Stat."
+jurisdiction = "Maine"
+divider = "tit."
+preferred = true
+
+[[code]]
+abbrev = "Me. Rev. Stat. Ann."
+jurisdiction = "Maine"
+divider = "tit."
+publishers = ["West", "LexisNexis"]
+prefer = "Me. Stat."
+
+[[code]]
+abbrev = "Md. Code Ann."
+jurisdiction = "Maryland"
+subject = true
+subjects = ["Agric.", "Als.", "Bus. Occ. & Prof.", "Bus. Reg.", "Com. Law",
+  "Corps. & Ass'ns", "Corr. Servs.", "Crim. Law", "Crim. Proc.", "Econ. Dev.", "Educ.",
+  "Elec. Law", "Envir.", "Est. & Trusts", "Fam. Law", "Fin. Inst.", "Gen. Provis.",
+  "Health Occ.", "Health-Gen.", "Hous. & Cmty. Dev.", "Human Servs.", "Ins.",
+  "Lab. & Empl.", "Local Gov't", "Nat. Res.", "Pub. Safety", "Pub. Util.", "Real Prop.",
+  "St. Fin. & Proc.", "St. Gov't", "St. Pers. & Pens.", "Tax-Gen.", "Tax-Prop.", "Transp.",
+  # ALWD App. 1's Maryland table, en dashes as it prints them; the hyphenated and
+  # older spellings above are kept, because writers use them.
+  "Alco. Bevs. & Cannabis", "Const.", "Cts. & Jud. Proc.", "Env’t", "Health–Gen.",
+  "Hum. Servs.", "Land Use", "State Fin. & Proc.", "State Gov’t", "State Pers. & Pens.",
+  "Tax–Gen.", "Tax–Prop."]
+subject_comma = true
+publishers = ["LexisNexis", "West"]
+
+[[code]]
+abbrev = "Mass. Gen. Laws"
+jurisdiction = "Massachusetts"
+divider = "ch."
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Mass. Gen. Laws Ann."
+jurisdiction = "Massachusetts"
+divider = "ch."
+publishers = ["West"]
+prefer = "Mass. Gen. Laws"
+
+[[code]]
+abbrev = "Mass. Ann. Laws"
+jurisdiction = "Massachusetts"
+divider = "ch."
+publishers = ["LexisNexis"]
+prefer = "Mass. Gen. Laws"
+
+[[code]]
+abbrev = "Mich. Comp. Laws"
+jurisdiction = "Michigan"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Mich. Comp. Laws Ann."
+jurisdiction = "Michigan"
+publishers = ["West"]
+prefer = "Mich. Comp. Laws"
+
+[[code]]
+abbrev = "Mich. Comp. Laws Serv."
+jurisdiction = "Michigan"
+publishers = ["LexisNexis"]
+prefer = "Mich. Comp. Laws"
+
+[[code]]
+abbrev = "Minn. Stat."
+jurisdiction = "Minnesota"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Minn. Stat. Ann."
+jurisdiction = "Minnesota"
+publishers = ["West"]
+prefer = "Minn. Stat."
+
+[[code]]
+abbrev = "Miss. Code Ann."
+jurisdiction = "Mississippi"
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Mo. Rev. Stat."
+jurisdiction = "Missouri"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Mo. Ann. Stat."
+jurisdiction = "Missouri"
+publishers = ["West"]
+prefer = "Mo. Rev. Stat."
+
+[[code]]
+abbrev = "Mont. Code Ann."
+jurisdiction = "Montana"
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Neb. Rev. Stat."
+jurisdiction = "Nebraska"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Neb. Rev. Stat. Ann."
+jurisdiction = "Nebraska"
+publishers = ["LexisNexis", "West"]
+prefer = "Neb. Rev. Stat."
+
+[[code]]
+abbrev = "Nev. Rev. Stat."
+jurisdiction = "Nevada"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Nev. Rev. Stat. Ann."
+jurisdiction = "Nevada"
+publishers = ["LexisNexis", "West"]
+prefer = "Nev. Rev. Stat."
+
+[[code]]
+abbrev = "N.H. Rev. Stat. Ann."
+jurisdiction = "New Hampshire"
+publishers = ["LexisNexis"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "N.J. Stat. Ann."
+jurisdiction = "New Jersey"
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "N.J. Rev. Stat."
+jurisdiction = "New Jersey"
+prefer = "N.J. Stat. Ann."
+
+[[code]]
+abbrev = "N.M. Stat. Ann."
+jurisdiction = "New Mexico"
+publishers = ["West", "LexisNexis"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "N.Y."
+jurisdiction = "New York"
+subject = true
+subjects = ["Aband. Prop.", "Agric. & Mkts.", "Alco. Bev. Cont.", "Arts & Cult. Affr.",
+  "Banking", "Bus. Corp.", "Canal", "Civ. Rights", "Civ. Serv.", "Com.", "Correct.",
+  "County", "Crim. Proc.", "Debt. & Cred.", "Dom. Rel.", "Econ. Dev.", "Educ.", "Elder",
+  "Elec.", "Emer. Tenant Prot.", "Envtl. Conserv.", "Est. Powers & Trusts", "Exec.",
+  "Gen. Bus.", "Gen. City", "Gen. Constr.", "Gen. Mun.", "Gen. Oblig.", "Highway",
+  "Indian", "Ins.", "Jud.", "Lab.", "Legis.", "Lien", "Local Fin.", "Ltd. Liab. Co.",
+  "Mental Hyg.", "Mil.", "Mun. Home Rule", "Nav.", "Not-for-Profit Corp.",
+  "Parks Rec. & Hist. Preserv.", "Penal", "Pers. Prop.", "Priv. Hous. Fin.", "Pub. Auth.",
+  "Pub. Bldgs.", "Pub. Health", "Pub. Hous.", "Pub. Lands", "Pub. Off.", "Pub. Serv.",
+  "R.R.", "Real Prop.", "Real Prop. Acts.", "Real Prop. Tax", "Rel. Corp.",
+  "Retire. & Soc. Sec.", "Rural Elec. Coop.", "Second Class Cities", "Soc. Serv.",
+  "Stat. Local Gov'ts", "State", "State Fin.", "Tax", "Town", "Transp.", "Transp. Corp.",
+  "Veh. & Traf.", "Vill.", "Vol. Ambulance Workers' Ben.", "Vol. Firefighters' Ben.",
+  "Work. Comp.",
+  # ALWD App. 1's New York table. The spellings above that differ from it
+  # (`Envtl. Conserv.`, `Highway`, `Work. Comp.`) are kept for the writers who use them.
+  "Alt. County Gov’t", "Arts & Cult. Aff.", "Ben. Ord.", "Cannabis", "Coop. Corp.",
+  "Em. Dom. Proc.", "Empl’rs Liab.", "Energy", "Env’t Conserv.", "Fin. Serv.",
+  "Gen. Ass’ns", "High.", "Mult. Dwell.", "Mult. Resid.", "Mun. Housing Auth.",
+  "Not–for–Profit Corp.", "P’ship", "Rac. Pari–Mut. Wag. & Breed.",
+  "Rac. Pari-Mut. Wag. & Breed.", "Rapid Trans.", "Real Prop. Acts", "Relig. Corp.",
+  "Soil & Water Conserv. Dist.", "A.P.A.", "State Print. & Pub. Docs.", "State Tech.",
+  "Unconsol.", "U.C.C.", "Vets. Servs.", "Village", "Vol. Ambul. Workers’ Ben.",
+  "Vol. Fire. Ben.", "Workers’ Comp."]
+subject_suffix = "Law"
+publishers = ["McKinney", "Consol.", "LexisNexis"]
+
+[[code]]
+abbrev = "N.C. Gen. Stat."
+jurisdiction = "North Carolina"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "N.C. Gen. Stat. Ann."
+jurisdiction = "North Carolina"
+publishers = ["West"]
+prefer = "N.C. Gen. Stat."
+
+[[code]]
+abbrev = "N.D. Cent. Code"
+jurisdiction = "North Dakota"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "N.D. Cent. Code Ann."
+jurisdiction = "North Dakota"
+publishers = ["West"]
+prefer = "N.D. Cent. Code"
+
+[[code]]
+abbrev = "Ohio Rev. Code Ann."
+jurisdiction = "Ohio"
+publishers = ["LexisNexis", "West"]
+
+[[code]]
+abbrev = "Okla. Stat."
+jurisdiction = "Oklahoma"
+divider = "tit."
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Okla. Stat. Ann."
+jurisdiction = "Oklahoma"
+divider = "tit."
+publishers = ["West"]
+prefer = "Okla. Stat."
+
+[[code]]
+abbrev = "Or. Rev. Stat."
+jurisdiction = "Oregon"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Or. Rev. Stat. Ann."
+jurisdiction = "Oregon"
+publishers = ["West"]
+prefer = "Or. Rev. Stat."
+
+[[code]]
+abbrev = "Pa. Cons. Stat."
+jurisdiction = "Pennsylvania"
+official = true
+preferred = true
+leading_number = true
+
+[[code]]
+abbrev = "Pa. Stat. and Cons. Stat. Ann."
+jurisdiction = "Pennsylvania"
+publishers = ["West"]
+leading_number = true
+prefer = "Pa. Cons. Stat."
+
+[[code]]
+abbrev = "Pa. Stat. and Cons. Stat."
+jurisdiction = "Pennsylvania"
+publishers = ["West"]
+leading_number = true
+prefer = "Pa. Cons. Stat."
+
+[[code]]
+abbrev = "R.I. Gen. Laws"
+jurisdiction = "Rhode Island"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "R.I. Gen. Laws Ann."
+jurisdiction = "Rhode Island"
+publishers = ["West"]
+leading_number = true
+prefer = "R.I. Gen. Laws"
+
+[[code]]
+abbrev = "S.C. Code Ann."
+jurisdiction = "South Carolina"
+official = true
+
+[[code]]
+abbrev = "S.D. Codified Laws"
+jurisdiction = "South Dakota"
+official = true
+
+[[code]]
+abbrev = "Tenn. Code Ann."
+jurisdiction = "Tennessee"
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Tex."
+jurisdiction = "Texas"
+subject = true
+subjects = ["Agric.", "Alco. Bev.", "Bus. & Com.", "Bus. Orgs.", "Civ. Prac. & Rem.",
+  "Educ.", "Elec.", "Est.", "Fam.", "Fin.", "Gov't", "Health & Safety", "Hum. Res.",
+  "Ins.", "Lab.", "Loc. Gov't", "Nat. Res.", "Occ.", "Parks & Wild.", "Penal", "Prop.",
+  "Spec. Dist. Loc. Laws", "Tax", "Transp.", "Util.", "Water",
+  # App. 1 prints `Spec. Dists.` for the Special District Local Laws Code.
+  "Spec. Dists."]
+subject_suffix = "Code Ann."
+publishers = ["West"]
+preferred = true
+
+[[code]]
+abbrev = "Tex. Rev. Civ. Stat. Ann."
+jurisdiction = "Texas"
+divider = "art."
+publishers = ["West"]
+
+[[code]]
+abbrev = "Tex. Bus. Corp. Act Ann."
+jurisdiction = "Texas"
+divider = "art."
+divider_terminal = true
+publishers = ["West"]
+
+[[code]]
+abbrev = "Tex. Code Crim. Proc. Ann."
+jurisdiction = "Texas"
+divider = "art."
+divider_terminal = true
+publishers = ["West"]
+
+[[code]]
+abbrev = "Tex. Ins. Code Ann."
+jurisdiction = "Texas"
+divider = "art."
+divider_terminal = true
+publishers = ["West"]
+
+[[code]]
+# ALWD App. 1 prints this abbreviation "Tex.Prob.CodeProc.Ann." The source it names is
+# "Vernon's Texas Probate Code Annotated", which has no word for that "Proc.", so the
+# appendix appears to carry a typographical error here. Both spellings are listed
+# rather than silently correcting the guide; see AGENTS.md on recording disagreements.
+abbrev = "Tex. Prob. Code Proc. Ann."
+jurisdiction = "Texas"
+publishers = ["West"]
+
+[[code]]
+abbrev = "Vt. Stat. Ann."
+jurisdiction = "Vermont"
+divider = "tit."
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Va. Code Ann."
+jurisdiction = "Virginia"
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Wash. Rev. Code"
+jurisdiction = "Washington"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Wash. Rev. Code Ann."
+jurisdiction = "Washington"
+publishers = ["West", "LexisNexis"]
+prefer = "Wash. Rev. Code"
+
+[[code]]
+abbrev = "W. Va. Code"
+jurisdiction = "West Virginia"
+preferred = true
+
+[[code]]
+abbrev = "W. Va. Code Ann."
+jurisdiction = "West Virginia"
+publishers = ["LexisNexis", "West"]
+prefer = "W. Va. Code"
+
+[[code]]
+abbrev = "Wis. Stat."
+jurisdiction = "Wisconsin"
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Wis. Stat. Ann."
+jurisdiction = "Wisconsin"
+publishers = ["West"]
+prefer = "Wis. Stat."
+
+[[code]]
+abbrev = "Wyo. Stat. Ann."
+jurisdiction = "Wyoming"
+publishers = ["West"]
+official = true
+preferred = true
+
+[[code]]
+abbrev = "Am. Samoa Code Ann."
+jurisdiction = "American Samoa"
+official = true
+
+[[code]]
+abbrev = "Guam Code Ann."
+jurisdiction = "Guam"
+official = true
+leading_number = true
+
+[[code]]
+abbrev = "N. Mar. I. Code"
+jurisdiction = "Northern Mariana Islands"
+official = true
+leading_number = true
+
+[[code]]
+abbrev = "P.R. Laws Ann."
+jurisdiction = "Puerto Rico"
+divider = "tit."
+
+[[code]]
+abbrev = "V.I. Code Ann."
+jurisdiction = "Virgin Islands"
+divider = "tit."
+official = true
+
+[[code]]
+abbrev = "Utah Code"
+jurisdiction = "Utah"
+official = true
+
+[[code]]
+abbrev = "Utah Code Ann."
+jurisdiction = "Utah"
+publishers = ["LexisNexis", "West"]
+prefer = "Utah Code"
+
+[[code]]
+abbrev = "Ill. Comp. Stat."
+jurisdiction = "Illinois"
+official = true
+preferred = true
+leading_number = true
+
+[[code]]
+abbrev = "Ill. Comp. Stat. Ann."
+jurisdiction = "Illinois"
+publishers = ["West", "LexisNexis"]
+leading_number = true
+prefer = "Ill. Comp. Stat."
+
+[[code]]
+abbrev = "Tex. Prob. Code Ann."
+jurisdiction = "Texas"
+publishers = ["West"]
+
+# ---------------------------------------------------------------------------
+# Model codes, uniform laws and sentencing guidelines — ALWD Chapter 30.
+#
+# Cited the way a statute is (30.6(a) has a uniform law generally take the shape
+# Rule 21.2 gives a federal statute), with one addition the state codes do not have: a
+# publication parenthetical naming the promulgator and a year, which 30.3(a),
+# 30.5(a) and 30.6(a) require and `model-code-parenthetical` reports the absence
+# of. The year is of adoption (or of the latest amendment) under 30.3(a) and of
+# publication under the other two.
+# ---------------------------------------------------------------------------
+
+[[code]]
+abbrev = "Model Penal Code"
+kind = "model"
+jurisdiction = "American Law Institute"
+promulgator = "A.L.I."
+promulgator_spelled = "Am. L. Inst."
+
+[[code]]
+abbrev = "Model Land Dev. Code"
+kind = "model"
+jurisdiction = "American Law Institute"
+promulgator = "A.L.I."
+promulgator_spelled = "Am. L. Inst."
+
+[[code]]
+abbrev = "U.S. Sent'g Guidelines Manual"
+kind = "model"
+jurisdiction = "United States Sentencing Commission"
+promulgator = "U.S. Sent'g Comm'n"
+
+[[code]]
+abbrev = "Model Rules of Pro. Conduct"
+kind = "model"
+jurisdiction = "American Bar Association"
+promulgator = "A.B.A."
+promulgator_spelled = "Am. Bar Ass'n"
+pinpoints = ["r."]
+rule = "30.5"
+
+[[code]]
+abbrev = "Model Code of Pro. Resp."
+kind = "model"
+jurisdiction = "American Bar Association"
+promulgator = "A.B.A."
+promulgator_spelled = "Am. Bar Ass'n"
+pinpoints = ["EC", "DR"]
+rule = "30.5"
+
+[[code]]
+abbrev = "Model Code for Pub. Infrastructure Procurement"
+kind = "model"
+jurisdiction = "American Bar Association"
+promulgator = "A.B.A."
+promulgator_spelled = "Am. Bar Ass'n"
+
+[[code]]
+abbrev = "U.C.C."
+kind = "model"
+jurisdiction = "American Law Institute and Uniform Law Commission"
+promulgator = "A.L.I. & Unif. L. Comm'n"
+promulgator_spelled = "Am. L. Inst. & Unif. L. Comm'n"
+rule = "30.6"
+

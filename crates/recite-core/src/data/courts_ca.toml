@@ -1,0 +1,543 @@
+# ---------------------------------------------------------------------------
+# Canadian courts, for the McGill Guide.
+#
+# A separate table from the American one, selected by `system = "ca"` on a
+# schema, with its own court classes: no American class name appears here and
+# none of these appears there, so a rule that compares classes cannot put a
+# Canadian court in an American reporter or the reverse.
+#
+# `abbrev` is the neutral-citation identifier of McGill 3.5 — the SCC in
+# `2001 SCC 1`, the ONCA in `2015 ONCA 123`. `aliases` carries the form the same
+# court takes inside a court/jurisdiction parenthetical under 3.4, which is
+# spaced and prefixed by the province: `(Ont CA)`. Both are the Guide's own
+# forms, in different positions, so both are recognised and neither is
+# corrected into the other.
+#
+# `start` is the year the court began issuing neutral citations, where a source
+# gives it; a citation older than that is not reported on it, because the court
+# existed long before the identifier did.
+# ---------------------------------------------------------------------------
+
+[class.scc]
+rank = 10
+label = "Supreme Court of Canada"
+[class.fed-appeal]
+rank = 20
+label = "Federal Court of Appeal"
+[class.fed-trial]
+rank = 30
+label = "Federal Court"
+[class.specialized]
+rank = 35
+label = "specialised federal court"
+[class.prov-appeal]
+rank = 50
+label = "provincial appellate court"
+[class.prov-superior]
+rank = 60
+label = "provincial superior court"
+[class.prov-inferior]
+rank = 70
+label = "provincial court"
+
+# --- Supreme Court of Canada ------------------------------------------------
+
+[[court]]
+abbrev = "SCC"
+name = "Supreme Court of Canada"
+class = "scc"
+jurisdiction = "canada"
+aliases = ["CSC"]
+
+# --- Federal courts ---------------------------------------------------------
+
+[[court]]
+abbrev = "FCA"
+name = "Federal Court of Appeal"
+class = "fed-appeal"
+jurisdiction = "canada"
+aliases = ["CAF"]
+
+[[court]]
+abbrev = "FC"
+name = "Federal Court"
+class = "fed-trial"
+jurisdiction = "canada"
+aliases = ["CF", "FCTD"]
+
+[[court]]
+abbrev = "TCC"
+name = "Tax Court of Canada"
+class = "specialized"
+jurisdiction = "canada"
+aliases = ["CCI"]
+
+[[court]]
+abbrev = "CMAC"
+name = "Court Martial Appeal Court of Canada"
+class = "specialized"
+jurisdiction = "canada"
+aliases = ["CACM"]
+
+[[court]]
+abbrev = "Ex Ct"
+name = "Exchequer Court of Canada"
+class = "fed-trial"
+jurisdiction = "canada"
+
+# --- Ontario ----------------------------------------------------------------
+
+[[court]]
+abbrev = "ONCA"
+name = "Court of Appeal for Ontario"
+class = "prov-appeal"
+jurisdiction = "on"
+aliases = ["Ont CA"]
+
+[[court]]
+abbrev = "ONSC"
+name = "Ontario Superior Court of Justice"
+class = "prov-superior"
+jurisdiction = "on"
+aliases = ["Ont Sup Ct J", "Ont SCJ"]
+
+[[court]]
+abbrev = "ONSCDC"
+name = "Ontario Superior Court of Justice, Divisional Court"
+class = "prov-superior"
+jurisdiction = "on"
+aliases = ["Ont Div Ct"]
+
+[[court]]
+abbrev = "ONCJ"
+name = "Ontario Court of Justice"
+class = "prov-inferior"
+jurisdiction = "on"
+aliases = ["Ont Ct J"]
+
+# --- British Columbia -------------------------------------------------------
+
+[[court]]
+abbrev = "BCCA"
+name = "Court of Appeal for British Columbia"
+class = "prov-appeal"
+jurisdiction = "bc"
+aliases = ["BC CA"]
+
+[[court]]
+abbrev = "BCSC"
+name = "Supreme Court of British Columbia"
+class = "prov-superior"
+jurisdiction = "bc"
+aliases = ["BC SC"]
+
+[[court]]
+abbrev = "BCPC"
+name = "Provincial Court of British Columbia"
+class = "prov-inferior"
+jurisdiction = "bc"
+aliases = ["BC Prov Ct"]
+
+# --- Alberta ----------------------------------------------------------------
+
+[[court]]
+abbrev = "ABCA"
+name = "Court of Appeal of Alberta"
+class = "prov-appeal"
+jurisdiction = "ab"
+aliases = ["Alta CA"]
+
+[[court]]
+abbrev = "ABKB"
+name = "Court of King's Bench of Alberta"
+class = "prov-superior"
+jurisdiction = "ab"
+aliases = ["Alta KB"]
+
+[[court]]
+abbrev = "ABQB"
+name = "Court of Queen's Bench of Alberta"
+class = "prov-superior"
+jurisdiction = "ab"
+aliases = ["Alta QB"]
+
+[[court]]
+abbrev = "ABPC"
+name = "Provincial Court of Alberta"
+class = "prov-inferior"
+jurisdiction = "ab"
+aliases = ["Alta Prov Ct"]
+
+# --- Saskatchewan -----------------------------------------------------------
+
+[[court]]
+abbrev = "SKCA"
+name = "Court of Appeal for Saskatchewan"
+class = "prov-appeal"
+jurisdiction = "sk"
+aliases = ["Sask CA"]
+
+[[court]]
+abbrev = "SKKB"
+name = "Court of King's Bench for Saskatchewan"
+class = "prov-superior"
+jurisdiction = "sk"
+aliases = ["Sask KB"]
+
+[[court]]
+abbrev = "SKQB"
+name = "Court of Queen's Bench for Saskatchewan"
+class = "prov-superior"
+jurisdiction = "sk"
+aliases = ["Sask QB"]
+
+[[court]]
+abbrev = "SKPC"
+name = "Provincial Court of Saskatchewan"
+class = "prov-inferior"
+jurisdiction = "sk"
+aliases = ["Sask Prov Ct"]
+
+# --- Manitoba ---------------------------------------------------------------
+
+[[court]]
+abbrev = "MBCA"
+name = "Court of Appeal of Manitoba"
+class = "prov-appeal"
+jurisdiction = "mb"
+aliases = ["Man CA"]
+
+[[court]]
+abbrev = "MBKB"
+name = "Court of King's Bench of Manitoba"
+class = "prov-superior"
+jurisdiction = "mb"
+aliases = ["Man KB"]
+
+[[court]]
+abbrev = "MBQB"
+name = "Court of Queen's Bench of Manitoba"
+class = "prov-superior"
+jurisdiction = "mb"
+aliases = ["Man QB"]
+
+[[court]]
+abbrev = "MBPC"
+name = "Provincial Court of Manitoba"
+class = "prov-inferior"
+jurisdiction = "mb"
+aliases = ["Man Prov Ct"]
+
+# --- Quebec -----------------------------------------------------------------
+
+[[court]]
+abbrev = "QCCA"
+name = "Court of Appeal of Quebec"
+class = "prov-appeal"
+jurisdiction = "qc"
+aliases = ["Que CA"]
+
+[[court]]
+abbrev = "QCCS"
+name = "Superior Court of Quebec"
+class = "prov-superior"
+jurisdiction = "qc"
+aliases = ["Que Sup Ct", "Que CS"]
+
+[[court]]
+abbrev = "QCCQ"
+name = "Court of Quebec"
+class = "prov-inferior"
+jurisdiction = "qc"
+aliases = ["Que CQ"]
+
+# --- New Brunswick ----------------------------------------------------------
+
+[[court]]
+abbrev = "NBCA"
+name = "Court of Appeal of New Brunswick"
+class = "prov-appeal"
+jurisdiction = "nb"
+aliases = ["NB CA"]
+
+[[court]]
+abbrev = "NBKB"
+name = "Court of King's Bench of New Brunswick"
+class = "prov-superior"
+jurisdiction = "nb"
+aliases = ["NB KB"]
+
+[[court]]
+abbrev = "NBQB"
+name = "Court of Queen's Bench of New Brunswick"
+class = "prov-superior"
+jurisdiction = "nb"
+aliases = ["NB QB"]
+
+[[court]]
+abbrev = "NBPC"
+name = "Provincial Court of New Brunswick"
+class = "prov-inferior"
+jurisdiction = "nb"
+aliases = ["NB Prov Ct"]
+
+# --- Nova Scotia ------------------------------------------------------------
+
+[[court]]
+abbrev = "NSCA"
+name = "Nova Scotia Court of Appeal"
+class = "prov-appeal"
+jurisdiction = "ns"
+aliases = ["NS CA"]
+
+[[court]]
+abbrev = "NSSC"
+name = "Supreme Court of Nova Scotia"
+class = "prov-superior"
+jurisdiction = "ns"
+aliases = ["NS SC"]
+
+[[court]]
+abbrev = "NSPC"
+name = "Provincial Court of Nova Scotia"
+class = "prov-inferior"
+jurisdiction = "ns"
+aliases = ["NS Prov Ct"]
+
+# --- Prince Edward Island ---------------------------------------------------
+
+[[court]]
+abbrev = "PECA"
+name = "Prince Edward Island Court of Appeal"
+class = "prov-appeal"
+jurisdiction = "pe"
+aliases = ["PEI CA"]
+
+[[court]]
+abbrev = "PESC"
+name = "Prince Edward Island Supreme Court"
+class = "prov-superior"
+jurisdiction = "pe"
+aliases = ["PEI SC"]
+
+# --- Newfoundland and Labrador ----------------------------------------------
+
+[[court]]
+abbrev = "NLCA"
+name = "Court of Appeal of Newfoundland and Labrador"
+class = "prov-appeal"
+jurisdiction = "nl"
+aliases = ["Nfld CA"]
+
+[[court]]
+abbrev = "NLSC"
+name = "Supreme Court of Newfoundland and Labrador"
+class = "prov-superior"
+jurisdiction = "nl"
+aliases = ["Nfld SC"]
+
+[[court]]
+abbrev = "NLPC"
+name = "Provincial Court of Newfoundland and Labrador"
+class = "prov-inferior"
+jurisdiction = "nl"
+aliases = ["Nfld Prov Ct"]
+
+# --- Territories ------------------------------------------------------------
+
+[[court]]
+abbrev = "YKCA"
+name = "Court of Appeal of Yukon"
+class = "prov-appeal"
+jurisdiction = "yt"
+aliases = ["Yuk CA"]
+
+[[court]]
+abbrev = "YKSC"
+name = "Supreme Court of Yukon"
+class = "prov-superior"
+jurisdiction = "yt"
+aliases = ["Yuk SC"]
+
+[[court]]
+abbrev = "YKTC"
+name = "Territorial Court of Yukon"
+class = "prov-inferior"
+jurisdiction = "yt"
+aliases = ["Yuk Terr Ct"]
+
+[[court]]
+abbrev = "NWTCA"
+name = "Court of Appeal for the Northwest Territories"
+class = "prov-appeal"
+jurisdiction = "nt"
+aliases = ["NWT CA"]
+
+[[court]]
+abbrev = "NWTSC"
+name = "Supreme Court of the Northwest Territories"
+class = "prov-superior"
+jurisdiction = "nt"
+aliases = ["NWT SC"]
+
+[[court]]
+abbrev = "NWTTC"
+name = "Territorial Court of the Northwest Territories"
+class = "prov-inferior"
+jurisdiction = "nt"
+aliases = ["NWT Terr Ct"]
+
+[[court]]
+abbrev = "NUCA"
+name = "Court of Appeal of Nunavut"
+class = "prov-appeal"
+jurisdiction = "nu"
+aliases = ["Nu CA"]
+
+[[court]]
+abbrev = "NUCJ"
+name = "Nunavut Court of Justice"
+class = "prov-superior"
+jurisdiction = "nu"
+aliases = ["Nu Ct J"]
+
+# --- Court levels used alone -------------------------------------------------
+#
+# McGill 3.9: where the reporter already names the province, only the level of court
+# goes in the parenthetical — `(1994), 124 Sask R 180 (QB)` rather than `(Sask QB)`.
+# These entries carry the level, which is what the reporter/court rules compare, and no
+# jurisdiction, because the reporter supplies it.
+
+[[court]]
+abbrev = "CA"
+name = "Court of Appeal"
+class = "prov-appeal"
+
+[[court]]
+abbrev = "SC"
+name = "Supreme Court of the province"
+class = "prov-superior"
+
+[[court]]
+abbrev = "QB"
+name = "Court of Queen's Bench"
+class = "prov-superior"
+
+[[court]]
+abbrev = "KB"
+name = "Court of King's Bench"
+class = "prov-superior"
+
+[[court]]
+abbrev = "Sup Ct"
+name = "Superior Court"
+class = "prov-superior"
+
+[[court]]
+abbrev = "Super Ct"
+name = "Superior Court of the province"
+class = "prov-superior"
+
+[[court]]
+abbrev = "Div Ct"
+name = "Divisional Court"
+class = "prov-superior"
+
+[[court]]
+abbrev = "Gen Div"
+name = "General Division"
+class = "prov-superior"
+
+[[court]]
+abbrev = "TD"
+name = "Trial Division"
+class = "prov-superior"
+
+[[court]]
+abbrev = "HC"
+name = "High Court"
+class = "prov-superior"
+
+[[court]]
+abbrev = "H Ct J"
+name = "High Court of Justice"
+class = "prov-superior"
+
+[[court]]
+abbrev = "Ct J"
+name = "Court of Justice"
+class = "prov-inferior"
+
+[[court]]
+abbrev = "Prov Ct"
+name = "Provincial Court"
+class = "prov-inferior"
+
+[[court]]
+abbrev = "Co Ct"
+name = "County Court"
+class = "prov-inferior"
+
+[[court]]
+abbrev = "Fam Ct"
+name = "Family Court"
+class = "prov-inferior"
+
+[[court]]
+abbrev = "Terr Ct"
+name = "Territorial Court"
+class = "prov-inferior"
+
+[[court]]
+abbrev = "Sm Cl Ct"
+name = "Small Claims Court"
+class = "prov-inferior"
+
+[[court]]
+abbrev = "Ch"
+name = "Court of Chancery"
+class = "prov-superior"
+
+[[court]]
+abbrev = "FCTD"
+name = "Federal Court, Trial Division"
+class = "fed-trial"
+jurisdiction = "canada"
+
+# ---------------------------------------------------------------------------
+# Words in a court's name, so that a court written out can be recognised as the
+# abbreviation it should have been. The McGill Guide leaves the periods off.
+# ---------------------------------------------------------------------------
+
+[abbrev]
+"Court of Appeal" = "CA"
+"Court of Appeal for" = "CA"
+"Court of Appeal of" = "CA"
+"Supreme Court" = "SC"
+"Supreme Court of" = "SC"
+"Superior Court" = "Sup Ct"
+"Superior Court of Justice" = "Sup Ct J"
+"Court of Queen's Bench" = "QB"
+"Court of King's Bench" = "KB"
+"Queen's Bench" = "QB"
+"King's Bench" = "KB"
+"Provincial Court" = "Prov Ct"
+"Territorial Court" = "Terr Ct"
+"Court of Justice" = "Ct J"
+"Divisional Court" = "Div Ct"
+"Federal Court" = "FC"
+"Federal Court of Appeal" = "FCA"
+"Tax Court of Canada" = "TCC"
+"Exchequer Court" = "Ex Ct"
+"Court" = "Ct"
+"Justice" = "J"
+"Division" = "Div"
+"General Division" = "Gen Div"
+"Ontario" = "Ont"
+"Quebec" = "Que"
+"Alberta" = "Alta"
+"Manitoba" = "Man"
+"Saskatchewan" = "Sask"
+"Newfoundland" = "Nfld"
+"Yukon" = "Yuk"
+"Nunavut" = "Nu"

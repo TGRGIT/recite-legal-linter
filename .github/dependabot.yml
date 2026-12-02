@@ -1,0 +1,72 @@
+# Dependabot keeps three things current, each on a monthly cadence and each as one
+# grouped pull request rather than one per crate, so that a month of upstream releases is
+# one CI run and one review. Every one of those pull requests is a full pipeline run on
+# a billed runner, and a major version arrives as a pull request of its own, so a weekly
+# cadence spent more of the Actions allowance on bumps than on the changes themselves.
+# Security updates are a separate mechanism and are not delayed by this schedule.
+#
+# Every one of those pull requests goes through the full pipeline — including the
+# browser build, the size budget and the boundary guard — which is the point: a
+# dependency that stops building for wasm32-unknown-unknown, or doubles the module,
+# is caught on the bump rather than on the next feature.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      cargo:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    # A major bump of a crate the core is written against is a change to the core, not
+    # a maintenance PR; it arrives on its own so that it is read as one.
+    #
+    # Dependabot does not read rust-version, so a release that raises its MSRV past ours
+    # arrives in the group and fails the `cargo +1.85` check. Hold those here, and drop
+    # the entry when Cargo.toml's rust-version catches up.
+    #
+    # Nor does it know that fuzz/Cargo.lock locks recite-core and the other crates it
+    # reaches by path. A bump that moves a requirement in a manifest rather than only
+    # Cargo.lock (a 0.x crate's minor version, quick-xml's say) moves that lockfile too,
+    # and CI fails the pull request until it moves: run `make locks` on its branch, then
+    # `make vet`, and commit both lockfiles.
+    ignore:
+      # 1.12.0 requires rustc 1.88. A dev-dependency, but `--all-targets` checks it.
+      - dependency-name: proptest
+        versions: [">=1.12"]
+      # 0.8 requires rustc 1.86. Also a dev-dependency checked by `--all-targets`.
+      - dependency-name: criterion
+        versions: [">=0.8"]
+      # Not an MSRV hold: a size one. 0.46 decodes /BrotliDecode streams through
+      # brotli-decompressor, unconditionally, and recite_pdf went from 569 to 667 KB
+      # gzipped against tools/wasm-size.sh's 600 -- 56 KB of it brotli's dictionary --
+      # for a filter no brief or opinion uses. Drop this when lopdf makes it a feature.
+      # cargo deny still reports any advisory against the version held.
+      - dependency-name: lopdf
+        versions: [">=0.45"]
+
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    # dtolnay/rust-toolchain's tags are toolchains, not releases of the action: `@1.85`
+    # is the MSRV check and `@stable` is whatever stable is. Dependabot reads `@1.85` as
+    # an outdated version and "updates" it to the newest tag, which rustup cannot
+    # download, and the MSRV check stops checking the MSRV. The MSRV moves with
+    # Cargo.toml's rust-version, by hand.
+    ignore:
+      - dependency-name: dtolnay/rust-toolchain
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <style>
+    .tile { fill: #F4F5F6; } .mark { stroke: #0C1014; }
+    @media (prefers-color-scheme: dark) { .tile { fill: #111519; } .mark { stroke: #F4F5F6; } }
+  </style>
+  <rect class="tile" width="512" height="512" rx="118" fill="#F4F5F6"/>
+  <path class="mark" d="M 304.9 100.1 A 62 47 0 0 0 194 129 C 194 151.9 221.9 166 256 166 A 62 50 0 1 1 202.3 241 M 207.1 331.9 A 62 47 0 0 0 318 303 C 318 280.1 290.1 266 256 266 A 62 50 0 1 1 309.7 191"
+        fill="none" stroke="#0C1014" stroke-linecap="round" stroke-linejoin="round" stroke-width="40"/>
+  <path d="M 176 418 q 20 -28 40 0 t 40 0 t 40 0 t 40 0"
+        fill="none" stroke="#E5484D" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+</svg>

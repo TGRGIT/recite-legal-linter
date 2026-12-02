@@ -1,0 +1,8 @@
+# wasm-pack writes the scaffolding of a publishable npm package alongside each module.
+# None of it belongs on the wire.
+pkg/*.d.ts
+pkg/package.json
+pkg/README.md
+pkg/pdf/*.d.ts
+pkg/pdf/package.json
+pkg/pdf/README.md

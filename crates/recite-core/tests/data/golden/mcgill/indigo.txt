@@ -1,0 +1,863 @@
+== indigo.toml :: full-scotus
+  stats: 1 blocks, 64 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 23..28 line 1 col 24
+    msg: "Corp." is not the citation form; this manual abbreviates it "Corp"
+    snippet: "Corp."
+    suggest: "Corp"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 29..31 line 1 col 30
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 45..51 line 1 col 46
+    msg: "S. Ct." is not a reporter recite recognises
+    snippet: "S. Ct."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: full-circuit
+  stats: 1 blocks, 52 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 8..10 line 1 col 9
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 26..30 line 1 col 27
+    msg: "F.3d" is not a reporter recite recognises
+    snippet: "F.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: full-district-pincite
+  stats: 1 blocks, 66 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 20..24 line 1 col 21
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 8..10 line 1 col 9
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 29..40 line 1 col 30
+    msg: "F. Supp. 2d" is not a reporter recite recognises
+    snippet: "F. Supp. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: full-state-high
+  stats: 1 blocks, 50 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 9..13 line 1 col 10
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 14..16 line 1 col 15
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 27..33 line 1 col 28
+    msg: "S.E.2d" is not a reporter recite recognises
+    snippet: "S.E.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: full-state-inter
+  stats: 1 blocks, 59 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 13..15 line 1 col 14
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 28..34 line 1 col 29
+    msg: "S.E.2d" is not a reporter recite recognises
+    snippet: "S.E.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: full-nevada
+  stats: 1 blocks, 47 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 9..11 line 1 col 10
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 26..30 line 1 col 27
+    msg: "P.2d" is not a reporter recite recognises
+    snippet: "P.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: court-omitted
+  stats: 1 blocks, 53 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 12..17 line 1 col 13
+    msg: "Corp." is not the citation form; this manual abbreviates it "Corp"
+    snippet: "Corp."
+    suggest: "Corp"
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 28..31 line 1 col 29
+    msg: "Co." is not the citation form; this manual abbreviates it "Co"
+    snippet: "Co."
+    suggest: "Co"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 18..20 line 1 col 19
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 37..41 line 1 col 38
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: louisiana-court
+  stats: 1 blocks, 86 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 45..50 line 1 col 46
+    msg: "Corp." is not the citation form; this manual abbreviates it "Corp"
+    snippet: "Corp."
+    suggest: "Corp"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 10..12 line 1 col 11
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 55..61 line 1 col 56
+    msg: "So. 2d" is not a reporter recite recognises
+    snippet: "So. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: official-state-reporter
+  stats: 1 blocks, 36 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 5..7 line 1 col 6
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 22..25 line 1 col 23
+    msg: "Vt." is not a reporter recite recognises
+    snippet: "Vt."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: in-rem-party
+  stats: 1 blocks, 71 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 14..16 line 1 col 15
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 45..49 line 1 col 46
+    msg: "F.2d" is not a reporter recite recognises
+    snippet: "F.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: parallel-state
+  stats: 1 blocks, 59 bytes, 2 citations
+  - case-name-missing [warning] McGill 3.2
+    at: block 0 (paragraph 1) 37..58 line 1 col 38
+    msg: full citation has no case name
+    snippet: "830 S.E.2d 169 (2019)"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 13..15 line 1 col 14
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - date-missing [error] McGill 3.4
+    at: block 0 (paragraph 1) 0..40 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Mercer Univ. v. Stofer, 306 Ga. 191, 830"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 28..31 line 1 col 29
+    msg: "Ga." is not a reporter recite recognises
+    snippet: "Ga."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 41..47 line 1 col 42
+    msg: "S.E.2d" is not a reporter recite recognises
+    snippet: "S.E.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: parallel-with-pincites
+  stats: 1 blocks, 91 bytes, 2 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 31..35 line 1 col 32
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-missing [warning] McGill 3.2
+    at: block 0 (paragraph 1) 64..90 line 1 col 65
+    msg: full citation has no case name
+    snippet: "633 N.E.2d 764, 765 (1993)"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 7..9 line 1 col 8
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - date-missing [error] McGill 3.4
+    at: block 0 (paragraph 1) 0..67 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Harden v. Playboy Enterprises, Inc., 261 Ill. App. 3d 443, 444, 633"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 41..53 line 1 col 42
+    msg: "Ill. App. 3d" is not a reporter recite recognises
+    snippet: "Ill. App. 3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 68..74 line 1 col 69
+    msg: "N.E.2d" is not a reporter recite recognises
+    snippet: "N.E.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: pincite-with-parenthetical
+  stats: 1 blocks, 104 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 29..33 line 1 col 30
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 8..12 line 1 col 9
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 13..15 line 1 col 14
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 39..43 line 1 col 40
+    msg: "F.3d" is not a reporter recite recognises
+    snippet: "F.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: nonconsecutive-pages
+  stats: 1 blocks, 88 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 7..9 line 1 col 8
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 48..56 line 1 col 49
+    msg: "F. Supp." is not a reporter recite recognises
+    snippet: "F. Supp."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: elided-span
+  stats: 1 blocks, 67 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 7..9 line 1 col 8
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 21..27 line 1 col 22
+    msg: "So. 2d" is not a reporter recite recognises
+    snippet: "So. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: elided-span-en-dash
+  stats: 1 blocks, 69 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 7..9 line 1 col 8
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 21..27 line 1 col 22
+    msg: "So. 2d" is not a reporter recite recognises
+    snippet: "So. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: elided-span-district
+  stats: 1 blocks, 75 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 26..30 line 1 col 27
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 7..9 line 1 col 8
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 36..44 line 1 col 37
+    msg: "F. Supp." is not a reporter recite recognises
+    snippet: "F. Supp."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: span-across-a-hundred
+  stats: 1 blocks, 63 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 18..23 line 1 col 19
+    msg: "Corp." is not the citation form; this manual abbreviates it "Corp"
+    snippet: "Corp."
+    suggest: "Corp"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 24..26 line 1 col 25
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 38..42 line 1 col 39
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: footnote-pincite
+  stats: 1 blocks, 73 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 6..8 line 1 col 7
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 31..42 line 1 col 32
+    msg: "F. Supp. 2d" is not a reporter recite recognises
+    snippet: "F. Supp. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: star-pagination
+  stats: 1 blocks, 82 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 6..8 line 1 col 7
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+
+== indigo.toml :: star-pagination-westlaw
+  stats: 1 blocks, 88 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 6..8 line 1 col 7
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - court-unknown [warning] McGill 3.9, App B
+    at: block 0 (paragraph 1) 59..72 line 1 col 60
+    msg: "Wis. Ct. App." is not a court abbreviation recite recognises
+    snippet: "Wis. Ct. App."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== indigo.toml :: united-states-party
+  stats: 1 blocks, 72 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 14..16 line 1 col 15
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 56..60 line 1 col 57
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: state-party
+  stats: 1 blocks, 64 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 24..27 line 1 col 25
+    msg: "Co." is not the citation form; this manual abbreviates it "Co"
+    snippet: "Co."
+    suggest: "Co"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 28..30 line 1 col 29
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 49..53 line 1 col 50
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: agency-initials
+  stats: 1 blocks, 54 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 22..25 line 1 col 23
+    msg: "Co." is not the citation form; this manual abbreviates it "Co"
+    snippet: "Co."
+    suggest: "Co"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 26..28 line 1 col 27
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 38..42 line 1 col 39
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: agency-initials-first
+  stats: 1 blocks, 37 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 21..25 line 1 col 22
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: abbreviated-name
+  stats: 1 blocks, 62 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 17..20 line 1 col 18
+    msg: "Co." is not the citation form; this manual abbreviates it "Co"
+    snippet: "Co."
+    suggest: "Co"
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 37..40 line 1 col 38
+    msg: "Co." is not the citation form; this manual abbreviates it "Co"
+    snippet: "Co."
+    suggest: "Co"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 21..23 line 1 col 22
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 46..50 line 1 col 47
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: history-affirmed
+  stats: 1 blocks, 114 bytes, 2 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 20..24 line 1 col 21
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 8..10 line 1 col 9
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 29..40 line 1 col 30
+    msg: "F. Supp. 2d" is not a reporter recite recognises
+    snippet: "F. Supp. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 78..82 line 1 col 79
+    msg: "F.3d" is not a reporter recite recognises
+    snippet: "F.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: history-chain
+  stats: 1 blocks, 147 bytes, 3 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 27..29 line 1 col 28
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 130..134 line 1 col 131
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 39..50 line 1 col 40
+    msg: "F. Supp. 3d" is not a reporter recite recognises
+    snippet: "F. Supp. 3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 84..88 line 1 col 85
+    msg: "F.3d" is not a reporter recite recognises
+    snippet: "F.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: history-sub-nom
+  stats: 1 blocks, 108 bytes, 2 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 66..68 line 1 col 67
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 7..9 line 1 col 8
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 22..26 line 1 col 23
+    msg: "F.2d" is not a reporter recite recognises
+    snippet: "F.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 81..85 line 1 col 82
+    msg: "F.2d" is not a reporter recite recognises
+    snippet: "F.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: weight-dissent
+  stats: 1 blocks, 76 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 5..7 line 1 col 6
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 33..37 line 1 col 34
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: weight-per-curiam
+  stats: 1 blocks, 57 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 7..9 line 1 col 8
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 21..27 line 1 col 22
+    msg: "S.W.2d" is not a reporter recite recognises
+    snippet: "S.W.2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: weight-enslaved
+  stats: 1 blocks, 67 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 6..8 line 1 col 7
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 21..25 line 1 col 22
+    msg: "Ala." is not a reporter recite recognises
+    snippet: "Ala."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: short-form-case
+  stats: 1 blocks, 121 bytes, 2 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 13..15 line 1 col 14
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 102..113 line 1 col 103
+    msg: "F. Supp. 2d" is not a reporter recite recognises
+    snippet: "F. Supp. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 25..36 line 1 col 26
+    msg: "F. Supp. 2d" is not a reporter recite recognises
+    snippet: "F. Supp. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: short-form-second-party
+  stats: 1 blocks, 100 bytes, 2 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 14..16 line 1 col 15
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 29..33 line 1 col 30
+    msg: "F.3d" is not a reporter recite recognises
+    snippet: "F.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 88..92 line 1 col 89
+    msg: "F.3d" is not a reporter recite recognises
+    snippet: "F.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: id-after-single-source
+  stats: 1 blocks, 97 bytes, 2 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 26..30 line 1 col 27
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 11..13 line 1 col 12
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - id-form [error] McGill 1.4.2
+    at: block 0 (paragraph 1) 85..88 line 1 col 86
+    msg: this manual's short form for the same source is "Ibid", not "Id."
+    snippet: "Id."
+    suggest: "Ibid"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 36..42 line 1 col 37
+    msg: "S. Ct." is not a reporter recite recognises
+    snippet: "S. Ct."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: supra-for-a-book
+  stats: 1 blocks, 87 bytes, 2 citations
+
+== indigo.toml :: signal-eg
+  stats: 1 blocks, 62 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 12..14 line 1 col 13
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 28..32 line 1 col 29
+    msg: "P.3d" is not a reporter recite recognises
+    snippet: "P.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - signal-punctuation [warning] McGill 1.3.6
+    at: block 0 (paragraph 1) 0..5 line 1 col 1
+    msg: the signal "E.g." is written "E.g.,"
+    snippet: "E.g.,"
+    suggest: "E.g."
+
+== indigo.toml :: signal-see-eg
+  stats: 1 blocks, 57 bytes, 0 citations
+  - statute-section-symbol [error] McGill 2.1
+    at: block 0 (paragraph 1) 33..35 line 1 col 34
+    msg: this manual writes a statutory section "s", not "§"
+    snippet: "§"
+    suggest: "s"
+
+== indigo.toml :: signal-see
+  stats: 1 blocks, 38 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 8..10 line 1 col 9
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 22..26 line 1 col 23
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: signal-but-see
+  stats: 1 blocks, 72 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 31..36 line 1 col 32
+    msg: "Corp." is not the citation form; this manual abbreviates it "Corp"
+    snippet: "Corp."
+    suggest: "Corp"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 37..39 line 1 col 38
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 53..59 line 1 col 54
+    msg: "S. Ct." is not a reporter recite recognises
+    snippet: "S. Ct."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: signal-cf
+  stats: 1 blocks, 102 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 11..13 line 1 col 12
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 25..31 line 1 col 26
+    msg: "N.E.3d" is not a reporter recite recognises
+    snippet: "N.E.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - signal-punctuation [warning] McGill 1.3.6
+    at: block 0 (paragraph 1) 0..3 line 1 col 1
+    msg: the signal "Cf" is written "Cf."
+    snippet: "Cf."
+    suggest: "Cf"
+
+== indigo.toml :: usc-no-year
+  stats: 1 blocks, 17 bytes, 1 citations
+
+== indigo.toml :: usc-span
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== indigo.toml :: usc-supplement
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== indigo.toml :: usc-annotated
+  stats: 1 blocks, 25 bytes, 1 citations
+
+== indigo.toml :: cfr-with-year
+  stats: 1 blocks, 26 bytes, 1 citations
+
+== indigo.toml :: cfr-scattered
+  stats: 1 blocks, 68 bytes, 0 citations
+  - statute-section-symbol [error] McGill 2.1
+    at: block 0 (paragraph 1) 37..41 line 1 col 38
+    msg: this manual writes a statutory section "ss", not "§§"
+    snippet: "§§"
+    suggest: "ss"
+
+== indigo.toml :: statute-span-to
+  stats: 1 blocks, 90 bytes, 1 citations
+
+== indigo.toml :: spaced-ellipsis
+  stats: 1 blocks, 194 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 159..163 line 1 col 160
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 144..146 line 1 col 145
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 169..175 line 1 col 170
+    msg: "S. Ct." is not a reporter recite recognises
+    snippet: "S. Ct."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: et-seq-forbidden
+  stats: 1 blocks, 31 bytes, 1 citations
+
+== indigo.toml :: cfr-without-a-year
+  stats: 1 blocks, 27 bytes, 1 citations
+
+== indigo.toml :: unspaced-section-symbol
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== indigo.toml :: page-abbreviation
+  stats: 1 blocks, 41 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 17..21 line 1 col 18
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: supra-for-a-case
+  stats: 1 blocks, 84 bytes, 2 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 17..21 line 1 col 18
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: id-after-a-string-citation
+  stats: 1 blocks, 158 bytes, 3 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 17..22 line 1 col 18
+    msg: "Corp." is not the citation form; this manual abbreviates it "Corp"
+    snippet: "Corp."
+    suggest: "Corp"
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 45..49 line 1 col 46
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 23..25 line 1 col 24
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 97..99 line 1 col 98
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - id-after-string-cite [error] McGill 1.4.2
+    at: block 0 (paragraph 1) 147..150 line 1 col 148
+    msg: the preceding citation contains 2 authorities, so "Ibid" is ambiguous
+    snippet: "Id."
+  - id-form [error] McGill 1.4.2
+    at: block 0 (paragraph 1) 147..150 line 1 col 148
+    msg: this manual's short form for the same source is "Ibid", not "Id."
+    snippet: "Id."
+    suggest: "Ibid"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 109..120 line 1 col 110
+    msg: "F. Supp. 2d" is not a reporter recite recognises
+    snippet: "F. Supp. 2d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 54..58 line 1 col 55
+    msg: "F.3d" is not a reporter recite recognises
+    snippet: "F.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: us-abbreviated-as-a-party
+  stats: 1 blocks, 63 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 5..7 line 1 col 6
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 47..51 line 1 col 48
+    msg: "U.S." is not a reporter recite recognises
+    snippet: "U.S."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: et-al-in-a-case-name
+  stats: 1 blocks, 83 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 26..29 line 1 col 27
+    msg: "Co." is not the citation form; this manual abbreviates it "Co"
+    snippet: "Co."
+    suggest: "Co"
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 47..51 line 1 col 48
+    msg: "Inc." is not the citation form; this manual abbreviates it "Inc"
+    snippet: "Inc."
+    suggest: "Inc"
+  - case-name-et-al [warning] McGill 3.3
+    at: block 0 (paragraph 1) 30..36 line 1 col 31
+    msg: omit "et al."; name only the first party on each side
+    snippet: "et al."
+    suggest: ""
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 37..39 line 1 col 38
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 57..61 line 1 col 58
+    msg: "F.3d" is not a reporter recite recognises
+    snippet: "F.3d"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== indigo.toml :: ordinal-form
+  stats: 1 blocks, 39 bytes, 0 citations
+
+== indigo.toml :: session-law
+  stats: 1 blocks, 103 bytes, 1 citations
+
+== indigo.toml :: session-law-no-pincite
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== indigo.toml :: id-after-a-session-law
+  stats: 1 blocks, 72 bytes, 2 citations
+  - id-form [error] McGill 1.4.2
+    at: block 0 (paragraph 1) 61..64 line 1 col 62
+    msg: this manual's short form for the same source is "Ibid", not "Id."
+    snippet: "Id."
+    suggest: "Ibid"
+  - statute-section-symbol [error] McGill 2.1
+    at: block 0 (paragraph 1) 65..67 line 1 col 66
+    msg: this manual writes a statutory section "s", not "§"
+    snippet: "§"
+    suggest: "s"
+

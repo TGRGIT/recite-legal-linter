@@ -1,0 +1,20 @@
+# The least line coverage each crate's `src/` may have, in whole per cent.
+#
+# tools/coverage.py reads this against what `cargo llvm-cov` measured, in CI's `test` job
+# and in `make coverage`. A floor may rise and may not fall:
+#
+#   * a crate below its floor fails the build;
+#   * a crate 1.5 points or more above its floor fails too, until the floor is raised in
+#     the same diff — `tools/coverage.py raise target/coverage.json` does it.
+#
+# Lowering a floor is a decision, made here, in a diff, with a reason beside it as a
+# comment on its line, which `raise` keeps. The first floors were set on 2026-11-04 at the
+# measurement less half a point, rounded down, and at 100 for a crate that measured 100.
+[floors]
+recite-cli = 90
+recite-connect = 93
+recite-core = 95
+recite-pdf = 82
+recite-reading = 100
+recite-testkit = 92
+recite-wasm = 86

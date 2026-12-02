@@ -1,0 +1,2734 @@
+# ---------------------------------------------------------------------------
+# Reporter table.
+#
+# `family` groups the series of one reporter together, which is what lets
+# recite say "F.2d in 2005 should probably be F.3d".
+#
+# `start` / `end` are the years the series covers. `end` omitted means the
+# series is still being published. `max_volume` is the final volume of a closed
+# series; citing beyond it is an error.
+#
+# Where Appendix 1 and the reporter's actual publication history disagree about a
+# boundary year, the range here is the WIDER of the two. A year either source accepts
+# must not produce a finding: the appendix has boundary errors of its own (it dates
+# N.Y.3d from 2014, ten years late, and Vet. App. from 1900), and narrowing to match
+# it would reject citations that are correct. Appendix 1 is authoritative for which
+# reporters cover which courts; it is not reliable to the year.
+#
+# `court_classes` lists the classes of court that report to this reporter (see
+# courts.toml). `court_required = true` means the court must appear in the
+# date parenthetical. `implies_court` names a court that must NOT appear,
+# because the reporter alone identifies it.
+#
+# `kind` follows Appendix 1: "official" is a reporter the guide stars as official for
+# its jurisdiction. The West federal reporters are not official reporters, whatever
+# their standing in practice. The field is descriptive; no rule reads it.
+#
+# Users extend or override this table with `[[reporters]]` in recite.toml.
+# ---------------------------------------------------------------------------
+
+# --- United States Supreme Court -------------------------------------------
+
+[[reporter]]
+abbrev = "U.S."
+name = "United States Reports"
+family = "us"
+series = 1
+start = 1790
+kind = "official"
+jurisdiction = "federal"
+court_classes = ["scotus"]
+implies_court = "U.S."
+fallback_rank = 0
+
+[[reporter]]
+abbrev = "S. Ct."
+name = "Supreme Court Reporter"
+family = "sct"
+series = 1
+start = 1882
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["scotus"]
+implies_court = "U.S."
+prefer = "U.S."
+fallback_rank = 1
+
+[[reporter]]
+abbrev = "L. Ed."
+name = "United States Supreme Court Reports, Lawyers' Edition"
+family = "led"
+series = 1
+start = 1790
+end = 1956
+max_volume = 100
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["scotus"]
+implies_court = "U.S."
+prefer = "U.S."
+fallback_rank = 2
+
+[[reporter]]
+abbrev = "L. Ed. 2d"
+name = "United States Supreme Court Reports, Lawyers' Edition, Second Series"
+family = "led"
+series = 2
+start = 1956
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["scotus"]
+implies_court = "U.S."
+prefer = "U.S."
+fallback_rank = 2
+
+# --- Federal courts of appeals ---------------------------------------------
+
+[[reporter]]
+abbrev = "F."
+name = "Federal Reporter"
+family = "f"
+series = 1
+start = 1880
+end = 1925
+max_volume = 300
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["circuit", "district", "specialized"]
+court_required = true
+
+[[reporter]]
+abbrev = "F.2d"
+name = "Federal Reporter, Second Series"
+family = "f"
+series = 2
+start = 1924
+end = 1993
+max_volume = 999
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["circuit", "specialized"]
+extra_court_classes = ["district"]
+extra_court_classes_until = 1932
+# App. 1(B): the territorial District Court of Alaska, F.2d 1924–1946.
+extra_courts = ["D. Alaska"]
+extra_courts_until = 1946
+court_required = true
+
+[[reporter]]
+abbrev = "F.3d"
+name = "Federal Reporter, Third Series"
+family = "f"
+series = 3
+start = 1993
+end = 2021
+# 999, not 1000. West closes a series at 999 (ALWD 19.4(a): "typically 999, but sometimes
+# fewer"), and 999 F.3d is the last volume — CourtListener carries 104 opinions in it, the
+# newest filed 15 June 2021, and none at all in a volume 1000.
+max_volume = 999
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["circuit", "specialized"]
+court_required = true
+
+[[reporter]]
+abbrev = "F.4th"
+name = "Federal Reporter, Fourth Series"
+family = "f"
+series = 4
+start = 2021
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["circuit", "specialized"]
+court_required = true
+
+[[reporter]]
+abbrev = "F. App'x"
+name = "Federal Appendix"
+family = "fappx"
+series = 1
+start = 2001
+end = 2021
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["circuit"]
+court_required = true
+
+# --- Federal district and bankruptcy courts --------------------------------
+
+[[reporter]]
+abbrev = "F. Supp."
+name = "Federal Supplement"
+family = "fsupp"
+series = 1
+start = 1932
+end = 1998
+max_volume = 999
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["district", "specialized"]
+court_required = true
+
+[[reporter]]
+abbrev = "F. Supp. 2d"
+name = "Federal Supplement, Second Series"
+family = "fsupp"
+series = 2
+start = 1998
+end = 2014
+max_volume = 999
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["district", "specialized"]
+court_required = true
+
+[[reporter]]
+abbrev = "F. Supp. 3d"
+name = "Federal Supplement, Third Series"
+family = "fsupp"
+series = 3
+start = 2014
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["district", "specialized"]
+court_required = true
+
+[[reporter]]
+abbrev = "F. Cas."
+name = "Federal Cases"
+family = "fcas"
+series = 1
+start = 1789
+end = 1880
+max_volume = 30
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["circuit", "district", "specialized"]
+court_required = true
+
+# Rule 19.6(b) records that United States Law Week ceased publication in August 2018,
+# and that a case cited to it must name the court even when it is the Supreme Court.
+[[reporter]]
+abbrev = "U.S.L.W."
+name = "United States Law Week"
+family = "uslw"
+series = 1
+start = 1933
+end = 2018
+kind = "looseleaf"
+jurisdiction = "federal"
+court_classes = ["scotus", "circuit", "district"]
+court_required = true
+fallback_rank = 3
+
+[[reporter]]
+abbrev = "F.R.D."
+name = "Federal Rules Decisions"
+family = "frd"
+series = 1
+start = 1938
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["district", "circuit"]
+court_required = true
+
+[[reporter]]
+abbrev = "B.R."
+name = "Bankruptcy Reporter"
+family = "br"
+series = 1
+start = 1979
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["bankruptcy", "district", "circuit"]
+court_required = true
+
+# --- Specialised federal courts --------------------------------------------
+
+[[reporter]]
+abbrev = "Ct. Cl."
+name = "Court of Claims Reports"
+family = "ctcl"
+series = 1
+start = 1863
+end = 1982
+kind = "official"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+implies_court = "Ct. Cl."
+
+[[reporter]]
+abbrev = "Cl. Ct."
+name = "United States Claims Court Reporter"
+family = "clct"
+series = 1
+start = 1982
+end = 1992
+kind = "official"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+implies_court = "Cl. Ct."
+
+[[reporter]]
+abbrev = "Fed. Cl."
+name = "United States Court of Federal Claims Reporter"
+family = "fedcl"
+series = 1
+start = 1992
+kind = "official"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+implies_court = "Fed. Cl."
+
+[[reporter]]
+abbrev = "T.C."
+name = "Reports of the United States Tax Court"
+family = "tc"
+series = 1
+start = 1942
+kind = "official"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+implies_court = "T.C."
+
+[[reporter]]
+abbrev = "B.T.A."
+name = "Reports of the United States Board of Tax Appeals"
+family = "bta"
+series = 1
+start = 1924
+end = 1942
+kind = "official"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+implies_court = "B.T.A."
+
+[[reporter]]
+abbrev = "M.J."
+name = "Military Justice Reporter"
+family = "mj"
+series = 1
+start = 1975
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+court_required = true
+
+[[reporter]]
+abbrev = "C.M.A."
+name = "Decisions of the United States Court of Military Appeals"
+family = "cma"
+series = 1
+start = 1951
+end = 1975
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+implies_court = "C.M.A."
+
+[[reporter]]
+abbrev = "Vet. App."
+name = "United States Court of Appeals for Veterans Claims Reporter"
+family = "vetapp"
+series = 1
+start = 1990
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+implies_court = "Vet. App."
+
+[[reporter]]
+abbrev = "Ct. Int'l Trade"
+name = "Court of International Trade Reports"
+family = "cit"
+series = 1
+start = 1980
+kind = "official"
+jurisdiction = "federal"
+court_classes = ["specialized"]
+implies_court = "Ct. Int'l Trade"
+
+[[reporter]]
+abbrev = "U.S.P.Q."
+name = "United States Patents Quarterly"
+family = "uspq"
+series = 1
+start = 1929
+end = 1986
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["circuit", "district", "specialized"]
+court_required = true
+
+[[reporter]]
+abbrev = "U.S.P.Q.2d"
+name = "United States Patents Quarterly, Second Series"
+family = "uspq"
+series = 2
+start = 1986
+kind = "unofficial"
+jurisdiction = "federal"
+court_classes = ["circuit", "district", "specialized"]
+court_required = true
+
+# --- Regional reporters ----------------------------------------------------
+#
+# `places` is Chart 19.2's list of the jurisdictions each regional reporter carries, as
+# the courts table's postal codes. The chart leaves Maryland out of the Atlantic
+# Reporter, which has carried the Court of Appeals of Maryland since 1885 and which
+# Appendix 1(B) lists under it, and Oklahoma out of the South Western, which Appendix 1(B)
+# lists under the Court of Appeals for the Indian Territory. The wider list is the one
+# used.
+
+[[reporter]]
+abbrev = "A."
+name = "Atlantic Reporter"
+family = "a"
+series = 1
+start = 1885
+end = 1938
+max_volume = 200
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ct", "de", "dc", "me", "md", "nh", "nj", "pa", "ri", "vt"]
+court_required = true
+
+[[reporter]]
+abbrev = "A.2d"
+name = "Atlantic Reporter, Second Series"
+family = "a"
+series = 2
+start = 1938
+end = 2010
+max_volume = 999
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ct", "de", "dc", "me", "md", "nh", "nj", "pa", "ri", "vt"]
+court_required = true
+
+[[reporter]]
+abbrev = "A.3d"
+name = "Atlantic Reporter, Third Series"
+family = "a"
+series = 3
+start = 2010
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ct", "de", "dc", "me", "md", "nh", "nj", "pa", "ri", "vt"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.E."
+name = "North Eastern Reporter"
+family = "ne"
+series = 1
+start = 1885
+end = 1936
+max_volume = 200
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["il", "in", "ma", "ny", "oh"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.E.2d"
+name = "North Eastern Reporter, Second Series"
+family = "ne"
+series = 2
+start = 1936
+end = 2014
+max_volume = 999
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["il", "in", "ma", "ny", "oh"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.E.3d"
+name = "North Eastern Reporter, Third Series"
+family = "ne"
+series = 3
+start = 2014
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["il", "in", "ma", "ny", "oh"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.W."
+name = "North Western Reporter"
+family = "nw"
+series = 1
+start = 1879
+end = 1942
+max_volume = 300
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ia", "mi", "mn", "ne", "nd", "sd", "wi"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.W.2d"
+name = "North Western Reporter, Second Series"
+family = "nw"
+series = 2
+start = 1941
+end = 2024
+max_volume = 999
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ia", "mi", "mn", "ne", "nd", "sd", "wi"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.W.3d"
+name = "North Western Reporter, Third Series"
+family = "nw"
+series = 3
+start = 2023
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ia", "mi", "mn", "ne", "nd", "sd", "wi"]
+court_required = true
+
+[[reporter]]
+abbrev = "P."
+name = "Pacific Reporter"
+family = "p"
+series = 1
+start = 1880
+end = 1931
+max_volume = 300
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ak", "az", "ca", "co", "hi", "id", "ks", "mt", "nv", "nm", "ok", "or", "ut", "wa", "wy"]
+court_required = true
+
+[[reporter]]
+abbrev = "P.2d"
+name = "Pacific Reporter, Second Series"
+family = "p"
+series = 2
+start = 1931
+end = 2000
+max_volume = 999
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ak", "az", "ca", "co", "hi", "id", "ks", "mt", "nv", "nm", "ok", "or", "ut", "wa", "wy"]
+court_required = true
+
+[[reporter]]
+abbrev = "P.3d"
+name = "Pacific Reporter, Third Series"
+family = "p"
+series = 3
+start = 2000
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ak", "az", "ca", "co", "hi", "id", "ks", "mt", "nv", "nm", "ok", "or", "ut", "wa", "wy"]
+court_required = true
+
+[[reporter]]
+abbrev = "S.E."
+name = "South Eastern Reporter"
+family = "se"
+series = 1
+start = 1886
+end = 1939
+max_volume = 200
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ga", "nc", "sc", "va", "wv"]
+court_required = true
+
+[[reporter]]
+abbrev = "S.E.2d"
+name = "South Eastern Reporter, Second Series"
+family = "se"
+series = 2
+start = 1939
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ga", "nc", "sc", "va", "wv"]
+court_required = true
+
+[[reporter]]
+abbrev = "S.W."
+name = "South Western Reporter"
+family = "sw"
+series = 1
+start = 1886
+end = 1928
+max_volume = 300
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ar", "ky", "mo", "ok", "tn", "tx"]
+court_required = true
+
+[[reporter]]
+abbrev = "S.W.2d"
+name = "South Western Reporter, Second Series"
+family = "sw"
+series = 2
+start = 1928
+end = 1999
+max_volume = 999
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ar", "ky", "mo", "ok", "tn", "tx"]
+court_required = true
+
+[[reporter]]
+abbrev = "S.W.3d"
+name = "South Western Reporter, Third Series"
+family = "sw"
+series = 3
+start = 1999
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ar", "ky", "mo", "ok", "tn", "tx"]
+court_required = true
+
+[[reporter]]
+abbrev = "So."
+name = "Southern Reporter"
+family = "so"
+series = 1
+start = 1886
+end = 1941
+max_volume = 200
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["al", "fl", "la", "ms"]
+court_required = true
+
+[[reporter]]
+abbrev = "So. 2d"
+name = "Southern Reporter, Second Series"
+family = "so"
+series = 2
+start = 1941
+end = 2008
+max_volume = 999
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["al", "fl", "la", "ms"]
+court_required = true
+
+[[reporter]]
+abbrev = "So. 3d"
+name = "Southern Reporter, Third Series"
+family = "so"
+series = 3
+start = 2008
+kind = "regional"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["al", "fl", "la", "ms"]
+court_required = true
+
+# --- Selected state reporters ----------------------------------------------
+
+[[reporter]]
+abbrev = "Cal."
+name = "California Reports"
+family = "cal"
+series = 1
+start = 1850
+end = 1934
+kind = "official"
+jurisdiction = "ca"
+court_classes = ["state-high"]
+implies_court = "Cal."
+
+[[reporter]]
+abbrev = "Cal. 2d"
+name = "California Reports, Second Series"
+family = "cal"
+series = 2
+start = 1934
+end = 1969
+kind = "official"
+jurisdiction = "ca"
+court_classes = ["state-high"]
+implies_court = "Cal."
+
+[[reporter]]
+abbrev = "Cal. 3d"
+name = "California Reports, Third Series"
+family = "cal"
+series = 3
+start = 1969
+end = 1991
+kind = "official"
+jurisdiction = "ca"
+court_classes = ["state-high"]
+implies_court = "Cal."
+
+[[reporter]]
+abbrev = "Cal. 4th"
+name = "California Reports, Fourth Series"
+family = "cal"
+series = 4
+start = 1991
+end = 2016
+kind = "official"
+jurisdiction = "ca"
+court_classes = ["state-high"]
+implies_court = "Cal."
+
+[[reporter]]
+abbrev = "Cal. 5th"
+name = "California Reports, Fifth Series"
+family = "cal"
+series = 5
+start = 2016
+kind = "official"
+jurisdiction = "ca"
+court_classes = ["state-high"]
+implies_court = "Cal."
+
+[[reporter]]
+abbrev = "Cal. Rptr."
+name = "West's California Reporter"
+family = "calrptr"
+series = 1
+start = 1959
+end = 1992
+kind = "unofficial"
+jurisdiction = "ca"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ca"]
+court_required = true
+
+[[reporter]]
+abbrev = "Cal. Rptr. 2d"
+name = "West's California Reporter, Second Series"
+family = "calrptr"
+series = 2
+start = 1991
+end = 2003
+kind = "unofficial"
+jurisdiction = "ca"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ca"]
+court_required = true
+
+[[reporter]]
+abbrev = "Cal. Rptr. 3d"
+name = "West's California Reporter, Third Series"
+family = "calrptr"
+series = 3
+start = 2003
+kind = "unofficial"
+jurisdiction = "ca"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ca"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.Y."
+name = "New York Reports"
+family = "ny"
+series = 1
+start = 1847
+end = 1956
+kind = "official"
+jurisdiction = "ny"
+court_classes = ["state-high"]
+implies_court = "N.Y."
+
+[[reporter]]
+abbrev = "N.Y.2d"
+name = "New York Reports, Second Series"
+family = "ny"
+series = 2
+start = 1956
+end = 2013
+max_volume = 100
+kind = "official"
+jurisdiction = "ny"
+court_classes = ["state-high"]
+implies_court = "N.Y."
+
+[[reporter]]
+abbrev = "N.Y.3d"
+name = "New York Reports, Third Series"
+family = "ny"
+series = 3
+start = 2003
+kind = "official"
+jurisdiction = "ny"
+court_classes = ["state-high"]
+implies_court = "N.Y."
+
+[[reporter]]
+abbrev = "N.Y.S."
+name = "New York Supplement"
+family = "nys"
+series = 1
+start = 1888
+end = 1937
+kind = "unofficial"
+jurisdiction = "ny"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ny"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.Y.S.2d"
+name = "New York Supplement, Second Series"
+family = "nys"
+series = 2
+start = 1938
+end = 2015
+kind = "unofficial"
+jurisdiction = "ny"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ny"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.Y.S.3d"
+name = "New York Supplement, Third Series"
+family = "nys"
+series = 3
+start = 2015
+kind = "unofficial"
+jurisdiction = "ny"
+court_classes = ["state-high", "state-inter", "state-trial"]
+places = ["ny"]
+court_required = true
+
+[[reporter]]
+abbrev = "A.D.2d"
+name = "Appellate Division Reports, Second Series"
+family = "ad"
+series = 2
+start = 1955
+end = 2003
+kind = "official"
+jurisdiction = "ny"
+court_classes = ["state-inter"]
+implies_court = "N.Y. App. Div."
+
+[[reporter]]
+abbrev = "A.D.3d"
+name = "Appellate Division Reports, Third Series"
+family = "ad"
+series = 3
+start = 2003
+kind = "official"
+jurisdiction = "ny"
+court_classes = ["state-inter"]
+implies_court = "N.Y. App. Div."
+
+# Appendix 1(B) dates Ill. 2d from 1954, but its first volume carries decisions from late
+# 1953; under the rule above, the wider range is kept.
+[[reporter]]
+abbrev = "Ill. 2d"
+name = "Illinois Reports, Second Series"
+family = "ill"
+series = 2
+start = 1953
+end = 2011
+kind = "official"
+jurisdiction = "il"
+court_classes = ["state-high"]
+implies_court = "Ill."
+
+[[reporter]]
+abbrev = "Pa. Super."
+name = "Pennsylvania Superior Court Reports"
+family = "pasuper"
+series = 1
+start = 1895
+end = 1997
+kind = "official"
+jurisdiction = "pa"
+court_classes = ["state-inter"]
+implies_court = "Pa. Super. Ct."
+
+[[reporter]]
+abbrev = "Ill. App. 3d"
+name = "Illinois Appellate Court Reports, Third Series"
+family = "illapp"
+series = 3
+start = 1972
+end = 2011
+kind = "official"
+jurisdiction = "il"
+court_classes = ["state-inter"]
+implies_court = "Ill. App. Ct."
+
+[[reporter]]
+abbrev = "Mass."
+name = "Massachusetts Reports"
+family = "mass"
+series = 1
+start = 1804
+kind = "official"
+jurisdiction = "ma"
+court_classes = ["state-high"]
+implies_court = "Mass."
+
+[[reporter]]
+abbrev = "Mass. App. Ct."
+name = "Massachusetts Appeals Court Reports"
+family = "massappct"
+series = 1
+start = 1972
+kind = "official"
+jurisdiction = "ma"
+court_classes = ["state-inter"]
+implies_court = "Mass. App. Ct."
+
+[[reporter]]
+abbrev = "Pa."
+name = "Pennsylvania State Reports"
+family = "pa"
+series = 1
+start = 1845
+kind = "official"
+jurisdiction = "pa"
+court_classes = ["state-high"]
+implies_court = "Pa."
+
+[[reporter]]
+abbrev = "Ohio St. 2d"
+name = "Ohio State Reports, Second Series"
+family = "ohiost"
+series = 2
+start = 1964
+end = 1982
+kind = "official"
+jurisdiction = "oh"
+court_classes = ["state-high"]
+implies_court = "Ohio"
+
+[[reporter]]
+abbrev = "Ohio St. 3d"
+name = "Ohio State Reports, Third Series"
+family = "ohiost"
+series = 3
+start = 1982
+kind = "official"
+jurisdiction = "oh"
+court_classes = ["state-high"]
+implies_court = "Ohio"
+
+[[reporter]]
+abbrev = "Wash. 2d"
+name = "Washington Reports, Second Series"
+family = "wash"
+series = 2
+start = 1939
+end = 2023
+kind = "official"
+jurisdiction = "wa"
+court_classes = ["state-high"]
+implies_court = "Wash."
+
+[[reporter]]
+# Appendix 1 lists Wis. 2d under both the Supreme Court (1957–present) and the Court of
+# Appeals (1978–present), so unlike Wash. 2d it does not identify the court on its own.
+abbrev = "Wis. 2d"
+name = "Wisconsin Reports, Second Series"
+family = "wis"
+series = 2
+start = 1957
+kind = "official"
+jurisdiction = "wi"
+court_classes = ["state-high", "state-inter"]
+court_required = true
+
+[[reporter]]
+abbrev = "N.J."
+name = "New Jersey Reports"
+family = "nj"
+series = 1
+start = 1948
+kind = "official"
+jurisdiction = "nj"
+court_classes = ["state-high"]
+implies_court = "N.J."
+
+[[reporter]]
+abbrev = "Tex."
+name = "Texas Reports"
+family = "tex"
+series = 1
+start = 1846
+end = 1962
+kind = "official"
+jurisdiction = "tx"
+court_classes = ["state-high"]
+implies_court = "Tex."
+
+# ---------------------------------------------------------------------------
+# United States Reports volume/year anchors, used by reporter-volume-year-anchor.
+# Piecewise-linear interpolation between these points estimates the year a
+# volume covers.
+# ---------------------------------------------------------------------------
+[[us_volume_anchor]]
+volume = 1
+year = 1790
+[[us_volume_anchor]]
+volume = 5
+year = 1801
+[[us_volume_anchor]]
+volume = 14
+year = 1816
+[[us_volume_anchor]]
+volume = 26
+year = 1828
+[[us_volume_anchor]]
+volume = 43
+year = 1844
+[[us_volume_anchor]]
+volume = 60
+year = 1857
+[[us_volume_anchor]]
+volume = 68
+year = 1863
+[[us_volume_anchor]]
+volume = 91
+year = 1875
+[[us_volume_anchor]]
+volume = 100
+year = 1879
+[[us_volume_anchor]]
+volume = 150
+year = 1894
+[[us_volume_anchor]]
+volume = 200
+year = 1906
+[[us_volume_anchor]]
+volume = 250
+year = 1919
+[[us_volume_anchor]]
+volume = 300
+year = 1937
+[[us_volume_anchor]]
+volume = 350
+year = 1956
+[[us_volume_anchor]]
+volume = 400
+year = 1970
+[[us_volume_anchor]]
+volume = 450
+year = 1981
+[[us_volume_anchor]]
+volume = 500
+year = 1991
+[[us_volume_anchor]]
+volume = 550
+year = 2007
+[[us_volume_anchor]]
+volume = 570
+year = 2013
+[[us_volume_anchor]]
+volume = 580
+year = 2016
+[[us_volume_anchor]]
+volume = 590
+year = 2020
+[[us_volume_anchor]]
+volume = 600
+year = 2023
+
+[[reporter]]
+abbrev = "A.D."
+name = "New York Appellate Division Reports"
+family = "ad"
+series = 1
+start = 1896
+end = 1955
+kind = "official"
+jurisdiction = "ny"
+court_classes = ["state-inter"]
+implies_court = "N.Y. App. Div."
+
+[[reporter]]
+abbrev = "Or."
+name = "Oregon Reports"
+family = "or"
+series = 1
+start = 1853
+kind = "official"
+jurisdiction = "or"
+court_classes = ["state-high"]
+implies_court = "Or."
+
+[[reporter]]
+abbrev = "Or. App."
+name = "Oregon Court of Appeals Reports"
+family = "orapp"
+series = 1
+start = 1969
+kind = "official"
+jurisdiction = "or"
+court_classes = ["state-inter"]
+implies_court = "Or. Ct. App."
+
+[[reporter]]
+abbrev = "Va. App."
+name = "Virginia Court of Appeals Reports"
+family = "vaapp"
+series = 1
+start = 1985
+kind = "official"
+jurisdiction = "va"
+court_classes = ["state-inter"]
+implies_court = "Va. Ct. App."
+
+[[reporter]]
+abbrev = "Conn."
+name = "Connecticut Reports"
+family = "conn"
+series = 1
+start = 1814
+kind = "official"
+jurisdiction = "ct"
+court_classes = ["state-high"]
+implies_court = "Conn."
+
+[[reporter]]
+abbrev = "Wash. 3d"
+name = "Washington Reports, Third Series"
+family = "wash"
+series = 3
+start = 2023
+kind = "official"
+jurisdiction = "wa"
+court_classes = ["state-high"]
+implies_court = "Wash."
+
+# --- State official reporters, from the starred entries in Appendix 1(B) ----
+#
+# A state's official reporter often shares its abbreviation with the state's highest
+# court (Nev., Ariz., Ohio St.). Before these were listed the scanner refused to read
+# them as reporters at all, so the citation did not parse and no rule ran over the line.
+#
+# Deliberately minimal. `start` is the year Appendix 1(B) gives on the same row as the
+# abbreviation, which is reliable; `end` and `court_required` are omitted, because the
+# appendix gives coverage PER COURT and a reporter appears under several with different
+# years. The exception is a series a later series of the same family replaced (Ill.,
+# Ohio St., Wash.): it has ended, and the year it ended is the year the next began. Left
+# open, it "covers" every later year, and reporter-series-year sent a 1990 Ohio St. 2d
+# citation back to Ohio St. A later series is a member of its first series' family,
+# not a family of its own, or the rule never offers it. Guessing there would put false positives into reporter-series-year and the
+# court-parenthetical rules. court_classes is permissive for the same reason.
+#
+# `implies_court` is given where Appendix 1(B) lists the reporter under ONE court only
+# (Mont., Iowa, N.C. App.). ALWD 19.6(c)(5) then omits the court from a parallel
+# citation the reporter heads — `Ferriter v. Bartmess, 281 Mont. 100, 931 P.2d 709 (1997)`
+# — and without it that form, the one the rule calls for, was reported as missing its court.
+# A reporter the appendix lists under two courts (Ariz., Ark., Del., Conn. Supp.) has
+# none, because there the court in the parenthetical is not redundant.
+
+[[reporter]]
+abbrev = "Ala."
+name = "Alabama Reports"
+family = "ala"
+series = 1
+start = 1840
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ala."
+
+[[reporter]]
+abbrev = "Ala. App."
+name = "Alabama Appellate Court Reports"
+family = "alaapp"
+series = 1
+start = 1911
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ariz."
+name = "Arizona Reports"
+family = "ariz"
+series = 1
+start = 1866
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ariz. App."
+name = "Arizona Appeals Reports"
+family = "arizapp"
+series = 1
+start = 1965
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ariz. Ct. App."
+
+[[reporter]]
+abbrev = "Ark."
+name = "Arkansas Reports"
+family = "ark"
+series = 1
+start = 1837
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ark. App."
+name = "Arkansas Appellate Reports (bound with Ark.)"
+family = "arkapp"
+series = 1
+start = 1981
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ark. Ct. App."
+
+[[reporter]]
+abbrev = "Cal. App."
+name = "California Appellate Reports"
+family = "calapp"
+series = 1
+start = 1905
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Cal. Ct. App."
+
+[[reporter]]
+abbrev = "Cal. App. 2d"
+name = "Second Series"
+family = "calapp2d"
+series = 1
+start = 1934
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Cal. Ct. App."
+
+[[reporter]]
+abbrev = "Cal. App. 3d"
+name = "Third Series"
+family = "calapp3d"
+series = 1
+start = 1969
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Cal. Ct. App."
+
+[[reporter]]
+abbrev = "Cal. App. 4th"
+name = "Fourth Series"
+family = "calapp4th"
+series = 1
+start = 1991
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Cal. Ct. App."
+
+[[reporter]]
+abbrev = "Cal. App. Supp."
+name = "California Appellate Reports Supplement"
+family = "calappsupp"
+series = 1
+start = 1929
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Cal. App. 2d Supp."
+name = "Second Series"
+family = "calapp2dsupp"
+series = 1
+start = 1934
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Cal. App. 3d Supp."
+name = "Third Series (bound with Cal. App. 3d)"
+family = "calapp3dsupp"
+series = 1
+start = 1969
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Cal. App. 4th Supp."
+name = "Fourth Series (bound with Cal. App. 4th)"
+family = "calapp4thsupp"
+series = 1
+start = 1991
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Colo."
+name = "Colorado Reports"
+family = "colo"
+series = 1
+start = 1864
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Colo."
+
+[[reporter]]
+abbrev = "Colo. Law."
+name = "Colorado Lawyer"
+family = "cololaw"
+series = 1
+start = 1972
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Brief Times Rep."
+name = "Brief Times Reporter"
+family = "brieftimesrep"
+series = 1
+start = 1977
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Colo. J."
+name = "Colorado Journal"
+family = "coloj"
+series = 1
+start = 1996
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "L. Week Colo."
+name = "Law Week Colorado"
+family = "lweekcolo"
+series = 1
+start = 2002
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Colo. App."
+name = "Colorado Court of Appeals Reports"
+family = "coloapp"
+series = 1
+start = 1891
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Colo. App."
+
+[[reporter]]
+abbrev = "Conn. App."
+name = "Connecticut Appellate Reports"
+family = "connapp"
+series = 1
+start = 1983
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Conn. App. Ct."
+
+[[reporter]]
+abbrev = "Conn. Supp."
+name = "Connecticut Supplement"
+family = "connsupp"
+series = 1
+start = 1935
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Conn. Cir. Ct."
+name = "Connecticut Circuit Court Reports"
+family = "conncirct"
+series = 1
+start = 1961
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Conn. Cir. Ct."
+
+[[reporter]]
+abbrev = "Del."
+name = "Delaware Reports"
+family = "del"
+series = 1
+start = 1832
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Del. Ch."
+name = "Delaware Chancery Reports"
+family = "delch"
+series = 1
+start = 1814
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Del. Ch."
+
+[[reporter]]
+abbrev = "Del. Cas."
+name = "Delaware Cases"
+family = "delcas"
+series = 1
+start = 1792
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Fla."
+name = "Florida Reports"
+family = "fla"
+series = 1
+start = 1846
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Fla."
+
+[[reporter]]
+abbrev = "Fla. Supp."
+name = "Florida Supplement"
+family = "flasupp"
+series = 1
+start = 1952
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Fla. Supp. 2d"
+name = "Second Series"
+family = "flasupp2d"
+series = 1
+start = 1980
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ga."
+name = "Georgia Reports"
+family = "ga"
+series = 1
+start = 1846
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ga."
+
+[[reporter]]
+abbrev = "Ga. App."
+name = "Georgia Appeals Reports"
+family = "gaapp"
+series = 1
+start = 1906
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ga. Ct. App."
+
+[[reporter]]
+abbrev = "Haw."
+name = "West’s Hawaii Reports"
+family = "haw"
+series = 1
+start = 1847
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Haw. App."
+name = "Hawai’i Appellate Reports"
+family = "hawapp"
+series = 1
+start = 1980
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Idaho"
+name = "Idaho Reports"
+family = "idaho"
+series = 1
+start = 1866
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ill."
+name = "Illinois Reports"
+family = "ill"
+series = 1
+start = 1819
+end = 1954
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ill."
+
+# Appendix 1(B): Texas Court of Appeals Reports, 1876–1883, the court that became the
+# Court of Criminal Appeals.
+[[reporter]]
+abbrev = "Tex. Ct. App."
+name = "Texas Court of Appeals Reports"
+family = "texctapp"
+series = 1
+start = 1876
+end = 1883
+kind = "unofficial"
+jurisdiction = "tx"
+court_classes = ["state-high"]
+implies_court = "Tex. Ct. App."
+
+[[reporter]]
+abbrev = "Ill. Dec."
+name = "West's Illinois Decisions"
+family = "illdec"
+series = 1
+start = 1976
+kind = "unofficial"
+jurisdiction = "il"
+court_classes = ["state-high", "state-inter"]
+court_required = true
+
+[[reporter]]
+abbrev = "Ill. App."
+name = "Illinois Appellate Court Reports"
+family = "illapp"
+series = 1
+start = 1877
+end = 1954
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ill. App. Ct."
+
+[[reporter]]
+abbrev = "Ill. App. 2d"
+name = "Illinois Appellate Court Reports, Second Series"
+family = "illapp"
+series = 2
+start = 1954
+end = 1972
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ill. App. Ct."
+
+[[reporter]]
+abbrev = "Ill. Ct. Cl."
+name = "Illinois Court of Claims Reports"
+family = "illctcl"
+series = 1
+start = 1889
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ind."
+name = "Indiana Reports"
+family = "ind"
+series = 1
+start = 1848
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ind."
+
+[[reporter]]
+abbrev = "Ind. App."
+name = "Indiana Court of Appeals Reports"
+family = "indapp"
+series = 1
+start = 1891
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Iowa"
+name = "Iowa Reports"
+family = "iowa"
+series = 1
+start = 1855
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Iowa"
+
+[[reporter]]
+abbrev = "Kan."
+name = "Kansas Reports"
+family = "kan"
+series = 1
+start = 1862
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Kan."
+
+[[reporter]]
+abbrev = "Kan. App."
+name = "Kansas Court of Appeals Reports"
+family = "kanapp"
+series = 1
+start = 1895
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Kan. Ct. App."
+
+[[reporter]]
+abbrev = "Kan. App. 2d"
+name = "Second Series"
+family = "kanapp2d"
+series = 1
+start = 1977
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Kan. Ct. App."
+
+[[reporter]]
+abbrev = "Ky."
+name = "Kentucky Reports"
+family = "ky"
+series = 1
+start = 1785
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ky."
+
+[[reporter]]
+abbrev = "La."
+name = "Louisiana Reports"
+family = "la"
+series = 1
+start = 1901
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "La."
+
+[[reporter]]
+abbrev = "La. App."
+name = "Louisiana Court of Appeals Reports"
+family = "laapp"
+series = 1
+start = 1924
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Me."
+name = "Maine Reports"
+family = "me"
+series = 1
+start = 1820
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Me."
+
+[[reporter]]
+abbrev = "Md."
+name = "Maryland Reports"
+family = "md"
+series = 1
+start = 1851
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Md."
+
+[[reporter]]
+abbrev = "Md. App."
+name = "Maryland Appellate Reports"
+family = "mdapp"
+series = 1
+start = 1967
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Md. Ct. Spec. App."
+
+[[reporter]]
+abbrev = "Mass. App. Div."
+name = "Massachusetts Appellate Division Reports (official since 1980)"
+family = "massappdiv"
+series = 1
+start = 1936
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Mich."
+name = "Michigan Reports"
+family = "mich"
+series = 1
+start = 1847
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Mich."
+
+[[reporter]]
+abbrev = "Mich. App."
+name = "Michigan Appeals Reports"
+family = "michapp"
+series = 1
+start = 1965
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Mich. Ct. App."
+
+[[reporter]]
+abbrev = "Minn."
+name = "Minnesota Reports"
+family = "minn"
+series = 1
+start = 1851
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Minn."
+
+[[reporter]]
+abbrev = "Miss."
+name = "Mississippi Reports"
+family = "miss"
+series = 1
+start = 1818
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Miss."
+
+[[reporter]]
+abbrev = "Mo."
+name = "Missouri Reports"
+family = "mo"
+series = 1
+start = 1821
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Mo."
+
+[[reporter]]
+abbrev = "Mo. App."
+name = "Missouri Appeal Reports"
+family = "moapp"
+series = 1
+start = 1876
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Mo. Ct. App."
+
+[[reporter]]
+abbrev = "Mont."
+name = "Montana Reports"
+family = "mont"
+series = 1
+start = 1868
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Mont."
+
+# Since the start of 2016 Nebraska's two official reporters have appeared only
+# electronically, with no printed volumes (App. 1(B)). The abbreviations are unchanged.
+[[reporter]]
+abbrev = "Neb."
+name = "Nebraska Reports"
+family = "neb"
+series = 1
+start = 1860
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Neb."
+
+[[reporter]]
+abbrev = "Neb. App."
+name = "Nebraska Appellate Reports"
+family = "nebapp"
+series = 1
+start = 1992
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Neb. Ct. App."
+
+[[reporter]]
+abbrev = "Nev."
+name = "Nevada Reports"
+family = "nev"
+series = 1
+start = 1865
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Nev."
+
+[[reporter]]
+abbrev = "N.H."
+name = "New Hampshire Reports"
+family = "nh"
+series = 1
+start = 1816
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "N.H."
+
+[[reporter]]
+abbrev = "N.J.L."
+name = "New Jersey Law Reports"
+family = "njl"
+series = 1
+start = 1790
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "N.J. Eq."
+name = "New Jersey Equity Reports"
+family = "njeq"
+series = 1
+start = 1830
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "N.J. Super."
+name = "New Jersey Superior Court Reports"
+family = "njsuper"
+series = 1
+start = 1948
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "N.M."
+name = "New Mexico Reports"
+family = "nm"
+series = 1
+start = 1852
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Misc."
+name = "New York Miscellaneous Reports"
+family = "misc"
+series = 1
+start = 1893
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Misc. 2d"
+name = "Second Series"
+family = "misc2d"
+series = 1
+start = 1956
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Misc. 3d"
+name = "Third Series"
+family = "misc3d"
+series = 1
+start = 2003
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "N.C."
+name = "North Carolina Reports"
+family = "nc"
+series = 1
+start = 1778
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "N.C."
+
+[[reporter]]
+abbrev = "N.C. App."
+name = "North Carolina Court of Appeals Reports"
+family = "ncapp"
+series = 1
+start = 1968
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "N.C. Ct. App."
+
+[[reporter]]
+abbrev = "N.D."
+name = "North Dakota Reports"
+family = "nd"
+series = 1
+start = 1890
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "N.D."
+
+[[reporter]]
+abbrev = "Ohio"
+name = "Ohio Reports"
+family = "ohio"
+series = 1
+start = 1821
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ohio St."
+name = "Ohio State Reports"
+family = "ohiost"
+series = 1
+start = 1852
+end = 1964
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ohio"
+
+[[reporter]]
+abbrev = "Ohio App."
+name = "Ohio Appellate Reports"
+family = "ohioapp"
+series = 1
+start = 1913
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ohio Ct. App."
+
+[[reporter]]
+abbrev = "Ohio App. 2d"
+name = "Second Series"
+family = "ohioapp2d"
+series = 1
+start = 1965
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ohio Ct. App."
+
+[[reporter]]
+abbrev = "Ohio App. 3d"
+name = "Third Series"
+family = "ohioapp3d"
+series = 1
+start = 1982
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Ohio Ct. App."
+
+[[reporter]]
+abbrev = "Ohio Misc."
+name = "Ohio Miscellaneous Reports"
+family = "ohiomisc"
+series = 1
+start = 1962
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ohio Misc. 2d"
+name = "Second Series"
+family = "ohiomisc2d"
+series = 1
+start = 1982
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ohio Op."
+name = "Ohio Opinions"
+family = "ohioop"
+series = 1
+start = 1934
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ohio Op. 2d"
+name = "Second Series"
+family = "ohioop2d"
+series = 1
+start = 1957
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Ohio Op. 3d"
+name = "Third Series"
+family = "ohioop3d"
+series = 1
+start = 1976
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Okla."
+name = "Oklahoma Reports"
+family = "okla"
+series = 1
+start = 1890
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Okla."
+
+[[reporter]]
+abbrev = "Okla. Crim."
+name = "Oklahoma Criminal Reports"
+family = "oklacrim"
+series = 1
+start = 1908
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Okla. Crim. App."
+
+[[reporter]]
+abbrev = "Indian Terr."
+name = "Indian Territory Reports"
+family = "indianterr"
+series = 1
+start = 1896
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Or. Tax"
+name = "Oregon Tax Reports"
+family = "ortax"
+series = 1
+start = 1962
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Pa. Commw."
+name = "Pennsylvania Commonwealth Court Reports"
+family = "pacommw"
+series = 1
+start = 1970
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Pa. Commw. Ct."
+
+[[reporter]]
+abbrev = "Pa. D. & C."
+name = "Pennsylvania District and County Reports"
+family = "padc"
+series = 1
+start = 1922
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Pa. D. & C.2d"
+name = "Second Series"
+family = "padc2d"
+series = 1
+start = 1955
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Pa. D. & C.3d"
+name = "Third Series"
+family = "padc3d"
+series = 1
+start = 1977
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Pa. D. & C.4th"
+name = "Fourth Series"
+family = "padc4th"
+series = 1
+start = 1989
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Pa. D. & C.5th"
+name = "Fifth Series"
+family = "padc5th"
+series = 1
+start = 2007
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "R.I."
+name = "Rhode Island Reports"
+family = "ri"
+series = 1
+start = 1828
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "R.I."
+
+[[reporter]]
+abbrev = "S.C."
+name = "South Carolina Reports"
+family = "sc"
+series = 1
+start = 1868
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "S.D."
+name = "South Dakota Reports"
+family = "sd"
+series = 1
+start = 1890
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "S.D."
+
+[[reporter]]
+abbrev = "Tenn."
+name = "Tennessee Reports"
+family = "tenn"
+series = 1
+start = 1791
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Tenn."
+
+[[reporter]]
+abbrev = "Tenn. App."
+name = "Tennessee Appeals Reports"
+family = "tennapp"
+series = 1
+start = 1925
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Tenn. Ct. App."
+
+[[reporter]]
+abbrev = "Tenn. Crim. App."
+name = "Tennessee Criminal Appeals Reports"
+family = "tenncrimapp"
+series = 1
+start = 1967
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Tenn. Crim. App."
+
+[[reporter]]
+abbrev = "Tex. Crim."
+name = "Texas Criminal Reports"
+family = "texcrim"
+series = 1
+start = 1892
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Tex. Crim. App."
+
+[[reporter]]
+abbrev = "Tex. Civ. App."
+name = "Texas Civil Appeals Reports"
+family = "texcivapp"
+series = 1
+start = 1892
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Tex. Civ. App."
+
+[[reporter]]
+abbrev = "Utah"
+name = "Utah Reports"
+family = "utah"
+series = 1
+start = 1855
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Utah"
+
+[[reporter]]
+abbrev = "Utah 2d"
+name = "Second Series"
+family = "utah2d"
+series = 1
+start = 1953
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Utah"
+
+[[reporter]]
+abbrev = "Vt."
+name = "Vermont Reports"
+family = "vt"
+series = 1
+start = 1826
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Vt."
+
+[[reporter]]
+abbrev = "Va."
+name = "Virginia Reports"
+family = "va"
+series = 1
+start = 1790
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Va."
+
+[[reporter]]
+abbrev = "Va. Cir."
+name = "Virginia Circuit Court Opinions"
+family = "vacir"
+series = 1
+start = 1957
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Va. Cir. Ct."
+
+[[reporter]]
+abbrev = "Wash."
+name = "Washington Reports"
+family = "wash"
+series = 1
+start = 1889
+end = 1939
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Wash."
+
+[[reporter]]
+abbrev = "Wash. App."
+name = "Washington Appellate Reports"
+family = "washapp"
+series = 1
+start = 1969
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Wash. Ct. App."
+
+[[reporter]]
+abbrev = "W. Va."
+name = "West Virginia Reports"
+family = "wva"
+series = 1
+start = 1864
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Wis."
+name = "Wisconsin Reports"
+family = "wis"
+series = 1
+start = 1853
+end = 1957
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Wis."
+
+[[reporter]]
+abbrev = "Wyo."
+name = "Wyoming Reports"
+family = "wyo"
+series = 1
+start = 1870
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+implies_court = "Wyo."
+
+[[reporter]]
+abbrev = "Am. Samoa"
+name = "American Samoa Reports"
+family = "amsamoa"
+series = 1
+start = 1900
+end = 1975
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Am. Samoa 2d"
+name = "American Samoa Reports, Second Series"
+family = "amsamoa"
+series = 2
+start = 1983
+end = 1997
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "Am. Samoa 3d"
+name = "American Samoa Reports, Third Series"
+family = "amsamoa"
+series = 3
+start = 1997
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+# App. 1(C) lists Guam Reports under the Supreme Court of Guam, the District Court of
+# Guam and its Appellate Division together.
+[[reporter]]
+abbrev = "Guam"
+name = "Guam Reports"
+family = "guam"
+series = 1
+start = 1955
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+extra_courts = ["D. Guam"]
+
+[[reporter]]
+abbrev = "P.R."
+name = "Puerto Rico Reports"
+family = "pr"
+series = 1
+start = 1899
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "P.R. Offic. Trans."
+name = "Official Translations of the Supreme Court of Puerto Rico"
+family = "proffictrans"
+series = 1
+start = 1978
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "P.R. Dec."
+name = "Decisiones de Puerto Rico"
+family = "prdec"
+series = 1
+start = 1899
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "N. Mar. I."
+name = "Northern Mariana Islands Reporter"
+family = "nmari"
+series = 1
+start = 1989
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "N. Mar. I. Commw."
+name = "Northern Mariana Islands Commonwealth Reporter"
+family = "nmaricommw"
+series = 1
+start = 1979
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+[[reporter]]
+abbrev = "V.I."
+name = "Virgin Islands Reports"
+family = "vi"
+series = 1
+start = 1917
+kind = "official"
+jurisdiction = "state"
+court_classes = ["state-high", "state-inter", "state-trial"]
+
+# ---------------------------------------------------------------------------
+# Abbreviations the guide prints that neither this table nor reporters-db had, so that
+# a correct citation to one was reported as an unknown reporter. Recognised, not
+# judged (`curated = false`): Appendix 7(A) gives no years or courts for an agency
+# reporter, and the Appendix 1 rows below are unstarred nominative and secondary
+# reporters whose spelling and years nothing else here depends on.
+# ---------------------------------------------------------------------------
+
+# Appendix 7(A): official federal administrative reporters.
+
+[[reporter]]
+abbrev = "B.C.A."
+name = "Board of Contract Appeals Decisions"
+family = "alwd-bca"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "C.A.B."
+name = "Civil Aeronautics Board Reports"
+family = "alwd-cab"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "Copy. Dec."
+name = "Copyright Decisions"
+family = "alwd-copydec"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "Daily Comp. Pres. Doc."
+name = "Daily Compilation of Presidential Documents"
+family = "alwd-dailycomppresdoc"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "E.E.O.C. Dec."
+name = "Equal Opportunity Employment Commission Decisions"
+family = "alwd-eeocdec"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "F.M.C."
+name = "Federal Maritime Commission Reports"
+family = "alwd-fmc"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "F.P.C."
+name = "Federal Power Commission Reports"
+family = "alwd-fpc"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "M.C.C."
+name = "Interstate Commerce Commission, Motor Carrier Cases"
+family = "alwd-mcc"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "S.S.R. Cum. Ed."
+name = "Social Security Rulings, Cumulative Edition"
+family = "alwd-ssrcumed"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "Weekly Comp. Pres. Doc."
+name = "Weekly Compilation of Presidential Documents"
+family = "alwd-weeklycomppresdoc"
+series = 1
+start = 1750
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+# Appendix 6(B)(1): the Board of Tax Appeals' unofficial reporter.
+
+[[reporter]]
+abbrev = "B.T.A. Serv. (CCH)"
+name = "Board of Tax Appeals Service"
+family = "alwd-btaservcch"
+series = 1
+start = 1924
+end = 1942
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+# Appendix 1(A) and 1(B), unstarred rows. Not `Pa. C.`, the Pennsylvania County Court
+# Reports: without its periods it is `Pac.`, the old name of the Pacific Reporter, and
+# far more often meant as that.
+
+[[reporter]]
+abbrev = "I.T.R.D. (BL)"
+name = "International Trade Reporter Decisions"
+family = "alwd-itrdbl"
+series = 1
+start = 1980
+kind = "official"
+jurisdiction = "federal"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "Blackf."
+name = "Blackford (Indiana)"
+family = "alwd-blackf"
+series = 1
+start = 1817
+end = 1847
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "Wilc. Cond. Rep."
+name = "Wilcox's Condensed Reports (Ohio)"
+family = "alwd-wilccondrep"
+series = 1
+start = 1821
+end = 1831
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "Wright"
+name = "Wright (Ohio)"
+family = "alwd-wright"
+series = 1
+start = 1831
+end = 1834
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "Ohio Unrep. Cas."
+name = "Ohio Unreported Cases"
+family = "alwd-ohiounrepcas"
+series = 1
+start = 1809
+end = 1899
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "Tenn. Civ. App."
+name = "Tennessee Civil Appeals Reports"
+family = "alwd-tenncivapp"
+series = 1
+start = 1910
+end = 1918
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "J.T.S."
+name = "Jurisprudencia del Tribunal Supremo de Puerto Rico"
+family = "alwd-jts"
+series = 1
+start = 1973
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+# Appendix 1(B), Maryland, as the conversion of the guide prints them: G.J., H.G., H.J.,
+# H.M. The reporters' own title pages, and reporters-db, spell them G. & J., H. & G.,
+# H. & J. and H. & McH., which stay recognised as well. Which form the printed page
+# uses is not settled here, so neither is prescribed.
+
+[[reporter]]
+abbrev = "G.J."
+name = "Gill and Johnson (Maryland)"
+family = "alwd-gj"
+series = 1
+start = 1829
+end = 1842
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "H.G."
+name = "Harris and Gill (Maryland)"
+family = "alwd-hg"
+series = 1
+start = 1826
+end = 1829
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "H.J."
+name = "Harris and Johnson (Maryland)"
+family = "alwd-hj"
+series = 1
+start = 1800
+end = 1826
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+[[reporter]]
+abbrev = "H.M."
+name = "Harris and McHenry (Maryland)"
+family = "alwd-hm"
+series = 1
+start = 1770
+end = 1799
+kind = "unofficial"
+jurisdiction = "state"
+court_classes = []
+curated = false
+
+# ---------------------------------------------------------------------------
+# Older spellings of reporters this table carries, which reporters-db records but the
+# importer cannot take: `Pac.` folds onto `Pa.C.` once its period is gone, and `App. Div.`
+# onto more than one reporter. Spelled out here, against the reporter they mean.
+# ---------------------------------------------------------------------------
+
+[[variation]]
+of = "P."
+spellings = ["Pac.", "Pac. Rep."]
+exact = true
+
+[[variation]]
+of = "A.D."
+spellings = ["App. Div."]
+
+[[variation]]
+of = "A.D.2d"
+spellings = ["App. Div. 2d"]
+
+[[variation]]
+of = "Pa."
+spellings = ["Pa. St.", "Penn. St."]
+
+
+# reporters-db spells Montana's State Reporter `State Reptr.` and files it under Montana
+# Reports, a different reporter with different volumes; rewriting it to `Mont.` changed
+# the citation. It is the State Reporter, whose App. 1(B) form is `State Rptr.`
+[[variation]]
+of = "State Rptr."
+spellings = ["State Reptr."]

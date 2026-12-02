@@ -1,0 +1,456 @@
+# One repository, one pipeline, one gate.
+#
+# The linter and the browser application used to be two repositories, and the seam was a
+# git revision pinned in a Cargo.toml. Neither side built the other, so the pin drifted
+# eighteen commits and the consumer stopped compiling without anything going red. The
+# `browser` job and the Worker tests below are what make that impossible now.
+#
+# Every job here reports to `gate`, and `gate` is the one required status check on
+# `main`: it passes only when every job it depends on succeeded, so nothing merges with a
+# job that failed, was cancelled, or was skipped. docs/CI.md says what each job is for,
+# what it has caught, and how the branch protection is set up.
+#
+# Four jobs rather than one per check, and the split is by what needs its own host: the
+# release build of the performance guards, the browser build, and the benchmark pair
+# each take minutes of CPU and run in parallel; everything else is seconds of work and
+# runs back to back on one runner in `checks`, because every job on a hosted runner
+# costs a checkout, a toolchain and a cache restore before it does anything, and a
+# runner is billed by the minute, rounded up.
+#
+# Every cargo invocation carries `--locked`: Cargo.lock is what CI tested, and a change
+# that would need to alter it is a change to the change, not something the runner
+# decides on its own.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A new push to a pull request cancels the run for the old one; a push to main never
+# cancels, because each main commit's run is the record of that commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  RUSTFLAGS: -D warnings
+  RUSTDOCFLAGS: -D warnings
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+      - uses: Swatinem/rust-cache@v2
+      # The release binary, pinned by version and checksum, as cargo-deny is below.
+      - name: Install cargo-llvm-cov
+        env:
+          VERSION: "0.9.1"
+          SHA256: "3fca950394a3c49457657c158b1619cec8dfd2647ae5b48746734c0ab969a522"
+        run: |
+          archive="cargo-llvm-cov-x86_64-unknown-linux-musl.tar.gz"
+          curl -sSfL -o "/tmp/${archive}" \
+            "https://github.com/taiki-e/cargo-llvm-cov/releases/download/v${VERSION}/${archive}"
+          echo "${SHA256}  /tmp/${archive}" | sha256sum -c -
+          tar -xzf "/tmp/${archive}" -C /tmp cargo-llvm-cov
+          install -m 0755 /tmp/cargo-llvm-cov "$HOME/.cargo/bin/cargo-llvm-cov"
+          cargo llvm-cov --version
+      # The suite, in a debug build and instrumented for coverage. Everything but the
+      # performance guards is a test of behaviour, and behaviour does not change with
+      # the optimiser; what changes is the cost of linking nineteen test binaries with
+      # fat LTO and one codegen unit, which is most of what a release run of the whole
+      # workspace spends its minutes on.
+      #
+      # `--no-fail-fast`, because cargo otherwise stops at the first test binary that
+      # fails and the log says nothing about the others. The command line's end-to-end
+      # tests run the built binary as a subprocess, and its coverage counts too.
+      - name: Test, measuring coverage
+        run: >-
+          cargo llvm-cov --workspace --locked --no-fail-fast
+          --json --summary-only --output-path target/coverage.json
+      # Each crate against its floor in tools/coverage-floors.toml: below it fails, and so
+      # does well above it until the floor is raised in the same change. The table goes
+      # to the job summary.
+      - name: Coverage floors
+        run: python3 tools/coverage.py check target/coverage.json
+      # cargo llvm-cov does not run doctests on stable, so they run here as `cargo test`
+      # ran them.
+      - name: Doctests
+        run: cargo test --workspace --doc --locked --no-fail-fast
+      # The performance guards, in release, on their own: tests/performance.rs ignores
+      # itself in a debug build, and the scaling guards in it are the regression tests
+      # for a real quadratic bug. One test binary with LTO rather than nineteen.
+      #
+      # A hosted runner is several times slower than the laptop the absolute budgets in
+      # that file were calibrated on, so it is told how much slack to allow. The ratio
+      # guards are unaffected: they compare the machine against itself.
+      - name: Performance guards
+        env:
+          RECITE_TIMING_SLACK: "6"
+        run: cargo test --release -p recite-core --test performance --locked
+
+  checks:
+    name: lint, docs, MSRV, dependencies, scripts, tables and the Worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      # Three toolchains on one runner: stable for everything, 1.85 for the MSRV check,
+      # and a dated nightly for the formatting options the style guide asks for that
+      # stable rustfmt does not have. Each action makes its toolchain the default, so
+      # stable goes last; the other checks name theirs.
+      - uses: dtolnay/rust-toolchain@1.85
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly-2026-11-04
+          components: rustfmt
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          # The fuzz workspace has a target directory of its own, checked below.
+          workspaces: |
+            . -> target
+            fuzz -> target
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # --- Rust ---------------------------------------------------------------------
+      - run: cargo fmt --all -- --check
+      # The Google Rust style guide's three rustfmt options that only nightly rustfmt
+      # has: one `use` per module, lower-case hex literals, and formatted macro matchers.
+      # The nightly is pinned so that a new one cannot fail a change that changed
+      # nothing; move it with the Makefile's RUSTFMT_NIGHTLY. See docs/STYLE.md.
+      - name: rustfmt, with the style guide's nightly options
+        run: >-
+          cargo +nightly-2026-11-04 fmt --all -- --check
+          --config imports_granularity=Module,hex_literal_case=Lower,format_macro_matchers=true
+      # Two lockfiles, and fuzz/'s holds the root's crates it reaches by path, each with
+      # its version and dependency list: a change to one of those manifests is a change
+      # to it as well, and every --locked command on it below refuses until it is in the
+      # diff. cargo's advice then, to drop --locked, is the wrong one, so this says what
+      # is right before anything compiles.
+      - name: The lockfiles match the manifests
+        run: |
+          stale=0
+          workspaces=". fuzz"
+          for ws in $workspaces; do
+            cargo metadata --manifest-path "$ws/Cargo.toml" --format-version 1 --locked > /dev/null || {
+              echo "::error::$ws/Cargo.lock does not match the manifests it locks: run make locks and commit what it changes"
+              stale=1
+            }
+          done
+          exit "$stale"
+      # clippy.toml's deny-list is evaluated here and nowhere else: rustc does not
+      # evaluate `clippy::` tool lints at all, so `RUSTFLAGS: -D warnings` on the test job
+      # does not see them.
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # Every intra-doc link resolves, and no public item links to a private one.
+      # RUSTDOCFLAGS is `-D warnings` for the whole workflow. Two invocations, because
+      # the `recite` library and the `recite` binary would otherwise collide on
+      # target/doc/recite and cargo warns about the one it overwrote.
+      - run: cargo doc --workspace --no-deps --lib --locked
+      - run: cargo doc -p recite-cli --no-deps --bins --locked
+      - run: ./tools/check-boundary.sh
+      # Cargo.toml promises rust-version = "1.85"; this is what keeps the promise true.
+      #
+      # recite-pdf is excluded because it cannot honour it and does not claim to:
+      # `lopdf` and its chain (aes, encoding_rs, weezl) declare 1.88 and 1.89, and cargo
+      # refuses to build them on an older toolchain before it compiles anything. It is
+      # `publish = false`, it is only ever built for wasm32, and its manifest says 1.89.
+      # The promise that matters is recite-core's and the command line's, and those two
+      # really do build on 1.85.
+      - name: Minimum supported Rust (1.85)
+        run: cargo +1.85 check --workspace --all-targets --exclude recite-pdf --locked
+      # The fuzz targets, compiled but not run. Running them is a long job and is not
+      # done here (docs/FUZZING.md); compiling them is under a minute cold and seconds
+      # with the cache, and means an API change that breaks one is found when it is made
+      # rather than the next time somebody fuzzes. Stable is enough to check: only the
+      # instrumented build needs nightly.
+      # `--locked` holds fuzz/Cargo.lock to the same standard as the workspace's.
+      - name: The fuzz targets compile
+        run: cargo check --manifest-path fuzz/Cargo.toml --bins --locked
+
+      # --- Dependencies -------------------------------------------------------------
+      # The release binary, pinned by version and by the checksum the release publishes,
+      # rather than a third-party action: nothing here for an actions policy to refuse,
+      # and a checksum is a stronger pin than a tag anyway. Bump both together.
+      - name: Install cargo-deny
+        env:
+          VERSION: "0.19.0"
+          SHA256: "0e8c2aa59128612c90d9e09c02204e912f29a5b8d9a64671b94608cbe09e064f"
+        run: |
+          archive="cargo-deny-${VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -sSfL -o "/tmp/${archive}" \
+            "https://github.com/EmbarkStudios/cargo-deny/releases/download/${VERSION}/${archive}"
+          echo "${SHA256}  /tmp/${archive}" | sha256sum -c -
+          tar -xzf "/tmp/${archive}" -C /tmp --strip-components=1 --wildcards '*/cargo-deny'
+          install -m 0755 /tmp/cargo-deny "$HOME/.cargo/bin/cargo-deny"
+          cargo deny --version
+      # deny.toml: every crate against the RustSec database, every licence against the
+      # allow-list, crates.io as the only source, and the boundary as the resolved graph
+      # sees it — `clap`, `rayon` and `ureq` may be reached from `recite-cli` and from
+      # nothing else.
+      - run: cargo deny --locked check
+      # supply-chain/: every third-party crate in Cargo.lock is audited — by someone whose
+      # audits are imported, or here — or exempted by name and version. An audit says a
+      # person read the code; an exemption says nobody here has yet. `--locked` checks
+      # against the audit sets recorded in supply-chain/imports.lock rather than fetching
+      # newer ones, and `--frozen` keeps cargo vet off the network altogether, so the
+      # answer is this commit's. Pinned by checksum, as cargo-deny is.
+      - name: Install cargo-vet
+        env:
+          VERSION: "0.10.3"
+          SHA256: "e83878b80913fbe43629c28768e14ab51f4e86a4ba8f9dd08cc25b8dbc503c19"
+        run: |
+          archive="cargo-vet-x86_64-unknown-linux-gnu.tar.xz"
+          curl -sSfL -o "/tmp/${archive}" \
+            "https://github.com/mozilla/cargo-vet/releases/download/v${VERSION}/${archive}"
+          echo "${SHA256}  /tmp/${archive}" | sha256sum -c -
+          tar -xJf "/tmp/${archive}" -C /tmp --strip-components=1 \
+            cargo-vet-x86_64-unknown-linux-gnu/cargo-vet
+          install -m 0755 /tmp/cargo-vet "$HOME/.cargo/bin/cargo-vet"
+          cargo vet --version
+      - run: cargo vet --locked --frozen
+
+      # --- Scripts and this workflow ------------------------------------------------
+      # shellcheck is on the hosted image. Every script the pipeline or a developer runs,
+      # at the default severity, so an unquoted variable is a failure before it is a
+      # bug in somebody's file name.
+      - name: shellcheck
+        run: >-
+          shellcheck --version &&
+          shellcheck tools/*.sh web/build.sh
+      # actionlint reads this file: expression syntax, action inputs, runner labels,
+      # and — through shellcheck — every `run:` step's shell.
+      - name: actionlint
+        run: |
+          bash <(curl -sSL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7
+          ./actionlint -color
+      - name: The Python tools compile
+        run: >-
+          python3 -m py_compile tools/bench-compare.py tools/check-links.py
+          tools/coverage.py tools/flp_import.py
+      # Every link between the repository's own documents — a path, or a heading in one —
+      # resolves. Nothing is fetched: whether a website is up is not this commit's
+      # property. The script proves itself against known-good and known-bad documents
+      # first, as check-boundary.sh does.
+      - name: Links between the docs resolve
+        run: python3 tools/check-links.py
+
+      # --- The generated tables -----------------------------------------------------
+      # Pinned, because the generated files record the version they came from. Bumping
+      # these and re-running the importer is how the tables are updated.
+      - run: pip install "reporters-db==3.2.66" "courts-db==0.10.27"
+      - name: Regenerate the reporter and court tables
+        run: |
+          python3 tools/flp_import.py \
+            --reporters-db "$(python3 -c 'import reporters_db, os; print(os.path.join(os.path.dirname(reporters_db.__file__), "data"))')" \
+            --courts-db    "$(python3 -c 'import courts_db, os; print(os.path.join(os.path.dirname(courts_db.__file__), "data"))')" \
+            --reporters-db-version 3.2.66 \
+            --courts-db-version 0.10.27
+      - name: The checked-in tables must be what the importer produces
+        run: git diff --exit-code -- crates/recite-core/src/data/reporters_flp.toml crates/recite-core/src/data/courts_flp.toml
+
+      # --- The Worker ---------------------------------------------------------------
+      # The tests use only node:test and the Workers globals Node already has, so there
+      # is nothing to install for them. `npm ci` is here for wrangler's config check.
+      - run: npm ci
+        working-directory: web
+      - run: npm test
+        working-directory: web
+      - run: npx wrangler deploy --dry-run
+        working-directory: web
+
+  browser:
+    name: the browser build
+    # Pinned. On 2026-11-16 `ubuntu-latest` became 26.04, where Playwright 1.56.1 installs
+    # no Chromium ("Playwright does not support chromium on ubuntu26.04-x64"); a newer
+    # Playwright is a newer Chromium, and the perf budgets were set on this one.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      # The target that is actually shipped. `recite-core` is compiled into it and run in
+      # a visitor's tab, so a dependency that reaches for a socket or a clock breaks the
+      # page rather than the build — this is what stops the first half of that.
+      - run: cargo clippy -p recite-core -p recite-connect -p recite-wasm -p recite-pdf -p recite-reading --target wasm32-unknown-unknown --lib --locked -- -D warnings
+
+      # Pinned. `latest` is resolved from the GitHub releases list, and on 2026-09-23 it
+      # handed back 0.9.1, which predates workspace-inherited manifest fields and refused
+      # every crate here. 0.15.0 is what the green runs used.
+      - uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: 'v0.15.0'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # The only step anywhere that runs the compiled module. A call that reaches for a
+      # clock, a file or a socket compiles for this target and panics when made, so a
+      # green `cargo check` above proves nothing about it. The module it runs is built
+      # without wasm-opt: the question here is whether a call panics, and the optimiser
+      # does not change the answer. The modules the page ships, optimised, are built
+      # and measured next, from the same cargo output.
+      - name: Run it
+        run: ./tools/wasm-smoke.sh --no-opt
+
+      - name: Build the modules
+        run: ./web/build.sh
+      # What the module can reach is exactly its import section, so the import section
+      # is pinned: an allow-list of the host functions each module may ask the page for.
+      # A clock, a random source or a fetch arriving through wasm-bindgen shows up here
+      # as a new import, whatever crate brought it.
+      - name: Imports
+        run: ./tools/wasm-imports.sh
+      # And a budget, because a module that doubles in size is a regression a visitor
+      # feels and no test would otherwise notice.
+      - name: Size
+        run: ./tools/wasm-size.sh
+
+      # And the browser's own timings. The performance guards in the test job run on the
+      # host, and a regression that lives in the wasm build — or in the code only the
+      # page runs, which is where two quadratic cases were found — passes them. Same
+      # slack as the host suite, for the same reason.
+      - name: Install a browser
+        run: npm install -g playwright@1.56.1 && playwright install --with-deps chromium
+      - name: Time it in Chromium
+        env:
+          RECITE_TIMING_SLACK: "6"
+        run: ./tools/wasm-perf.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wasm
+          path: |
+            web/public/pkg/**/*.wasm
+          retention-days: 7
+
+  bench:
+    name: benchmarks against the base
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The commit to measure against is in the history, not in the checkout.
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          # The bench profile is fat-LTO and single-codegen-unit; its dependencies are
+          # worth keeping between runs and are not the ones the other jobs build.
+          key: bench
+
+      # The two commits: the one being tested, and the one it is measured against. On a
+      # pull request that is the merge-base with the target branch; on a push to main it
+      # is the previous tip. A manual run has nothing to compare with and measures once.
+      - name: Find the commits
+        id: commits
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          head=$(git rev-parse HEAD)
+          case "$EVENT" in
+            pull_request) base=$(git merge-base "$PR_BASE" HEAD) ;;
+            push)         base="$PUSH_BEFORE" ;;
+            *)            base="" ;;
+          esac
+          # A force-push, or a first push, names a commit that is not here.
+          if [ -n "$base" ] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "base $base is not in the history; measuring once"
+            base=""
+          fi
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "head $head"
+          echo "base ${base:-none}"
+
+      # Both runs on this runner, one after the other, in the same target directory:
+      # criterion keeps the two as named baselines and tools/bench-compare.py reads them
+      # back. Each commit runs its own benches/lint.rs; a benchmark that exists on one
+      # side only is reported and not compared.
+      #
+      # Shorter than criterion's defaults on every axis, because there are nineteen
+      # benchmarks and two runs. The sample size is the one that matters: criterion's
+      # default of a hundred means a hundred iterations of the ten-thousand-paragraph
+      # documents at a third of a second each, whatever the measurement time says, and
+      # that was most of each run. Twenty samples over two seconds resolves the change
+      # of tens of per cent this guard exists for. `--noplot` because nobody reads a
+      # plot in a log.
+      - name: Bench the base
+        if: steps.commits.outputs.base != ''
+        env:
+          BASE: ${{ steps.commits.outputs.base }}
+        run: |
+          git checkout --quiet --detach "$BASE"
+          cargo bench -p recite-core --bench lint --locked -- \
+            --save-baseline base --noplot --sample-size 20 --warm-up-time 1 --measurement-time 2
+      - name: Bench the change
+        env:
+          HEAD: ${{ steps.commits.outputs.head }}
+        run: |
+          git checkout --quiet --detach "$HEAD"
+          cargo bench -p recite-core --bench lint --locked -- \
+            --save-baseline head --noplot --sample-size 20 --warm-up-time 1 --measurement-time 2
+      # A regression is a benchmark more than RECITE_BENCH_THRESHOLD slower whose
+      # confidence interval has left the base's behind; anything less is the runner.
+      - name: Compare
+        if: steps.commits.outputs.base != ''
+        env:
+          RECITE_BENCH_THRESHOLD: "0.25"
+        run: python3 tools/bench-compare.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: criterion
+          path: target/criterion
+          retention-days: 14
+
+
+  # The one status check `main` requires. It passes only if every job above passed:
+  # a failure, a cancellation or a skip anywhere is a failure here, so a job that never
+  # ran — a workflow edit that broke its `if`, say — cannot let a change through.
+  gate:
+    name: gate
+    if: always()
+    needs:
+      - test
+      - checks
+      - browser
+      - bench
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$RESULTS" | jq -e 'all(.[]; .result == "success")' > /dev/null

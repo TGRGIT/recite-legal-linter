@@ -1,0 +1,17 @@
+{
+  "name": "recite-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "recite, the legal citation linter, as a Cloudflare Worker that lints in the browser",
+  "scripts": {
+    "build": "./build.sh",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run",
+    "test": "node --test src/*.test.js test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.156.0"
+  }
+}

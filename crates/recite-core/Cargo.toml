@@ -1,0 +1,53 @@
+# The hexagon.
+#
+# Every rule, every table, the document model, the report renderers and the CourtListener
+# protocol live here, and nothing here reads a clock, opens a file, opens a socket or
+# starts a thread. That is enforced three ways and each is worth knowing about:
+#
+#   * this dependency list, which has no HTTP client, no argument parser and no thread
+#     pool in it, so none of them can be reached even by accident;
+#   * clippy.toml at the root of the workspace, which denies the std calls that *do*
+#     compile for wasm32-unknown-unknown and then panic when called;
+#   * a CI job that builds this crate for wasm32-unknown-unknown.
+#
+# The library is called `recite` rather than `recite_core` because that is what it is;
+# the package is called `recite-core` because that is where it sits.
+[package]
+name = "recite-core"
+description = "A linter for legal citations (ALWD Guide to Legal Citation), with native .docx support"
+readme = "../../README.md"
+keywords = ["legal", "citation", "linter", "alwd", "docx"]
+categories = ["text-processing"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "recite"
+path = "src/lib.rs"
+
+[dependencies]
+quick-xml.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+recite-testkit.workspace = true
+criterion.workspace = true
+proptest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+
+[[bench]]
+name = "lint"
+harness = false
+
+[lints]
+workspace = true

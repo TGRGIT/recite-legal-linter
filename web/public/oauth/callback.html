@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>recite — signing in</title>
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<!-- The OAuth redirect lands here, in the popup. One same-origin script reads the code
+     out of the URL, hands it to the page that opened the popup over a BroadcastChannel —
+     `window.opener` is severed by this site's cross-origin-opener-policy, and the channel
+     does not care who opened whom — and closes the window. Nothing is stored and nothing
+     is sent anywhere from here. -->
+<main class="intake">
+  <p class="status" id="callback-status" role="status" aria-live="polite">Finishing the sign-in…</p>
+</main>
+<script type="module" src="/assets/oauth-callback.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# The protocol for reading a document out of Google Drive or Microsoft 365, and not the
+# socket.
+#
+# Which link names which document, what to ask each API for, what its answer means,
+# how three stores' listings become one row shape, and where a token may be sent: all
+# of it decided here, in pure code, and driven by whoever has a transport — `ureq` on the
+# command line, `fetch` in the browser. It is compiled into the browser module, so it is
+# under the same rule as recite-core: no clock, no filesystem, no socket, no thread, and
+# tools/check-boundary.sh watches it.
+[package]
+name = "recite-connect"
+description = "Google Drive and Microsoft 365 document access for recite: the protocol, shared by the terminal and the browser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+recite-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

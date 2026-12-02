@@ -1,0 +1,657 @@
+# ---------------------------------------------------------------------------
+# The McGill Guide, from citations attested in Canadian court and law-library citation guides.
+#
+# `expect` is the EXACT set of rule ids the input must produce under this schema.
+# Entries with `expect = []` are the false-positive suite. `gap` is present only
+# where the manual's own printed example disagrees with the manual's own rule, or
+# with what recite can model, and says which.
+#
+# All checks run with `current_year = 2026`.
+# ---------------------------------------------------------------------------
+
+[[check]]
+id = "neutral-scc"
+verdict = "correct"
+text = "R v Latimer, 2001 SCC 1."
+rule = "3.5"
+illustrates = "bare neutral citation, no court parenthetical and no year in parentheses"
+expect = []
+
+[[check]]
+id = "neutral-onca"
+verdict = "correct"
+text = "Radonna Investments Ltd v Rubin, 2012 ONCA 321."
+rule = "3.5"
+illustrates = "Ontario Court of Appeal identifier; Ltd with no period"
+expect = []
+
+[[check]]
+id = "neutral-bcca"
+verdict = "correct"
+text = "R v Baldini, 2012 BCCA 206."
+rule = "3.5"
+illustrates = "British Columbia Court of Appeal identifier"
+expect = []
+
+[[check]]
+id = "neutral-abca"
+verdict = "correct"
+text = "Sharma v Edmonton (Police Service), 2019 ABCA 501."
+rule = "3.5"
+illustrates = "municipal body designator inside the style of cause"
+expect = []
+
+[[check]]
+id = "neutral-nspc"
+verdict = "correct"
+text = "R v Marcocchio, 2002 NSPC 7."
+rule = "3.5"
+illustrates = "provincial court identifier"
+expect = []
+
+[[check]]
+id = "neutral-bcsc"
+verdict = "correct"
+text = "RMH Teleservices v BCGEU, 2003 BCSC 278."
+rule = "3.5"
+illustrates = "acronym parties, no periods"
+expect = []
+
+[[check]]
+id = "neutral-scc-accent"
+verdict = "correct"
+text = "Hydro-Quebec v Matta, 2020 SCC 37."
+rule = "3.5"
+illustrates = "hyphenated party name"
+expect = []
+
+[[check]]
+id = "neutral-skca"
+verdict = "correct"
+text = "R v Levin, 2014 SKCA 66."
+rule = "3.5"
+illustrates = "Saskatchewan Court of Appeal"
+expect = []
+
+[[check]]
+id = "neutral-abkb"
+verdict = "correct"
+text = "R v Ayyazi, 2022 ABKB 836."
+rule = "3.5"
+illustrates = "King's Bench identifier after the 2022 renaming"
+expect = []
+
+[[check]]
+id = "neutral-abqb"
+verdict = "correct"
+text = "Marcus v Trundel, 2007 ABQB 58 at para 54."
+rule = "3.5"
+illustrates = "Queen's Bench identifier before the renaming"
+expect = []
+
+[[check]]
+id = "neutral-pinpoint"
+verdict = "correct"
+text = "Radonna Investments Ltd v Rubin, 2012 ONCA 321 at para 2."
+rule = "3.6"
+illustrates = "paragraph pinpoint introduced by at, with no comma"
+expect = []
+
+[[check]]
+id = "neutral-para-span"
+verdict = "correct"
+text = "R v Baldini, 2012 BCCA 206 at paras 56-65."
+rule = "3.6"
+illustrates = "plural paras with a span"
+expect = []
+
+[[check]]
+id = "neutral-para-list"
+verdict = "correct"
+text = "R v Chiang, 2012 BCCA 85 at paras 13, 15."
+rule = "3.6"
+illustrates = "discontinuous pinpoints separated by a comma"
+expect = []
+
+[[check]]
+id = "neutral-fca"
+verdict = "correct"
+text = "Apotex v Pfizer, 2009 FCA 8 at para 44."
+rule = "3.5"
+illustrates = "Federal Court of Appeal identifier"
+expect = []
+
+[[check]]
+id = "neutral-scc-para"
+verdict = "correct"
+text = "R v Hart, 2014 SCC 52 at para 106."
+rule = "3.6"
+illustrates = "paragraph pinpoint on a Supreme Court neutral citation"
+expect = []
+
+[[check]]
+id = "neutral-agency-party"
+verdict = "correct"
+text = "Babcock v Canada (AG), 2002 SCC 57 at para 19."
+rule = "3.3"
+illustrates = "abbreviated government designation in parentheses"
+expect = []
+
+[[check]]
+id = "neutral-parallel-scr"
+verdict = "correct"
+text = "Kerr v Baranow, 2011 SCC 10, [2011] 1 SCR 269."
+rule = "3.7"
+illustrates = "neutral citation first, square-bracketed year on the SCR parallel"
+expect = []
+
+[[check]]
+id = "neutral-parallel-pinpoint"
+verdict = "correct"
+text = "Kerr v Baranow, 2011 SCC 10 at paras 12-29, [2011] 1 SCR 269."
+rule = "3.6"
+illustrates = "pinpoint between the neutral citation and the parallel"
+expect = []
+
+[[check]]
+id = "neutral-parallel-dlr"
+verdict = "correct"
+text = "Gray v Wiegers, 2008 SKCA 7 at para 4, 291 DLR (4th) 176."
+rule = "3.7"
+illustrates = "no round-bracketed year on the parallel, which is not first"
+expect = []
+
+[[check]]
+id = "neutral-parallel-arsenault"
+verdict = "correct"
+text = "Arsenault-Cameron v Prince Edward Island, 2000 SCC 1, [2000] 1 SCR 3."
+rule = "3.7"
+illustrates = "hyphenated surname and a province as a party"
+expect = []
+
+[[check]]
+id = "square-scr-parallel"
+verdict = "correct"
+text = "Frame v Smith, [1987] 2 SCR 99, 42 DLR (4th) 81."
+rule = "3.4"
+illustrates = "comma before the square bracket; SCR identifies the court so none is named"
+expect = []
+
+[[check]]
+id = "square-scr-alone"
+verdict = "correct"
+text = "Lavoie v R, [1977] 1 SCR 193."
+rule = "3.4"
+illustrates = "the Crown as the second party"
+expect = []
+
+[[check]]
+id = "square-scr-kmart"
+verdict = "correct"
+text = "UFCW, Local 1518 v KMart Canada Ltd, [1999] 2 SCR 1083, 176 DLR (4th) 607."
+rule = "3.4"
+illustrates = "a comma inside a party name"
+expect = []
+
+[[check]]
+id = "square-wwr"
+verdict = "correct"
+text = "Canada (Attorney General) v HL, [2003] 5 WWR 421 (Sask CA)."
+rule = "3.4"
+illustrates = "square-bracketed year with a court parenthetical, because WWR is regional"
+expect = []
+
+[[check]]
+id = "square-scr-page-pinpoint"
+verdict = "correct"
+text = "Del Zotto v Canada, [1999] 1 SCR 3 at 10, 169 DLR (4th) 130."
+rule = "3.6"
+illustrates = "page pinpoint with no p"
+expect = []
+
+[[check]]
+id = "square-fc"
+verdict = "correct"
+text = "Swiss Bank Corp v Air Canada, [1988] 1 FC 71 (TD)."
+rule = "3.4"
+illustrates = "Federal Court Reports, square-bracketed year"
+expect = []
+
+[[check]]
+id = "round-sask-r"
+verdict = "correct"
+text = "R v Latimer (1994), 124 Sask R 180 (QB)."
+rule = "3.4"
+illustrates = "comma after the round bracket; only the level of court is needed"
+expect = []
+
+[[check]]
+id = "round-sask-r-ca"
+verdict = "correct"
+text = "Kieling v Saskatchewan Wheat Pool (1994), 120 Sask R 239 (CA)."
+rule = "3.4"
+illustrates = "Sask R supplies the province, so only CA is given"
+expect = []
+
+[[check]]
+id = "round-bclr"
+verdict = "correct"
+text = "Cory v Marsh (1993), 77 BCLR (2d) 248 at 253 (CA)."
+rule = "3.6"
+illustrates = "page pinpoint after a round-bracketed year"
+expect = []
+
+[[check]]
+id = "round-bclr-span"
+verdict = "correct"
+text = "Cory v Marsh (1993), 77 BCLR (2d) 248 at 253-55 (CA)."
+rule = "3.6"
+illustrates = "elided page span"
+expect = []
+
+[[check]]
+id = "round-bclr-first-series"
+verdict = "correct"
+text = "Stroub v Kazakoff (1977), 2 BCLR 262 (SC)."
+rule = "3.7"
+illustrates = "first series, no series designation"
+expect = []
+
+[[check]]
+id = "round-or-2d"
+verdict = "correct"
+text = "R v McMillan (1975), 7 OR (2d) 750 at 757 (CA)."
+rule = "3.7"
+illustrates = "Ontario Reports second series in parentheses"
+expect = []
+
+[[check]]
+id = "round-dlr-4th"
+verdict = "correct"
+text = "Goodsman v Saskatchewan Power Corp (1997), 145 DLR (4th) 213 (Sask CA)."
+rule = "3.7"
+illustrates = "fourth series in parentheses; Corp with no period"
+expect = []
+
+[[check]]
+id = "round-er"
+verdict = "correct"
+text = "Millar v Taylor (1769), 4 Burr 2303, 98 ER 201."
+rule = "3.7"
+illustrates = "nominate reporter with an English Reports parallel"
+expect = []
+
+[[check]]
+id = "round-dlr-ont-hc"
+verdict = "correct"
+text = "Tanenbaum v WJ Bell Paper Co Ltd (1956), 4 DLR (2d) 177 (Ont HC)."
+rule = "3.7"
+illustrates = "Co Ltd with no periods and a spaced mixed-case parenthetical"
+expect = []
+
+[[check]]
+id = "canlii-onca"
+verdict = "correct"
+text = "R v Miller, 1998 CanLII 5115 (ONCA)."
+rule = "3.7"
+illustrates = "a CanLII identifier does not name the court, so the parenthetical is required"
+expect = []
+
+[[check]]
+id = "canlii-scc"
+verdict = "correct"
+text = "Hickman Motors Ltd v Canada, 1997 CanLII 357 (SCC)."
+rule = "3.7"
+illustrates = "CanLII identifier for a Supreme Court decision"
+expect = []
+
+[[check]]
+id = "canlii-para"
+verdict = "correct"
+text = "R v Van der Peet, 1996 CanLII 216 (SCC) at para 30."
+rule = "3.6"
+illustrates = "paragraph pinpoint on a CanLII citation"
+expect = []
+
+[[check]]
+id = "ibid-after-full"
+verdict = "correct"
+text = "R v Latimer, 2001 SCC 1. Ibid at para 10."
+rule = "1.4.2"
+illustrates = "ibid with a new pinpoint"
+expect = []
+
+[[check]]
+id = "ibid-bare-ends-the-sentence"
+verdict = "correct"
+text = "R v Sharpe, 2001 SCC 2. Ibid."
+rule = "1.4.2"
+illustrates = "bare ibid, inheriting the pinpoint"
+expect = []
+
+[[check]]
+id = "supra-for-a-case"
+verdict = "correct"
+text = "R v Hart, 2014 SCC 52 at para 106. The court returned to the point. Hart, supra note 2 at para 106."
+rule = "1.4.3"
+illustrates = "supra standing for a case, which the American manuals forbid"
+expect = []
+
+[[check]]
+id = "supra-for-a-case-bare"
+verdict = "correct"
+text = "R v Van der Peet, 1996 CanLII 216 (SCC). The court explained. Van der Peet, supra note 1 at 509."
+rule = "1.4.3"
+illustrates = "supra with a page pinpoint"
+expect = []
+
+[[check]]
+id = "signal-see"
+verdict = "correct"
+text = "See R v Latimer, 2001 SCC 1."
+rule = "1.3.6"
+illustrates = "see with no punctuation after it"
+expect = []
+
+[[check]]
+id = "signal-see-eg"
+verdict = "correct"
+text = "See e.g. R v Marcocchio, 2002 NSPC 7."
+rule = "1.3.6"
+illustrates = "see e.g. with no commas, the Canadian form"
+expect = []
+
+[[check]]
+id = "signal-but-see"
+verdict = "correct"
+text = "But see R v Latimer, 2001 SCC 1."
+rule = "1.3.6"
+illustrates = "but see"
+expect = []
+[[check]]
+id = "signal-contra"
+verdict = "correct"
+text = "Contra R v Latimer, 2001 SCC 1."
+rule = "1.3.6"
+illustrates = "contra with no period"
+expect = []
+
+[[check]]
+id = "signal-cf"
+verdict = "correct"
+text = "Cf R v Latimer, 2001 SCC 1."
+rule = "1.3.6"
+illustrates = "cf with no period, McGill 1.1"
+expect = []
+
+[[check]]
+id = "signal-see-generally"
+verdict = "correct"
+text = "See generally R v Latimer, 2001 SCC 1."
+rule = "1.3.6"
+illustrates = "see generally"
+expect = []
+
+[[check]]
+id = "statute-criminal-code"
+verdict = "correct"
+text = "Criminal Code, RSC 1985, c C-46, s 745."
+rule = "2.1"
+illustrates = "revised statute with a section, no section symbol"
+expect = []
+
+[[check]]
+id = "statute-multiple-sections"
+verdict = "correct"
+text = "Criminal Code, RSC 1985, c C-46, ss 14, 241(b)."
+rule = "2.1"
+illustrates = "ss for several sections"
+expect = []
+
+[[check]]
+id = "statute-dotted-chapter"
+verdict = "correct"
+text = "Human Rights Code, RSO 1990, c H.19."
+rule = "2.1"
+illustrates = "a period inside a chapter number, which 1.1 retains"
+expect = []
+
+[[check]]
+id = "statute-annual"
+verdict = "correct"
+text = "Museums Act, SC 1990, c 3, s 11."
+rule = "2.1"
+illustrates = "annual statute volume"
+expect = []
+
+[[check]]
+id = "statute-supplement"
+verdict = "correct"
+text = "Income Tax Act, RSC 1985, c 1 (5th Supp), s 103."
+rule = "2.1"
+illustrates = "supplement in the same series notation as a reporter"
+expect = []
+
+[[check]]
+id = "prose-not-a-neutral-citation"
+verdict = "correct"
+text = "In 2015 THE COURT heard 5 appeals."
+rule = "3.5"
+illustrates = "a run of capitals between two numbers is not a neutral citation"
+expect = []
+
+[[check]]
+id = "prose-plain"
+verdict = "correct"
+text = "The appellant filed 3 motions in 2019 and the court dismissed them."
+rule = "3.2"
+illustrates = "ordinary prose"
+expect = []
+
+[[check]]
+id = "square-year-on-a-volume-reporter"
+verdict = "incorrect"
+text = "Smith v Jones, [1990] 74 DLR (4th) 321 (Ont CA)."
+rule = "3.4"
+illustrates = "DLR runs by volume, so its year is round-bracketed"
+expect = ["year-bracket-form"]
+
+[[check]]
+id = "round-year-on-a-yearly-reporter"
+verdict = "incorrect"
+text = "Smith v Jones (2003), 5 WWR 421 (Sask CA)."
+rule = "3.4"
+illustrates = "WWR runs by year, so its year is square-bracketed"
+expect = ["year-bracket-form"]
+
+[[check]]
+id = "missing-comma-after-a-round-year"
+verdict = "incorrect"
+text = "Smith v Jones (1990) 74 DLR (4th) 321 (Ont CA)."
+rule = "3.4"
+illustrates = "the comma follows a round-bracketed year"
+expect = ["year-bracket-comma"]
+
+[[check]]
+id = "american-versus-separator"
+verdict = "incorrect"
+text = "R v. Latimer, 2001 SCC 1."
+rule = "3.3"
+illustrates = "v. with a period is the American form"
+expect = ["case-name-versus"]
+
+[[check]]
+id = "american-id-keyword"
+verdict = "incorrect"
+text = "R v Latimer, 2001 SCC 1. Id. at para 5."
+rule = "1.4.2"
+illustrates = "Id. is never used in Canada"
+expect = ["id-form"]
+
+[[check]]
+id = "ibid-with-a-period"
+verdict = "incorrect"
+text = "R v Latimer, 2001 SCC 1. Ibid. at para 5."
+rule = "1.1"
+illustrates = "ibid takes no period"
+expect = ["id-form"]
+
+[[check]]
+id = "american-section-symbol"
+verdict = "incorrect"
+text = "Criminal Code, RSC 1985, c C-46, \u00a7 745."
+rule = "2.1"
+illustrates = "the section symbol belongs to the American manuals"
+expect = ["statute-section-symbol"]
+
+[[check]]
+id = "american-signal-commas"
+verdict = "incorrect"
+text = "See, e.g., R v Latimer, 2001 SCC 1."
+rule = "1.3.6"
+illustrates = "See, e.g., is the American form of See e.g."
+expect = ["signal-punctuation"]
+
+[[check]]
+id = "canlii-without-a-court"
+verdict = "incorrect"
+text = "R v Miller, 1998 CanLII 5115."
+rule = "3.2"
+illustrates = "a CanLII identifier alone does not name the court"
+expect = ["court-parenthetical-missing"]
+
+[[check]]
+id = "american-corporate-period"
+verdict = "incorrect"
+text = "Smith v Acme Ltd., 2012 ONCA 321."
+rule = "1.1"
+illustrates = "Ltd takes no period"
+expect = ["case-name-abbreviation-form"]
+
+[[check]]
+id = "ibid-after-a-statute"
+verdict = "correct"
+text = "Criminal Code, RSC 1985, c C-46, s 745. Ibid, s 746."
+rule = "1.4.2"
+illustrates = "ibid after a statute, which is an authority like any other"
+expect = []
+
+[[check]]
+id = "statute-regulation"
+verdict = "correct"
+text = "Rules of Civil Procedure, RRO 1990, Reg 194, r 60.03."
+rule = "2.1"
+illustrates = "a regulation, cited by regulation number"
+expect = []
+
+[[check]]
+id = "statute-sor"
+verdict = "correct"
+text = "Pacific Hake Exemption Notice, SOR/86-750."
+rule = "2.1"
+illustrates = "a federal regulation cited by its SOR number"
+expect = []
+
+[[check]]
+id = "statute-manitoba"
+verdict = "correct"
+text = "The Highway Traffic Act, CCSM c H60, s 3."
+rule = "2.1"
+illustrates = "Manitoba's continuing consolidation"
+expect = []
+
+[[check]]
+id = "statute-session"
+verdict = "correct"
+text = "Human Rights Code of British Columbia Act, SBC 1973 (2d Sess), c 119."
+rule = "2.1"
+illustrates = "a sessional volume"
+expect = []
+
+[[check]]
+id = "supra-after-a-statute"
+verdict = "correct"
+text = "Museums Act, SC 1990, c 3. The Act applies. Museums Act, supra note 1, s 2."
+rule = "1.4.3"
+illustrates = "supra for a statute, which McGill permits"
+expect = []
+
+
+# ===========================================================================
+# Regressions. Each of these was a defect found in review: a crash, a citation
+# silently dropped, or a rule firing on text it has no business touching.
+# ===========================================================================
+
+[[check]]
+id = "square-year-missing-its-comma"
+verdict = "incorrect"
+text = "Smith v Jones [1987] 2 SCR 99."
+rule = "3.4"
+illustrates = "a square-bracketed year with no comma before it; the square branch of the comma rule, which no entry previously covered"
+expect = ["year-bracket-comma"]
+
+[[check]]
+id = "clean-square-year-with-its-comma"
+verdict = "correct"
+text = "Smith v Jones, [1987] 2 SCR 99."
+rule = "3.4"
+illustrates = "the same citation written correctly, so the square branch cannot pass by firing on everything"
+expect = []
+
+[[check]]
+id = "clean-leading-year-and-court-parenthetical"
+verdict = "correct"
+text = "Bhasin v Hrynew, [2014] 3 SCR 494 at para 33 (SCC)."
+rule = "3.4"
+illustrates = "a citation carrying both a leading year and a court parenthetical; the bracket rules must read the leading year, not the parenthetical one"
+expect = ["court-parenthetical-unnecessary"]
+gap = "SCR is published only by the Supreme Court of Canada, so naming the court is redundant; that is the finding, and the year brackets are correct"
+
+[[check]]
+id = "clean-non-breaking-space-before-the-year"
+verdict = "correct"
+text = "Smith v Jones, [2014] 1 SCR 3 (SCC 2014)."
+rule = "3.4"
+illustrates = "a non-breaking space before the year, which Word emits; this aborted the whole run with a char-boundary panic"
+expect = ["court-parenthetical-unnecessary"]
+gap = "SCR names the Supreme Court of Canada already; the point of the entry is that the run completes at all"
+
+[[check]]
+id = "squashed-court-identifier-is-reported-not-dropped"
+verdict = "incorrect"
+text = "R v Smith, 2015 SUPCT 123."
+rule = "3.5"
+illustrates = "an identifier the court table resolves but the case-sensitive alternation does not; the citation used to vanish from the parse entirely"
+expect = ["reporter-unknown"]
+
+[[check]]
+id = "clean-section-symbol-inside-a-quotation"
+verdict = "correct"
+text = "The Court wrote, \"no person shall, under \u00a7 10(b), engage in fraud\"."
+rule = "1.5"
+illustrates = "a quotation reproduces its source as it stands, so the section symbol in it is not the writer's to change"
+expect = []
+
+[[check]]
+id = "section-symbol-on-a-canadian-statute"
+verdict = "incorrect"
+text = "The Criminal Code \u00a7 745 governs."
+rule = "2.1"
+illustrates = "the rule still fires where the section symbol really is the wrong form"
+expect = ["statute-section-symbol"]
+
+[[check]]
+id = "ontario-reports-third-series"
+verdict = "correct"
+text = "Halpern v Canada (Attorney General) (2003), 65 OR (3d) 161 (CA)."
+rule = "3.7.3"
+illustrates = "a reporter in series: OR (3d), with the year round-bracketed and the province left to the reporter"
+expect = []
+
+[[check]]
+id = "ontario-reports-written-the-american-way"
+verdict = "incorrect"
+text = "Halpern v Canada (Attorney General) (2003), 65 O.R. 161 (CA)."
+rule = "3.7.3"
+illustrates = "OR with periods and no series: the first series ended in 1973, so a 2003 decision is in OR (3d); read as the first series, which runs by year, the year would be square-bracketed too"
+expect = ["reporter-series-year", "reporter-spacing", "year-bracket-form"]

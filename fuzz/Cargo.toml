@@ -1,0 +1,167 @@
+# Fuzz targets for recite, driven by cargo-fuzz (libFuzzer).
+#
+# Every place the project reads something it did not write — a document's bytes, a
+# recite.toml, CourtListener's answer, Drive's and Graph's answers, a pasted link, a PDF,
+# the JSON between the two browser modules — has a target here. docs/FUZZING.md says
+# what each one checks beyond "it did not panic", and `make fuzz` runs them all.
+#
+# Its own workspace, not a member of the one above. cargo-fuzz needs a nightly toolchain
+# and sanitizer flags the rest of the workspace must never be built with, and the
+# dependencies here — a WHATWG URL parser, `http` — are oracles the targets check the
+# product's answers against, which no shipped crate should be able to reach. Neither
+# `cargo deny` nor tools/check-boundary.sh looks in here, and neither needs to: nothing in
+# this directory is compiled into anything that ships.
+[package]
+name = "recite-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+recite-core = { path = "../crates/recite-core" }
+recite-connect = { path = "../crates/recite-connect" }
+recite-pdf = { path = "../crates/recite-pdf" }
+recite-reading = { path = "../crates/recite-reading" }
+recite-wasm = { path = "../crates/recite-wasm" }
+
+serde = "1"
+serde_json = "1"
+# The oracles. `url` parses the way a browser does, which is how a link the page renders
+# or a `fetch` it makes is read; `http` parses the way ureq, and so the command line, does.
+url = "2"
+http = "1"
+# For `docx_parts`, which builds the archive around the part it is fuzzing.
+zip = { version = "2", default-features = false }
+
+[workspace]
+members = ["."]
+
+# Symbols for the stack trace a crash prints. No LTO: the targets are rebuilt far more
+# often than they would gain from it.
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "lint_plain"
+path = "fuzz_targets/lint_plain.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "lint_markdown"
+path = "fuzz_targets/lint_markdown.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "lint_configured"
+path = "fuzz_targets/lint_configured.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "config"
+path = "fuzz_targets/config.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "docx"
+path = "fuzz_targets/docx.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "docx_parts"
+path = "fuzz_targets/docx_parts.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "apply"
+path = "fuzz_targets/apply.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "lookup_answer"
+path = "fuzz_targets/lookup_answer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "lookup_session"
+path = "fuzz_targets/lookup_session.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "case_names"
+path = "fuzz_targets/case_names.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "url_policy"
+path = "fuzz_targets/url_policy.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "connect_link"
+path = "fuzz_targets/connect_link.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "connect_answers"
+path = "fuzz_targets/connect_answers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "connect_machine"
+path = "fuzz_targets/connect_machine.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pdf"
+path = "fuzz_targets/pdf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "reading"
+path = "fuzz_targets/reading.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wasm_lint"
+path = "fuzz_targets/wasm_lint.rs"
+test = false
+doc = false
+bench = false

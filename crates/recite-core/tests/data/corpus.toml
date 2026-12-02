@@ -1,0 +1,4621 @@
+# ---------------------------------------------------------------------------
+# The behavioural contract for recite.
+#
+# `expect` is the EXACT set of rule ids the input must produce — no more, no
+# less. Entries with `expect = []` are the false-positive suite: correct ALWD
+# citations that must stay silent. A new rule that fires on any of them breaks
+# the build, which is the point.
+#
+# All checks run with `current_year = 2026`.
+# ---------------------------------------------------------------------------
+
+# ===========================================================================
+# Correct citations: these must produce nothing at all.
+# ===========================================================================
+
+[[check]]
+id = "clean-scotus-basic"
+text = "Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = []
+
+[[check]]
+id = "clean-scotus-no-pincite"
+text = "The Court decided Roe v. Wade, 410 U.S. 113 (1973), that Term."
+expect = []
+
+[[check]]
+id = "clean-scotus-page-span"
+text = "Chevron U.S.A. Inc. v. NRDC, 467 U.S. 837, 842-43 (1984)."
+expect = []
+
+[[check]]
+id = "page-range-abbreviated-scotus"
+text = "Chevron U.S.A. Inc. v. NRDC, 467 U.S. 837, 842-843 (1984)."
+expect = ["page-range-abbreviated"]
+
+[[check]]
+id = "clean-scotus-brown"
+text = "Brown v. Bd. of Educ., 347 U.S. 483, 495 (1954)."
+expect = []
+
+[[check]]
+id = "clean-scotus-miranda"
+text = "Miranda v. Arizona, 384 U.S. 436, 444 (1966)."
+expect = []
+
+[[check]]
+id = "clean-scotus-nixon"
+text = "United States v. Nixon, 418 U.S. 683, 705 (1974)."
+expect = []
+
+[[check]]
+id = "clean-nominative-reporter"
+text = "Marbury v. Madison, 5 U.S. (1 Cranch) 137, 177 (1803)."
+expect = []
+
+[[check]]
+id = "clean-circuit"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-circuit-dc"
+text = "Nat'l Ass'n of Mfrs. v. SEC, 748 F.3d 359, 370 (D.C. Cir. 2014)."
+expect = []
+
+[[check]]
+id = "clean-circuit-second"
+text = "United States v. Smith, 967 F.2d 1, 4 (2d Cir. 1992)."
+expect = []
+
+[[check]]
+id = "clean-district"
+text = "Smith v. Jones, 100 F. Supp. 2d 1, 5 (D. Mass. 2000)."
+expect = []
+
+[[check]]
+id = "clean-district-third-series"
+text = "Doe v. Roe, 60 F. Supp. 3d 1, 9 (S.D.N.Y. 2015)."
+expect = []
+
+[[check]]
+id = "clean-fourth-series"
+text = "Doe v. Roe, 20 F.4th 100, 108 (9th Cir. 2022)."
+expect = []
+
+[[check]]
+id = "clean-bankruptcy"
+text = "In re Debtor, 400 B.R. 1, 8 (Bankr. S.D.N.Y. 2009)."
+expect = []
+
+[[check]]
+id = "clean-in-re"
+text = "In re Grand Jury Subpoena, 100 F.3d 1199, 1202 (1st Cir. 1996)."
+expect = []
+
+[[check]]
+id = "clean-ex-parte"
+text = "Ex parte Young, 209 U.S. 123, 155 (1908)."
+expect = []
+
+# Delaware's Court of Chancery is a trial court whose opinions fill the Atlantic
+# Reporter; corporate-law briefs are full of these.
+[[check]]
+id = "clean-delaware-chancery"
+text = "In re Trados Inc. S'holder Litig., 73 A.3d 17, 20 (Del. Ch. 2013)."
+expect = []
+
+[[check]]
+id = "clean-new-jersey-superior-court"
+text = "Doe v. Roe, 900 A.2d 1, 6 (N.J. Super. Ct. Law Div. 2006)."
+expect = []
+
+[[check]]
+id = "clean-north-western-third-series"
+text = "Doe v. Roe, 5 N.W.3d 1, 4 (Wis. 2024)."
+expect = []
+
+[[check]]
+id = "series-year-nw2d-after-the-third-series-opened"
+text = "Doe v. Roe, 900 N.W.2d 1, 6 (Wis. 2026)."
+expect = ["reporter-series-year"]
+
+# Appendix 1 closes N.W.2d in 2024 and opens N.W.3d the same year, so the boundary year
+# itself belongs to both and must stay silent. `series_year_tolerance` widens that by a
+# further year on each side, which is why the case above uses a year well clear of it.
+[[check]]
+id = "clean-reporter-series-boundary-year"
+text = "Doe v. Roe, 900 N.W.2d 1, 6 (Wis. 2024)."
+expect = []
+
+[[check]]
+id = "clean-successor-series-in-the-boundary-year"
+text = "Doe v. Roe, 1 N.W.3d 1, 6 (Wis. 2024)."
+expect = []
+
+[[check]]
+id = "clean-state-official"
+text = "People v. Anderson, 6 Cal. 3d 628, 640 (1972)."
+expect = []
+
+[[check]]
+id = "clean-state-regional"
+text = "Doe v. Roe, 900 P.3d 1, 6 (Wash. Ct. App. 2021)."
+expect = []
+
+[[check]]
+id = "clean-state-new-york"
+text = "Doe v. Roe, 20 N.Y.3d 1, 8 (2012)."
+expect = []
+
+[[check]]
+id = "clean-southern-third"
+text = "Doe v. Roe, 12 So. 3d 9, 11 (Fla. 2009)."
+expect = []
+
+[[check]]
+id = "clean-id-after-full"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Id. at 164."
+expect = []
+
+[[check]]
+id = "clean-id-lowercase-after-signal"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). See id. at 164."
+expect = []
+
+[[check]]
+id = "clean-short-form"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). The Court went further. Roe, 410 U.S. at 164."
+expect = []
+
+[[check]]
+id = "clean-signal-see"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = []
+
+[[check]]
+id = "clean-signal-see-eg"
+text = "See, e.g., Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = []
+
+[[check]]
+id = "clean-signal-cf"
+text = "Cf. Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = []
+
+[[check]]
+id = "clean-signal-but-see"
+text = "But see Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = []
+
+[[check]]
+id = "clean-signal-see-generally"
+text = "See generally Roe v. Wade, 410 U.S. 113 (1973)."
+expect = []
+
+[[check]]
+id = "clean-string-cite-order"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973); Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-string-cite-reverse-chronological"
+text = "See Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005); Smith v. Jones, 300 F.3d 1, 4 (7th Cir. 2002)."
+expect = []
+
+# ALWD 3.6(b): where the citations bear on the entire textual sentence, a shift from one
+# kind of support to another (here, supporting to contradicting) starts a fresh citation
+# sentence — `See A. But see B.` is the form. Joined by a semicolon in one citation
+# sentence, as here, they are not correct form; no rule detects the mixing yet, so the
+# entry records that the ordering rule stays silent on it rather than certifying it as
+# clean.
+[[check]]
+id = "signal-types-mixed-in-one-sentence-not-yet-detected"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973); but see Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-parallel-citation"
+text = "Roe v. Wade, 410 U.S. 113, 93 S. Ct. 705 (1973)."
+expect = []
+
+[[check]]
+id = "clean-usc"
+text = "The claim arises under 42 U.S.C. § 1983."
+expect = []
+
+[[check]]
+id = "clean-usc-span"
+text = "See 42 U.S.C. §§ 1981-1983."
+expect = []
+
+[[check]]
+id = "clean-usc-annotated"
+text = "See 42 U.S.C.A. § 1983 (West 2020)."
+expect = []
+
+[[check]]
+id = "clean-cfr"
+text = "See 17 C.F.R. § 240.10b-5 (2025)."
+expect = []
+
+[[check]]
+id = "clean-cfr-title-50"
+text = "See 50 C.F.R. § 17.11 (2025)."
+expect = []
+
+[[check]]
+id = "clean-usc-title-54"
+text = "See 54 U.S.C. § 300101."
+expect = []
+
+[[check]]
+id = "clean-prose"
+text = "The 3 defendants filed 4 motions in 2005, and the court denied all of them."
+expect = []
+
+[[check]]
+id = "clean-prose-with-numbers"
+text = "Section 12 of the agreement, at page 40, required 30 days' notice."
+expect = []
+
+[[check]]
+id = "clean-date-in-prose"
+text = "The motion was filed on 4 Mar. 2015 and denied a week later."
+expect = []
+
+[[check]]
+id = "clean-empty"
+text = ""
+expect = []
+
+[[check]]
+id = "clean-explanatory-parenthetical"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005) (holding that the statute applies)."
+expect = []
+
+[[check]]
+id = "clean-en-banc-and-per-curiam"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005) (en banc) (per curiam)."
+expect = []
+
+# ALWD 19.7: a case in a print reporter takes the year only; the exact date belongs to a
+# case that is not in a reporter. This entry once certified the exact date on an
+# F. Supp. 3d citation as clean.
+[[check]]
+id = "date-form-exact-date-on-a-reported-case"
+text = "Doe v. Roe, 100 F. Supp. 3d 1, 5 (N.D. Cal. Mar. 3, 2015)."
+expect = ["date-form"]
+
+[[check]]
+id = "clean-unreported-full-date"
+text = "Doe v. Roe, No. 14-1234, 2015 WL 123456, at *5 (N.D. Cal. Mar. 3, 2015)."
+expect = []
+
+[[check]]
+id = "date-form-year-alone-on-a-database-citation"
+text = "Doe v. Roe, No. 14-1234, 2015 WL 123456, at *5 (N.D. Cal. 2015)."
+expect = ["date-form"]
+
+# 19.6(c)(2): the pre-split Fifth Circuit unit adds the month of decision, and 19.6(b)
+# gives United States Law Week, a looseleaf service, an exact date.
+[[check]]
+id = "clean-fifth-circuit-unit-with-month"
+text = "Jones v. Miles, 656 F.2d 103, 107 (5th Cir. Unit B Aug. 1981)."
+expect = []
+
+# A recorded gap, not a clean citation. 83 U.S.L.W. 4008 is this decision's real Law Week
+# page, and the court and exact date are what 19.6(b) asks of a Law Week citation. But the
+# decision is in 574 U.S. 13, and 19.4(b)(3) ranks U.S. Reports first and Law Week last
+# among the reporters for a Supreme Court case. Law Week ended in 2018, so no Supreme
+# Court decision is left that it alone prints. Nothing yet checks the choice of reporter.
+[[check]]
+id = "law-week-court-and-date-form-where-us-reports-exists-not-yet-detected"
+text = "Carroll v. Carman, 83 U.S.L.W. 4008 (U.S. Nov. 10, 2014)."
+expect = []
+
+[[check]]
+id = "clean-federal-appendix-takes-the-year-only"
+text = "Lamping v. Walraven, 30 F. App'x 577, 579 (6th Cir. 2002)."
+expect = []
+
+[[check]]
+id = "date-form-federal-appendix-with-exact-date"
+text = "Lamping v. Walraven, 30 F. App'x 577, 579 (6th Cir. Mar. 12, 2002)."
+expect = ["date-form"]
+
+[[check]]
+id = "clean-short-quotation-with-pincite"
+text = "The Court called it \"a fundamental right rooted in liberty.\" Roe v. Wade, 410 U.S. 113, 152 (1973)."
+expect = []
+
+[[check]]
+id = "clean-spaced-ellipsis"
+text = "The Court wrote that the right is \"fundamental . . . and rooted in liberty.\" Roe v. Wade, 410 U.S. 113, 152 (1973)."
+expect = []
+
+[[check]]
+id = "clean-url-with-visit-date"
+text = "Nat'l Ctr. for State Courts, https://www.ncsc.org (last visited Mar. 4, 2024)."
+expect = []
+
+[[check]]
+id = "clean-supra-to-secondary-source"
+text = """Laurence H. Tribe, American Constitutional Law 42 (3d ed. 2000) is the leading treatise.
+
+Tribe, supra, at 55."""
+expect = []
+
+# ===========================================================================
+# Reporters
+# ===========================================================================
+
+[[check]]
+id = "series-year-f2d-in-2005"
+text = "Doe v. Roe, 400 F.2d 100, 105 (7th Cir. 2005)."
+expect = ["reporter-series-year"]
+
+[[check]]
+id = "series-year-f3d-in-1980"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 1980)."
+expect = ["reporter-series-year"]
+
+[[check]]
+id = "id-stale-across-paragraphs"
+text = """Roe v. Wade, 410 U.S. 113, 152 (1973).
+
+One.
+
+Two.
+
+Three.
+
+Four.
+
+Five.
+
+Six.
+
+Id. at 164."""
+expect = ["id-stale"]
+
+# A sibling series covers the year, so the fix is mechanical: a warning.
+[[check]]
+id = "series-year-f4th-in-1950"
+text = "Doe v. Roe, 10 F.4th 1, 4 (9th Cir. 1950)."
+expect = ["reporter-series-year"]
+
+# No series of the Federal Reporter existed in 1850, so nothing can rescue this.
+[[check]]
+id = "series-year-before-the-whole-family"
+text = "Doe v. Roe, 10 F.4th 1, 4 (9th Cir. 1850)."
+expect = ["reporter-year-before-series"]
+
+[[check]]
+id = "series-year-a2d-in-2020"
+text = "Doe v. Roe, 900 A.2d 1, 6 (N.J. 2020)."
+expect = ["reporter-series-year"]
+
+[[check]]
+id = "series-year-so2d-in-2015"
+text = "Doe v. Roe, 900 So. 2d 1, 6 (Fla. 2015)."
+expect = ["reporter-series-year"]
+
+[[check]]
+id = "series-year-within-tolerance"
+text = "Doe v. Roe, 998 F.2d 1, 4 (7th Cir. 1994)."
+expect = []
+
+[[check]]
+id = "series-volume-beyond-end"
+text = "Doe v. Roe, 1200 F.2d 100, 105 (7th Cir. 1993)."
+expect = ["reporter-series-volume"]
+
+[[check]]
+id = "reporter-spacing-sct"
+text = "Miranda v. Arizona, 86 S.Ct. 1602, 1610 (1966)."
+expect = ["reporter-spacing", "reporter-prefer-official"]
+
+[[check]]
+id = "reporter-spacing-fsupp2d"
+text = "Smith v. Jones, 100 F.Supp.2d 1, 5 (D. Mass. 2000)."
+expect = ["reporter-spacing"]
+
+[[check]]
+id = "reporter-ordinal-3rd"
+text = "Doe v. Roe, 400 F.3rd 100, 105 (7th Cir. 2005)."
+expect = ["reporter-ordinal-form"]
+
+[[check]]
+id = "reporter-ordinal-2nd"
+text = "Doe v. Roe, 400 F.2nd 100, 105 (7th Cir. 1968)."
+expect = ["reporter-ordinal-form"]
+
+# Law reviews share the volume/abbreviation/page shape of a case citation.
+[[check]]
+id = "clean-law-review-article"
+text = "Cass R. Sunstein, Interpreting Statutes in the Regulatory State, 103 Harv. L. Rev. 405, 412 (1989)."
+expect = []
+
+[[check]]
+id = "clean-law-journal-article"
+text = "Guido Calabresi, Some Thoughts on Risk Distribution, 70 Yale L.J. 499, 502 (1961)."
+expect = []
+
+[[check]]
+id = "clean-subsequent-history"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), aff'd, 550 U.S. 1, 8 (2007)."
+expect = []
+
+[[check]]
+id = "clean-cert-denied"
+text = "Smith v. Jones, 300 F.3d 1, 4 (7th Cir. 2002), cert. denied, 537 U.S. 1130 (2003)."
+expect = []
+
+[[check]]
+id = "clean-quoting-parenthetical"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005) (quoting Roe v. Wade, 410 U.S. 113, 164 (1973))."
+expect = []
+
+[[check]]
+id = "clean-judge-parenthetical"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005) (Posner, J., dissenting)."
+expect = []
+
+[[check]]
+id = "clean-unreported-westlaw"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 5, 2005)."
+expect = []
+
+[[check]]
+id = "clean-ex-rel"
+text = "United States ex rel. Doe v. Acme Corp., 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-constitution"
+text = "U.S. Const. amend. XIV, \u00a7 1."
+expect = []
+
+[[check]]
+id = "clean-rule-of-procedure"
+text = "Fed. R. Civ. P. 12(b)(6) governs the motion."
+expect = []
+
+[[check]]
+id = "clean-restatement"
+text = "Restatement (Second) of Contracts \u00a7 90 (Am. L. Inst. 1981)."
+expect = []
+
+# 19.8(a) and Chart 19.3: a comma in roman type comes after every history phrase,
+# `overruled by` among them.
+[[check]]
+id = "clean-overruled-by"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973), overruled by, Dobbs v. Jackson Women's Health Org., 597 U.S. 215, 231 (2022)."
+expect = []
+
+[[check]]
+id = "reporter-unknown"
+text = "Doe v. Roe, 12 Zq. Rptr. 34, 36 (1988)."
+expect = ["reporter-unknown"]
+
+
+# reporters-db carries thousands of reporters ALWD Appendix 1 does not, and recite ships
+# them beside its own table. Recognising one is the difference between a complaint about a
+# correct citation and silence.
+[[check]]
+id = "clean-reporter-only-the-imported-table-has"
+text = "Doe v. Roe, 12 Op. Att'y Gen. 34, 36 (1988)."
+expect = []
+
+[[check]]
+id = "reporter-court-mismatch-district-in-f3d"
+text = "Doe v. Roe, 400 F.3d 100, 105 (S.D.N.Y. 2005)."
+expect = ["reporter-court-mismatch"]
+
+[[check]]
+id = "reporter-court-mismatch-circuit-in-fsupp"
+text = "Doe v. Roe, 100 F. Supp. 2d 1, 5 (7th Cir. 2000)."
+expect = ["reporter-court-mismatch"]
+
+[[check]]
+id = "reporter-court-district-in-f2d-before-1932"
+text = "Doe v. Roe, 40 F.2d 100, 105 (S.D.N.Y. 1930)."
+expect = []
+
+[[check]]
+id = "reporter-court-district-in-f2d-after-1932"
+text = "Doe v. Roe, 400 F.2d 100, 105 (S.D.N.Y. 1968)."
+expect = ["reporter-court-mismatch"]
+
+[[check]]
+id = "reporter-prefer-official-sct"
+text = "Miranda v. Arizona, 86 S. Ct. 1602, 1610 (1966)."
+expect = ["reporter-prefer-official"]
+
+[[check]]
+id = "reporter-prefer-official-not-for-recent"
+text = "Doe v. Roe, 145 S. Ct. 1, 4 (2025)."
+expect = []
+
+[[check]]
+id = "volume-year-anchor-transposed"
+text = "Roe v. Wade, 410 U.S. 113, 164 (1873)."
+expect = ["reporter-volume-year-anchor"]
+
+# ===========================================================================
+# Case names
+# ===========================================================================
+
+[[check]]
+id = "case-name-vs"
+text = "Roe vs. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["case-name-versus"]
+
+[[check]]
+id = "case-name-capital-v"
+text = "Roe V. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["case-name-versus"]
+
+[[check]]
+id = "case-name-bare-v"
+text = "Roe v Wade, 410 U.S. 113, 164 (1973)."
+expect = ["case-name-versus"]
+
+[[check]]
+id = "case-name-missing"
+text = "The Court so held. 410 U.S. 113, 164 (1973)."
+expect = ["case-name-missing"]
+
+[[check]]
+id = "case-name-et-al"
+text = "Smith et al. v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-et-al"]
+
+[[check]]
+id = "case-name-unabbreviated"
+text = "Acme Corporation v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "case-name-two-unabbreviated"
+text = "National Insurance Co. v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+# ===========================================================================
+# Pincites
+# ===========================================================================
+
+[[check]]
+id = "pincite-before-first-page"
+text = "Roe v. Wade, 410 U.S. 113, 98 (1973)."
+expect = ["pincite-before-first-page"]
+
+[[check]]
+id = "pincite-inverted-range"
+text = "Roe v. Wade, 410 U.S. 113, 170-164 (1973)."
+expect = ["pincite-inverted-range"]
+
+# Rule 12.3: in a span of pages numbered 100 or higher the concluding number keeps only
+# its last two digits, so it is the UNcontracted form that is reported.
+[[check]]
+id = "page-range-abbreviated"
+text = "Roe v. Wade, 410 U.S. 113, 164-170 (1973)."
+expect = ["page-range-abbreviated"]
+
+[[check]]
+id = "clean-page-span-contracted"
+text = "Roe v. Wade, 410 U.S. 113, 164-70 (1973)."
+expect = []
+
+[[check]]
+id = "page-range-abbreviated-four-digit"
+text = "Doe v. Roe, 400 F.3d 1100, 1103-1107 (7th Cir. 2005)."
+expect = ["page-range-abbreviated"]
+
+[[check]]
+id = "clean-four-digit-page-span-contracted"
+text = "Doe v. Roe, 400 F.3d 1100, 1103-07 (7th Cir. 2005)."
+expect = []
+
+# Pages below 100 have no repetitious digits to drop.
+[[check]]
+id = "clean-two-digit-page-span"
+text = "Doe v. Roe, 400 F.3d 90, 94-97 (7th Cir. 2005)."
+expect = []
+
+# A span crossing a hundred boundary cannot be contracted unambiguously.
+[[check]]
+id = "clean-page-span-across-a-hundred"
+text = "Doe v. Roe, 400 F.3d 100, 198-203 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "pincite-at-in-full-cite"
+text = "Roe v. Wade, 410 U.S. 113, at 164 (1973)."
+expect = ["pincite-at-in-full-cite"]
+
+[[check]]
+id = "pincite-missing-at"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). The Court went further. Roe, 410 U.S. 164."
+expect = ["pincite-missing-at"]
+
+[[check]]
+id = "pincite-missing-for-quotation"
+text = "The Court called it \"a fundamental right rooted in liberty and privacy.\" Roe v. Wade, 410 U.S. 113 (1973)."
+expect = ["pincite-missing-for-quotation"]
+
+# ===========================================================================
+# Court and date parenthetical
+# ===========================================================================
+
+[[check]]
+id = "court-missing-for-f3d"
+text = "Doe v. Roe, 400 F.3d 100, 105 (2005)."
+expect = ["court-parenthetical-missing"]
+
+[[check]]
+id = "court-redundant-for-us"
+text = "Roe v. Wade, 410 U.S. 113, 164 (U.S. 1973)."
+expect = ["court-parenthetical-redundant"]
+
+[[check]]
+id = "court-redundant-for-state-official"
+text = "People v. Anderson, 6 Cal. 3d 628, 640 (Cal. 1972)."
+expect = ["court-parenthetical-unnecessary"]
+
+[[check]]
+id = "court-unknown"
+text = "Doe v. Roe, 800 N.E.2d 100, 105 (Cleveland Mun. Ct. 2005)."
+expect = ["court-unknown"]
+
+[[check]]
+id = "court-abbreviation-form"
+text = "Smith v. Jones, 100 F. Supp. 2d 1, 5 (S.D.N.Y 2000)."
+expect = ["court-abbreviation-form"]
+
+# --- Page spans: the three forms Chapter 12 rules on that used to pass ---------
+# 12.3 offers a hyphen, an en dash and the word "to"; Sidebar 12.2 rules out the em
+# dash. The concluding number keeps exactly two digits, and consecutive pages are a
+# span rather than a list.
+
+[[check]]
+id = "page-span-em-dash"
+text = "Doe v. Roe, 400 F.3d 100, 105\u201407 (7th Cir. 2005)."
+expect = ["page-span-em-dash"]
+
+[[check]]
+id = "clean-page-span-en-dash"
+text = "Doe v. Roe, 400 F.3d 100, 105\u201307 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-page-span-hyphen"
+text = "Doe v. Roe, 400 F.3d 100, 105-07 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-page-span-written-as-to"
+text = "Roe v. Wade, 410 U.S. 113, 164 to 70 (1973)."
+expect = []
+
+[[check]]
+id = "page-range-over-elided"
+text = "Doe v. Roe, 400 F.3d 100, 105-7 (7th Cir. 2005)."
+expect = ["page-range-over-elided"]
+
+[[check]]
+id = "consecutive-pages-listed"
+text = "Doe v. Roe, 400 F.3d 100, 105, 106 (7th Cir. 2005)."
+expect = ["consecutive-pages-listed"]
+
+[[check]]
+id = "clean-non-consecutive-pages-listed"
+text = "Doe v. Roe, 400 F.3d 100, 105, 109 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-page-then-footnote-then-page"
+text = "Doe v. Roe, 400 F.3d 100, 105 n.5, 106 (7th Cir. 2005)."
+expect = []
+
+# --- Reporter abbreviation form (ALWD 9.1(a), 19.4(a)) ------------------------
+# A stray period used to end the citation early, so nothing at all was checked
+# after it. The count in the second case is what proves the citation still parses.
+
+[[check]]
+id = "reporter-abbreviation-form-in-a-short-cite"
+text = "Caron v. N.H. Bd. of Educ., 294 A.3d 238, 243 (N.H. 2022). Caron, 294 A.3d. at 243."
+expect = ["reporter-abbreviation-form"]
+
+[[check]]
+id = "reporter-abbreviation-form-in-a-full-cite"
+text = "Caron v. N.H. Bd. of Educ., 294 A.3d. 238, 243 (N.H. 2022)."
+expect = ["reporter-abbreviation-form"]
+
+# --- Appendix 3(E) read forwards and backwards ---------------------------------
+# recite used to hold 55 of the appendix's several hundred entries, and to notice
+# only a word spelled out in full. A wrong abbreviation — which is what a writer
+# actually types — went through untouched.
+
+[[check]]
+id = "case-name-abbreviation-form"
+text = "Caron v. N.H. Dept. of Emp. Sec., 294 A.3d 238, 243 (N.H. 2022)."
+expect = ["case-name-abbreviation-form"]
+
+[[check]]
+id = "case-name-abbreviation-form-association"
+text = "Doe v. Roe Assn. of Am., 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["case-name-abbreviation-form"]
+
+[[check]]
+id = "clean-apostrophe-contraction-written-correctly"
+text = "Caron v. N.H. Dep't of Emp. Sec., 294 A.3d 238, 243 (N.H. 2022)."
+expect = []
+
+[[check]]
+id = "clean-correct-abbreviation-is-not-a-wrong-one"
+text = "Doe v. Acme Bros., 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "case-name-abbreviation-beyond-the-original-55"
+text = "Doe v. Shareholder Advocacy Alliance, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["case-name-abbreviation"]
+
+# --- ALWD 19.2(h) and 19.2(j): parties the appendix does not reach ---------------
+
+[[check]]
+id = "case-name-local-government"
+text = "Bielanski v. Cnty. of Kane, 550 F.3d 632, 637 (7th Cir. 2008)."
+expect = ["case-name-local-government"]
+
+[[check]]
+id = "clean-local-government-party-written-in-full"
+text = "Bielanski v. County of Kane, 550 F.3d 632, 637 (7th Cir. 2008)."
+expect = []
+
+[[check]]
+id = "clean-township-party-the-guide-prints"
+text = "Jacobs v. Riverdale Township, 196 N.W.2d 295, 297 (Minn. 1972)."
+expect = []
+
+# ALWD 19.2(j) reaches the local government ITSELF, in one of two shapes: the generic
+# leads ("City of Chicago") or the generic is the last word ("Kane County"). Anything
+# following the locality puts the party under 19.2(k) or 19.2(e), where the appendix
+# abbreviations are required again. Every silent case below was a false positive in the
+# first cut of this rule.
+
+[[check]]
+id = "local-government-township-abbreviated"
+text = "Jacobs v. Riverdale Twp., 196 N.W.2d 295, 297 (Minn. 1972)."
+expect = ["case-name-local-government"]
+
+[[check]]
+id = "local-government-municipality-abbreviated"
+text = "Doe v. Mun. of Anchorage, 100 P.3d 1, 4 (Alaska 2018)."
+expect = ["case-name-local-government"]
+
+[[check]]
+id = "local-government-village-abbreviated"
+text = "Doe v. Vill. of Oak Park, 100 N.E.3d 1, 4 (Ill. App. Ct. 2018)."
+expect = ["case-name-local-government"]
+
+[[check]]
+id = "clean-city-of-has-no-abbreviation-to-expand"
+text = "Foothills Brewing Concern, Inc. v. City of Greenville, 660 S.E.2d 264, 268 (S.C. 2008)."
+expect = []
+
+[[check]]
+id = "clean-town-of-has-no-abbreviation-to-expand"
+text = "Doe v. Town of Islip, 100 N.E.3d 1, 4 (N.Y. 2018)."
+expect = []
+
+[[check]]
+id = "clean-city-of-beginning-a-party-name"
+text = "Neptune Swimming Found. v. City of Scottsdale, 542 P.3d 241, 247 (Ariz. 2024)."
+expect = []
+
+[[check]]
+id = "clean-school-district-is-a-19-2-k-entity"
+text = "Doe v. Kane Cnty. Sch. Dist., 100 N.E.3d 1, 4 (Ill. App. Ct. 2018)."
+expect = []
+
+[[check]]
+id = "clean-board-of-education-is-a-19-2-k-entity"
+text = "Doe v. Cnty. of Kane Bd. of Educ., 100 N.E.3d 1, 4 (Ill. App. Ct. 2018)."
+expect = []
+
+[[check]]
+id = "clean-sheriffs-department-is-a-19-2-k-entity"
+text = "Doe v. Kane Cnty. Sheriff's Dep't, 100 F.3d 1199, 1203 (7th Cir. 1996)."
+expect = []
+
+[[check]]
+id = "clean-a-bank-is-not-a-local-government"
+text = "Doe v. Bank of Kane Cnty., 100 F.3d 1199, 1203 (7th Cir. 1996)."
+expect = []
+
+[[check]]
+id = "clean-a-museum-is-not-a-local-government"
+text = "Doe v. L.A. Cnty. Museum of Art, 100 P.3d 1, 4 (Cal. 2004)."
+expect = []
+
+[[check]]
+id = "clean-city-inside-a-place-name"
+text = "Doe v. Kan. City S. Ry. Co., 100 F.3d 1199, 1203 (8th Cir. 1996)."
+expect = []
+
+[[check]]
+id = "clean-city-as-an-ordinary-word-in-a-company-name"
+text = "Doe v. Radio City Music Hall Corp., 100 F.3d 1199, 1203 (2d Cir. 1996)."
+expect = []
+
+[[check]]
+id = "clean-city-name-followed-by-a-corporate-designation"
+text = "Doe v. Salt Lake City Corp., 100 P.3d 1, 4 (Utah 2004)."
+expect = []
+
+[[check]]
+id = "composite-entity-still-takes-the-appendix-abbreviations"
+text = "Doe v. Kane County School District, 100 N.E.3d 1, 4 (Ill. App. Ct. 2018)."
+expect = ["case-name-abbreviation"]
+
+# Appendix 3(E)'s entry for Law(s) keeps the word in full where it opens the name. The
+# appendix abbreviates Office to Off., and its plural rule makes Offices Offs.
+[[check]]
+id = "clean-law-as-the-first-word-of-a-party"
+text = "Law Off. of Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "plural-of-an-appendix-word-is-abbreviated"
+text = "Law Offices of Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["case-name-abbreviation"]
+
+# Appendix 3(E) makes a plural by adding an s to the abbreviation, and an abbreviation with
+# two periods takes it after the last one (R.R.s). The guide's own 19.2(e)(2) and 19.2(f)
+# examples are Assocs. and Trs.
+[[check]]
+id = "plural-associates-is-abbreviated"
+text = "Alexander v. Turtur & Associates, Inc., 146 S.W.3d 113, 117 (Tex. 2004)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "clean-plural-assocs"
+text = "Alexander v. Turtur & Assocs., Inc., 146 S.W.3d 113, 117 (Tex. 2004)."
+expect = []
+
+[[check]]
+id = "plural-trustees-is-abbreviated"
+text = "Vt. Ass'n of Trustees v. Sony Corp. of Am., 100 A.3d 1, 4 (Vt. 2014)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "clean-plural-of-a-two-period-abbreviation"
+text = "Doe v. Consol. R.R.s, 100 F.3d 1199, 1203 (3d Cir. 1996)."
+expect = []
+
+[[check]]
+id = "plural-railroads-is-abbreviated"
+text = "Doe v. Consolidated Railroads, 100 F.3d 1199, 1203 (3d Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+# Words whose abbreviation ends in s. keep it for the plural (Indus., Sys., Bros.).
+[[check]]
+id = "clean-plural-that-would-end-in-ss"
+text = "Doe v. Acme Indus., 100 F.3d 1199, 1203 (3d Cir. 1996)."
+expect = []
+
+[[check]]
+id = "law-not-in-first-position-does-abbreviate"
+text = "Doe v. Acme Law Journal, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["case-name-abbreviation"]
+
+# The guide contradicts itself on names like these. 19.2(g), 19.2(p)(1) and 19.2(r) print
+# case names to use with Road, Local, Order and Magazine spelled out; 19.2(e)(2) says to
+# abbreviate every Appendix 3(E) word in an organisation's name, and Appendix 3(E) lists
+# Rd., Loc., Ord. and Mag. The guide prints the names alone; these put a name with each word
+# in a citation, where recite takes the appendix's side.
+[[check]]
+id = "guide-name-road-and-local-union"
+text = "Shea v. Road Carriers Local 707 Welfare Fund, 818 F. Supp. 631, 633 (S.D.N.Y. 1993)."
+expect = ["case-name-abbreviation"]
+
+# The caption goes on to name the parent union; 19.2(g) drops that from a local's name.
+[[check]]
+id = "guide-name-local-union"
+text = "Moore v. Local 569, 53 F.3d 1054, 1056 (9th Cir. 1995)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "guide-name-admin-order"
+text = "In re Admin. Order No. 1-MD-2003, 895 A.2d 526, 528 (Pa. 2006)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "guide-name-magazine"
+text = "Bufalino v. Detroit Magazine, Inc., 433 Mich. 766, 770 (1989)."
+expect = ["case-name-abbreviation"]
+
+# ALWD 19.6(c)(4) lets a citation name a department or district only where it matters, and
+# then it copies the court's own sequence and way of writing the number (abbreviating any
+# Appendix 3(G) word) — so the ordinal stays where the writer put it.
+[[check]]
+id = "court-subdivision-misformatted"
+text = "Lopez v. Tarana, 270 A.D.2d 397, 398 (N.Y. 2d. App Div 2000)."
+expect = ["court-abbreviation-form"]
+
+# Appendix 4(B) in full. State trial courts were the largest hole in the table: a writer
+# citing one was told the court was unrecognised and sent to extend their config, for a
+# court the guide itself names.
+
+[[check]]
+id = "clean-state-superior-court"
+text = "A v. B, 100 P.3d 1, 5 (Ariz. Super. Ct. 2004)."
+expect = []
+
+[[check]]
+id = "clean-state-family-court"
+text = "G v. H, 100 A.3d 1, 5 (Del. Fam. Ct. 2014)."
+expect = []
+
+[[check]]
+id = "clean-state-common-pleas-appendix-form"
+text = "C v. D, 100 N.E.3d 1, 5 (Ohio Ct. C.P. 2018)."
+expect = []
+
+[[check]]
+id = "common-pleas-written-out-takes-the-appendix-form"
+text = "I v. J, 100 N.E.3d 1, 5 (Ohio Court of Common Pleas 2018)."
+expect = ["court-abbreviation-form"]
+
+# Appendix 1(B) and 4(B): "Tex. App." is today's Courts of Appeals; "Tex. Ct. App." the
+# 1876–1891 court. Both are courts the guide names, so both resolve.
+[[check]]
+id = "clean-historical-texas-court-of-appeals"
+text = "E v. F, 10 Tex. Ct. App. 1, 5 (1881)."
+expect = []
+
+[[check]]
+id = "clean-court-subdivision-the-guide-prints"
+text = "Allen v. City of St. Petersburg, 898 So. 2d 223, 224 (Fla. 2d Dist. Ct. App. 2005)."
+expect = []
+
+# 19.6(b) prints a court parenthetical on a Supreme Court reporter as Incorrect; 19.6(a)
+# says only that it is "unnecessary" on any other reporter that names its court. Two
+# different things to say, so two rules at two severities.
+[[check]]
+id = "court-parenthetical-unnecessary-on-a-state-official-reporter"
+text = "Lopez v. Tarana, 270 A.D.2d 397, 398 (N.Y. App. Div. 2000)."
+expect = ["court-parenthetical-unnecessary"]
+
+[[check]]
+id = "clean-official-reporter-needs-no-court"
+text = "Lopez v. Tarana, 270 A.D.2d 397, 398 (2000)."
+expect = []
+
+# A short form whose reporter is not in the table used to vanish from the parse, so no
+# rule of any kind ran over the line. The mandatory "at" keeps prose out.
+
+[[check]]
+id = "unknown-reporter-in-a-short-form"
+text = "H v. I, 394 U.S. 576, 580 (1969). I, 394 Zq. Rptr. at 581."
+expect = ["reporter-unknown", "shortform-unknown-antecedent"]
+
+[[check]]
+id = "clean-prose-that-looks-like-a-short-form"
+text = "The court met at 3 p.m. at 45 Main St. and adjourned."
+expect = []
+
+[[check]]
+id = "clean-known-reporter-short-form-still-wins"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Roe, 410 U.S. at 164."
+expect = []
+
+[[check]]
+id = "subsequent-history-carries-no-case-name"
+text = "United States v. Skilling, 554 F.3d 529, aff'd in part, vacated in part, 561 U.S. 358 (2010)."
+expect = []
+
+# ALWD 19.8(d): history in the same year as the decision carries the only year. This entry
+# once certified the repeated year as clean.
+[[check]]
+id = "history-same-year-repeated"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), cert. denied, 546 U.S. 1032 (2005)."
+expect = ["history-same-year"]
+
+[[check]]
+id = "clean-cert-denied-history-same-year"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir.), cert. denied, 546 U.S. 1032 (2005)."
+expect = []
+
+[[check]]
+id = "clean-history-in-a-later-year-keeps-both-years"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), cert. denied, 549 U.S. 1032 (2006)."
+expect = []
+
+# The history citation's year may sit on the last member of its parallel chain.
+[[check]]
+id = "history-same-year-with-a-parallel-history-citation"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), aff'd, 546 U.S. 1, 126 S. Ct. 5 (2005)."
+expect = ["history-same-year"]
+
+[[check]]
+id = "clean-prior-history"
+text = "Grutter v. Bollinger, 288 F.3d 732, 735 (6th Cir. 2002), rev'g, 137 F. Supp. 2d 821 (E.D. Mich. 2001)."
+expect = []
+
+# --- 19.8, 19.9: history runs one way in time, and to a court that reviews the other ---
+
+[[check]]
+id = "history-year-order-subsequent-before-decision"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), aff'd, 550 U.S. 1 (2003)."
+expect = ["history-year-order"]
+
+[[check]]
+id = "history-year-order-prior-after-decision"
+text = "Grutter v. Bollinger, 288 F.3d 732, 735 (6th Cir. 2002), rev'g, 137 F. Supp. 2d 821 (E.D. Mich. 2003)."
+expect = ["history-year-order"]
+
+[[check]]
+id = "history-court-mismatch-another-circuit"
+text = "Doe v. Roe, 400 F.3d 100, 105 (9th Cir. 2005), aff'd, 500 F.3d 1100 (7th Cir. 2007)."
+expect = ["history-court-mismatch"]
+
+[[check]]
+id = "history-court-mismatch-cert-from-a-district-court"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), cert. denied, 300 F. Supp. 2d 1 (N.D. Ill. 2006)."
+expect = ["history-court-mismatch"]
+
+[[check]]
+id = "history-court-mismatch-prior-history-from-another-circuit"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), rev'g, 300 F. Supp. 2d 1 (N.D. Cal. 2004)."
+expect = ["history-court-mismatch"]
+
+[[check]]
+id = "clean-history-district-to-circuit"
+text = "Doe v. Roe, 300 F. Supp. 2d 1, 5 (N.D. Ill. 2004), aff'd, 400 F.3d 100 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-history-bankruptcy-to-district"
+text = "In re Doe, 300 B.R. 1, 5 (Bankr. S.D.N.Y. 2003), aff'd, 310 B.R. 1 (S.D.N.Y. 2004)."
+expect = []
+
+[[check]]
+id = "clean-history-same-court-on-rehearing"
+text = "Doe v. Roe, 400 F.3d 100, 105 (9th Cir. 2005), vacated, 420 F.3d 1 (9th Cir. 2006)."
+expect = []
+
+[[check]]
+id = "clean-history-sub-nom-across-circuits"
+text = "Lerman v. Comm'r, 939 F.2d 44 (3d Cir. 1991), rev'd sub nom. Horn v. Comm'r, 968 F.2d 1229 (D.C. Cir. 1992)."
+expect = []
+
+[[check]]
+id = "clean-history-phrase-not-followed-by-its-citation"
+text = "Doe v. Roe, 100 S.W.3d 1, 5 (Tenn. Ct. App. 2004), perm. app. denied (Tenn. 2005); see Smith v. Jones, 200 S.W.3d 1 (Tenn. 2001)."
+expect = []
+
+[[check]]
+id = "clean-history-rehearing-denied-later"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), cert. denied, 549 U.S. 1032 (2006), reh'g denied, 550 U.S. 1 (2007)."
+expect = []
+
+[[check]]
+id = "clean-history-overruled-by-names-no-reviewing-court"
+text = "Doe v. Roe, 400 F.3d 100, 105 (9th Cir. 2005), overruled by Smith v. Jones, 500 F.3d 1100 (7th Cir. 2007)."
+expect = []
+
+[[check]]
+id = "clean-circuit-justice-parenthetical"
+text = "D'Aquino v. United States, 180 F.2d 271, 272 (Douglas, Circuit Justice, 9th Cir. 1950)."
+expect = []
+
+[[check]]
+id = "clean-old-circuit-court-prefix"
+text = "Abeel v. Culberson, 56 F. 329, 331 (C.C.E.D. Tex. 1893)."
+expect = []
+
+# 19.14(c): a trial court that posts its own opinions and no database carries, cited to
+# the web. The page follows a plain "at", and 37.3(c)(2) says where a copy is kept.
+[[check]]
+id = "clean-url-on-a-citation-that-already-gives-a-date"
+text = "See Doe v. Roe, No. 2026-0412, at 4 (Pa. Dist. & County Ct. Mar. 3, 2026), https://www.example.com/opinions/2026-0412.pdf (on file with author)."
+expect = []
+
+[[check]]
+id = "url-with-no-date-anywhere"
+text = "See Acme Corp., Annual Report, http://example.com/report."
+expect = ["url-missing-date"]
+
+# ALWD 2.1(a): a citation sentence opens with a capital and closes with a period, as a
+# textual sentence does. A citation CLAUSE (2.1(b)) is set off inside a sentence
+# and takes no period of its own, so the test is narrow — the citation must stand alone
+# and end the paragraph.
+
+[[check]]
+id = "citation-sentence-without-a-period"
+text = "Lopez v. Tarana, 270 A.D.2d 397, 398 (2000)"
+expect = ["citation-sentence-period"]
+
+[[check]]
+id = "citation-sentence-after-a-signal-without-a-period"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973)"
+expect = ["citation-sentence-period"]
+
+# The same citation sentence after a sentence of prose. It used to be read as a clause of
+# that sentence, which takes no period of its own, so the missing one went unreported.
+[[check]]
+id = "citation-sentence-after-prose-without-a-period"
+text = "The court disagreed. Lopez v. Tarana, 270 A.D.2d 397, 398 (2000)"
+expect = ["citation-sentence-period"]
+
+[[check]]
+id = "clean-citation-clause-takes-no-period"
+text = "Although a warrantless entry into a home is presumptively unreasonable, Welsh v. Wisconsin, 466 U.S. 740, 749 (1984), the presumption can be overcome."
+expect = []
+
+[[check]]
+id = "clean-embedded-citation-takes-no-period"
+text = "The Court decided Roe v. Wade, 410 U.S. 113 (1973), that Term."
+expect = []
+
+[[check]]
+id = "clean-string-cite-ends-with-one-period"
+text = "Roe v. Wade, 410 U.S. 113, 164 (1973); Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+# 19.5(e): a paragraph the court itself numbered, as the pinpoint. Arizona assigns no
+# public-domain citation, so the regional reporter carries it; a state that does (App. 2(B))
+# takes its own form instead.
+[[check]]
+id = "clean-paragraph-pinpoint"
+text = "Stambaugh v. Killian, 398 P.3d 574, \u00b6 6 (Ariz. 2017)."
+expect = []
+
+[[check]]
+id = "clean-united-states-as-a-party"
+text = "United States v. Nixon, 418 U.S. 683, 705 (1974)."
+expect = []
+
+[[check]]
+id = "clean-united-states-ex-rel-as-a-party"
+text = "United States ex rel. Doe v. Acme Corp., 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "united-states-inside-an-entity-name-does-abbreviate"
+text = "Doe v. United States Department of Justice, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "clean-reporter-that-does-end-in-a-period"
+text = "Doe v. Roe, 100 F. Supp. 2d 1, 5 (S.D.N.Y. 2000)."
+expect = []
+
+[[check]]
+id = "clean-sentence-period-after-a-reporter-ending-cite"
+text = "Roe v. Wade, 410 U.S. 113, 164 (1973). The Court so held."
+expect = []
+
+# --- Courts written out instead of abbreviated (ALWD 19.6(a), Appendix 4) ----
+# The parenthetical still carries a year of decision, so date-missing must not fire:
+# the whole point is that a spelled-out court had been hiding the date from the parser.
+
+[[check]]
+id = "court-written-out-in-full"
+text = "Johnson v. Acme Corp., 222 N.E.3d 354, 356 (Ohio Court of Appeals 2019)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "court-written-out-in-part"
+text = "Johnson v. Acme Corp., 222 N.E.3d 354, 356 (Ohio Court of App. 2019)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "court-written-out-hides-the-reporter-series"
+text = "Johnson v. Acme Corp., 222 N.E.2d 354, 356 (Ohio Court of App. 2019)."
+expect = ["court-abbreviation-form", "reporter-series-year"]
+
+[[check]]
+id = "circuit-ordinal-written-as-a-word"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Circuit 2005)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "circuit-named-in-full"
+text = "Doe v. Roe, 400 F.3d 100, 105 (United States Court of Appeals for the Ninth Circuit 2005)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "district-court-named-in-full"
+text = "Doe v. Roe, 100 F. Supp. 2d 1, 5 (United States District Court for the Northern District of Ohio 2000)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "state-high-court-named-in-full"
+text = "Doe v. Roe, 222 N.E.3d 354, 356 (Supreme Court of Ohio 2019)."
+expect = ["court-abbreviation-form"]
+
+# The exact date on an F. Supp. 2d citation is its own finding under 19.7.
+[[check]]
+id = "written-out-court-with-a-month-and-day"
+text = "Doe v. Roe, 100 F. Supp. 2d 1, 5 (Northern District of Ohio Mar. 3, 2000)."
+expect = ["court-abbreviation-form", "date-form"]
+
+# Admitting written-out courts must not turn explanatory parentheticals that end in a
+# year into dates of decision. Each of these abbreviates cleanly word by word and still
+# names no court, so the citation keeps its missing date.
+
+[[check]]
+id = "explanatory-parenthetical-naming-a-code-year"
+text = "Doe v. Roe, 400 F.3d 100 (construing the Uniform Commercial Code of 1962)."
+expect = ["date-missing"]
+
+[[check]]
+id = "court-words-without-a-jurisdiction-are-not-a-court"
+text = "Doe v. Roe, 400 F.3d 100 (Court of Appeals 2005)."
+expect = ["date-missing"]
+
+# Appendix 1(B) abbreviates Maryland's intermediate appellate court as Md. Ct. App. under
+# its present name, and lists Md. Ct. Spec. App. for its former name, the Court of Special
+# Appeals.
+[[check]]
+id = "court-name-written-out-resolves-to-the-appendix-form"
+text = "Doe v. Roe, 300 A.3d 100 (Appellate Court of Maryland 2023)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "clean-maryland-appellate-court"
+text = "Doe v. Roe, 300 A.3d 100 (Md. Ct. App. 2023)."
+expect = []
+
+[[check]]
+id = "date-missing-entirely"
+text = "Doe v. Roe, 400 F.3d 100, 105 and the case ended."
+expect = ["date-missing"]
+
+[[check]]
+id = "date-missing-from-parenthetical"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir.)."
+expect = ["date-missing"]
+
+[[check]]
+id = "date-future"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2205)."
+expect = ["date-future"]
+
+[[check]]
+id = "date-implausible"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 205)."
+expect = ["date-implausible"]
+
+# ===========================================================================
+# Short forms
+# ===========================================================================
+
+[[check]]
+id = "id-no-antecedent"
+text = "Id. at 164. The claim fails."
+expect = ["id-no-antecedent"]
+
+# Regression: `Atl.` inside a party name once read as a sentence end, which split the
+# string citation in two and silently disabled this rule.
+[[check]]
+id = "id-after-string-cite-with-abbreviated-party"
+text = "Ashcroft v. Iqbal, 556 U.S. 662, 663 (2009); Bell Atl. Corp. v. Twombly, 550 U.S. 544, 570 (2007). Id. at 678."
+expect = ["id-after-string-cite"]
+
+[[check]]
+id = "clean-string-cite-with-abbreviated-party"
+text = "See Ashcroft v. Iqbal, 556 U.S. 662, 678 (2009); Bell Atl. Corp. v. Twombly, 550 U.S. 544, 570 (2007)."
+expect = []
+
+[[check]]
+id = "id-after-string-cite"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973); Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005). Id. at 106."
+expect = ["id-after-string-cite"]
+
+[[check]]
+id = "id-form-ibid"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Ibid. at 164."
+expect = ["id-form"]
+
+[[check]]
+id = "id-form-no-period"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Id at 164."
+expect = ["id-form"]
+
+[[check]]
+id = "id-form-lowercase-sentence-initial"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). id. at 164."
+expect = ["id-form"]
+
+[[check]]
+id = "shortform-before-full"
+text = """Roe, 410 U.S. at 164, settled the question.
+
+Roe v. Wade, 410 U.S. 113, 152 (1973)."""
+expect = ["shortform-before-full"]
+
+[[check]]
+id = "shortform-unknown-antecedent"
+text = "Casey, 505 U.S. at 846, is to the contrary."
+expect = ["shortform-unknown-antecedent"]
+
+[[check]]
+id = "supra-for-a-case"
+text = """Roe v. Wade, 410 U.S. 113, 152 (1973), is the leading case.
+
+Roe, supra, at 164."""
+expect = ["supra-for-case"]
+
+[[check]]
+id = "supra-no-antecedent"
+text = "Tribe, supra, at 42, disagrees."
+expect = ["supra-no-antecedent"]
+
+# ===========================================================================
+# Signals
+# ===========================================================================
+
+[[check]]
+id = "signal-punctuation-see-eg"
+text = "See e.g. Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["signal-punctuation"]
+
+[[check]]
+id = "signal-punctuation-cf-no-period"
+text = "Cf Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["signal-punctuation"]
+
+[[check]]
+id = "signal-unknown"
+text = "Viz. Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["signal-unknown"]
+
+# Chart 3.1 prints "Contrast . . . with . . ." among the signals drawing a comparison or
+# contrast, beside "Compare . . . with . . .".
+# recite listed it as a look-alike, so it told writers a real ALWD signal was not one.
+# False positives the compliance review found — recite rejecting what the guide prints.
+
+# --- The four gaps the compliance review left open ------------------------------
+
+# ALWD 19.11: a public domain citation carries its year in the citation itself and takes
+# no court/date parenthetical. Its "reporter" is a state postal code and its "page" an
+# opinion number, so neither the reporter rules nor the pinpoint comparison apply.
+[[check]]
+id = "clean-public-domain-citation"
+text = "Hoffner v. Johnson, 2003 ND 79, \u00b6\u00b6 8-9."
+expect = []
+
+[[check]]
+id = "clean-public-domain-with-a-parallel-reporter"
+text = "Southon v. Okla. Tire Recyclers, LLC, 2019 OK 37, \u00b6 5, 443 P.3d 566, 569."
+expect = []
+
+[[check]]
+id = "clean-public-domain-unpublished-opinion"
+text = "Doe v. State, 2010 AR App. 100U, at 6-7."
+expect = []
+
+[[check]]
+id = "clean-prose-shaped-like-a-public-domain-citation"
+text = "In 2018 CA 50 new statutes were enacted."
+expect = []
+
+# ALWD 25.9(b): presidential documents are printed in Title 3 of the C.F.R. and cited to
+# a page, not a section.
+[[check]]
+id = "clean-executive-order-cited-to-a-page"
+text = "Exec. Order No. 12,866, 3 C.F.R. 638, 639 (1994)."
+expect = []
+
+[[check]]
+id = "cfr-regulation-still-needs-its-section-symbol"
+text = "See 17 C.F.R. 240.10b-5 (2025)."
+expect = ["section-symbol-missing"]
+
+# ALWD 6.5(c): a long quotation inside a parenthetical is not set as a block.
+[[check]]
+id = "clean-long-quotation-inside-a-parenthetical"
+text = "See 18 U.S.C. \u00a7 921(a)(3) (defining \"firearm\" as \"(A) any weapon (including a starter gun) which will or is designed to or may readily be converted to expel a projectile by the action of an explosive; (B) the frame or receiver of any such weapon; (C) any firearm muffler or firearm silencer; or (D) any destructive device. Such term does not include an antique firearm\")."
+expect = []
+
+[[check]]
+id = "clean-state-official-reporter-parses"
+text = "Siragusa v. Brown, 114 Nev. 1384, 1391 (1998). The court explained. Siragusa, 114 Nev. at 1389."
+expect = []
+
+[[check]]
+id = "clean-paragraph-list-after-a-page-pinpoint"
+text = "Engler v. Gulf Interstate Eng'g, Inc., 230 Ariz. 55, 57, \u00b6\u00b6 5-6, 10 (2012)."
+expect = []
+
+[[check]]
+id = "clean-internet-source-is-an-id-antecedent"
+text = "About Us, Example Org., https://example.org/about (last visited Jan. 1, 2020). The site explains. Id."
+expect = []
+
+[[check]]
+id = "clean-url-date-parenthetical-with-a-timestamp"
+text = "Author, Title, Site (Nov. 4, 2024, at 10:45 ET), https://example.com/x."
+expect = []
+
+[[check]]
+id = "clean-estate-of-an-individual-party"
+text = "Estate of Roe v. Smith, 100 F.3d 1199, 1203 (6th Cir. 1996)."
+expect = []
+
+# ALWD 19.2(h): "of America" is left out even where the caption has it, and
+# the government is never "U.S." This entry once certified "of America" as clean.
+[[check]]
+id = "united-states-of-america-as-a-party"
+text = "United States of America v. Roe, 100 F.3d 1199, 1203 (7th Cir. 1996)."
+expect = ["case-name-united-states"]
+
+[[check]]
+id = "united-states-abbreviated-as-a-party"
+text = "U.S. v. Nixon, 418 U.S. 683, 705 (1974)."
+expect = ["case-name-united-states"]
+
+[[check]]
+id = "united-states-abbreviated-as-the-second-party"
+text = "Nixon v. U.S., 418 U.S. 683, 705 (1974)."
+expect = ["case-name-united-states"]
+
+[[check]]
+id = "united-states-abbreviated-with-a-relator"
+text = "U.S. ex rel. Doe v. Acme Corp., 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["case-name-united-states"]
+
+# 19.2(h): inside a department's or an organisation's name the words are abbreviated.
+[[check]]
+id = "clean-united-states-inside-an-organisation-name"
+text = "Pontinen v. U.S. Steel Corp., 26 F.4th 401, 404 (7th Cir. 2022)."
+expect = []
+
+[[check]]
+id = "clean-united-states-inside-a-department-name"
+text = "U.S. Dep't of Lab. v. Triplett, 494 U.S. 715, 719 (1990)."
+expect = []
+
+[[check]]
+id = "et-ux-is-omitted-like-et-al"
+text = "Smith et ux. v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-et-al"]
+
+[[check]]
+id = "estate-inside-an-organisation-name-still-abbreviates"
+text = "Doe v. Acme Estate Planning Corp., 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "nested-parenthetical-is-reported-not-swallowed"
+text = "Kathrein v. City of Evanston, 636 F.3d 906, 912 (7th Cir. (Ill.) 2011)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "clean-subdivided-section-number-is-not-a-span"
+text = "See 26 C.F.R. \u00a7 1.704-2 (2025)."
+expect = []
+
+[[check]]
+id = "clean-section-span-between-subdivided-sections"
+text = "See 26 C.F.R. \u00a7\u00a7 1.704-1.706 (2025)."
+expect = []
+
+[[check]]
+id = "section-span-between-subdivided-sections-takes-two-symbols"
+text = "See 26 C.F.R. \u00a7 1.704-1.706 (2025)."
+expect = ["section-symbol-plural"]
+
+[[check]]
+id = "clean-pre-1874-supreme-court-reporter"
+text = "Doe v. Roe, 2 L. Ed. 60, 62 (1803)."
+expect = []
+
+[[check]]
+id = "prefer-official-still-fires-after-1874"
+text = "Miranda v. Arizona, 86 S. Ct. 1602, 1610 (1966)."
+expect = ["reporter-prefer-official"]
+
+[[check]]
+id = "doubled-period-is-one-finding-not-two"
+text = "Roe v. Wade, 410 U.S. 113, 164 (1973).."
+expect = ["double-punctuation"]
+
+[[check]]
+id = "clean-contrast-is-a-real-signal"
+text = "Contrast Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = []
+
+[[check]]
+id = "signal-order-reversed"
+text = "But see Roe v. Wade, 410 U.S. 113, 164 (1973); see Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["signal-order"]
+
+[[check]]
+id = "string-cite-order-lower-court-first"
+text = "See Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005); Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["string-cite-order"]
+
+[[check]]
+id = "string-cite-order-chronological"
+text = "See Smith v. Jones, 300 F.3d 1, 4 (7th Cir. 2002); Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["string-cite-order"]
+
+# ===========================================================================
+# Statutes and regulations
+# ===========================================================================
+
+[[check]]
+id = "section-symbol-missing"
+text = "The claim arises under 42 U.S.C. 1983."
+expect = ["section-symbol-missing"]
+
+[[check]]
+id = "section-symbol-spacing"
+text = "The claim arises under 42 U.S.C. §1983."
+expect = ["section-symbol-spacing"]
+
+[[check]]
+id = "section-symbol-plural-needed"
+text = "See 42 U.S.C. § 1981-1983."
+expect = ["section-symbol-plural"]
+
+[[check]]
+id = "section-symbol-plural-not-needed"
+text = "See 42 U.S.C. §§ 1983."
+expect = ["section-symbol-plural"]
+
+[[check]]
+id = "usc-title-invalid"
+text = "See 87 U.S.C. § 1983."
+expect = ["usc-title-invalid"]
+
+# Title 34 was re-established in 2017 as Crime Control and Law Enforcement; this is the
+# pattern-or-practice provision, formerly 42 U.S.C. § 14141.
+[[check]]
+id = "clean-usc-title-34"
+text = "See 34 U.S.C. § 12601."
+expect = []
+
+# Title 53 is reserved and has never been used.
+[[check]]
+id = "usc-title-53-reserved"
+text = "See 53 U.S.C. § 1."
+expect = ["usc-title-invalid"]
+
+# Classic ALWD required the year of the code edition, so this is correct form under the
+# default schema; the Bluebook (21st ed.) drops it, and the rule is on there — see
+# tests/corpus.rs, which runs the corpus under both schemas for coverage.
+[[check]]
+id = "clean-usc-with-year-under-alwd"
+text = "See 42 U.S.C. § 1983 (2018)."
+expect = []
+schema = "alwd"
+
+[[check]]
+id = "cfr-title-invalid"
+text = "See 87 C.F.R. § 1.1 (2025)."
+expect = ["cfr-title-invalid"]
+
+[[check]]
+id = "code-abbreviation-form"
+text = "The claim arises under 42 USC § 1983."
+expect = ["code-abbreviation-form"]
+
+# ===========================================================================
+# Quotations, internet sources, structure
+# ===========================================================================
+
+[[check]]
+id = "quotation-block-required"
+text = "The court wrote that \"the statute is best read to require notice before the agency may act, and that requirement is not satisfied by a general announcement in the Federal Register, because the parties affected are entitled to know in advance precisely what the agency intends to do and when it intends to do it.\" Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["quotation-block-required"]
+
+[[check]]
+id = "ellipsis-form"
+text = "The Court wrote that the right is \"fundamental...rooted in liberty.\" Roe v. Wade, 410 U.S. 113, 152 (1973)."
+expect = ["ellipsis-form"]
+
+[[check]]
+id = "url-missing-date"
+text = "Nat'l Ctr. for State Courts, https://www.ncsc.org, collects the data."
+expect = ["url-missing-date"]
+
+[[check]]
+id = "citation-unbalanced-parens"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005 (per curiam"
+expect = ["citation-unbalanced-parens", "date-missing"]
+
+[[check]]
+id = "double-punctuation"
+text = "Roe v. Wade,, 410 U.S. 113, 164 (1973)."
+expect = ["double-punctuation"]
+
+# ===========================================================================
+# Combinations
+# ===========================================================================
+
+[[check]]
+id = "combination-series-and-court"
+text = "Doe v. Roe, 400 F.2d 100, 105 (S.D.N.Y. 2005)."
+expect = ["reporter-series-year", "reporter-court-mismatch"]
+
+[[check]]
+id = "combination-spacing-and-ordinal"
+text = "Smith v. Jones, 100 F.Supp.2nd 1, 5 (D. Mass. 2000)."
+expect = ["reporter-ordinal-form", "reporter-spacing"]
+
+[[check]]
+id = "combination-everything-wrong"
+text = "Roe vs. Wade, 410 U.S. 113, 98 (U.S. 1973)."
+expect = ["case-name-versus", "pincite-before-first-page", "court-parenthetical-redundant"]
+
+# ===========================================================================
+# Regressions found by adversarial review. Each of these was a real defect.
+# ===========================================================================
+
+# A pincite that names a footnote on the page must still be compared against the
+# first page of the opinion.
+[[check]]
+id = "pincite-before-first-page-with-footnote"
+text = "Roe v. Wade, 410 U.S. 113, 98 n.5 (1973)."
+expect = ["pincite-before-first-page"]
+
+[[check]]
+id = "clean-pincite-with-footnote"
+text = "Roe v. Wade, 410 U.S. 113, 164 n.5 (1973)."
+expect = []
+
+# An abbreviation with internal periods is still an abbreviation.
+[[check]]
+id = "reporter-unknown-with-internal-periods"
+text = "Roe v. Wade, 410 Zq.R. 113 (1973)."
+expect = ["reporter-unknown"]
+
+# `U.S.R.` is what the United States Reports were called in the nineteenth century.
+# reporters-db records the name, so recite knows which reporter is meant and says which
+# abbreviation to write instead of sending the writer off to extend the table.
+[[check]]
+id = "reporter-named-by-an-old-spelling"
+text = "Roe v. Wade, 410 U.S.R. 113 (1973)."
+expect = ["reporter-nonstandard-name"]
+
+# `Id.` after a quotation closed with a curly quotation mark.
+[[check]]
+id = "id-form-after-curly-quotation-mark"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). The Court said \u201ca right.\u201d Ibid. at 164."
+expect = ["id-form"]
+
+# A pinpoint page introduced by "at" with no comma before it. The correction puts the comma
+# in where the `at` was: deleting the word alone would leave `113 164`.
+[[check]]
+id = "pincite-at-without-a-comma"
+text = "Roe v. Wade, 410 U.S. 113 at 164 (1973)."
+expect = ["pincite-at-in-full-cite"]
+
+# ALWD 19.16(b): a short form drops the case's initial page and gives the pinpoint after
+# `at`. These kept it. The `at` is right and the first page is wrong, so they are not full
+# citations with a stray `at`, and deleting the `at` would leave `617 629`.
+[[check]]
+id = "shortform-initial-page-with-at"
+text = "Commonwealth v. Lopiano, 805 N.E.2d 522, 523 (Mass. App. Ct. 2004). The court went further. Lopiano, 805 N.E.2d 522 at 525."
+expect = ["shortform-initial-page"]
+
+[[check]]
+id = "shortform-initial-page-with-a-comma"
+text = "Commonwealth v. Lopiano, 805 N.E.2d 522, 523 (Mass. App. Ct. 2004). The court went further. Lopiano, 805 N.E.2d 522, 525."
+expect = ["shortform-initial-page"]
+
+# The memo that found it, where recite used to offer to delete the `at`. The full
+# citation's "A Juvenile" is a person's name, which 19.2(e)(2) leaves spelled out.
+[[check]]
+id = "shortform-initial-page-a-juvenile"
+text = "Commonwealth v. A Juvenile, 334 N.E.2d 617, 621 (Mass. 1975). Section (b) has been overruled. A Juvenile, 334 N.E.2d 617 at 629."
+expect = ["shortform-initial-page"]
+
+# The `at` alone says short form: no full citation carries one, so no antecedent is needed
+# to know that the 522 is surplus.
+[[check]]
+id = "shortform-initial-page-with-at-and-no-antecedent"
+text = "Lopiano, 805 N.E.2d 522 at 525."
+expect = ["shortform-initial-page"]
+
+# Without the `at` it takes the antecedent. Alone, this could as well be a full citation
+# that lost its name and its parenthetical.
+[[check]]
+id = "clean-comma-pinpoint-after-a-party-name-with-no-antecedent"
+text = "Lopiano, 805 N.E.2d 522, 525."
+expect = []
+
+# The boundary of the rule, pinned. A short form that keeps the first page and gives no
+# pinpoint lacks a page only the writer knows, and asking for one is not this rule's
+# business.
+[[check]]
+id = "clean-short-form-with-the-first-page-and-no-pinpoint"
+text = "Commonwealth v. Lopiano, 805 N.E.2d 522, 523 (Mass. App. Ct. 2004). The court went further. Lopiano, 805 N.E.2d 522."
+expect = []
+
+[[check]]
+id = "clean-short-form-after-its-full-citation"
+text = "Commonwealth v. Lopiano, 805 N.E.2d 522, 523 (Mass. App. Ct. 2004). The court went further. Lopiano, 805 N.E.2d at 525."
+expect = []
+
+# A full citation given again in full repeats the first page, and rightly.
+[[check]]
+id = "clean-full-citation-repeated-after-its-short-form"
+text = "Commonwealth v. Lopiano, 805 N.E.2d 522, 523 (Mass. App. Ct. 2004). Lopiano, 805 N.E.2d at 525. Commonwealth v. Lopiano, 805 N.E.2d 522, 526 (Mass. App. Ct. 2004)."
+expect = []
+
+# 19.16(e): a database short form keeps its whole identifier, number and all, and `at`
+# before the star page. `clean-database-short-form` does the same for a Lexis identifier.
+[[check]]
+id = "clean-westlaw-short-form-keeps-its-identifier"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 5, 2005). The court agreed. Doe, 2005 WL 123456, at *5."
+expect = []
+
+[[check]]
+id = "clean-parallel-short-forms-after-a-parallel-full-citation"
+text = "Commonwealth v. Lopiano, 60 Mass. App. Ct. 723, 725, 805 N.E.2d 522, 524 (2004). Lopiano, 60 Mass. App. Ct. at 726, 805 N.E.2d at 525."
+expect = []
+
+# A year at the end of the chain makes it a full citation, short name or not, and the `at`
+# is the full citation's error.
+[[check]]
+id = "pincite-at-in-full-cite-in-a-parallel-chain-under-a-short-name"
+text = "Lopiano, 60 Mass. App. Ct. 723 at 725, 805 N.E.2d 522 (2004)."
+expect = ["pincite-at-in-full-cite"]
+
+# A pincite must not run on into the volume of a parallel citation.
+[[check]]
+id = "clean-parallel-citation-with-pincites"
+text = "Miranda v. Arizona, 384 U.S. 436, 444, 86 S. Ct. 1602, 1612 (1966)."
+expect = []
+
+[[check]]
+id = "clean-state-parallel-citation"
+text = "People v. Smith, 30 N.Y.3d 100, 90 N.E.3d 100 (2017)."
+expect = []
+
+# A section number may carry a letter suffix.
+[[check]]
+id = "clean-section-span-with-letter-suffix"
+text = "The Act is codified at 15 U.S.C. \u00a7\u00a7 1692-1692p."
+expect = []
+
+# The section number must not swallow the rest of the sentence.
+[[check]]
+id = "clean-statute-followed-by-a-number-in-prose"
+text = "The complaint asserts a claim under 42 U.S.C. \u00a7 1983, 15 years after the events."
+expect = []
+
+[[check]]
+id = "clean-statute-list-of-sections"
+text = "See 42 U.S.C. \u00a7\u00a7 1981, 1983, and 1985."
+expect = []
+
+[[check]]
+id = "section-symbol-plural-for-a-worded-span"
+text = "See 42 U.S.C. \u00a7 1983 to 1985."
+expect = ["section-symbol-plural"]
+
+# A later closing parenthesis elsewhere in the paragraph does not close this one.
+[[check]]
+id = "citation-unbalanced-parens-with-a-later-paren"
+text = "Doe v. Roe, 400 F.3d 100 (7th Cir. 2005 (per curiam) and the case ended."
+expect = ["citation-unbalanced-parens", "date-missing"]
+
+# supra may not stand in for a case or a statute, even when the antecedent is the
+# citation immediately before it.
+[[check]]
+id = "supra-for-a-case-after-a-signal"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). See Roe, supra, at 164."
+expect = ["supra-for-case"]
+
+[[check]]
+id = "supra-for-a-statute"
+text = "42 U.S.C. \u00a7 1983, supra, at 5."
+expect = ["supra-for-case"]
+
+# supra pointing inside the document is a cross-reference, not a short form.
+[[check]]
+id = "clean-supra-cross-reference"
+text = "See supra Part III."
+expect = []
+
+[[check]]
+id = "clean-supra-note-cross-reference"
+text = "See supra note 14 and accompanying text."
+expect = []
+
+# Subsequent history introduces a citation that has no case name of its own.
+[[check]]
+id = "clean-vacated-on-other-grounds"
+text = "Doe v. Roe, 700 F.3d 200, 206 (9th Cir. 2012), vacated on other grounds by 800 F.3d 1 (9th Cir. 2015)."
+expect = []
+
+# The Federal Appendix ceased publication in 2021.
+[[check]]
+id = "series-year-federal-appendix-after-2021"
+text = "Smith v. Jones, 900 F. App\u2019x 1, 3 (9th Cir. 2024)."
+expect = ["reporter-series-year"]
+
+[[check]]
+id = "clean-federal-appendix-in-range"
+text = "Smith v. Jones, 800 F. App\u2019x 1, 3 (9th Cir. 2020)."
+expect = []
+
+# Every authority in a string citation needs a case name.
+[[check]]
+id = "case-name-missing-later-in-a-string-cite"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973); 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["case-name-missing"]
+
+# A case name is anchored on its versus separator, not taken from the whole clause.
+[[check]]
+id = "clean-prose-containing-the-word-versus"
+text = "Our analysis vs the holding in Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-prose-with-a-capitalised-lead-in"
+text = "The Department relied on Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-lowercase-party-name"
+text = "eBay Inc. v. MercExchange, L.L.C., 547 U.S. 388, 391 (2006)."
+expect = []
+
+# ===========================================================================
+# Second adversarial review.
+# ===========================================================================
+
+# Two full statute citations joined by "and" are two citations, not a span.
+[[check]]
+id = "clean-two-statutes-joined-by-and"
+text = "See 42 U.S.C. § 1983 and 42 U.S.C. § 1988."
+expect = []
+
+[[check]]
+id = "clean-two-statutes-joined-by-ampersand"
+text = "See 17 C.F.R. § 240.14a-9 (2025) & 15 U.S.C. § 78n(a)."
+expect = []
+
+[[check]]
+id = "clean-statute-and-invalid-title"
+text = "See 34 U.S.C. § 20911 and 53 U.S.C. § 101."
+expect = ["usc-title-invalid"]
+
+# Authorities inside an explanatory parenthetical are not what a following Id. refers to.
+[[check]]
+id = "clean-id-after-a-citing-parenthetical"
+text = "Roe v. Wade, 410 U.S. 113, 153 (1973) (citing Eisenstadt v. Baird, 405 U.S. 438 (1972); Griswold v. Connecticut, 381 U.S. 479 (1965)). Id. at 154."
+expect = []
+
+# A citation clause after a quotation that ends in a comma takes lower-case id.
+[[check]]
+id = "clean-lowercase-id-in-a-citation-clause"
+text = "Roe v. Wade, 410 U.S. 113, 153 (1973). The Court called the right \"fundamental,\" id. at 153, and struck the statute."
+expect = []
+
+[[check]]
+id = "clean-lowercase-id-after-curly-quote-comma"
+text = "Roe v. Wade, 410 U.S. 113, 153 (1973). The Court called the right \u201cfundamental,\u201d id. at 153, and struck the statute."
+expect = []
+
+# Regulations follow cases; statutes precede them.
+[[check]]
+id = "clean-case-then-regulation"
+text = "See Roe v. Wade, 410 U.S. 113 (1973); 17 C.F.R. § 240.10b-5 (2025)."
+expect = []
+
+[[check]]
+id = "string-cite-order-regulation-before-case"
+text = "See 17 C.F.R. § 240.10b-5 (2025); Roe v. Wade, 410 U.S. 113 (1973)."
+expect = ["string-cite-order"]
+
+# State decisions are ordered alphabetically by state, not by a shared hierarchy.
+[[check]]
+id = "clean-state-decisions-alphabetical"
+text = "See State v. Adams, 100 P.3d 1 (Ariz. 2005); Commonwealth v. Brown, 900 N.E.2d 1 (Mass. 2010)."
+expect = []
+
+[[check]]
+id = "string-cite-order-states-out-of-alphabetical-order"
+text = "See Commonwealth v. Brown, 900 N.E.2d 1 (Mass. 2010); State v. Adams, 100 P.3d 1 (Ariz. 2005)."
+expect = ["string-cite-order"]
+
+[[check]]
+id = "clean-different-state-courts-different-years"
+text = "See People v. Smith, 20 N.Y.3d 1 (2012); Doe v. Roe, 900 P.3d 1 (Wash. Ct. App. 2021)."
+expect = []
+
+[[check]]
+id = "string-cite-order-state-before-federal"
+text = "See State v. Adams, 100 P.3d 1 (Ariz. 2005); Roe v. Wade, 410 U.S. 113 (1973)."
+expect = ["string-cite-order"]
+
+# The full three-reporter parallel citation.
+[[check]]
+id = "clean-three-reporter-parallel-citation"
+text = "Miranda v. Arizona, 384 U.S. 436, 86 S. Ct. 1602, 16 L. Ed. 2d 694 (1966)."
+expect = []
+
+# A bare Id. after a citation with a pincite is a complete pinpoint.
+[[check]]
+id = "clean-bare-id-after-a-pincite"
+text = "Roe v. Wade, 410 U.S. 113, 153 (1973). The Court said \"the right of personal privacy includes the abortion decision.\" Id."
+expect = []
+
+[[check]]
+id = "pincite-missing-for-quotation-bare-id-with-no-earlier-pincite"
+text = "Roe v. Wade, 410 U.S. 113 (1973). The Court said \"the right of personal privacy includes the abortion decision.\" Id."
+expect = ["pincite-missing-for-quotation"]
+
+# ===========================================================================
+# Second adversarial review, full run.
+# ===========================================================================
+
+# --- boundary values: one entry each side of every threshold ----------------
+# A future year is reported once, as the date problem it is; the reporter rules stand
+# down rather than pile on.
+[[check]]
+id = "date-future-boundary-next-year"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2027)."
+expect = ["date-future"]
+
+[[check]]
+id = "clean-date-current-year"
+text = "Doe v. Roe, 20 F.4th 100, 105 (7th Cir. 2026)."
+expect = []
+
+[[check]]
+id = "date-implausible-boundary-1599"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 1599)."
+expect = ["date-implausible"]
+
+[[check]]
+id = "pincite-before-first-page-by-one"
+text = "Roe v. Wade, 410 U.S. 113, 112 (1973)."
+expect = ["pincite-before-first-page"]
+
+[[check]]
+id = "clean-pincite-equal-to-first-page"
+text = "Roe v. Wade, 410 U.S. 113, 113 (1973)."
+expect = []
+
+[[check]]
+id = "reporter-series-volume-by-one"
+text = "Doe v. Roe, 1000 F.2d 100, 105 (7th Cir. 1993)."
+expect = ["reporter-series-volume"]
+
+[[check]]
+id = "clean-reporter-series-final-volume"
+text = "Doe v. Roe, 999 F.2d 100, 105 (7th Cir. 1993)."
+expect = []
+
+[[check]]
+id = "id-stale-at-gap-of-six"
+text = """Roe v. Wade, 410 U.S. 113, 152 (1973).
+
+One.
+
+Two.
+
+Three.
+
+Four.
+
+Five.
+
+Id. at 164."""
+expect = ["id-stale"]
+
+[[check]]
+id = "clean-id-at-gap-of-five"
+text = """Roe v. Wade, 410 U.S. 113, 152 (1973).
+
+One.
+
+Two.
+
+Three.
+
+Four.
+
+Id. at 164."""
+expect = []
+
+[[check]]
+id = "usc-title-invalid-boundary-55"
+text = "See 55 U.S.C. § 1."
+expect = ["usc-title-invalid"]
+
+[[check]]
+id = "cfr-title-invalid-boundary-51"
+text = "See 51 C.F.R. § 1.1 (2025)."
+expect = ["cfr-title-invalid"]
+
+[[check]]
+id = "quotation-block-required-at-fifty-words"
+text = "The court wrote that \"one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty one two three four five six seven eight nine ten.\" Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["quotation-block-required"]
+
+[[check]]
+id = "clean-quotation-of-forty-nine-words"
+text = "The court wrote that \"one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty one two three four five six seven eight nine.\" Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "usc-date-parenthetical-under-bluebook"
+text = "See 42 U.S.C. § 1983 (2018)."
+expect = ["usc-date-parenthetical"]
+schema = "bluebook"
+
+# --- parallel citations ----------------------------------------------------
+[[check]]
+id = "clean-three-reporter-parallel-with-pincites"
+text = "See Miranda v. Arizona, 384 U.S. 436, 444, 86 S. Ct. 1602, 1612, 16 L. Ed. 2d 694, 706 (1966)."
+expect = []
+
+[[check]]
+id = "clean-short-form-to-official-reporter-of-parallel-cite"
+text = "People v. Smith, 30 N.Y.3d 100, 90 N.E.3d 100 (2017). Smith, 30 N.Y.3d at 106."
+expect = []
+
+[[check]]
+id = "clean-parallel-short-forms"
+text = "State v. Heritage, 152 Wash. 2d 210, 215, 95 P.3d 345, 347 (2004). Heritage, 152 Wash. 2d at 219, 95 P.3d at 350."
+expect = []
+
+[[check]]
+id = "pincite-missing-at-after-a-parallel-full-cite"
+text = "Roe v. Wade, 410 U.S. 113, 93 S. Ct. 705 (1973). See Roe, 410 U.S. 164."
+expect = ["pincite-missing-at"]
+
+[[check]]
+id = "supra-for-case-after-a-parallel-full-cite"
+text = "Roe v. Wade, 410 U.S. 113, 93 S. Ct. 705 (1973). Roe, supra, at 120."
+expect = ["supra-for-case"]
+
+[[check]]
+id = "shortform-before-full-with-a-parallel-full-cite"
+text = "See Roe, 410 U.S. at 164. Roe v. Wade, 410 U.S. 113, 93 S. Ct. 705 (1973)."
+expect = ["shortform-before-full"]
+
+[[check]]
+id = "court-parenthetical-missing-for-a-parallel-pair-of-regional-reporters"
+text = "Doe v. Roe, 100 P.3d 1, 200 Cal. Rptr. 3d 5 (2005)."
+expect = ["court-parenthetical-missing"]
+
+# The same pair with the court written once, at the end, which is how every manual writes
+# a parallel citation. The parenthetical serves the whole chain, so neither member lacks a
+# court — and recite used to report an error on the head of the chain.
+[[check]]
+id = "clean-parallel-pair-with-one-court-parenthetical"
+text = "Doe v. Roe, 100 P.3d 1, 200 Cal. Rptr. 3d 5 (Cal. 2005)."
+expect = []
+
+# --- supra and Id. ---------------------------------------------------------
+[[check]]
+id = "clean-as-noted-supra"
+text = "Smith v. Jones, 300 F.3d 1, 4 (2d Cir. 2002), held so. As noted supra, that holding is limited."
+expect = []
+
+[[check]]
+id = "clean-see-discussion-supra"
+text = "See discussion supra."
+expect = []
+
+[[check]]
+id = "supra-for-case-with-full-name"
+text = "Roe v. Wade, 410 U.S. 113 (1973). Roe v. Wade, supra, at 120."
+expect = ["supra-for-case"]
+
+[[check]]
+id = "supra-for-case-with-note-reference"
+text = "Roe v. Wade, 410 U.S. 113 (1973). See Roe, supra note 3, at 120."
+expect = ["supra-for-case"]
+
+[[check]]
+id = "clean-id-after-a-law-review-article"
+text = """Cass R. Sunstein, Interpreting Statutes in the Regulatory State, 103 Harv. L. Rev. 405, 412 (1989).
+
+Id. at 415."""
+expect = []
+
+[[check]]
+id = "clean-id-after-a-book"
+text = """Richard A. Posner, Economic Analysis of Law 25 (8th ed. 2011).
+
+Id. at 27."""
+expect = []
+
+[[check]]
+id = "clean-id-after-an-unreported-decision"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 5, 2005). Id. at *4."
+expect = []
+
+[[check]]
+id = "clean-quotation-then-star-pincite"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 5, 2005). The court said \"the interview took place in a familiar setting.\" Id. at *4."
+expect = []
+
+[[check]]
+id = "pincite-inverted-range-after-id"
+text = "Roe v. Wade, 410 U.S. 113 (1973). Id. at 170-164."
+expect = ["pincite-inverted-range"]
+
+[[check]]
+id = "page-range-abbreviated-after-id"
+text = "Roe v. Wade, 410 U.S. 113 (1973). Id. at 164-170."
+expect = ["page-range-abbreviated"]
+
+# --- signals, statutes, structure ---------------------------------------------
+[[check]]
+id = "clean-accordingly-is-not-a-signal"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Accordingly, Roe, 410 U.S. at 164, controls."
+expect = []
+
+[[check]]
+id = "section-et-seq-plural"
+text = "A petition under 11 U.S.C. §§ 101 et seq. was filed."
+expect = ["section-et-seq"]
+
+[[check]]
+id = "clean-sections-actual-span"
+text = "A petition under 11 U.S.C. §§ 101-1532 was filed."
+expect = []
+
+[[check]]
+id = "section-et-seq-singular"
+text = "See 42 U.S.C. § 3601 et seq."
+expect = ["section-et-seq"]
+
+[[check]]
+id = "section-at-before-symbol-in-a-short-citation"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Id. at § 35."
+expect = ["section-at-before-symbol"]
+
+[[check]]
+id = "clean-section-short-citation"
+text = "42 U.S.C. § 1983 is the vehicle. Id. § 1985."
+expect = []
+
+[[check]]
+id = "case-name-versus-with-a-long-abbreviation-in-the-name"
+text = "Jones vs. Acme Distrib. Co., 400 F.3d 100 (7th Cir. 2005)."
+expect = ["case-name-versus"]
+
+[[check]]
+id = "date-missing-with-a-long-abbreviation-in-the-name"
+text = "Jones v. Acme Telecomms. Corp., 400 F.3d 100, 105."
+expect = ["date-missing"]
+
+[[check]]
+id = "reporter-court-mismatch-across-a-non-breaking-space"
+text = "Doe v. Roe, 400 F.3d 100\u00a0(S.D.N.Y. 2005)."
+expect = ["reporter-court-mismatch"]
+
+[[check]]
+id = "clean-non-breaking-space-before-parenthetical"
+text = "Doe v. Roe, 400 F.3d 100\u00a0(7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "id-after-a-non-breaking-space"
+text = "Roe v. Wade, 410 U.S. 113 (1973). The court so held.\u00a0See id. at 115."
+expect = []
+
+[[check]]
+id = "date-missing-when-only-an-explanatory-parenthetical-follows"
+text = "Doe v. Roe, 400 F.3d 100 (citing 42 U.S.C. § 1983)."
+expect = ["date-missing"]
+
+[[check]]
+id = "date-missing-when-the-parenthetical-names-an-act-year"
+text = "Doe v. Roe, 400 F.3d 100 (interpreting the Securities Exchange Act of 1934)."
+expect = ["date-missing"]
+
+[[check]]
+id = "double-punctuation-after-the-first-page"
+text = "Doe v. Roe, 400 F.3d 100,, 105 (7th Cir. 2005)."
+expect = ["double-punctuation"]
+
+[[check]]
+id = "id-form-doubled-period"
+text = "Roe v. Wade, 410 U.S. 113 (1973). Id.. at 5."
+expect = ["id-form", "double-punctuation"]
+
+[[check]]
+id = "case-name-versus-doubled-period"
+text = "Doe v.. Roe, 400 F.3d 100 (7th Cir. 2005)."
+expect = ["case-name-versus", "double-punctuation"]
+
+# ===========================================================================
+# Checked against the text of the ALWD Guide.
+# ===========================================================================
+
+# Rule 12.4: non-consecutive pages take a comma, never "and" or an ampersand.
+[[check]]
+id = "nonconsecutive-pages-ampersand"
+text = "Roe v. Wade, 410 U.S. 113, 152, 164 & 170 (1973)."
+expect = ["nonconsecutive-pages-conjunction"]
+
+[[check]]
+id = "nonconsecutive-pages-and"
+text = "Roe v. Wade, 410 U.S. 113, 152, 164 and 170 (1973)."
+expect = ["nonconsecutive-pages-conjunction"]
+
+[[check]]
+id = "clean-nonconsecutive-pages"
+text = "Roe v. Wade, 410 U.S. 113, 152, 164, 170 (1973)."
+expect = []
+
+[[check]]
+id = "clean-page-and-footnote"
+text = "Roe v. Wade, 410 U.S. 113, 164 & n.12 (1973)."
+expect = []
+
+# Rule 12.3 accepts "to" as a span separator.
+[[check]]
+id = "clean-page-span-joined-by-to"
+text = "Roe v. Wade, 410 U.S. 113, 164 to 68 (1973)."
+expect = []
+
+[[check]]
+id = "page-range-abbreviated-with-to"
+text = "Roe v. Wade, 410 U.S. 113, 164 to 170 (1973)."
+expect = ["page-range-abbreviated"]
+
+# Rule 13.2(b): set out the actual span rather than "et seq."
+[[check]]
+id = "clean-section-span-actual"
+text = "See 29 U.S.C. \u00a7\u00a7 2601-2654."
+expect = []
+
+# Rule 9.3: a case name embedded in a textual sentence is not abbreviated.
+[[check]]
+id = "clean-embedded-citation-not-abbreviated"
+text = "In Acme Corporation v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996), the court agreed."
+expect = []
+
+[[check]]
+id = "case-name-abbreviation-in-a-citation-sentence"
+text = "Acme Corporation v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+# A citation sentence that follows a sentence of prose is still a citation sentence.
+# Whether the period before it ends a sentence turns on the capital after the space, and
+# that capital is the citation's own first letter: the clause scan used to stop one
+# character short of it, read the citation as part of the prose, and stood down under 9.3.
+[[check]]
+id = "case-name-abbreviation-in-a-citation-sentence-after-prose"
+text = "The court agreed. Acme Corporation v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+# American usage puts the sentence's period inside the closing quotation mark.
+[[check]]
+id = "case-name-abbreviation-after-a-quotation-that-ends-a-sentence"
+text = "The conduct was \u201ctumultuous.\u201d Acme Corporation v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "clean-embedded-citation-after-a-prose-sentence"
+text = "The parties disagreed. In Acme Corporation v. Jones, 100 F.3d 1199 (1st Cir. 1996), the court held that the contract was void."
+expect = []
+
+# A citation can be the subject of a textual sentence, and then nothing comes before it:
+# the sentence goes on after it, in words. 9.3 keeps the name spelled out there too.
+[[check]]
+id = "clean-textual-sentence-subject-after-prose"
+text = "The Court revisited segregation. Brown v. Board of Education, 347 U.S. 483 (1954), held that separate schools were unequal."
+expect = []
+
+[[check]]
+id = "clean-textual-sentence-subject-opening-a-paragraph"
+text = "Acme International v. Jones, 100 F.3d 1199 (1st Cir. 1996), held that the contract was void."
+expect = []
+
+# What follows a citation sentence's authority in lower case is its history, and the
+# sentence is still a citation sentence.
+[[check]]
+id = "case-name-abbreviation-in-a-citation-sentence-with-history-after-prose"
+text = "The court agreed. Acme Corporation v. Jones, 100 F.3d 1199 (1st Cir. 1996), cert. denied, 520 U.S. 1 (1997)."
+expect = ["case-name-abbreviation"]
+
+# `quoting` and `citing` set off by a comma are a parenthetical written without its
+# parentheses, not the verb of a sentence the citation is the subject of.
+[[check]]
+id = "case-name-abbreviation-before-a-quoting-phrase-after-prose"
+text = "The court agreed. Smith v. Jones Corporation, 100 F.3d 1199, 1204 (1st Cir. 1999), quoting Doe v. Roe, 200 F.3d 2 (1st Cir. 2000)."
+expect = ["case-name-abbreviation"]
+
+# History as courts abbreviate it outside Chart 19.3 is still history: `reh. denied`,
+# Indiana's `trans. denied`.
+[[check]]
+id = "case-name-abbreviation-before-court-written-history-after-prose"
+text = "The court agreed. Smith v. Jones Corporation, 100 F.3d 1199, 1204 (1st Cir. 1999), reh. denied."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "case-name-abbreviation-before-transfer-denied-after-prose"
+text = "The court agreed. Smith v. Jones Corporation, 842 N.E.2d 367, 374 (Ind. Ct. App. 2006), trans. denied."
+expect = ["case-name-abbreviation"]
+
+# A verb is not history, however much it sounds like a disposition.
+[[check]]
+id = "clean-textual-sentence-whose-verb-is-affirmed"
+text = "The court agreed. Smith v. Jones Corporation, 100 F.3d 1199 (1st Cir. 1999), affirmed the conviction."
+expect = []
+
+[[check]]
+id = "case-name-abbreviation-before-a-citing-phrase-after-prose"
+text = "The court agreed. Smith v. Jones Corporation, 100 F.3d 1199, 1204 (1st Cir. 1999), citing Doe v. Roe, 200 F.3d 2 (1st Cir. 2000)."
+expect = ["case-name-abbreviation"]
+
+# The name a decision bears `sub nom.` in another's history stands where that citation
+# stands: abbreviated in a citation sentence, spelled out in a textual one. The capital
+# after `nom.` reads as the opening of a sentence, so the name has nothing before it of
+# its own to be judged by.
+[[check]]
+id = "case-name-abbreviation-in-a-history-name"
+text = "Smith v. Jones, 90 F.3d 1 (1st Cir. 1995), aff'd sub nom. Board of Education v. Jones, 520 U.S. 1 (1997)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "clean-history-name-in-an-embedded-citation"
+text = "In Smith v. Jones, 90 F.3d 1 (1st Cir. 1995), aff'd sub nom. Board of Education v. Jones, 520 U.S. 1 (1997), the Court held that the contract was void."
+expect = []
+
+# Appendix 3(E) forms that differ from the Bluebook's.
+[[check]]
+id = "case-name-abbreviation-environmental"
+text = "Acme Environmental Corp. v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "clean-appendix-3e-forms"
+text = "Acme Env\u2019t Pro. Lab\u2019y v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = []
+
+# ALWD 9.2(e): a court filing may close up the spaces in a reporter abbreviation.
+[[check]]
+id = "reporter-spacing-in-a-practice-document"
+text = "Smith v. Jones, 100 F.Supp.2d 1, 5 (D. Mass. 2000)."
+expect = ["reporter-spacing"]
+
+# ===========================================================================
+# Second reading of the guide: rules it states that recite did not check.
+# ===========================================================================
+
+# --- Chart 3.1 and 3.4: e.g. carries its comma; capitalisation follows the sentence ---
+
+[[check]]
+id = "signal-eg-without-its-comma"
+text = "E.g. Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["signal-punctuation"]
+
+[[check]]
+id = "clean-signal-eg-with-its-comma"
+text = "E.g., Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = []
+
+[[check]]
+id = "signal-see-eg-without-the-closing-comma"
+text = "See, e.g. Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["signal-punctuation"]
+
+[[check]]
+id = "signal-capitalised-after-a-semicolon"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973); See also Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = ["signal-punctuation"]
+
+[[check]]
+id = "clean-signal-lower-case-after-a-semicolon"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973); see also Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "signal-lower-case-at-the-start-of-a-citation-sentence"
+text = "The court so held. see Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = ["signal-punctuation"]
+
+# 2.1(b): a signal beginning a citation clause is lower case.
+[[check]]
+id = "clean-signal-lower-case-in-a-citation-clause"
+text = "Courts have asked whether a mark confuses \"an appreciable number of ordinarily prudent purchasers,\" e.g., W.W.W. Pharm. Co. v. Gillette Co., 984 F.2d 567, 571 (2d Cir. 1993) (quoting McGregor-Doniger Inc. v. Drizzle Inc., 599 F.2d 1126, 1130 (2d Cir. 1979)), and otherwise."
+expect = []
+
+# 3.4: a signal used as the verb of a textual sentence is not a signal.
+[[check]]
+id = "clean-signal-as-a-verb-is-not-capitalised"
+text = "For examples of the doctrine, see Roe v. Wade, 410 U.S. 113, 164 (1973)."
+expect = []
+
+# --- 18.3(b) and 18.3(d): the form of id. ---
+
+[[check]]
+id = "id-form-all-capitals"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). ID. at 164."
+expect = ["id-form"]
+
+[[check]]
+id = "id-form-comma-before-at"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Id., at 164."
+expect = ["id-form"]
+
+# --- 19.2(r) and 19.2(d)(1): "The" and surname suffixes ---
+
+[[check]]
+id = "case-name-leading-the"
+text = "The Florida Bar v. Vining, 721 So. 2d 1164, 1167 (Fla. 1998)."
+expect = ["case-name-leading-the"]
+
+[[check]]
+id = "case-name-leading-the-on-the-second-party"
+text = "Doe v. The Acme Corp., 100 F.3d 1199, 1203 (7th Cir. 1996)."
+expect = ["case-name-leading-the"]
+
+[[check]]
+id = "clean-the-queen-as-a-party"
+text = "Smith v. The Queen, 200 F.3d 1, 4 (1st Cir. 1999)."
+expect = []
+
+[[check]]
+id = "clean-the-in-an-in-rem-name"
+text = "In re The Acme Star, 200 F.3d 1, 4 (9th Cir. 1999)."
+expect = []
+
+[[check]]
+id = "clean-the-inside-a-party-name"
+text = "Doe v. Bank of The Ozarks, 100 F.3d 1199, 1203 (8th Cir. 1996)."
+expect = []
+
+[[check]]
+id = "case-name-surname-suffix-jr"
+text = "Smith v. Jones, Jr., 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-surname-suffix"]
+
+[[check]]
+id = "case-name-surname-suffix-on-the-first-party"
+text = "Smith, Jr. v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-surname-suffix"]
+
+[[check]]
+id = "case-name-surname-suffix-roman-numeral"
+text = "Jones v. Smith III, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-surname-suffix"]
+
+# A Roman numeral that is part of an organisation's name is not a suffix.
+[[check]]
+id = "clean-roman-numeral-in-an-organisation-name"
+text = "Walden III, Inc. v. Rhode Island, 576 F.2d 945, 947 (1st Cir. 1978)."
+expect = []
+
+# --- 19.4(b)(4) and Sidebar 19.4: nominative reporters ---
+
+[[check]]
+id = "nominative-reporter-missing"
+text = "Marbury v. Madison, 5 U.S. 137, 177 (1803)."
+expect = ["nominative-reporter-missing"]
+
+[[check]]
+id = "nominative-reporter-wrong-name"
+text = "Marbury v. Madison, 5 U.S. (1 Wheat.) 137, 177 (1803)."
+expect = ["nominative-reporter-mismatch"]
+
+[[check]]
+id = "nominative-reporter-wrong-volume"
+text = "Marbury v. Madison, 5 U.S. (2 Cranch) 137, 177 (1803)."
+expect = ["nominative-reporter-mismatch"]
+
+[[check]]
+id = "nominative-reporter-on-a-later-volume"
+text = "Roe v. Wade, 410 U.S. (1 Wall.) 113, 164 (1973)."
+expect = ["nominative-reporter-mismatch"]
+
+# The last nominative volume and the first that is not: Sidebar 19.4 ends Wallace at 90.
+[[check]]
+id = "clean-last-nominative-volume"
+text = "Doe v. Roe, 90 U.S. (23 Wall.) 1, 4 (1874)."
+expect = []
+
+[[check]]
+id = "clean-first-volume-after-the-nominatives"
+text = "Doe v. Roe, 91 U.S. 1, 4 (1875)."
+expect = []
+
+[[check]]
+id = "clean-dallas-and-peters"
+text = "See Worcester v. Georgia, 31 U.S. (6 Pet.) 515, 520 (1832); Chisholm v. Georgia, 2 U.S. (2 Dall.) 419, 420 (1793)."
+expect = []
+
+# --- 12.1(c): p. and pp. ---
+
+[[check]]
+id = "pincite-page-abbreviation-in-a-full-citation"
+text = "Roe v. Wade, 410 U.S. 113, p. 164 (1973)."
+expect = ["pincite-page-abbreviation"]
+
+[[check]]
+id = "pincite-page-abbreviation-after-at"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Id. at pp. 164-65."
+expect = ["pincite-page-abbreviation"]
+
+[[check]]
+id = "pincite-page-abbreviation-in-a-short-form"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Roe, 410 U.S. at p. 164."
+expect = ["pincite-page-abbreviation"]
+
+# --- 12.5(d), 12.3, 12.4, 12.5(b): star pages ---
+#
+# Every database citation here is an invented stand-in for an unreported decision, names
+# and numbers alike: 19.14(b) sends a case to Westlaw or Lexis only when no reporter prints it.
+
+[[check]]
+id = "star-page-missing-its-star"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at 3 (N.D. Ill. Jan. 5, 2005)."
+expect = ["pincite-star-page"]
+
+[[check]]
+id = "star-page-span-with-a-second-star"
+text = "Smith v. Jones, No. 11-cv-10234, 2012 WL 5551234, at *4\u2013*5 (D. Mass. Nov. 28, 2012)."
+expect = ["pincite-star-page"]
+
+# The Lexis identifier carries the court (19.14(b)); the citation is parsed like WL. The
+# county party is spelled out, as 19.2(j) has it, so that only the identifier is under test.
+[[check]]
+id = "clean-lexis-identifier-with-a-court-prefix"
+text = "Doe v. Roe County, No. 301234, 2012 Mich. App. LEXIS 1234, at *14, *19 (Mich. Ct. App. Sep. 13, 2012)."
+expect = []
+
+[[check]]
+id = "date-form-year-alone-on-a-lexis-citation"
+text = "Doe v. Roe County, No. 301234, 2012 Mich. App. LEXIS 1234, at *14 (Mich. Ct. App. 2012)."
+expect = ["date-form"]
+
+# A colon inside a docket number is not clause punctuation.
+[[check]]
+id = "clean-docket-number-with-a-colon"
+text = "Doe v. Roe, No. 8:21-cv-00217, 2023 WL 100000, at *5 (M.D. Fla. Mar. 3, 2023)."
+expect = []
+
+# 19.16(e): the short citation keeps the database identifier and takes no parenthetical.
+[[check]]
+id = "clean-database-short-form"
+text = "Doe v. Roe, No. 2012-CA-000345-MR, 2013 Ky. App. LEXIS 87 (Apr. 18, 2013). The court agreed. Doe, 2013 Ky. App. LEXIS 87, at *7\u20138."
+expect = []
+
+[[check]]
+id = "clean-lexis-plus-identifier"
+text = "Doe v. Roe, No. 23-3456, 2025 LX 204517, at *2 (6th Cir. Aug. 12, 2025)."
+expect = []
+
+[[check]]
+id = "star-page-scattered-without-stars"
+text = "Doe v. Roe County, No. 301234, 2012 Mich. App. LEXIS 1234, at *14, 19 (Mich. Ct. App. Sep. 13, 2012)."
+expect = ["pincite-star-page"]
+
+[[check]]
+id = "star-page-kept-for-a-print-reporter"
+text = "Street v. New York, 394 U.S. 576, *580 (1969)."
+expect = ["pincite-star-page"]
+
+[[check]]
+id = "clean-star-page-span-and-list"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3\u20134, *7 (N.D. Ill. Jan. 5, 2005)."
+expect = []
+
+# A database's document number is not a page the pinpoint can precede.
+[[check]]
+id = "clean-star-page-below-the-document-number"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 5, 2005)."
+expect = []
+
+# --- 19.6(c)(1): divisions and states of origin ---
+
+[[check]]
+id = "district-court-division-named"
+text = "Thompson v. Spears, 336 F. Supp. 2d 1224, 1228 (S.D. Fla. Miami Div. 2004)."
+expect = ["court-abbreviation-form"]
+
+# --- 13.2(c) and 13.3(b): one symbol for subdivisions of one section ---
+
+[[check]]
+id = "section-symbol-plural-for-subsections-of-one-section"
+text = "See \u00a7\u00a7 22(a)\u2013(c)."
+expect = ["section-symbol-plural"]
+
+[[check]]
+id = "paragraph-symbol-plural-for-subparagraphs-of-one-paragraph"
+text = "See \u00b6\u00b6 4120(a) to (c)."
+expect = ["section-symbol-plural"]
+
+[[check]]
+id = "section-symbol-plural-for-scattered-subsections-of-one-section"
+text = "See \u00a7\u00a7 1961(a), (c), (e)."
+expect = ["section-symbol-plural"]
+
+[[check]]
+id = "clean-single-symbol-for-subsections"
+text = "See \u00a7 22(a)\u2013(c) and \u00b6 47(c), (m)."
+expect = []
+
+[[check]]
+id = "clean-double-symbol-for-a-span-of-sections"
+text = "See \u00a7\u00a7 1997e(d) to 1997e(g)."
+expect = []
+
+[[check]]
+id = "code-section-symbol-plural-for-subsections"
+text = "29 U.S.C. \u00a7\u00a7 2612(a)\u2013(c)."
+expect = ["section-symbol-plural"]
+
+# --- 19.8(c): "and" joins successive dispositions by one court ---
+#
+# A placeholder: the Third Circuit disposes of an appeal from the district court, then
+# rules again in the same appeal, and neither ruling displaces the other. A grant of
+# certiorari would not do here: Chart 19.3 daggers it, and 19.8(a) drops a daggered phrase
+# once the higher court has ruled.
+
+[[check]]
+id = "clean-history-joined-by-and"
+text = "Doe v. Roe, 450 F. Supp. 2d 100 (D. Del. 2006), aff'd in part, rev'd in part, 510 F.3d 200 (3d Cir. 2007), and vacated in part, 520 F.3d 300 (3d Cir. 2008)."
+expect = []
+
+# --- 37.3(c): a bracketed permanent preservation location is not a second source ---
+
+[[check]]
+id = "clean-perma-link-after-a-dated-source"
+text = "Jane Doe, Renting a Home, Example Law Blog (Mar. 3, 2025), https://www.example.com/renting-a-home.html [http://perma.cc/7QXM-4HJD]."
+expect = []
+
+[[check]]
+id = "clean-url-appended-to-a-statute-citation"
+text = "15 U.S.C. \u00a7 1681b(a)(3) (Office of the Law Revision Counsel), https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section1681b [https://perma.cc/K2RD-9WTA]."
+expect = []
+
+[[check]]
+id = "url-missing-date-even-with-a-perma-link"
+text = "Nat'l Ctr. for State Courts, https://www.ncsc.org [https://perma.cc/AB12-CD34]."
+expect = ["url-missing-date"]
+
+# --- Appendix 1 corrections ---
+
+# Wash. 2d closed in 2023 and Wash. 3d opened; Pa. Super. closed in 1997.
+[[check]]
+id = "series-year-wash-2d-after-the-third-series-opened"
+text = "State v. Doe, 200 Wash. 2d 1, 4 (2025)."
+expect = ["reporter-series-year"]
+
+[[check]]
+id = "series-year-pa-super-after-it-closed"
+text = "Commonwealth v. Doe, 500 Pa. Super. 1, 4 (2010)."
+expect = ["reporter-series-year"]
+
+# Wis. 2d carries the Court of Appeals as well as the Supreme Court, so it does not
+# identify the court and the parenthetical must.
+[[check]]
+id = "clean-wisconsin-court-of-appeals-in-the-state-reporter"
+text = "State v. Doe, 300 Wis. 2d 1, 4 (Ct. App. 2007)."
+expect = ["court-unknown"]
+
+[[check]]
+id = "court-parenthetical-missing-for-wis-2d"
+text = "State v. Doe, 300 Wis. 2d 1, 4 (2007)."
+expect = ["court-parenthetical-missing"]
+
+[[check]]
+id = "clean-wis-2d-with-the-court"
+text = "State v. Doe, 300 Wis. 2d 1, 4 (Wis. Ct. App. 2007)."
+expect = []
+
+[[check]]
+id = "clean-ohio-st-2d"
+text = "State v. Doe, 40 Ohio St. 2d 1, 4 (1974)."
+expect = []
+
+# Appendix 4(A) closes up the single capitals of the West Virginia districts (9.2(b)).
+[[check]]
+id = "clean-west-virginia-district-closed-up"
+text = "Doe v. Roe, 100 F. Supp. 2d 1, 5 (N.D.W. Va. 2000)."
+expect = []
+
+[[check]]
+id = "west-virginia-district-spaced"
+text = "Doe v. Roe, 100 F. Supp. 2d 1, 5 (N.D. W. Va. 2000)."
+expect = ["court-abbreviation-form"]
+
+# Appendix 4(A): F.I.S.C., and the Navy-Marine court with its period and dash.
+[[check]]
+id = "clean-fisc"
+text = "In re Directives, 551 F.3d 1004, 1010 (F.I.S.C.R. 2008)."
+expect = []
+
+[[check]]
+id = "clean-navy-marine-court-typed-with-a-hyphen"
+text = "United States v. Doe, 80 M.J. 1, 4 (N.-M. Ct. Crim. App. 2020)."
+expect = []
+
+# Appendix 1(B): Tex. App. is the current intermediate court.
+[[check]]
+id = "clean-texas-court-of-appeals"
+text = "E v. F, 100 S.W.3d 1, 5 (Tex. App. 2003)."
+expect = []
+
+# ALWD 25.1(d) and Indigo R19.1.1: a citation to the Code of Federal Regulations gives
+# the year of the edition. The United States Code is the other way round, and 21.2(f)
+# makes its date optional, so the two codes take opposite rules.
+[[check]]
+id = "cfr-date-missing"
+text = "See 17 C.F.R. \u00a7 240.10b-5."
+expect = ["cfr-date-missing"]
+
+[[check]]
+id = "clean-cfr-with-its-year"
+text = "See 17 C.F.R. \u00a7 240.10b-5 (2025)."
+expect = []
+
+[[check]]
+id = "clean-usc-needs-no-year"
+text = "See 42 U.S.C. \u00a7 1983."
+expect = []
+
+# --- Regressions: false positives and destructive suggestions ---------------------------
+
+# ALWD 19.6(c)(1): the court is the one before the division, and which prefix that is only
+# the court table can say. Taking the shortest prefix named a different court altogether —
+# "S.D." is the Supreme Court of South Dakota, not the Southern District of Florida — and
+# the suggestion moved the case to another jurisdiction.
+[[check]]
+id = "district-court-division-with-a-two-word-name"
+text = "Doe v. Roe, 500 F. Supp. 3d 100, 105 (N.D. Cal. San Jose Div. 2020)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "district-court-division-spelled-out"
+text = "Doe v. Roe, 500 F. Supp. 3d 100, 105 (E.D. Va. Alexandria Division 2019)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "district-court-division-of-a-single-letter-district"
+text = "Doe v. Roe, 500 F. Supp. 2d 100, 105 (D. Ariz. Prescott Div. 2007)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "clean-district-court-without-its-division"
+text = "Thompson v. Spears, 336 F. Supp. 2d 1224, 1228 (S.D. Fla. 2004)."
+expect = []
+
+# ALWD 19.7: the exact date belongs to a case not published in a reporter. A court
+# abbreviation that contains a month word — the District of the Northern Mariana Islands
+# is "D.N. Mar. I." — is the court, not a date, and suggesting the year alone deleted it.
+[[check]]
+id = "clean-court-abbreviation-containing-a-month-word"
+text = "See Smith v. Jones, 500 F. Supp. 2d 100, 105 (D.N. Mar. I. 2007)."
+expect = []
+
+[[check]]
+id = "date-form-after-a-court-that-contains-a-month-word"
+text = "See Smith v. Jones, 500 F. Supp. 2d 100, 105 (D.N. Mar. I. Jan. 5, 2007)."
+expect = ["date-form"]
+
+# ALWD 13.2(a): the doubled symbol is for more than one section. A reference that runs
+# past the subdivisions of one section and then names another does span two sections, so
+# it keeps §§; only a reference that never leaves the one section takes a single symbol.
+[[check]]
+id = "clean-double-symbol-for-subdivisions-and-a-further-section"
+text = "See \u00a7\u00a7 12(a)-(c), 13."
+expect = []
+
+[[check]]
+id = "clean-double-symbol-for-subdivisions-and-a-further-section-after-at"
+text = "The Act, at \u00a7\u00a7 12(a)-(c), 13, requires disclosure."
+expect = ["section-at-before-symbol"]
+
+[[check]]
+id = "section-symbol-plural-for-subdivisions-alone"
+text = "See \u00a7\u00a7 12(a)-(c)."
+expect = ["section-symbol-plural"]
+
+[[check]]
+id = "clean-double-symbol-for-two-sections-each-with-a-subdivision"
+text = "See \u00a7\u00a7 1961(a), 1962(c)."
+expect = []
+
+# ALWD 25.1(d) asks for the edition year of a regulation, and 25.3 lets a regulation
+# already cited in full be repeated in short form without the parenthetical. The year is
+# required of the first reference only; a distinct regulation is its own first reference.
+[[check]]
+id = "clean-cfr-repeated-after-its-full-citation"
+text = "The Commission adopted 17 C.F.R. \u00a7 240.10b-5 (2025). That rule, 17 C.F.R. \u00a7 240.10b-5, is the basis of the claim."
+expect = []
+
+[[check]]
+id = "cfr-date-missing-on-a-second-and-different-regulation"
+text = "The Commission adopted 17 C.F.R. \u00a7 240.10b-5 (2025). A different rule, 17 C.F.R. \u00a7 240.10b-9, is not."
+expect = ["cfr-date-missing"]
+
+# ALWD 18.3(b): nothing separates the short-form keyword from "at". The check now reads
+# the comma from the text rather than from a parsed page number, so it holds whatever the
+# pinpoint is counted in — McGill's "Ibid, at para 9" as well as "Id., at 165".
+[[check]]
+id = "id-form-comma-before-the-pincite"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973). Id., at 165."
+expect = ["id-form"]
+
+[[check]]
+id = "clean-id-without-a-comma-before-the-pincite"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973). Id. at 165."
+expect = []
+
+# ALWD 19.2(h): the government of the United States is written out and never abbreviated.
+# Reading the party behind the article 19.2(r) removes stops the appendix rule from
+# telling the writer to abbreviate the very words 19.2(h) protects.
+[[check]]
+id = "united-states-as-a-party-behind-a-leading-article"
+text = "See The United States of America v. Jones, 565 U.S. 400, 404 (2012)."
+expect = ["case-name-leading-the", "case-name-united-states"]
+
+[[check]]
+id = "clean-united-states-as-a-party-without-an-article"
+text = "See United States v. Jones, 565 U.S. 400, 404 (2012)."
+expect = []
+
+# ALWD 12.5(c): the concluding number of a star-page span carries no star of its own. The
+# suggestion is built from the match; it had a second, unused copy beside it.
+[[check]]
+id = "star-page-span-with-a-second-star-after-a-hyphen"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *4-*5 (N.D. Ill. Jan. 5, 2005)."
+expect = ["pincite-star-page"]
+
+# ALWD 6.5: fifty words is the threshold, and a manual that measures lines instead sets it
+# to zero to turn the rule off. Taking the larger of the convention and the option put the
+# option's default back and ran the rule anyway; the American threshold is unchanged.
+[[check]]
+id = "clean-quotation-below-the-block-threshold"
+text = "The court wrote that \"the statute requires notice before the agency may act.\" Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+# ===========================================================================
+# Regressions from the review. Each is a defect that reached main or nearly
+# did: a rule with no negative test, or a citation that stopped parsing.
+# ===========================================================================
+
+# The nominative rules have thorough full-cite coverage but had never seen a
+# short form, so the guard that exempts one could be removed unnoticed.
+[[check]]
+id = "clean-nominative-reporter-short-form"
+text = "Marbury v. Madison, 5 U.S. (1 Cranch) 137, 177 (1803). Marbury, 5 U.S. at 178."
+expect = []
+
+# ALWD 19.12(b): a public-domain citation numbers paragraphs, and its pinpoint
+# is not a star page. No entry previously reached the guard that says so.
+[[check]]
+id = "clean-public-domain-with-a-star-pincite"
+text = "Southon v. Okla. Tire Recyclers, LLC, 2019 OK 37, *5."
+expect = []
+
+# ALWD 19.7: the exact-date form belongs to unreported decisions. A public-domain
+# citation carrying one had no test either way.
+[[check]]
+id = "clean-public-domain-with-an-exact-date"
+text = "Doe v. Roe, 2015 ME 12, \u00b6 5 (Me. Jan. 5, 2015)."
+expect = []
+
+# ALWD 19.2(g). The leading article is dropped from the full citation only; the
+# short form repeats the name the court uses and must not be reported again.
+[[check]]
+id = "case-name-leading-the-is-reported-once"
+text = "The Fla. Bar v. Kassier, 730 So. 2d 1273 (Fla. 1998). The Fla. Bar, 730 So. 2d at 1274."
+expect = ["case-name-leading-the"]
+
+# ALWD 19.14(b). A database identifier written without the space before LEXIS
+# stopped parsing entirely, so the whole line went unchecked while looking checked.
+[[check]]
+id = "clean-lexis-identifier-without-a-space"
+text = "Doe v. Roe, 2015 U.S. Dist.LEXIS 123 (S.D.N.Y. Jan. 1, 2015)."
+expect = []
+
+[[check]]
+id = "clean-lexis-identifier-with-a-space"
+text = "Doe v. Roe, 2015 U.S. Dist. LEXIS 123 (S.D.N.Y. Jan. 1, 2015)."
+expect = []
+
+# ALWD 13.2. A section symbol inside a web address is part of the address, and
+# one inside a quotation belongs to the source; neither is the writer's to space.
+[[check]]
+id = "clean-section-symbol-in-a-web-address"
+text = "See https://example.com/title17/\u00a7107 (2018) for the text."
+expect = []
+
+[[check]]
+id = "clean-section-symbol-inside-a-quotation"
+text = "The Act says, \"under \u00a710(b) no person shall\" and so on."
+expect = []
+
+[[check]]
+id = "section-symbol-spacing-still-fires-outside-them"
+text = "The Act, at \u00a712, requires disclosure."
+expect = ["section-at-before-symbol", "section-symbol-spacing"]
+
+# ===========================================================================
+# State statutory compilations and model codes — ALWD App. 1 and Ch. 30.
+#
+# recite read no state code and no model code at all until these rules; the
+# clean entries below are as much of the point as the failing ones, because the
+# table they rest on was assembled by hand from the appendix, and the spacing
+# inside its abbreviations is easy to get wrong.
+# ===========================================================================
+
+[[check]]
+id = "clean-mass-official-code"
+text = "The offence is defined in Mass. Gen. Laws ch. 272, \u00a7 53 (2026)."
+expect = []
+
+[[check]]
+id = "clean-mass-annotated-code"
+text = "The offence is defined in Mass. Gen. Laws Ann. ch. 272, \u00a7 53 (West 2026)."
+expect = []
+schema = "alwd"
+
+[[check]]
+id = "code-divider-comma-mass"
+text = "The offence is defined in Mass. Gen. Laws Ann. ch. 272 \u00a7 53 (West 2026)."
+expect = ["code-divider-comma"]
+
+[[check]]
+id = "code-divider-comma-vermont-title"
+text = "See Vt. Stat. Ann. tit. 13 \u00a7 1026 (2024)."
+expect = ["code-divider-comma"]
+
+[[check]]
+id = "clean-vermont-title"
+text = "See Vt. Stat. Ann. tit. 13, \u00a7 1026 (2024)."
+expect = []
+
+[[check]]
+id = "code-publisher-comma-west"
+text = "The offence is defined in Mass. Gen. Laws Ann. ch. 272, \u00a7 53 (West, 2026)."
+expect = ["code-publisher-comma"]
+
+[[check]]
+id = "code-publisher-comma-and-divider-together"
+text = "The offence is defined in Mass. Gen. Laws Ann. ch. 272 \u00a7 53 (West, 2026)."
+expect = ["code-divider-comma", "code-publisher-comma"]
+
+[[check]]
+id = "clean-database-currency-keeps-its-comma"
+text = "See U.C.C. \u00a7 9-109 (A.L.I. & Unif. L. Comm\u2019n, Bloomberg Law current through 2025)."
+expect = []
+
+[[check]]
+id = "clean-hyphenated-state-section-number"
+text = "The limitation period is three years. Conn. Gen. Stat. \u00a7 52-577 (2023)."
+expect = []
+
+[[check]]
+id = "clean-doubly-hyphenated-state-section-number"
+text = "See Ga. Code Ann. \u00a7 16-5-1 (2024)."
+expect = []
+
+[[check]]
+id = "clean-state-code-with-a-subject"
+text = "See Cal. Penal Code \u00a7 240 (West 2024)."
+expect = []
+
+[[check]]
+id = "clean-state-code-with-a-subject-after-a-comma"
+text = "See Md. Code Ann., Crim. Law \u00a7 3-203 (West 2024)."
+expect = []
+
+[[check]]
+id = "clean-state-code-with-a-leading-title-number"
+text = "See 42 Pa. Cons. Stat. \u00a7 8542 (2024)."
+expect = []
+
+[[check]]
+id = "model-code-parenthetical-mpc"
+text = "The behaviour must be tumultuous. Model Penal Code \u00a7 250.2(1)(a)."
+expect = ["model-code-parenthetical"]
+
+[[check]]
+id = "clean-mpc-with-its-parenthetical"
+text = "The behaviour must be tumultuous. Model Penal Code \u00a7 250.2(1)(a) (A.L.I. 1962)."
+expect = []
+
+[[check]]
+id = "clean-model-rules-pinpointed-with-r"
+text = "See Model Rules of Pro. Conduct r. 4.2 (A.B.A. 1983)."
+expect = []
+
+[[check]]
+id = "model-code-parenthetical-asked-once-per-document"
+text = "Model Penal Code \u00a7 250.2(1)(a) (A.L.I. 1962). The court disagreed. Alegata v. Commonwealth, 231 N.E.2d 201, 211 (Mass. 1967). But see Model Penal Code \u00a7 250.2(1)(a)."
+expect = []
+
+[[check]]
+id = "section-subdivision-spacing-mpc"
+text = "The behaviour must be tumultuous. Model Penal Code \u00a7 250.2 (1)(a) (A.L.I. 1962)."
+expect = ["section-subdivision-spacing"]
+
+# ALWD 13.3(b): scattered subdivisions within one section, one symbol and commas —
+# `§ 1961(a), (c), (e)`. The section number stopped at the first `(c)`, so the
+# publication parenthetical after the list was never seen.
+[[check]]
+id = "clean-mpc-scattered-subdivisions-with-parenthetical"
+text = "The behaviour must be tumultuous. Model Penal Code \u00a7 250.2(1)(a), (c) (A.L.I. 1962)."
+expect = []
+
+[[check]]
+id = "model-code-parenthetical-mpc-scattered-subdivisions"
+text = "The behaviour must be tumultuous. Model Penal Code \u00a7 250.2(1)(a), (c)."
+expect = ["model-code-parenthetical"]
+
+# The spelled-out promulgator is the Bluebook's and the Indigo Book's; recite reads it
+# as a publication parenthetical under every manual.
+[[check]]
+id = "clean-mpc-scattered-subdivisions-spelled-out-promulgator"
+text = "Model Penal Code \u00a7 250.2(a), (c) (Am. L. Inst. 1980)."
+expect = []
+
+[[check]]
+id = "clean-mpc-span-of-subdivisions"
+text = "Model Penal Code \u00a7 250.2(1)(a)-(c) (A.L.I. 1962)."
+expect = []
+
+[[check]]
+id = "clean-ucc-scattered-subdivisions-with-parenthetical"
+text = "See U.C.C. \u00a7 2-314(1), (2) (A.L.I. & Unif. L. Comm\u2019n 2002)."
+expect = []
+
+[[check]]
+id = "model-code-parenthetical-ucc-scattered-subdivisions"
+text = "See U.C.C. \u00a7 2-207(1), (2)."
+expect = ["model-code-parenthetical"]
+
+# A comma before anything but a parenthesised subdivision ends the list, and so does a
+# word: neither the prose after it nor the next citation in a string is taken in.
+[[check]]
+id = "model-code-parenthetical-scattered-subdivisions-before-prose"
+text = "The court applied Model Penal Code \u00a7 250.2(1)(a), (c) and (d) of which the first governs."
+expect = ["model-code-parenthetical"]
+
+# ALWD only: the Bluebook asks for no date on the current U.S.C., so `(2018)` is reported there.
+[[check]]
+id = "clean-mpc-scattered-subdivisions-in-a-string-cite"
+text = "See Model Penal Code \u00a7 250.2(1)(a), (c) (A.L.I. 1962); 18 U.S.C. \u00a7 2 (2018)."
+expect = []
+schema = "alwd"
+
+[[check]]
+id = "model-code-parenthetical-scattered-subdivisions-in-a-string-cite"
+text = "See Model Penal Code \u00a7 250.2(1)(a), (c); 18 U.S.C. \u00a7 2 (2018)."
+expect = ["model-code-parenthetical"]
+
+[[check]]
+id = "model-code-parenthetical-scattered-subdivisions-asked-once"
+text = "Model Penal Code \u00a7 250.2(1)(a), (c) (A.L.I. 1962). The court disagreed. Alegata v. Commonwealth, 231 N.E.2d 201, 211 (Mass. 1967). But see Model Penal Code \u00a7 250.2(1)(a)."
+expect = []
+
+# 13.3(b) gives the list a single symbol, so the doubled one is still reported.
+[[check]]
+id = "section-symbol-plural-scattered-subdivisions-of-a-model-code"
+text = "See Model Penal Code \u00a7\u00a7 250.2(1)(a), (c) (A.L.I. 1962)."
+expect = ["section-symbol-plural"]
+
+[[check]]
+id = "section-subdivision-spacing-scattered-subdivisions"
+text = "Model Penal Code \u00a7 250.2 (1)(a), (c) (A.L.I. 1962)."
+expect = ["section-subdivision-spacing"]
+
+[[check]]
+id = "code-publisher-comma-behind-scattered-subdivisions"
+text = "The offence is defined in Mass. Gen. Laws Ann. ch. 272, \u00a7 53(a), (b) (West, 2026)."
+expect = ["code-publisher-comma"]
+
+[[check]]
+id = "clean-cfr-scattered-subdivisions-with-their-year"
+text = "See 29 C.F.R. \u00a7 825.220(c), (d) (2024)."
+expect = []
+
+# 13.2(c) spans subdivisions with `to` as well as a dash \u2014 `\u00b6 4120(a) to (c)` \u2014 and the
+# parenthetical after the span is the citation's.
+[[check]]
+id = "clean-mpc-span-of-subdivisions-with-to"
+text = "Model Penal Code \u00a7 250.2(1)(a) to (c) (A.L.I. 1962)."
+expect = []
+
+[[check]]
+id = "clean-ucc-span-of-subdivisions-with-to"
+text = "See U.C.C. \u00a7 2-314(1) to (3) (A.L.I. & Unif. L. Comm\u2019n 2002)."
+expect = []
+
+# 13.3(a) separates a list with commas alone. recite has no rule for an `and` before the
+# last item, and the parenthetical after it is there either way.
+[[check]]
+id = "model-code-parenthetical-not-asked-behind-a-list-ended-with-and"
+text = "Model Penal Code \u00a7 250.2(1)(a), (b), and (c) (A.L.I. 1962)."
+expect = []
+
+# A provision named in a list has been given in full, so a later reference to it alone is
+# a short form (30.4(a)), and so is a later C.F.R. citation without its year.
+[[check]]
+id = "model-code-parenthetical-not-asked-again-for-a-provision-in-a-list"
+text = "Model Penal Code \u00a7 250.2(1)(a), (c) (A.L.I. 1962). The court disagreed. Alegata v. Commonwealth, 231 N.E.2d 201, 211 (Mass. 1967). But see Model Penal Code \u00a7 250.2(1)(c)."
+expect = []
+
+[[check]]
+id = "clean-cfr-provision-in-a-list-cited-again"
+text = "See 29 C.F.R. \u00a7 825.220(c), (d) (2024). Later, 29 C.F.R. \u00a7 825.220(d)."
+expect = []
+
+# The `)` before the comma closes the parenthetical the citation sits in, not a
+# subdivision, so the `(b)` after it is the sentence's: the message names
+# `250.2(1)(a)`, not `250.2(1)(a)), (b`.
+[[check]]
+id = "model-code-parenthetical-inside-a-parenthetical-before-an-enumeration"
+text = "The court considered (a) the code (see Model Penal Code \u00a7 250.2(1)(a)), (b) the case law."
+expect = ["model-code-parenthetical"]
+
+# A bare subdivision with a word after it labels the sentence's own list.
+[[check]]
+id = "model-code-parenthetical-before-an-enumeration-in-capitals"
+text = "Under Model Penal Code \u00a7 250.2(1)(a), (A) Purpose and (B) Knowledge are required."
+expect = ["model-code-parenthetical"]
+
+[[check]]
+id = "section-subdivision-spacing-federal"
+text = "The exception is at 17 U.S.C. \u00a7 107 (a)."
+expect = ["section-subdivision-spacing"]
+
+[[check]]
+id = "clean-subdivision-closed-up"
+text = "The exception is at 17 U.S.C. \u00a7 107(a)."
+expect = []
+
+[[check]]
+id = "clean-year-parenthetical-is-not-a-subdivision"
+text = "See 17 C.F.R. \u00a7 240.10b-5 (2025)."
+expect = []
+
+[[check]]
+id = "clean-publisher-parenthetical-is-not-a-subdivision"
+text = "See Mass. Gen. Laws Ann. ch. 272, \u00a7 53 (West 2026)."
+expect = []
+schema = "alwd"
+
+[[check]]
+id = "code-prefer-official-under-bluebook"
+text = "The offence is defined in Mass. Gen. Laws Ann. ch. 272, \u00a7 53 (West 2026)."
+expect = ["code-prefer-official"]
+schema = "bluebook"
+
+[[check]]
+id = "case-name-stray-period-juvenile"
+text = "It has been disallowed. Commonwealth v. A Juvenile., 334 N.E.2d 617, 625 (Mass. 1975)."
+expect = ["case-name-stray-period"]
+
+# The period of an abbreviation closes it, so case-name-stray-period has nothing to say.
+# This is not the form to write: `A Juvenile` is a person's name, which 19.2(e)(2) leaves
+# spelled out (below). But no rule reports an appendix abbreviation used where the word
+# should stand in full, and this check is about the stray period alone.
+[[check]]
+id = "clean-case-name-abbreviation-keeps-its-period"
+text = "It has been disallowed. Commonwealth v. A Juv., 334 N.E.2d 617, 625 (Mass. 1975)."
+expect = []
+
+# ALWD 19.2(e)(2) abbreviates the words of an organisation's name "apart from a person's
+# name". A court that keeps a party anonymous names the individual by an article and a
+# noun for one — A Juvenile, A Minor, An Attorney — and that designation is the person's
+# name in the caption: Juv. does not reach it. Correcting the stray period above therefore
+# means deleting it.
+[[check]]
+id = "clean-anonymous-person-designation-is-not-abbreviated"
+text = "Commonwealth v. A Juvenile, 334 N.E.2d 617, 621 (Mass. 1975)."
+expect = []
+
+[[check]]
+id = "clean-anonymous-person-designation-after-prose"
+text = "It has been disallowed. Commonwealth v. A Juvenile, 334 N.E.2d 617, 625 (Mass. 1975)."
+expect = []
+
+[[check]]
+id = "clean-anonymous-person-designation-after-a-procedural-phrase"
+text = "In re A Juvenile, 100 N.E.3d 1, 4 (Mass. 2018)."
+expect = []
+
+[[check]]
+id = "clean-anonymous-attorney-is-not-abbreviated"
+text = "In re An Attorney, 100 N.E.3d 1, 4 (Mass. 2018)."
+expect = []
+
+# The exemption is a list of nouns for a person, not the shape. An article and one word is
+# also how a caption withholds an organisation's name, and an organisation's name is what
+# 19.2(e)(2) abbreviates. A second word, an ampersand or an initialism after the article
+# makes the party an organisation too.
+[[check]]
+id = "organisation-named-by-an-article-and-a-noun-is-abbreviated"
+text = "Doe v. A Corporation, 709 F.2d 1043 (5th Cir. 1983)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "organisation-named-with-a-letter-and-an-ampersand-is-abbreviated"
+text = "A & B Corporation v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "organisation-named-with-an-initialism-is-abbreviated"
+text = "A.B.C. Corporation v. Jones, 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "organisation-whose-name-opens-with-an-article-is-abbreviated"
+text = "Doe v. A Juvenile Services Corp., 100 F.3d 1199, 1203 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+[[check]]
+id = "clean-company-abbreviation-keeps-its-period"
+text = "The court disagreed. Sanders v. Brown Co., 123 F.3d 4, 9 (5th Cir. 1997)."
+expect = []
+
+[[check]]
+id = "clean-department-abbreviation-keeps-its-period"
+text = "The court disagreed. Smith v. Dep\u2019t of Transp., 123 F.3d 4, 9 (5th Cir. 1997)."
+expect = []
+
+[[check]]
+id = "clean-publisher-alone-is-not-a-subdivision"
+text = "See 5 U.S.C.A. § 572 (West)."
+expect = []
+schema = "alwd"
+
+[[check]]
+id = "clean-single-capital-subdivision-closed-up"
+text = "See 29 U.S.C. § 1132(a)(1)(B)."
+expect = []
+
+# ---------------------------------------------------------------------------
+# Short forms as the United States Reports writes them, parallel short forms,
+# and a decision whose page is not yet assigned. Each of these used to leave no
+# citation for any rule to run over.
+# ---------------------------------------------------------------------------
+
+# The comma before `at` is the Supreme Court's own house style, not a slip.
+[[check]]
+id = "clean-short-form-with-comma-before-at"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). Roe, 410 U.S., at 164."
+expect = []
+
+# And the short form still has to point at a page.
+[[check]]
+id = "clean-at-least-is-not-a-pincite"
+text = "The Court was unanimous, 410 U.S., at least in part, on the remedy."
+expect = []
+
+# ALWD 19.5(a): parallel citations in short form are two citations of one
+# decision, not one citation with a pincite of "219, 95".
+[[check]]
+id = "clean-parallel-short-forms-to-a-regional-reporter"
+text = "State v. Heritage, 152 Wash. 2d 210, 215, 95 P.3d 345, 347 (2004). Heritage, 152 Wash. 2d at 219, 95 P.3d at 350."
+expect = []
+
+[[check]]
+id = "clean-parallel-short-form-after-id"
+text = "Oroian v. Allstate Ins. Co., 62 Md. App. 654, 659, 490 A.2d 1321, 1324 (1985). Id. at 661, 490 A.2d at 1325."
+expect = []
+
+# ALWD 19.4(c), Bluebook R10.8.1(b): a decision of the current Term has no page
+# until the bound volume is printed, and is cited with a blank until then.
+[[check]]
+id = "clean-page-not-yet-assigned"
+text = "Arkansas Game & Fish Comm'n v. United States, 568 U.S. ___ (2012)."
+expect = []
+
+[[check]]
+id = "clean-page-not-yet-assigned-then-short-form"
+text = "Shelby County v. Holder, 570 U.S. ___ (2013). Shelby County, 570 U.S., at 12."
+expect = []
+
+# A blank is only a page where a volume and a reporter put one.
+[[check]]
+id = "clean-a-blank-line-is-not-a-citation"
+text = "The signature line was left ___ and the filing was rejected."
+expect = []
+
+# ---------------------------------------------------------------------------
+# Citation shapes the scanner produced nothing for, found by benchmarking the
+# scanner against eyecite over 33,089 opinions.
+# ---------------------------------------------------------------------------
+
+# The ordinary American form through the nineteenth century: a comma where a
+# modern citation has a space.
+[[check]]
+id = "clean-comma-between-reporter-and-page"
+text = "Smith v. Bryan, 99 N.C., 100, 103 (1888). Jones v. Bryan, 99 N.C. 200, 204 (1888)."
+expect = []
+
+# But the space after it is still what makes it a citation: one citation here, not
+# two.
+[[check]]
+id = "clean-comma-without-a-space-is-not-a-citation"
+text = "Smith v. Bryan, 99 N.C. 100 (1888). The clerk's docket read 99 N.C.,100 throughout."
+expect = []
+
+# The Federal Reporter's second series, as it was cited into the 1960s.
+[[check]]
+id = "clean-series-in-parentheses"
+text = "Buckeye Incubator Co. v. Hillpot, 24 F. (2d) 341, 344 (2d Cir. 1928)."
+expect = ["reporter-nonstandard-name"]
+
+# The short form of a decision too recent to have been paginated. The full form
+# has read the blank since `page_pending`; the short form had not.
+[[check]]
+id = "clean-short-form-with-no-page-yet"
+text = "Burrage v. United States, 571 U. S. 204 (2014). Burrage, 571 U. S., at ___."
+expect = ["reporter-spacing"]
+
+# A blank on its own is a signature line, not a short form: one citation here, not
+# two.
+[[check]]
+id = "clean-a-blank-is-not-a-short-form"
+text = "Burrage v. United States, 571 U.S. 204 (2014). Counsel signed below the line that read ___ and filed the brief."
+expect = []
+
+# `at page 192` is how a good deal of mid-century writing cites a pinpoint.
+[[check]]
+id = "clean-pinpoint-spelling-out-page"
+text = "United States v. Hastings, 296 U.S. 188 (1935). Hastings, 296 U.S. at page 192."
+expect = ["pincite-page-abbreviation"]
+
+# A parallel citation in short form, where the second reporter is followed by a
+# comma rather than a space.
+[[check]]
+id = "clean-parallel-short-form-after-a-short-form"
+text = "Welsh v. Wisconsin, 466 U.S. 740, 749, 104 S. Ct. 2091, 2097 (1984). Welsh, 466 U.S., at 749, 104 S. Ct., at 2097."
+expect = []
+
+# ===========================================================================
+# The defects a review of the state-and-model-code work turned up, each pinned
+# where it was found. Most are `expect = []`: they are correct citations that the
+# linter reported, or forms of its own table that it could not read at all.
+# ===========================================================================
+
+# the subject slot must not swallow the next sentence and invent a California statute
+[[check]]
+id = "clean-subject-does-not-cross-a-sentence"
+text = "He was convicted in Cal. Under Model Penal Code § 210.2 it would be murder."
+expect = ["model-code-parenthetical"]
+[[check]]
+id = "clean-subject-code-with-an-ampersand"
+text = "See Cal. Bus. & Prof. Code § 17200 (West 2026)."
+expect = []
+[[check]]
+id = "clean-texas-subject-code-with-an-ampersand"
+text = "See Tex. Bus. & Com. Code Ann. § 17.46 (West 2026)."
+expect = []
+
+# a leading signal must not hand the comma form to the secondary scanner
+[[check]]
+id = "clean-maryland-subject-after-a-signal"
+text = "See Md. Code Ann., Crim. Law § 3-203 (West 2024)."
+expect = []
+[[check]]
+id = "code-publisher-comma-maryland"
+text = "See Md. Code Ann., Tax-Gen. § 1-101 (West, 2024)."
+expect = ["code-publisher-comma"]
+
+# eight templates stop at the article and take no section
+[[check]]
+id = "clean-article-terminal-louisiana"
+text = "See La. Civ. Code Ann. art. 2315 (2024)."
+expect = []
+schema = "alwd"
+[[check]]
+id = "clean-article-terminal-texas"
+text = "See Tex. Ins. Code Ann. art. 21.21 (West 2024)."
+expect = []
+schema = "alwd"
+[[check]]
+id = "section-symbol-missing-state-code"
+text = "See Mass. Gen. Laws ch. 272, 53 (2026)."
+expect = ["section-symbol-missing"]
+
+# not a malformed case: it used to draw case-name-missing and reporter-unknown
+[[check]]
+id = "section-symbol-missing-leading-title"
+text = "See 42 Pa. Cons. Stat. 8542 (2026)."
+expect = ["section-symbol-missing"]
+
+# ALWD 13.1(a) keeps the word spelled out in a textual sentence
+[[check]]
+id = "clean-prose-naming-a-model-code"
+text = "The Model Penal Code section 250.2 approach differs from the common law."
+expect = []
+
+# r. belongs to the Model Rules; a state code with it is missing its symbol
+[[check]]
+id = "section-symbol-missing-wrong-pinpoint-prefix"
+text = "See Mass. Gen. Laws ch. 272, r. 53 (2026)."
+expect = ["section-symbol-missing"]
+
+# ALWD App. 1 gives Connecticut no chapter element, so code-divider-comma has no basis
+[[check]]
+id = "clean-divider-the-table-does-not-give"
+text = "See Conn. Gen. Stat. ch. 926 § 52-577 (2023)."
+expect = []
+
+# 21.2(f) currency may begin with a year; only a bare date makes the comma wrong
+[[check]]
+id = "clean-database-currency-opening-with-a-year"
+text = "See Mass. Gen. Laws Ann. ch. 272, § 53 (West, 2026 through the 2026 Reg. Sess.)."
+expect = []
+schema = "alwd"
+[[check]]
+id = "clean-database-currency-supplement"
+text = "See Mass. Ann. Laws ch. 272, § 53 (LexisNexis, 2024 Supp.)."
+expect = []
+schema = "alwd"
+
+# a span must not hide the publication parenthetical
+[[check]]
+id = "clean-model-code-parenthetical-across-a-span"
+text = "See U.C.C. §§ 2-201 to 2-210 (A.L.I. & Unif. L. Comm’n 2024)."
+expect = []
+[[check]]
+id = "code-publisher-comma-across-a-span"
+text = "See Mass. Gen. Laws Ann. ch. 272, §§ 53 to 55 (West, 2026)."
+expect = ["code-publisher-comma"]
+
+# two citations, and no false section-symbol-plural
+[[check]]
+id = "clean-a-comma-list-does-not-eat-the-next-citation"
+text = "See Cal. Penal Code § 187, 42 U.S.C. § 1983, and more."
+expect = []
+[[check]]
+id = "clean-two-federal-codes-in-a-comma-list"
+text = "See 42 U.S.C. § 1983, 17 C.F.R. § 240.10b-5 (2025), and more."
+expect = []
+
+# ALWD 4.3(b)(5) ranks a state statute with a federal one
+[[check]]
+id = "string-cite-order-state-statute-after-a-case"
+text = "See Roe v. Wade, 410 U.S. 113 (1973); Mass. Gen. Laws ch. 272, § 53 (2026)."
+expect = ["string-cite-order"]
+
+# 4.3(i) makes a model code a secondary source, so the order rule says nothing
+[[check]]
+id = "clean-model-code-after-a-case"
+text = "See Roe v. Wade, 410 U.S. 113 (1973); Model Penal Code § 250.2(1)(a) (A.L.I. 1962)."
+expect = []
+
+# 19.2(j): City and Town are not abbreviated, so no period closes an abbreviation
+[[check]]
+id = "clean-local-government-word-takes-no-abbreviation"
+text = "See Doe v. Boston City., 334 N.E.2d 617 (Mass. 1975)."
+expect = []
+
+# --- E quotes, typeface, input ---
+
+# 38.1(e): the date is looked for across the URL's own clause, so it is not borrowed from
+# the citation before it, whether a semicolon or a sentence stands between them.
+[[check]]
+id = "url-missing-date-not-borrowed-across-a-semicolon"
+text = "See Smith Report (2019); Jones Blog, https://example.com/post."
+expect = ["url-missing-date"]
+
+[[check]]
+id = "url-missing-date-not-borrowed-from-the-sentence-before"
+text = "Roe v. Wade, 410 U.S. 113 (1973). See the blog, https://example.com/post."
+expect = ["url-missing-date"]
+
+[[check]]
+id = "url-missing-date-not-borrowed-from-the-sentence-after"
+text = "See Jones Blog, https://example.com/post. The court disagreed (last visited Nov. 2, 2025)."
+expect = ["url-missing-date"]
+
+# 38.2(g) leaves the date out of a profile; a post is not a profile.
+[[check]]
+id = "url-missing-date-on-a-post-cited-in-profile-form"
+text = "Jane Doe (@janedoe), TikTok, https://www.tiktok.com/@janedoe/video/7301 (on file with author)."
+expect = ["url-missing-date"]
+
+# 6.3, 6.5(a): the threshold is in words. The points of an ellipsis (7.8) are not words,
+# and a closed-up em dash divides two. 48 words with one omission, 49 with three and 44
+# with four: all short quotations.
+[[check]]
+id = "clean-quotation-under-fifty-words-with-an-ellipsis"
+text = "Section 921(a)(3) defines a firearm as “(A) any weapon (including a starter gun) which will or is designed to or may readily be converted to expel a projectile by the action of an explosive; . . . (C) any firearm muffler or firearm silencer; or (D) any destructive device. Such term does not include an antique firearm.” 18 U.S.C. § 921(a)(3)."
+expect = []
+
+[[check]]
+id = "clean-quotation-of-forty-nine-words-with-three-ellipses"
+text = "The Court explained that it has looked to “the traditional protections against unreasonable searches and seizures afforded by the common law at the time of the framing. . . . An examination of the common law . . . leaves no doubt that the reasonableness of a search of a dwelling may depend in part on whether law enforcement officers announced their presence . . . .” Wilson v. Arkansas, 514 U.S. 927, 931 (1995)."
+expect = []
+
+[[check]]
+id = "clean-quotation-with-four-ellipses-counts-its-words"
+text = "“A. S. . . . had expressed fear about testifying at the first trial but had nevertheless appeared in court . . . . The State represented that A. S. . . . had agreed to testify at the retrial as well. We have never held that the prosecution must have issued a subpoena . . . .” Hardy v. Cross, 565 U.S. 65, 71 (2011) (citation omitted)."
+expect = []
+
+[[check]]
+id = "quotation-block-required-counts-words-joined-by-em-dashes"
+text = "The Court recounted that “[t]he State’s investigator was assisted in the search by a police detective and a victim’s advocate. The detective visited A. S.’s father’s home once and went to A. S.’s mother’s home—A. S.’s last-known residence—on numerous occasions, approximately once every three days, at different hours of the day and night.” Hardy v. Cross, 565 U.S. 65, 68 (2011)."
+expect = ["quotation-block-required"]
+
+# 7.8: a space precedes and follows an ellipsis, and its points are periods, not the one
+# character `…` a word processor substitutes. (` ... ` itself is this corpus's paragraph
+# break; the unit tests in rules/quotes.rs carry it.)
+[[check]]
+id = "ellipsis-form-the-ellipsis-character"
+text = "The Court called the right “fundamental…rooted in liberty.” Roe v. Wade, 410 U.S. 113, 153 (1973)."
+expect = ["ellipsis-form"]
+
+[[check]]
+id = "ellipsis-form-no-space-after-the-points"
+text = "The Court called the right “fundamental . . .rooted in liberty.” Roe v. Wade, 410 U.S. 113, 153 (1973)."
+expect = ["ellipsis-form"]
+
+# 7.9(a): an ellipsis is never the first thing inside a quotation.
+[[check]]
+id = "ellipsis-form-opening-a-quotation"
+text = "The Court said “. . . the right is fundamental.” Roe v. Wade, 410 U.S. 113, 153 (1973)."
+expect = ["ellipsis-form"]
+
+# 6.5(c) spares a parenthetical quotation the block format, not 7.8; and the unspaced
+# points are an ellipsis, not a doubled period in the citation.
+[[check]]
+id = "ellipsis-form-in-a-parenthetical-quotation"
+text = "See Roe v. Wade, 410 U.S. 113, 153 (1973) (holding that the right is “fundamental...rooted in liberty”)."
+expect = ["ellipsis-form"]
+
+# 7.9(c): the prior sentence's period and then the ellipsis.
+[[check]]
+id = "ellipsis-form-four-points-closed-up"
+text = "“Several prominent founding-era commentators agreed on this basic principle....The common-law knock and announce principle was woven quickly into the fabric of early American law.” Wilson v. Arkansas, 514 U.S. 927, 932-33 (1995)."
+expect = ["ellipsis-form"]
+
+[[check]]
+id = "clean-ellipsis-after-the-prior-sentences-period"
+text = "“Several prominent founding-era commentators agreed on this basic principle. . . . The common-law knock and announce principle was woven quickly into the fabric of early American law.” Wilson v. Arkansas, 514 U.S. 927, 932-33 (1995)."
+expect = []
+
+[[check]]
+id = "clean-ellipsis-before-a-question-mark"
+text = "“The question becomes what more could Ms. Fessehaye reasonably have been expected to present to the BIA by way of evidence . . . ? [T]he touchstone must be the reasonableness of such a criterion in the circumstances presented by the particular case.” Fessehaye v. Gonzales, 414 F.3d 746, 755 (7th Cir. 2005)."
+expect = []
+
+# A no-break space is a space: Word puts one wherever a writer keeps `531 U.S.`, `100 F.4th`
+# or `9th Cir.` on one line, and it does not change the citation. Bush v. Gore takes the
+# U.S. Reports alone (19.4(b)(3)); the second case is a placeholder.
+[[check]]
+id = "clean-no-break-spaces-inside-a-citation"
+text = "Bush v. Gore, 531 U.S. 98, 104 (2000) (per curiam); Smith v. Jones, 100 F.4th 1000, 1005 (9th Cir. 2024)."
+expect = []
+
+# 19.13: a decision the U.S. Reports has not yet paged gives its docket number, blanks for
+# the volume and page, a database parallel, and the court with the full date. A placeholder.
+[[check]]
+id = "clean-blank-official-cite-after-a-no-break-space"
+text = "Doe v. Roe, No. 25-1234, ___ U.S. ___, 2026 LX 123456 (U.S. June 1, 2026)."
+expect = []
+
+# ALWD 7.9(c): a closing quotation mark after a period ends the sentence, so the
+# quotation's last word ("Railroad", a 3(E) word) is not read into the case name
+
+[[check]]
+id = "clean-quotation-ending-in-a-capitalised-word-before-a-case-name"
+text = "“The suit was brought against the Railroad.” Terry v. Ohio, 392 U.S. 1, 30 (1968)."
+expect = []
+
+# ALWD 19.2(q) and (r): a popular name, and an in rem object, keep "The" and are the
+# case's name; the words of a popular name are not abbreviated
+[[check]]
+id = "clean-popular-case-name-after-a-signal"
+text = "See The Pipe Line Cases, 234 U.S. 548, 560 (1914)."
+expect = []
+[[check]]
+id = "clean-in-rem-case-name-keeps-the"
+text = "The Paquete Habana, 175 U.S. 677, 700 (1900)."
+expect = []
+[[check]]
+id = "case-name-missing-after-a-sentence-beginning-the"
+text = "The court agreed. 234 U.S. 548 (1914)."
+expect = ["case-name-missing"]
+
+# 19.2(j) exempts only the local government's own party; the other side is still an
+# organisation under 19.2(e)(2)
+[[check]]
+id = "case-name-abbreviation-beside-a-local-government"
+text = "Acme Corporation v. City of Chicago, 100 F.3d 1199 (7th Cir. 1996)."
+expect = ["case-name-abbreviation"]
+[[check]]
+id = "clean-city-and-county-is-a-local-government"
+text = "Smith v. City and County of Denver, 100 P.3d 1 (Colo. 1999)."
+expect = []
+[[check]]
+id = "clean-charter-township-is-a-local-government"
+text = "Smith v. Charter Township of Clinton, 100 N.W.2d 1 (Mich. 1996)."
+expect = []
+# Cty. is not to become Cnty. when the county is the party: 19.2(j) spells it out
+[[check]]
+id = "local-government-misabbreviated-county"
+text = "Bielanski v. Cty. of Kane, 550 F.3d 632 (7th Cir. 2008)."
+expect = ["case-name-local-government"]
+
+# Appendix 3(E): Human. is Humanity and Law. is Lawyer, abbreviations already
+[[check]]
+id = "clean-humanity-and-lawyer-abbreviated"
+text = "Smith v. Habitat for Human., 100 F.3d 1199 (10th Cir. 1996); Jones v. Ass’n of Trial Law., 100 F.3d 1199 (10th Cir. 1996)."
+expect = []
+
+# Chart 19.1: N.A. and PA as the designation; word by word where the phrase opens a name
+[[check]]
+id = "case-name-abbreviation-national-association"
+text = "Smith v. Wells Fargo Bank, National Association, 100 F.3d 1199 (10th Cir. 1996)."
+expect = ["case-name-abbreviation"]
+[[check]]
+id = "clean-national-association-designation"
+text = "Smith v. Wells Fargo Bank, N.A., 100 F.3d 1199 (10th Cir. 1996)."
+expect = []
+[[check]]
+id = "clean-national-association-of-manufacturers"
+text = "Nat’l Ass’n of Mfrs. v. Smith, 100 F.3d 1199 (10th Cir. 1996)."
+expect = []
+[[check]]
+id = "clean-national-trust-and-savings-association"
+text = "Smith v. Bank of Am. NT & SA, 100 F.3d 1199 (9th Cir. 1996)."
+expect = []
+
+# 19.2(f), 19.2(k), Appendix 3(B): a state's name in an agency's takes its 3(B) form
+[[check]]
+id = "clean-state-name-in-an-agency-name"
+text = "N.C. Dep’t of Revenue v. Smith, 100 F.3d 1199 (4th Cir. 1996)."
+expect = []
+[[check]]
+id = "case-name-abbreviation-state-name-in-an-agency-name"
+text = "Smith v. West Virginia University Hospitals, Inc., 100 F.3d 1199 (4th Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+# 19.2(d)(1): a one-word party is a surname, whatever else the word means
+[[check]]
+id = "clean-surname-that-is-an-appendix-word"
+text = "English v. Gen. Elec. Co., 496 U.S. 72 (1990); West v. Atkins, 487 U.S. 42 (1988)."
+expect = []
+
+# 19.2(l): one finding for the whole phrase, suggesting Comm'r
+[[check]]
+id = "case-name-abbreviation-commissioner-of-internal-revenue"
+text = "Smith v. Commissioner of Internal Revenue, 100 T.C. 1 (1996)."
+expect = ["case-name-abbreviation"]
+
+# 19.2(e)(2): plurals of -y words
+[[check]]
+id = "case-name-abbreviation-plural-in-ies"
+text = "Smith v. Acme Technologies, Inc., 100 F.3d 1199 (9th Cir. 1996)."
+expect = ["case-name-abbreviation"]
+[[check]]
+id = "clean-plural-in-ies-abbreviated"
+text = "Smith v. Liberty Mut. Ins. Cos., 100 F.3d 1199 (1st Cir. 1996)."
+expect = []
+
+# the guide's own apostrophe is the curly one
+[[check]]
+id = "case-name-abbreviation-form-curly-apostrophe"
+text = "Smith v. Dep’t. of Revenue, 100 F.3d 1199 (7th Cir. 1996)."
+expect = ["case-name-abbreviation-form"]
+
+# 19.2(s), 19.16(f): an enumerated short name is not a surname suffix; nor is a numeral
+# numbering an organisation, or a Jr. inside an organisation's name (19.2(e)(1))
+[[check]]
+id = "clean-enumerated-short-name"
+text = "In re Acme Corp. (Acme III), 500 B.R. 1, 2 (Bankr. S.D.N.Y. 2013). Acme III, 500 B.R. at 3."
+expect = []
+[[check]]
+id = "clean-numbered-organisation"
+text = "Smith v. Highland Crusader Fund II, 100 F.3d 1199 (5th Cir. 1996)."
+expect = []
+[[check]]
+id = "clean-organisation-named-after-a-person-with-a-suffix"
+text = "Martin Luther King, Jr., Elementary Sch. Child. v. Ann Arbor Sch. Dist. Bd., 473 F. Supp. 1371 (E.D. Mich. 1979)."
+expect = []
+
+# 2.1(b): a citation clause opened by a signal after a comma is not an embedded citation
+[[check]]
+id = "case-name-abbreviation-in-a-citation-clause"
+text = "The rule is settled, see Acme Corporation v. Jones, 100 F.3d 1199 (1st Cir. 1996)."
+expect = ["case-name-abbreviation"]
+
+# a V or V. before the real separator is a numeral or an initial
+[[check]]
+id = "clean-roman-numeral-v-in-a-party"
+text = "Plaza V Assocs. v. Wells Fargo Bank, 100 F.3d 1199 (2d Cir. 1996)."
+expect = []
+
+# 19.2(h): USA is the United States
+[[check]]
+id = "case-name-united-states-usa"
+text = "USA v. Smith, 100 F.3d 1199 (7th Cir. 1996)."
+expect = ["case-name-united-states"]
+
+# 19.2(c): the span of et al. takes in the caption's comma, so deleting it leaves no ",,"
+[[check]]
+id = "case-name-et-al-set-off-by-a-comma"
+text = "Beard Rsch., Inc. v. Kates, et al., 8 A.3d 573 (Del. Ch. 2010)."
+expect = ["case-name-et-al"]
+
+# 19.2(p)(2) and 19.2(q): the formal name before its parenthetical is still read and checked
+[[check]]
+id = "case-name-rules-see-a-name-before-its-parenthetical"
+text = "Roe vs. Acme Corporation (In re Roe), 100 F.3d 1199 (5th Cir. 1996)."
+expect = ["case-name-abbreviation", "case-name-versus"]
+[[check]]
+id = "case-name-united-states-before-a-popular-name"
+text = "U.S. v. Ohio Oil Co. (The Pipe Line Cases), 234 U.S. 548 (1914)."
+expect = ["case-name-united-states"]
+
+# a no-break space inside a procedural phrase or a history phrase is still a space
+[[check]]
+id = "clean-in-re-bound-with-a-no-break-space"
+text = "In re Smith, 500 B.R. 1, 5 (Bankr. S.D.N.Y. 2010)."
+expect = []
+[[check]]
+id = "clean-ex-rel-bound-with-a-no-break-space"
+text = "United States ex rel. Smith v. Jones, 500 F.3d 1100, 1105 (2d Cir. 2007)."
+expect = []
+[[check]]
+id = "clean-history-phrase-with-a-no-break-space"
+text = "Smith v. Jones, 500 F.3d 1100, 1105 (2d Cir. 2007), cert. denied, 552 U.S. 1105 (2008)."
+expect = []
+[[check]]
+id = "history-year-order-with-a-no-break-space"
+text = "Smith v. Jones, 500 F.3d 1100, 1105 (2d Cir. 2007), cert. denied, 552 U.S. 1105 (2006)."
+expect = ["history-year-order"]
+
+# 30.3(a): the publication parenthetical follows "relevant subdivisions such as
+# comments and illustrations", so it is still asked for when it is truly missing
+
+[[check]]
+id = "model-code-parenthetical-missing-after-a-comment"
+text = "See Model Penal Code § 2.05 illus. 1."
+expect = ["model-code-parenthetical"]
+
+[[check]]
+id = "clean-ucc-comment-with-its-parenthetical"
+text = "See U.C.C. § 2-314 cmt. 2 (A.L.I. & Unif. L. Comm’n 2002)."
+expect = []
+
+# 30.4(b)FN, 30.6(e): a later reference to another provision of a cited code is short
+[[check]]
+id = "clean-ucc-short-form-to-another-section"
+text = "U.C.C. § 2-314(2) (A.L.I. & Unif. L. Comm’n 2002). Later, U.C.C. § 2-315."
+expect = []
+
+# 12.3 and 13.2(a): a span still covers more than one section when its closing number
+# drops the digits it shares with the opening one, so the symbol stays doubled.
+[[check]]
+id = "clean-elided-span-after-to-in-a-multi-hyphen-code"
+text = "See Colo. Rev. Stat. §§ 13-21-111 to -115 (2024); Ga. Code Ann. §§ 16-5-1 to -3 (2024)."
+expect = []
+
+[[check]]
+id = "clean-elided-span-after-to-in-the-usc"
+text = "See 15 U.S.C. §§ 80a-1 to -64."
+expect = []
+
+[[check]]
+id = "clean-elided-decimal-span"
+text = "See Wash. Rev. Code §§ 4.16.080–.100 (2020); Wis. Stat. §§ 893.54–.55 (2019)."
+expect = []
+
+# An en dash is never part of a section number, so it joins two of them
+[[check]]
+id = "clean-en-dash-span-of-hyphenated-sections"
+text = "See 42 U.S.C. §§ 2000e–2000e-17; Colo. Rev. Stat. §§ 13-21-111–13-21-115 (2024)."
+expect = []
+
+[[check]]
+id = "section-symbol-plural-on-one-multi-hyphen-section"
+text = "See Ga. Code Ann. §§ 16-5-1 (2024)."
+expect = ["section-symbol-plural"]
+
+# Nebraska numbers single sections with an internal comma
+[[check]]
+id = "clean-nebraska-section-with-an-internal-comma"
+text = "See Neb. Rev. Stat. § 60-6,196 (2020)."
+expect = []
+
+# 13.2(b): the misspelt "et. seq." is still "and the following"
+[[check]]
+id = "section-et-seq-misspelt"
+text = "See 29 U.S.C. §§ 2601 et. seq."
+expect = ["section-et-seq"]
+
+# 14.1(c): after "nn." the numbers are notes, and the ampersand before the last is required
+[[check]]
+id = "clean-scattered-notes-on-one-page-in-a-case"
+text = "Daimler AG v. Bauman, 571 U.S. 117, 128 nn.15, 19 & 23 (2014)."
+expect = []
+
+# 12.3: where a source's page numbers carry a hyphen of their own, a span of them is joined
+# with `to`, since a dash between two such numbers would be ambiguous. (A placeholder work.)
+[[check]]
+id = "clean-hyphenated-page-after-id"
+text = "1 Jane Roe, Federal Practice Guide 12-07 (3d ed. 2021).\n\nId. at 12-07 to 12-10."
+expect = []
+
+# 12.3: nothing repetitious to drop across a hundred
+[[check]]
+id = "consecutive-pages-listed-across-a-hundred"
+text = "Roe v. Wade, 410 U.S. 113, 199, 200 (1973)."
+expect = ["consecutive-pages-listed"]
+
+# 12.4's own Incorrect "5, 14, and 26": the serial comma does not hide the conjunction
+[[check]]
+id = "nonconsecutive-pages-conjunction-after-a-serial-comma"
+text = "Roe v. Wade, 410 U.S. 113, 152, 164, and 170 (1973)."
+expect = ["nonconsecutive-pages-conjunction"]
+
+[[check]]
+id = "nonconsecutive-pages-conjunction-after-id"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973).\n\nId. at 5, 14 & 26."
+expect = ["nonconsecutive-pages-conjunction"]
+
+[[check]]
+id = "clean-page-and-note-after-id"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973).\n\nId. at 152 & n.12."
+expect = []
+
+# 25.1(d): the year after a span is the citation's year
+[[check]]
+id = "clean-cfr-span-with-to-and-its-year"
+text = "See 29 C.F.R. §§ 541.1 to 541.3 (2025); 26 C.F.R. §§ 1.704-1 to 1.704-3 (2025)."
+expect = []
+
+[[check]]
+id = "clean-cfr-subdivision-span-with-its-year"
+text = "See 29 C.F.R. § 541.1(a) to (c) (2025)."
+expect = []
+
+# 25.9: an executive order in Title 3 gives its date like any other C.F.R. citation
+[[check]]
+id = "cfr-date-missing-on-an-executive-order"
+text = "Exec. Order No. 12,958, 3 C.F.R. 333."
+expect = ["cfr-date-missing"]
+
+# 6.2: a quotation reproduces its source, section symbols and all
+[[check]]
+id = "clean-section-forms-inside-a-quotation"
+text = "The court wrote that “42 U.S.C. §§ 1983 applies, and the statute, §§ 22(a)–(c), too.” Doe v. Roe, 400 F.3d 100, 102 (7th Cir. 2005)."
+expect = []
+
+# 13.1(c) is about a pinpoint's "at"; 13.6 lets a sentence refer to § 1983
+[[check]]
+id = "clean-at-before-a-section-in-prose"
+text = "Courts that have looked at § 1983 claims have been skeptical."
+expect = []
+
+# 13.1(b): a space after the paragraph symbol, none between two symbols
+[[check]]
+id = "section-symbol-spacing-paragraph-symbol"
+text = "The complaint says so. Compl. ¶12."
+expect = ["section-symbol-spacing"]
+
+[[check]]
+id = "section-symbol-spacing-between-two-symbols"
+text = "See 42 U.S.C. § § 2001–2003."
+expect = ["section-symbol-spacing"]
+
+# 21.2(f)'s one space between publisher and year is about the unofficial U.S. Code
+[[check]]
+id = "code-publisher-comma-usca"
+text = "See 42 U.S.C.A. § 1983 (West, 2018)."
+expect = ["code-publisher-comma"]
+
+[[check]]
+id = "clean-usca-database-currency-after-a-comma"
+text = "See 42 U.S.C.A. § 1983 (West, Westlaw through Pub. L. No. 117-263)."
+expect = []
+
+# A supplement, a cumulative supplement and a run of years are publication dates too
+[[check]]
+id = "code-publisher-comma-before-a-supplement"
+text = "See Fla. Stat. Ann. § 608.4225 (West, 2007 & Cum. Supp. 2015)."
+expect = ["code-publisher-comma"]
+
+# App. 1 prints subject tables for California, Maryland, New York and Texas
+[[check]]
+id = "code-publisher-comma-alwd-maryland-subject"
+text = "See Md. Code Ann., Cts. & Jud. Proc. § 5-101 (LexisNexis, 2020)."
+expect = ["code-publisher-comma"]
+
+[[check]]
+id = "code-publisher-comma-alwd-new-york-subject"
+text = "See N.Y. Workers’ Comp. Law § 10 (McKinney, 2020)."
+expect = ["code-publisher-comma"]
+
+[[check]]
+id = "code-publisher-comma-alwd-california-subject"
+text = "See Cal. Fish & Game Code § 1602 (West, 2020)."
+expect = ["code-publisher-comma"]
+
+[[check]]
+id = "code-publisher-comma-alwd-texas-subject"
+text = "See Tex. Spec. Dists. Code Ann. § 1 (West, 2019)."
+expect = ["code-publisher-comma"]
+
+# 19.5(c): a database that numbers paragraphs is pinpointed to the paragraph, with no star
+[[check]]
+id = "clean-paragraph-pinpoint-in-a-database-citation"
+text = "State v. Smith, No. 2019AP123, 2020 WL 123456, ¶ 12 (Wis. Ct. App. Jan. 2, 2020)."
+expect = []
+
+# 12.3: a concluding number elided only in part still repeats a digit
+[[check]]
+id = "page-range-abbreviated-partly-elided"
+text = "Doe v. Roe, 410 U.S. 1101, 1736–738 (1973)."
+expect = ["page-range-abbreviated"]
+
+[[check]]
+id = "pincite-inverted-range-before-a-note"
+text = "Roe v. Wade, 410 U.S. 113, 170-164 n.5 (1973)."
+expect = ["pincite-inverted-range"]
+
+# 17.2(a)FN: a nameless supra is the document's own page, written with "p."
+[[check]]
+id = "clean-page-abbreviation-in-an-internal-cross-reference"
+text = "As discussed supra at p. 12, the rule is settled."
+expect = []
+
+# 12.3 and 12.4 star forms after Id.
+[[check]]
+id = "pincite-star-page-span-after-id"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 5, 2005).\n\nId. at *4–*5."
+expect = ["pincite-star-page"]
+
+# 13.1(b) outside a code citation: a short form and a bare reference
+[[check]]
+id = "section-subdivision-spacing-after-id"
+text = "17 U.S.C. § 107 (2018).\n\nId. § 107 (a)."
+expect = ["section-subdivision-spacing"]
+
+[[check]]
+id = "clean-bare-section-with-a-year"
+text = "See § 1983 (2018)."
+expect = []
+
+# 12.5(a): the star sits directly against its page number, with nothing between them.
+[[check]]
+id = "pincite-star-page-spaced-from-its-page"
+text = "Smith v. Jones, No. 1:12-cv-00456, 2013 WL 101234, at * 3 (E.D. Va. Jan. 8, 2013)."
+expect = ["pincite-star-page"]
+
+[[check]]
+id = "pincite-star-page-doubled"
+text = "Smith v. Jones, No. 1:12-cv-00456, 2013 WL 101234, at **3 (E.D. Va. Jan. 8, 2013)."
+expect = ["pincite-star-page"]
+
+# 19.16(b), 25.8(a): a short form of a reporter only the imported table holds is as
+# known as its full citation
+
+[[check]]
+id = "clean-short-form-of-a-reporter-only-the-imported-table-has"
+text = "Doe v. Roe, 12 Op. Att'y Gen. 34, 36 (1988). ... Doe, 12 Op. Att'y Gen. at 36."
+expect = []
+
+# 9.2(a): a no-break space is the space the abbreviation takes
+[[check]]
+id = "clean-no-break-space-inside-a-reporter"
+text = "Doe v. Roe, 86 S.\u00a0Ct. 1602 (1966). ... Doe v. Roe, 100 Ohio St.\u00a03d 1 (2003). ... Doe v. Roe, 100 F.\u202fSupp. 2d 1 (D. Mass. 2000)."
+expect = ["reporter-prefer-official"]
+
+# 9.2(a): the apostrophe's shape is not a spacing error
+[[check]]
+id = "clean-typographic-apostrophe-in-a-reporter"
+text = "Doe v. Roe, 100 F. App\u2019x 1 (2d Cir. 2004)."
+expect = []
+
+# 9.1(a): "U.S.." doubles a period the form already ends in
+[[check]]
+id = "reporter-abbreviation-form-doubled-final-period"
+text = "Doe v. Roe, 384 U.S.. 436 (1966)."
+expect = ["double-punctuation", "reporter-abbreviation-form"]
+
+# 19.4(a), 19.4(c): the date parenthetical dates every member of a parallel citation,
+# the official reporter at its head included
+[[check]]
+id = "reporter-series-year-on-the-first-member-of-a-parallel-citation"
+text = "Guariglia v. Price Chopper Operating Co., 38 A.D. 1043, 1044, 830 N.Y.S.2d 871, 872 (2007)."
+expect = ["reporter-series-year"]
+[[check]]
+id = "reporter-volume-year-anchor-on-the-first-member-of-a-parallel-citation"
+text = "Doe v. Roe, 214 U.S. 927, 929, 115 S. Ct. 1914, 1916 (1995)."
+expect = ["reporter-volume-year-anchor"]
+[[check]]
+id = "reporter-series-year-on-a-middle-member-of-a-parallel-citation"
+text = "Doe v. Roe, 394 U.S. 576, 580, 22 L. Ed. 572, 578, 89 S. Ct. 1354, 1358 (1969)."
+expect = ["reporter-series-year"]
+[[check]]
+id = "clean-parallel-citation-whose-members-all-hold-the-year"
+text = "Guariglia v. Price Chopper Operating Co., 38 A.D.3d 1043, 1044, 830 N.Y.S.2d 871, 872 (2007)."
+expect = []
+
+# App. 1(B): a superseded first series has ended
+[[check]]
+id = "reporter-series-year-first-series-after-it-ended"
+text = "Doe v. Roe, 4 Am. Samoa 123 (1990)."
+expect = ["reporter-series-year"]
+
+# 19.4(b)(3): another decision cited to U.S. in the same string does not cite this one
+[[check]]
+id = "reporter-prefer-official-beside-another-decision-cited-to-us"
+text = "See Smith v. Jones, 550 U.S. 544, 570 (2007); Miranda v. Arizona, 86 S. Ct. 1602 (1966)."
+expect = ["reporter-prefer-official"]
+
+# 19.10(b): a pre-1969 in-chambers opinion is cited to S. Ct. when U.S. did not print it
+[[check]]
+id = "clean-pre-1969-in-chambers-opinion-in-s-ct"
+text = "Doe v. Roe, 87 S. Ct. 1 (1966) (Douglas, J., in chambers)."
+expect = []
+
+# App. 7(A), App. 6(B)(1) and App. 1: abbreviations the guide prints are recognised
+[[check]]
+id = "clean-appendix-7a-agency-reporters"
+text = "Doe v. Roe, 10 B.C.A. 5 (1980). ... Doe v. Roe, 10 C.A.B. 5 (1980). ... Doe v. Roe, 10 Copy. Dec. 5 (1980). ... Doe v. Roe, 10 E.E.O.C. Dec. 5 (1980). ... Doe v. Roe, 10 F.P.C. 5 (1980). ... Doe v. Roe, 10 M.C.C. 5 (1980). ... Doe v. Roe, 10 S.S.R. Cum. Ed. 5 (1980). ... Doe v. Roe, 10 Weekly Comp. Pres. Doc. 5 (1980). ... Doe v. Roe, 10 Daily Comp. Pres. Doc. 5 (1980). ... Doe v. Comm’r, 10 B.T.A. Serv. (CCH) 5 (1930)."
+expect = []
+[[check]]
+id = "clean-appendix-1-unstarred-reporters"
+text = "Doe v. Roe, 5 Blackf. 123 (Ind. 1840). ... Doe v. Roe, 1 H.G. 34 (Md. 1827). ... Doe v. Roe, 1 H.M. 34 (Md. 1784). ... Doe v. Roe, 1 Wilc. Cond. Rep. 34 (Ohio 1825). ... Doe v. Roe, 1 Ohio Unrep. Cas. 34 (Ohio 1850). ... Doe v. Roe, 1 Tenn. Civ. App. 34 (1914). ... Doe v. Roe, 20 I.T.R.D. (BL) 200 (Ct. Int’l Trade 2020)."
+expect = []
+
+# App. 1(B): F.2d for the territorial District Court of Alaska to 1946; App. 1(C):
+# Guam Reports for the District Court of Guam
+[[check]]
+id = "clean-f2d-for-the-territorial-district-of-alaska"
+text = "United States v. Smith, 120 F.2d 123, 125 (D. Alaska 1941)."
+expect = []
+[[check]]
+id = "reporter-court-mismatch-f2d-for-alaska-after-1946"
+text = "United States v. Smith, 180 F.2d 123, 125 (D. Alaska 1950)."
+expect = ["reporter-court-mismatch"]
+[[check]]
+id = "clean-guam-reports-for-the-district-court-of-guam"
+text = "Smith v. Jones, 2 Guam 123 (D. Guam 1975)."
+expect = []
+
+# App. 1(C): the Northern Mariana Islands reporters are starred, and judged
+[[check]]
+id = "reporter-year-before-series-northern-mariana-islands"
+text = "Smith v. Jones, 3 N. Mar. I. 123 (1980)."
+expect = ["reporter-year-before-series"]
+
+# reporters-db's State Reptr. is the State Reporter, not Montana Reports
+[[check]]
+id = "clean-misspelt-state-reporter-is-not-montana-reports"
+text = "Doe v. Roe, 50 State Reptr. 34 (Mont. 1993)."
+expect = []
+
+# Sidebar 19.4 prints Wheat. with its period and Cranch without one
+[[check]]
+id = "nominative-reporter-form-missing-period"
+text = "Doe v. Roe, 17 U.S. (4 Wheat) 518 (1819)."
+expect = ["nominative-reporter-mismatch"]
+[[check]]
+id = "nominative-reporter-form-extra-period"
+text = "Doe v. Roe, 5 U.S. (1 Cranch.) 137 (1803)."
+expect = ["nominative-reporter-mismatch"]
+
+# 19.4(b)(4): where the paginations differ, the nominative reporter is a parallel citation
+[[check]]
+id = "clean-nominative-reporter-as-a-parallel-citation"
+text = "Doe v. Roe, 5 U.S. 137, 1 Cranch 140 (1803)."
+expect = []
+
+# Chart 19.2: a regional reporter carries the states it lists, and no others
+[[check]]
+id = "reporter-court-mismatch-regional-reporter-of-another-state"
+text = "Doe v. Roe, 100 A.2d 1 (Cal. 1953)."
+expect = ["reporter-court-mismatch"]
+[[check]]
+id = "reporter-court-mismatch-state-reporter-of-another-state"
+text = "Doe v. Roe, 100 Cal. Rptr. 3d 1 (N.Y. App. Div. 2009)."
+expect = ["reporter-court-mismatch"]
+[[check]]
+id = "clean-regional-reporters-of-their-own-states"
+text = "Doe v. Roe, 100 A.2d 1 (Md. 1953). ... Doe v. Roe, 100 P.2d 1 (Cal. 1940). ... Doe v. Roe, 100 So. 2d 1 (Fla. 1958). ... Doe v. Roe, 100 N.Y.S.2d 1 (N.Y. App. Div. 1950)."
+expect = []
+
+# ---------------------------------------------------------------------------
+# D short forms, signals, TOA (ALWD 8th ed. audit)
+# ---------------------------------------------------------------------------
+
+# 4.3(d)(2) orders states "alphabetically by state": by name, not by abbreviation.
+
+[[check]]
+id = "clean-state-order-by-name-maine-maryland-massachusetts"
+text = "See State v. Jones, 900 A.2d 50, 55 (Me. 2010); Smith v. State, 900 A.2d 1, 5 (Md. 2010); Commonwealth v. Brown, 900 N.E.2d 1, 5 (Mass. 2010)."
+expect = []
+
+[[check]]
+id = "clean-state-order-by-name-new-york-north-carolina"
+text = "See State v. Jones, 700 N.W.2d 50, 55 (Neb. 2010); People v. Brown, 10 N.Y.3d 1, 5 (2008); State v. Adams, 600 S.E.2d 1, 5 (N.C. 2005)."
+expect = []
+
+[[check]]
+id = "clean-state-order-by-name-washington-west-virginia"
+text = "See State v. Jones, 900 A.2d 50, 55 (Vt. 2010); Smith v. Commonwealth, 600 S.E.2d 1, 5 (Va. 2010); State v. Jones, 200 P.3d 50, 55 (Wash. 2010); State v. Smith, 600 S.E.2d 1, 5 (W. Va. 2010)."
+expect = []
+
+[[check]]
+id = "string-cite-order-massachusetts-before-maine"
+text = "See Smith v. Jones, 100 N.E.2d 1 (Mass. 2000); Doe v. Roe, 200 A.2d 1 (Me. 2001)."
+expect = ["string-cite-order"]
+
+# 4.2(e): a case's prior or subsequent history plays no part in where the case falls in
+# the order; the history simply travels with the citation it belongs to.
+[[check]]
+id = "clean-string-cite-order-ignores-prior-history"
+text = "See Grutter v. Bollinger, 288 F.3d 732, 735 (6th Cir. 2002), rev’g, 137 F. Supp. 2d 821 (E.D. Mich. 2001), aff’d, 539 U.S. 306 (2003); Doe v. Roe, 200 F.3d 100, 105 (6th Cir. 2000)."
+expect = []
+
+[[check]]
+id = "clean-string-cite-order-ignores-a-related-authority"
+text = "See Cee v. Dee, 300 F.3d 1, 4 (5th Cir. 2003), cited in Abe v. Bee, 500 F. Supp. 2d 1, 3 (D. Mass. 2007); Eff v. Gee, 200 F.3d 1 (1st Cir. 2001)."
+expect = []
+
+[[check]]
+id = "string-cite-order-history-does-not-hide-an-inversion"
+text = "See Abe v. Bee, 100 F. Supp. 1 (S.D.N.Y. 1995), aff’d, 100 F.3d 100 (2d Cir. 1996); Cee v. Dee, 200 F.3d 1 (2d Cir. 1994)."
+expect = ["string-cite-order"]
+
+# 4.3(d)(1) lists the federal courts one by one, each a category of its own.
+[[check]]
+id = "clean-court-of-claims-before-district-court"
+text = "See Acme Corp. v. United States, 400 F.2d 1 (Ct. Cl. 1970); Roe v. Doe, 300 F. Supp. 1 (D.D.C. 1975)."
+expect = []
+
+[[check]]
+id = "clean-bap-before-district-court"
+text = "See In re Doe, 300 B.R. 1 (B.A.P. 9th Cir. 2003); Roe v. Doe, 100 F. Supp. 2d 1 (S.D.N.Y. 2004)."
+expect = []
+
+[[check]]
+id = "clean-federal-claims-before-tax-court-whatever-the-years"
+text = "See Smith v. United States, 50 Fed. Cl. 1, 5 (2000); Jones v. Comm’r, 130 T.C. 1, 5 (2010)."
+expect = []
+
+[[check]]
+id = "string-cite-order-bankruptcy-court-before-court-of-federal-claims"
+text = "See Acme Corp. v. United States, 100 Fed. Cl. 1 (2011); In re Roe, 400 B.R. 1 (Bankr. S.D.N.Y. 2009)."
+expect = ["string-cite-order"]
+
+# 27.6(a) keeps the volume of a multivolume work in its supra: `5 Wigmore, supra`.
+[[check]]
+id = "clean-supra-to-a-single-author-multivolume-work"
+text = "5 John Henry Wigmore, Evidence in Trials at Common Law § 1367 (James H. Chadbourn rev. 1974).\n\n5 Wigmore, supra, § 1368."
+expect = []
+
+# A supra to an author who shares a surname with a party to an earlier case means the work.
+[[check]]
+id = "clean-supra-to-an-author-named-like-a-party"
+text = "United States v. Nixon, 418 U.S. 683 (1974).\n\nRichard Nixon, RN: The Memoirs of Richard Nixon 1010 (1978).\n\nNixon, supra, at 1011."
+expect = []
+
+[[check]]
+id = "supra-for-case-when-only-the-case-has-the-name"
+text = "United States v. Nixon, 418 U.S. 683 (1974).\n\nNixon, supra, at 690."
+expect = ["supra-for-case"]
+
+# 18.3(c) lets id. stand for any source: The Federalist (27.5(c)), an undated speech (33.1).
+[[check]]
+id = "clean-id-after-the-federalist"
+text = "The Federalist No. 9 (Alexander Hamilton).\n\nId."
+expect = []
+
+[[check]]
+id = "clean-id-after-an-undated-speech"
+text = "Jane Doe, Professor, Example Univ., The Uses of Precedent (n.d.) (transcript on file with author).\n\nId."
+expect = []
+
+# 18.3(c): "Use id. for any source except … an internal cross-reference (Rule 17)."
+[[check]]
+id = "id-no-antecedent-after-an-internal-cross-reference"
+text = "See supra Part III.\n\nId."
+expect = ["id-no-antecedent"]
+
+# 19.8(d): the year of a decision of the same year as its history is in the history only.
+[[check]]
+id = "clean-short-form-after-the-same-year-history-form"
+text = "Carman v. Carroll, 749 F.3d 192 (3d Cir.), rev’d, 574 U.S. 13 (2014).\n\nCarman, 749 F.3d at 197."
+expect = []
+
+# A full citation lacking only its date is the short form's antecedent; date-missing says what is wrong.
+[[check]]
+id = "short-form-after-an-undated-full-citation-is-reported-once"
+text = "Roe v. Wade, 410 U.S. 113.\n\nRoe, 410 U.S. at 164."
+expect = ["date-missing"]
+
+# 3.6(b): after citations a signal of contradiction introduces, but see and but cf. lose
+# their but.
+[[check]]
+id = "clean-see-after-contra-is-but-see-without-its-but"
+text = "Contra Roe v. Wade, 410 U.S. 113, 164 (1973); see Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "clean-cf-after-but-see-is-but-cf-without-its-but"
+text = "But see Roe v. Wade, 410 U.S. 113, 164 (1973); cf. Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)."
+expect = []
+
+[[check]]
+id = "signal-order-but-kept-after-contra"
+text = "Contra Roe v. Wade, 410 U.S. 113, 120 (1973); but see Doe v. Bolton, 410 U.S. 179, 190 (1973)."
+expect = ["signal-order"]
+
+# The `with` authority of a compare is not a string of its own.
+[[check]]
+id = "signal-order-see-after-compare-with"
+text = "Compare Roe v. Wade, 410 U.S. 113, 164 (1973), with Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005); see Smith v. Jones, 300 F.3d 1, 4 (7th Cir. 2002)."
+expect = ["signal-order"]
+
+[[check]]
+id = "id-after-string-cite-after-compare-with"
+text = "Compare Roe v. Wade, 410 U.S. 113 (1973), with Doe v. Bolton, 410 U.S. 179 (1973).\n\nId. at 190."
+expect = ["id-after-string-cite"]
+
+[[check]]
+id = "id-after-string-cite-with-a-constitution-in-the-string"
+text = "See Roe v. Wade, 410 U.S. 113, 120 (1973); U.S. Const. amend. XIV, § 1.\n\nId. at 121."
+expect = ["id-after-string-cite"]
+
+# `Contra Costa` is a county, not a signal.
+[[check]]
+id = "clean-contra-costa-is-a-party"
+text = "See Roe v. Wade, 410 U.S. 113, 164 (1973); Contra Costa Water Dist. v. Vaquero Farms, Inc., 58 Cal. App. 4th 883, 890 (1997)."
+expect = []
+
+# 3.4: a signal that opens a citation clause takes a lower-case first letter.
+[[check]]
+id = "signal-punctuation-capitalised-signal-in-a-citation-clause"
+text = "The knock-and-announce rule is not absolute, See Wilson v. Arkansas, 514 U.S. 927, 934 (1995), and countervailing interests may excuse it."
+expect = ["signal-punctuation"]
+
+[[check]]
+id = "signal-punctuation-see-also-capitalised"
+text = "See Also Roe v. Wade, 410 U.S. 113, 120 (1973)."
+expect = ["signal-punctuation"]
+
+# A no-break space between a signal's words is a space.
+[[check]]
+id = "clean-no-break-space-inside-a-signal"
+text = "But see Smith v. Jones, 500 F.3d 1100, 1105 (2d Cir. 2007)."
+expect = []
+
+# 4.3(b): codified federal statutes, then state statutes alphabetically by state.
+[[check]]
+id = "string-cite-order-state-statute-before-federal"
+text = "See Cal. Civ. Code § 1714 (West 2020); 42 U.S.C. § 1983."
+expect = ["string-cite-order"]
+
+[[check]]
+id = "clean-federal-statutes-by-title-then-section"
+text = "See 28 U.S.C. § 1343; 29 U.S.C. § 2617; 42 U.S.C. § 1983; 42 U.S.C. § 2000e-5."
+expect = []
+
+# 2.1(a): an Id. sentence with a pinpoint ends with a period; so does one ending in history.
+[[check]]
+id = "citation-sentence-period-after-id-with-a-pinpoint"
+text = "Knauf v. Ryan, 788 N.E.2d 805, 807 (Ill. App. Ct. 2003).\n\nThe court turned to the merits. Id. at 806"
+expect = ["citation-sentence-period"]
+
+[[check]]
+id = "citation-sentence-period-after-subsequent-history"
+text = "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005), aff’d, 546 U.S. 100 (2006)"
+expect = ["citation-sentence-period"]
+
+# A signal straight after an opening parenthesis is a signal (Sidebar 7.1's form).
+[[check]]
+id = "signal-punctuation-after-an-opening-parenthesis"
+text = "The Court has held so (cf Roe v. Wade, 410 U.S. 113, 153 (1973)), but rarely."
+expect = ["signal-punctuation"]
+
+# 19.16(b): a short name of several words (`Ill. Bell Tel. Co.`) heads a long party;
+# `Stanford` is a word inside one.
+[[check]]
+id = "pincite-missing-at-after-a-multi-word-short-name"
+text = "Ill. Bell Tel. Co. v. WorldCom Techs., Inc., 157 F.3d 500, 502 (7th Cir. 1998).\n\nIll. Bell Tel. Co., 157 F.3d 501."
+expect = ["pincite-missing-at"]
+
+[[check]]
+id = "shortform-initial-page-after-a-word-inside-a-party"
+text = "Bd. of Trs. of Leland Stanford Junior Univ. v. Roche Molecular Sys., Inc., 563 U.S. 776, 780 (2011).\n\nStanford, 563 U.S. 776, 780."
+expect = ["shortform-initial-page"]
+
+# A database identifier after a non-case authority is its parallel (22.1(g), 25.3(f));
+# after a case recite reads, it is that case's chain and still needs the chain's date
+
+[[check]]
+id = "date-missing-database-parallel-to-an-undated-case"
+text = "Smith v. Jones, 123 F. Supp. 2d 1, 2009 WL 123."
+expect = ["date-missing"]
+
+# The Louisiana exemption needs the public domain half's own dated parenthetical
+[[check]]
+id = "date-missing-southern-reporter-without-the-louisiana-public-domain-half"
+text = "Smith v. Jones, 700 So. 2d 400, 404."
+expect = ["date-missing"]
+
+# 29.5(a): without the word Annotation an A.L.R. citation is read as the case it looks like.
+# The name and page are placeholders: page 451 falls inside the annotation that opens at
+# 57 A.L.R.6th 445, so no annotation starts there.
+[[check]]
+id = "date-missing-alr-citation-not-marked-as-an-annotation"
+text = "Doe v. Roe, 57 A.L.R.6th 451, § 2(b)."
+expect = ["date-missing"]
+
+# South Dakota Reports, with a real volume, is still a reporter and still needs its date
+[[check]]
+id = "date-missing-south-dakota-reports-volume"
+text = "Doe v. Roe, 80 S.D. 456."
+expect = ["date-missing"]
+
+# 19.8: the Federal Circuit reviews district courts in every circuit (patent appeals)
+[[check]]
+id = "clean-federal-circuit-reviews-a-district-court"
+text = "Doe v. Roe, 300 F. Supp. 2d 1 (D. Del. 2004), rev’d, 400 F.3d 100 (Fed. Cir. 2005)."
+expect = []
+
+# 19.6(c)(2): before 1 October 1981 the Fifth Circuit and its Unit B sat over Georgia
+[[check]]
+id = "clean-fifth-circuit-unit-b-reviews-a-georgia-district"
+text = "Doe v. Roe, 400 F. Supp. 1 (N.D. Ga. 1980), rev’d, 653 F.2d 954 (5th Cir. Unit B Aug. 1981)."
+expect = []
+
+[[check]]
+id = "clean-pre-split-fifth-circuit-reviews-a-georgia-district"
+text = "Doe v. Roe, 400 F. Supp. 1 (N.D. Ga. 1979), aff’d, 600 F.2d 1 (5th Cir. 1980)."
+expect = []
+
+[[check]]
+id = "history-court-mismatch-post-split-fifth-circuit-over-georgia"
+text = "Doe v. Roe, 400 F. Supp. 1 (N.D. Ga. 1990), aff’d, 600 F.2d 1 (5th Cir. 1991)."
+expect = ["history-court-mismatch"]
+
+# 19.8(d) is about subsequent history; a prior decision of the same year keeps both years
+[[check]]
+id = "clean-prior-history-in-the-same-year"
+schema = "alwd"
+text = "Schiavo ex rel. Schindler v. Schiavo, 403 F.3d 1223 (11th Cir. 2005), aff’g, 357 F. Supp. 2d 1378 (M.D. Fla. 2005)."
+expect = []
+
+# ...and the cited decision before prior history still needs its own year
+[[check]]
+id = "date-missing-before-prior-history"
+text = "Grutter v. Bollinger, 288 F.3d 732 (6th Cir.), rev’g, 137 F. Supp. 2d 821 (E.D. Mich. 2001)."
+expect = ["date-missing"]
+
+# A year-only parenthetical goes whole, not as an empty pair of parentheses
+[[check]]
+id = "history-same-year-year-only-parenthetical"
+text = "Roe v. Wade, 410 U.S. 113 (1973), reh’g denied, 410 U.S. 959 (1973)."
+expect = ["history-same-year"]
+
+# 19.6(c)(4): a relevant subdivision, in the court's own style, after the court
+[[check]]
+id = "clean-state-court-with-a-relevant-department"
+text = "Lopez v. Tarana, 707 N.Y.S.2d 100, 101 (N.Y. App. Div. 2d Dep’t 2000)."
+expect = []
+
+[[check]]
+id = "clean-state-court-with-a-numbered-division"
+text = "Smith v. Jones, 123 P.3d 456, 460 (Ariz. Ct. App. Div. 1 2015)."
+expect = []
+
+[[check]]
+id = "clean-state-court-with-a-district-by-direction"
+text = "Smith v. Jones, 123 S.W.3d 456, 460 (Mo. Ct. App. E.D. 2015)."
+expect = []
+
+# 19.6(c)(4): the highest court is the state's abbreviation alone
+[[check]]
+id = "court-abbreviation-form-state-supreme-court-spelled-out"
+text = "Doe v. Roe, 400 P.3d 100 (Wash. Sup. Ct. 2017)."
+expect = ["court-abbreviation-form"]
+
+# Appendix 4's own name for a court reaches its abbreviation, and a court written out
+# is never reported as a citation without a year
+[[check]]
+id = "court-abbreviation-form-appendix-4-name"
+text = "Smith v. Jones, 123 So. 3d 456, 460 (Alabama Supreme Court 2015)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "court-abbreviation-form-district-named-in-full"
+text = "Smith v. Jones, 123 F. Supp. 3d 456, 460 (Middle District of Alabama 2015)."
+expect = ["court-abbreviation-form"]
+
+[[check]]
+id = "court-abbreviation-form-not-date-missing-for-a-half-abbreviated-court"
+text = "Smith v. Jones, 100 S.W.3d 456 (Texas Ct. of Crim. App. 2003)."
+expect = ["court-abbreviation-form"]
+
+# Appendix 3(A) and 11.3(c): the month abbreviated, the day a cardinal
+[[check]]
+id = "date-form-month-spelled-out-in-a-database-citation"
+text = "Doe v. Roe, No. 3:04-cv-01234, 2005 U.S. Dist. LEXIS 5678, at *4 (W.D. Tex. March 17, 2005)."
+expect = ["date-form"]
+
+[[check]]
+id = "date-form-ordinal-day"
+text = "Roe v. Doe, No. 4:09-cv-00123, 2010 WL 4281234 (E.D. Ark. Oct. 14th, 2010)."
+expect = ["date-form"]
+
+[[check]]
+id = "date-form-print-reporter-with-a-spelled-out-month"
+text = "Doe v. Roe, 400 F.3d 100 (7th Cir. January 5, 2005)."
+expect = ["date-form"]
+
+# Appendix 1's own court abbreviations, the territories' among them
+[[check]]
+id = "clean-appendix-1-former-indiana-appellate-court"
+text = "Smith v. Jones, 150 N.E. 123 (Ind. App. 1926)."
+expect = []
+
+[[check]]
+id = "clean-appendix-1-northern-mariana-islands-supreme-court"
+text = "Smith v. Jones, No. 2005-SCC-0012, 2006 WL 123456 (N. Mar. Apr. 3, 2006)."
+expect = []
+
+[[check]]
+id = "clean-appendix-1-guam-trial-and-appellate-division"
+text = "Smith v. Jones, 2 Guam 123 (D. Guam App. Div. 1975)."
+expect = []
+
+[[check]]
+id = "clean-appendix-1-army-court-of-military-review"
+text = "United States v. Smith, 30 M.J. 200 (A.C.M.R. 1990)."
+expect = []
+
+[[check]]
+id = "clean-appendix-1-navy-marine-spelling"
+text = "United States v. Smith, 60 M.J. 200 (N-M Ct. Crim. App. 2004)."
+expect = []
+
+# Appendix 4's instruction for an unlisted court, and Appendix 1's county courts
+[[check]]
+id = "clean-trial-court-built-from-appendix-4c"
+text = "In re J.S., 123 S.E.2d 456, 460 (Ga. Juv. Ct. 2015)."
+expect = []
+
+[[check]]
+id = "clean-florida-county-court"
+text = "Smith v. Jones, 10 Fla. Supp. 123, 125 (Fla. Dade County Ct. 1957)."
+expect = []
+
+# 19.6(c)(1) is about federal district courts: a state appellate division is its own court
+[[check]]
+id = "court-unknown-new-jersey-division-is-not-the-supreme-court"
+text = "Smith v. Jones, 950 A.2d 100 (N.J. Super. App. Div. 2008)."
+expect = ["court-unknown"]
+
+# 19.6(c)(2): a Fifth Circuit unit adds the month; `United States` is not a unit
+[[check]]
+id = "date-form-fifth-circuit-unit-without-its-month"
+text = "Jones v. Miles, 656 F.2d 103, 107 (5th Cir. Unit B 1981)."
+expect = ["date-form"]
+
+# 31.1(h): a looseleaf service gives the exact date
+[[check]]
+id = "date-form-looseleaf-with-the-year-only"
+text = "Smith v. Jones, 75 U.S.L.W. 1234 (U.S. 2007)."
+expect = ["date-form"]
+
+[[check]]
+id = "date-form-database-month-without-a-day"
+text = "Doe v. Roe, No. 04-1234, 2005 WL 123456, at *3 (N.D. Ill. Jan. 2005)."
+expect = ["date-form"]
+
+# A note on the first page stands between the page and the date
+[[check]]
+id = "clean-footnote-on-the-first-page"
+text = "Smith v. Jones, 100 F.3d 1199 n.13 (1st Cir. 2009)."
+expect = []
+
+# A no-break space is a space (9.2)
+[[check]]
+id = "clean-no-break-space-inside-a-court-abbreviation"
+text = "Schiavo ex rel. Schindler v. Schiavo, 357 F. Supp. 2d 1378 (M.D. Fla. 2005)."
+expect = []
+
+# Bankr. takes a district, B.A.P. a circuit
+[[check]]
+id = "court-unknown-bankruptcy-prefix-on-a-state"
+text = "In re Smith, 523 B.R. 456, 460 (Bankr. Tex. 2015)."
+expect = ["court-unknown"]
+
+[[check]]
+id = "court-unknown-appellate-panel-prefix-on-a-district"
+text = "In re Smith, 523 B.R. 456, 460 (B.A.P. S.D.N.Y. 2015)."
+expect = ["court-unknown"]
+
+# ===========================================================================
+# From reviewing the ALWD 8th edition fixes.
+# ===========================================================================
+
+# The United States Reports sets a section's own hyphen as an en dash
+[[check]]
+id = "clean-en-dash-inside-one-section"
+text = "See 42 U.S.C. § 2000e–2."
+expect = []
+
+[[check]]
+id = "clean-en-dash-inside-one-lettered-section"
+text = "See 15 U.S.C. § 78u–4."
+expect = []
+
+[[check]]
+id = "section-symbol-plural-en-dash-span"
+text = "See 42 U.S.C. § 1981–1983 (2018)."
+expect = ["section-symbol-plural"]
+
+# A docket number before a database identifier is no parallel citation
+[[check]]
+id = "date-missing-database-after-a-docket-number"
+text = "Smith v. Jones, No. 05-1234, 2005 WL 123456."
+expect = ["date-missing"]
+
+# A date belongs to the citation it is in, not to one two sentences back
+[[check]]
+id = "url-missing-date-not-from-an-earlier-sentence"
+text = "Roe v. Wade, 410 U.S. 113 (1973), is famous. The text is online. See Cornell Legal Info. Inst., Roe v. Wade, https://www.law.cornell.edu/roe."
+expect = ["url-missing-date"]
+
+[[check]]
+id = "url-missing-date-a-word-that-starts-like-a-month"
+text = "Novartis 2020 Annual Report, https://www.novartis.com/report."
+expect = ["url-missing-date"]
+
+# Prose is not an authority recite failed to read
+[[check]]
+id = "id-no-antecedent-after-a-time-of-day"
+text = "The hearing began at 10:30 that morning.\n\nId. at 15."
+expect = ["id-no-antecedent"]
+
+[[check]]
+id = "id-no-antecedent-after-a-section-named-in-prose"
+text = "He sued under § 1983 there.\n\nId. at 15."
+expect = ["id-no-antecedent"]
+
+[[check]]
+id = "id-no-antecedent-after-a-parenthetical-sentence-with-a-year"
+text = "Nothing happened (after the trial ended in 1989).\n\nId. at 15."
+expect = ["id-no-antecedent"]
+
+[[check]]
+id = "clean-id-after-a-deposition"
+text = "Smith Dep. 12:4.\n\nId. at 13:2."
+expect = []
+
+# A county of two words, with the state left to the reporter
+[[check]]
+id = "clean-two-word-county-court"
+text = "Smith v. Jones, 100 So. 3d 200 (Palm Beach County Ct. 2009)."
+expect = []
+
+# A parallel in parentheses is neither a court nor a year (Georgia's reports)
+[[check]]
+id = "parallel-in-parentheses-is-not-a-court-and-date"
+text = "See Davis v. State, 236 Ga. 804 (225 S.E.2d 241) (1976)."
+expect = []
+
+[[check]]
+id = "parallel-in-parentheses-two-digit-volume"
+text = "See Davis v. State, 236 Ga. 804 (25 S.E.2d 241) (1976)."
+expect = []

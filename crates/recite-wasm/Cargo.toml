@@ -1,0 +1,39 @@
+# The browser adapter.
+#
+# wasm-bindgen glue and nothing else: every decision about what a finding means belongs
+# to recite-core, which this crate may not duplicate. The linter is a path dependency in
+# the same workspace, so what ships is what is checked out.
+[package]
+name = "recite-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+recite-core.workspace = true
+recite-connect.workspace = true
+recite-reading.workspace = true
+wasm-bindgen.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+console_error_panic_hook.workspace = true
+
+# wasm-pack ships a wasm-opt that predates these being baseline; without the flags it
+# refuses the bulk-memory instructions LLVM emits.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = [
+  "-Oz",
+  "--enable-bulk-memory",
+  "--enable-sign-ext",
+  "--enable-mutable-globals",
+  "--enable-nontrapping-float-to-int",
+  "--enable-reference-types",
+]
+
+[lints]
+workspace = true

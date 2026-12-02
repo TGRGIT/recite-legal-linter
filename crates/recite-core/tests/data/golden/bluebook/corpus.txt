@@ -1,0 +1,4502 @@
+== corpus.toml :: clean-scotus-basic
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== corpus.toml :: clean-scotus-no-pincite
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== corpus.toml :: clean-scotus-page-span
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== corpus.toml :: page-range-abbreviated-scotus
+  stats: 1 blocks, 58 bytes, 1 citations
+  - page-range-abbreviated [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 43..50 line 1 col 44
+    msg: drop the repetitious digits from a page span: 842-43, not 842-843
+    snippet: "842-843"
+    suggest: "842-43"
+
+== corpus.toml :: clean-scotus-brown
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== corpus.toml :: clean-scotus-miranda
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== corpus.toml :: clean-scotus-nixon
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== corpus.toml :: clean-nominative-reporter
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== corpus.toml :: clean-circuit
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: clean-circuit-dc
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: clean-circuit-second
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== corpus.toml :: clean-district
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== corpus.toml :: clean-district-third-series
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== corpus.toml :: clean-fourth-series
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: clean-bankruptcy
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== corpus.toml :: clean-in-re
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== corpus.toml :: clean-ex-parte
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== corpus.toml :: clean-delaware-chancery
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== corpus.toml :: clean-new-jersey-superior-court
+  stats: 1 blocks, 58 bytes, 1 citations
+
+== corpus.toml :: clean-north-western-third-series
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== corpus.toml :: series-year-nw2d-after-the-third-series-opened
+  stats: 1 blocks, 40 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 16..22 line 1 col 17
+    msg: N.W.2d covers 1941–2024; a 2026 decision belongs in N.W.3d
+    snippet: "N.W.2d"
+    suggest: "N.W.3d"
+
+== corpus.toml :: clean-reporter-series-boundary-year
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: clean-successor-series-in-the-boundary-year
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== corpus.toml :: clean-state-official
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: clean-state-regional
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== corpus.toml :: clean-state-new-york
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== corpus.toml :: clean-southern-third
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: clean-id-after-full
+  stats: 1 blocks, 50 bytes, 2 citations
+
+== corpus.toml :: clean-id-lowercase-after-signal
+  stats: 1 blocks, 54 bytes, 2 citations
+
+== corpus.toml :: clean-short-form
+  stats: 1 blocks, 84 bytes, 2 citations
+
+== corpus.toml :: clean-signal-see
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== corpus.toml :: clean-signal-see-eg
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== corpus.toml :: clean-signal-cf
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== corpus.toml :: clean-signal-but-see
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: clean-signal-see-generally
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== corpus.toml :: clean-string-cite-order
+  stats: 1 blocks, 89 bytes, 2 citations
+
+== corpus.toml :: clean-string-cite-reverse-chronological
+  stats: 1 blocks, 97 bytes, 2 citations
+
+== corpus.toml :: signal-types-mixed-in-one-sentence-not-yet-detected
+  stats: 1 blocks, 97 bytes, 2 citations
+
+== corpus.toml :: clean-parallel-citation
+  stats: 1 blocks, 48 bytes, 2 citations
+
+== corpus.toml :: clean-usc
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== corpus.toml :: clean-usc-span
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== corpus.toml :: clean-usc-annotated
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== corpus.toml :: clean-cfr
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== corpus.toml :: clean-cfr-title-50
+  stats: 1 blocks, 30 bytes, 1 citations
+
+== corpus.toml :: clean-usc-title-54
+  stats: 1 blocks, 24 bytes, 1 citations
+
+== corpus.toml :: clean-prose
+  stats: 1 blocks, 75 bytes, 0 citations
+
+== corpus.toml :: clean-prose-with-numbers
+  stats: 1 blocks, 66 bytes, 0 citations
+
+== corpus.toml :: clean-date-in-prose
+  stats: 1 blocks, 60 bytes, 0 citations
+
+== corpus.toml :: clean-empty
+  stats: 0 blocks, 0 bytes, 0 citations
+
+== corpus.toml :: clean-explanatory-parenthetical
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== corpus.toml :: clean-en-banc-and-per-curiam
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== corpus.toml :: date-form-exact-date-on-a-reported-case
+  stats: 1 blocks, 58 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 44..56 line 1 col 45
+    msg: a case cited to a print reporter gives the year of decision only: 2015
+    snippet: "Mar. 3, 2015"
+    suggest: "2015"
+
+== corpus.toml :: clean-unreported-full-date
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: date-form-year-alone-on-a-database-citation
+  stats: 1 blocks, 64 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 58..62 line 1 col 59
+    msg: a case cited to a database is not in a reporter, so its parenthetical gives the exact date: Month Day, Year
+    snippet: "2015"
+    note: For example: (N.D. Ill. Jan. 5, 2005).
+
+== corpus.toml :: clean-fifth-circuit-unit-with-month
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== corpus.toml :: law-week-court-and-date-form-where-us-reports-exists-not-yet-detected
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== corpus.toml :: clean-federal-appendix-takes-the-year-only
+  stats: 1 blocks, 58 bytes, 1 citations
+
+== corpus.toml :: date-form-federal-appendix-with-exact-date
+  stats: 1 blocks, 67 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 52..65 line 1 col 53
+    msg: a case cited to a print reporter gives the year of decision only: 2002
+    snippet: "Mar. 12, 2002"
+    suggest: "2002"
+
+== corpus.toml :: clean-short-quotation-with-pincite
+  stats: 1 blocks, 99 bytes, 1 citations
+
+== corpus.toml :: clean-spaced-ellipsis
+  stats: 1 blocks, 115 bytes, 1 citations
+
+== corpus.toml :: clean-url-with-visit-date
+  stats: 1 blocks, 78 bytes, 1 citations
+
+== corpus.toml :: clean-supra-to-secondary-source
+  stats: 2 blocks, 108 bytes, 2 citations
+
+== corpus.toml :: series-year-f2d-in-2005
+  stats: 1 blocks, 46 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 16..20 line 1 col 17
+    msg: F.2d covers 1924–1993; a 2005 decision belongs in F.3d
+    snippet: "F.2d"
+    suggest: "F.3d"
+
+== corpus.toml :: series-year-f3d-in-1980
+  stats: 1 blocks, 46 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 16..20 line 1 col 17
+    msg: F.3d covers 1993–2021; a 1980 decision belongs in F.2d
+    snippet: "F.3d"
+    suggest: "F.2d"
+
+== corpus.toml :: id-stale-across-paragraphs
+  stats: 8 blocks, 77 bytes, 2 citations
+  - id-stale [warning] Bluebook R4.1
+    at: block 7 (paragraph 8) 0..3 line 15 col 1
+    msg: the authority "Id." refers to was last cited 7 blocks earlier
+    snippet: "Id."
+    note: Repeat the short form instead so the reader does not have to search.
+
+== corpus.toml :: series-year-f4th-in-1950
+  stats: 1 blocks, 42 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 15..20 line 1 col 16
+    msg: F.4th covers 2021 to the present; a 1950 decision belongs in F.2d
+    snippet: "F.4th"
+    suggest: "F.2d"
+
+== corpus.toml :: series-year-before-the-whole-family
+  stats: 1 blocks, 42 bytes, 1 citations
+  - reporter-year-before-series [error] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 15..20 line 1 col 16
+    msg: F.4th began publication in 2021; a 1850 decision cannot appear in it
+    snippet: "F.4th"
+
+== corpus.toml :: series-year-a2d-in-2020
+  stats: 1 blocks, 38 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 16..20 line 1 col 17
+    msg: A.2d covers 1938–2010; a 2020 decision belongs in A.3d
+    snippet: "A.2d"
+    suggest: "A.3d"
+
+== corpus.toml :: series-year-so2d-in-2015
+  stats: 1 blocks, 40 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 16..22 line 1 col 17
+    msg: So. 2d covers 1941–2008; a 2015 decision belongs in So. 3d
+    snippet: "So. 2d"
+    suggest: "So. 3d"
+
+== corpus.toml :: series-year-within-tolerance
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== corpus.toml :: series-volume-beyond-end
+  stats: 1 blocks, 47 bytes, 1 citations
+  - reporter-series-volume [error] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 12..21 line 1 col 13
+    msg: F.2d ended at volume 999; there is no volume 1200
+    snippet: "1200 F.2d"
+    note: Volumes after 999 appear in F.3d.
+
+== corpus.toml :: reporter-spacing-sct
+  stats: 1 blocks, 47 bytes, 1 citations
+  - reporter-prefer-official [warning] Bluebook R10.3.1, T1.1
+    at: block 0 (paragraph 1) 23..28 line 1 col 24
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S.Ct."
+    note: The U.S. citation for a 1966 decision has been published.
+  - reporter-spacing [warning] Bluebook R6.1(a), B6
+    at: block 0 (paragraph 1) 23..28 line 1 col 24
+    msg: "S.Ct." should be written "S. Ct."
+    snippet: "S.Ct."
+    suggest: "S. Ct."
+    note: Adjacent single capitals close up (S.W.2d); abbreviations of two or more letters are set off by a space (S. Ct., F. Supp.).
+
+== corpus.toml :: reporter-spacing-fsupp2d
+  stats: 1 blocks, 51 bytes, 1 citations
+  - reporter-spacing [warning] Bluebook R6.1(a), B6
+    at: block 0 (paragraph 1) 20..29 line 1 col 21
+    msg: "F.Supp.2d" should be written "F. Supp. 2d"
+    snippet: "F.Supp.2d"
+    suggest: "F. Supp. 2d"
+    note: Adjacent single capitals close up (S.W.2d); abbreviations of two or more letters are set off by a space (S. Ct., F. Supp.).
+
+== corpus.toml :: reporter-ordinal-3rd
+  stats: 1 blocks, 47 bytes, 1 citations
+  - reporter-ordinal-form [error] Bluebook R6.2(b)(i)
+    at: block 0 (paragraph 1) 16..21 line 1 col 17
+    msg: reporter series ordinal written as "F.3rd"; the citation form is "F.3d"
+    snippet: "F.3rd"
+    suggest: "F.3d"
+
+== corpus.toml :: reporter-ordinal-2nd
+  stats: 1 blocks, 47 bytes, 1 citations
+  - reporter-ordinal-form [error] Bluebook R6.2(b)(i)
+    at: block 0 (paragraph 1) 16..21 line 1 col 17
+    msg: reporter series ordinal written as "F.2nd"; the citation form is "F.2d"
+    snippet: "F.2nd"
+    suggest: "F.2d"
+
+== corpus.toml :: clean-law-review-article
+  stats: 1 blocks, 99 bytes, 1 citations
+
+== corpus.toml :: clean-law-journal-article
+  stats: 1 blocks, 82 bytes, 1 citations
+
+== corpus.toml :: clean-subsequent-history
+  stats: 1 blocks, 75 bytes, 2 citations
+
+== corpus.toml :: clean-cert-denied
+  stats: 1 blocks, 82 bytes, 2 citations
+
+== corpus.toml :: clean-quoting-parenthetical
+  stats: 1 blocks, 94 bytes, 2 citations
+
+== corpus.toml :: clean-judge-parenthetical
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== corpus.toml :: clean-unreported-westlaw
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: clean-ex-rel
+  stats: 1 blocks, 75 bytes, 1 citations
+
+== corpus.toml :: clean-constitution
+  stats: 1 blocks, 29 bytes, 0 citations
+
+== corpus.toml :: clean-rule-of-procedure
+  stats: 1 blocks, 44 bytes, 0 citations
+
+== corpus.toml :: clean-restatement
+  stats: 1 blocks, 60 bytes, 0 citations
+
+== corpus.toml :: clean-overruled-by
+  stats: 1 blocks, 120 bytes, 2 citations
+
+== corpus.toml :: reporter-unknown
+  stats: 1 blocks, 39 bytes, 1 citations
+  - reporter-unknown [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 15..24 line 1 col 16
+    msg: "Zq. Rptr." is not a reporter recite recognises
+    snippet: "Zq. Rptr."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== corpus.toml :: clean-reporter-only-the-imported-table-has
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== corpus.toml :: reporter-court-mismatch-district-in-f3d
+  stats: 1 blocks, 46 bytes, 1 citations
+  - reporter-court-mismatch [error] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 0..45 line 1 col 1
+    msg: F.3d does not report decisions of S.D.N.Y. (federal district court)
+    snippet: "Doe v. Roe, 400 F.3d 100, 105 (S.D.N.Y. 2005)"
+    note: Decisions of that court appear in F. Supp. 2d, F.R.D.
+
+== corpus.toml :: reporter-court-mismatch-circuit-in-fsupp
+  stats: 1 blocks, 49 bytes, 1 citations
+  - reporter-court-mismatch [error] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 0..48 line 1 col 1
+    msg: F. Supp. 2d does not report decisions of 7th Cir. (federal court of appeals)
+    snippet: "Doe v. Roe, 100 F. Supp. 2d 1, 5 (7th Cir. 2000)"
+    note: Decisions of that court appear in F.3d, U.S.P.Q.2d.
+
+== corpus.toml :: reporter-court-district-in-f2d-before-1932
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== corpus.toml :: reporter-court-district-in-f2d-after-1932
+  stats: 1 blocks, 46 bytes, 1 citations
+  - reporter-court-mismatch [error] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 0..45 line 1 col 1
+    msg: F.2d does not report decisions of S.D.N.Y. (federal district court)
+    snippet: "Doe v. Roe, 400 F.2d 100, 105 (S.D.N.Y. 1968)"
+    note: Decisions of that court appear in F. Supp., F.R.D.
+
+== corpus.toml :: reporter-prefer-official-sct
+  stats: 1 blocks, 48 bytes, 1 citations
+  - reporter-prefer-official [warning] Bluebook R10.3.1, T1.1
+    at: block 0 (paragraph 1) 23..29 line 1 col 24
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 1966 decision has been published.
+
+== corpus.toml :: reporter-prefer-official-not-for-recent
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== corpus.toml :: volume-year-anchor-transposed
+  stats: 1 blocks, 38 bytes, 1 citations
+  - reporter-volume-year-anchor [warning] Bluebook R10.3.2, T1.1
+    at: block 0 (paragraph 1) 13..21 line 1 col 14
+    msg: 410 U.S. covers roughly 1972, but the parenthetical says 1873
+    snippet: "410 U.S."
+    note: Volume and year disagree by 99 years; the tolerance is 6.
+
+== corpus.toml :: case-name-vs
+  stats: 1 blocks, 39 bytes, 1 citations
+  - case-name-versus [error] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 4..7 line 1 col 5
+    msg: case names use "v.", not "vs."
+    snippet: "vs."
+    suggest: "v."
+
+== corpus.toml :: case-name-capital-v
+  stats: 1 blocks, 38 bytes, 1 citations
+  - case-name-versus [error] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: case names use "v.", not "V."
+    snippet: "V."
+    suggest: "v."
+
+== corpus.toml :: case-name-bare-v
+  stats: 1 blocks, 37 bytes, 1 citations
+  - case-name-versus [error] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 4..5 line 1 col 5
+    msg: case names use "v.", not "v"
+    snippet: "v"
+    suggest: "v."
+
+== corpus.toml :: case-name-missing
+  stats: 1 blocks, 44 bytes, 1 citations
+  - case-name-missing [warning] Bluebook R10.2
+    at: block 0 (paragraph 1) 19..43 line 1 col 20
+    msg: full citation has no case name
+    snippet: "410 U.S. 113, 164 (1973)"
+
+== corpus.toml :: case-name-et-al
+  stats: 1 blocks, 59 bytes, 1 citations
+  - case-name-et-al [warning] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 6..12 line 1 col 7
+    msg: omit "et al."; name only the first party on each side
+    snippet: "et al."
+    suggest: ""
+
+== corpus.toml :: case-name-unabbreviated
+  stats: 1 blocks, 63 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 5..16 line 1 col 6
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: case-name-two-unabbreviated
+  stats: 1 blocks, 69 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 0..8 line 1 col 1
+    msg: abbreviate "National" as "Nat'l" in a case name
+    snippet: "National"
+    suggest: "Nat'l"
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 9..18 line 1 col 10
+    msg: abbreviate "Insurance" as "Ins." in a case name
+    snippet: "Insurance"
+    suggest: "Ins."
+
+== corpus.toml :: pincite-before-first-page
+  stats: 1 blocks, 37 bytes, 1 citations
+  - pincite-before-first-page [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..29 line 1 col 28
+    msg: pinpoint page 98 precedes page 113, where the opinion begins
+    snippet: "98"
+
+== corpus.toml :: pincite-inverted-range
+  stats: 1 blocks, 42 bytes, 1 citations
+  - pincite-inverted-range [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..34 line 1 col 28
+    msg: page span 170–164 runs backwards
+    snippet: "170-164"
+
+== corpus.toml :: page-range-abbreviated
+  stats: 1 blocks, 42 bytes, 1 citations
+  - page-range-abbreviated [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..34 line 1 col 28
+    msg: drop the repetitious digits from a page span: 164-70, not 164-170
+    snippet: "164-170"
+    suggest: "164-70"
+
+== corpus.toml :: clean-page-span-contracted
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== corpus.toml :: page-range-abbreviated-four-digit
+  stats: 1 blocks, 53 bytes, 1 citations
+  - page-range-abbreviated [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..36 line 1 col 28
+    msg: drop the repetitious digits from a page span: 1103-07, not 1103-1107
+    snippet: "1103-1107"
+    suggest: "1103-07"
+
+== corpus.toml :: clean-four-digit-page-span-contracted
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== corpus.toml :: clean-two-digit-page-span
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== corpus.toml :: clean-page-span-across-a-hundred
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== corpus.toml :: pincite-at-in-full-cite
+  stats: 1 blocks, 41 bytes, 1 citations
+  - pincite-at-in-full-cite [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..30 line 1 col 28
+    msg: a full citation gives the pinpoint page after a comma, without "at"
+    snippet: "at "
+    suggest: ""
+
+== corpus.toml :: pincite-missing-at
+  stats: 1 blocks, 81 bytes, 2 citations
+  - pincite-missing-at [error] Bluebook R10.9(a)
+    at: block 0 (paragraph 1) 63..80 line 1 col 64
+    msg: short-form citation needs "at" before the pinpoint page: Roe, 410 U.S. at 164
+    snippet: "Roe, 410 U.S. 164"
+    suggest: "Roe, 410 U.S. at 164"
+
+== corpus.toml :: pincite-missing-for-quotation
+  stats: 1 blocks, 106 bytes, 1 citations
+  - pincite-missing-for-quotation [warning] Bluebook R3.2(a), B10.1.2
+    at: block 0 (paragraph 1) 73..105 line 1 col 74
+    msg: give the page the quotation appears on
+    snippet: "Roe v. Wade, 410 U.S. 113 (1973)"
+
+== corpus.toml :: court-missing-for-f3d
+  stats: 1 blocks, 37 bytes, 1 citations
+  - court-parenthetical-missing [error] Bluebook R10.4
+    at: block 0 (paragraph 1) 31..35 line 1 col 32
+    msg: F.3d does not identify the deciding court; name it before the year
+    snippet: "2005"
+
+== corpus.toml :: court-redundant-for-us
+  stats: 1 blocks, 43 bytes, 1 citations
+  - court-parenthetical-redundant [error] Bluebook R10.4
+    at: block 0 (paragraph 1) 32..36 line 1 col 33
+    msg: omit the court: U.S. is published only by the Supreme Court of the United States
+    snippet: "U.S."
+    suggest: ""
+
+== corpus.toml :: court-redundant-for-state-official
+  stats: 1 blocks, 51 bytes, 1 citations
+  - court-parenthetical-unnecessary [warning] Bluebook R10.4(b)
+    at: block 0 (paragraph 1) 40..44 line 1 col 41
+    msg: omit the court: Cal. 3d is published only by the Supreme Court of California
+    snippet: "Cal."
+    suggest: ""
+
+== corpus.toml :: court-unknown
+  stats: 1 blocks, 58 bytes, 1 citations
+  - court-unknown [warning] Bluebook R10.4, T1, T7
+    at: block 0 (paragraph 1) 33..51 line 1 col 34
+    msg: "Cleveland Mun. Ct." is not a court abbreviation recite recognises
+    snippet: "Cleveland Mun. Ct."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== corpus.toml :: court-abbreviation-form
+  stats: 1 blocks, 52 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 38..45 line 1 col 39
+    msg: "S.D.N.Y" should be written "S.D.N.Y."
+    snippet: "S.D.N.Y"
+    suggest: "S.D.N.Y."
+
+== corpus.toml :: page-span-em-dash
+  stats: 1 blocks, 51 bytes, 1 citations
+  - page-span-em-dash [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 26..34 line 1 col 27
+    msg: join a page span with a hyphen or an en dash, not an em dash: 105—07
+    snippet: "105—07"
+    suggest: "105-07"
+
+== corpus.toml :: clean-page-span-en-dash
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== corpus.toml :: clean-page-span-hyphen
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== corpus.toml :: clean-page-span-written-as-to
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== corpus.toml :: page-range-over-elided
+  stats: 1 blocks, 48 bytes, 1 citations
+  - page-range-over-elided [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 26..31 line 1 col 27
+    msg: a page span keeps the last two digits of the concluding number: 105-07, not 105-7
+    snippet: "105-7"
+    suggest: "105-07"
+
+== corpus.toml :: consecutive-pages-listed
+  stats: 1 blocks, 51 bytes, 1 citations
+  - consecutive-pages-listed [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 26..34 line 1 col 27
+    msg: pages 105 and 106 are consecutive; write them as the span 105-06
+    snippet: "105, 106"
+    suggest: "105-06"
+
+== corpus.toml :: clean-non-consecutive-pages-listed
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== corpus.toml :: clean-page-then-footnote-then-page
+  stats: 1 blocks, 55 bytes, 1 citations
+
+== corpus.toml :: reporter-abbreviation-form-in-a-short-cite
+  stats: 1 blocks, 83 bytes, 2 citations
+  - reporter-abbreviation-form [warning] Bluebook R6.1(b), R6.2(b), T1
+    at: block 0 (paragraph 1) 74..75 line 1 col 75
+    msg: "A.3d" does not end in a period; delete the one after it
+    snippet: "."
+    suggest: ""
+
+== corpus.toml :: reporter-abbreviation-form-in-a-full-cite
+  stats: 1 blocks, 59 bytes, 1 citations
+  - reporter-abbreviation-form [warning] Bluebook R6.1(b), R6.2(b), T1
+    at: block 0 (paragraph 1) 36..37 line 1 col 37
+    msg: "A.3d" does not end in a period; delete the one after it
+    snippet: "."
+    suggest: ""
+
+== corpus.toml :: case-name-abbreviation-form
+  stats: 1 blocks, 64 bytes, 1 citations
+  - case-name-abbreviation-form [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 14..19 line 1 col 15
+    msg: "Dept." is not the citation form; this manual abbreviates it "Dep't"
+    snippet: "Dept."
+    suggest: "Dep't"
+
+== corpus.toml :: case-name-abbreviation-form-association
+  stats: 1 blocks, 59 bytes, 1 citations
+  - case-name-abbreviation-form [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 11..16 line 1 col 12
+    msg: "Assn." is not the citation form; this manual abbreviates it "Ass'n"
+    snippet: "Assn."
+    suggest: "Ass'n"
+
+== corpus.toml :: clean-apostrophe-contraction-written-correctly
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: clean-correct-abbreviation-is-not-a-wrong-one
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== corpus.toml :: case-name-abbreviation-beyond-the-original-55
+  stats: 1 blocks, 72 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 19..27 line 1 col 20
+    msg: abbreviate "Advocacy" as "Advoc." in a case name
+    snippet: "Advocacy"
+    suggest: "Advoc."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 28..36 line 1 col 29
+    msg: abbreviate "Alliance" as "All." in a case name
+    snippet: "Alliance"
+    suggest: "All."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 7..18 line 1 col 8
+    msg: abbreviate "Shareholder" as "S'holder" in a case name
+    snippet: "Shareholder"
+    suggest: "S'holder"
+
+== corpus.toml :: case-name-local-government
+  stats: 1 blocks, 62 bytes, 1 citations
+  - case-name-local-government [warning] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 13..18 line 1 col 14
+    msg: "Cnty." is not abbreviated when the local government is itself a party
+    snippet: "Cnty."
+    suggest: "County"
+
+== corpus.toml :: clean-local-government-party-written-in-full
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== corpus.toml :: clean-township-party-the-guide-prints
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== corpus.toml :: local-government-township-abbreviated
+  stats: 1 blocks, 59 bytes, 1 citations
+  - case-name-local-government [warning] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 20..24 line 1 col 21
+    msg: "Twp." is not abbreviated when the local government is itself a party
+    snippet: "Twp."
+    suggest: "Township"
+
+== corpus.toml :: local-government-municipality-abbreviated
+  stats: 1 blocks, 54 bytes, 1 citations
+  - case-name-local-government [warning] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 7..11 line 1 col 8
+    msg: "Mun." is not abbreviated when the local government is itself a party
+    snippet: "Mun."
+    suggest: "Municipality"
+
+== corpus.toml :: local-government-village-abbreviated
+  stats: 1 blocks, 63 bytes, 1 citations
+  - case-name-local-government [warning] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 7..12 line 1 col 8
+    msg: "Vill." is not abbreviated when the local government is itself a party
+    snippet: "Vill."
+    suggest: "Village"
+
+== corpus.toml :: clean-city-of-has-no-abbreviation-to-expand
+  stats: 1 blocks, 87 bytes, 1 citations
+
+== corpus.toml :: clean-town-of-has-no-abbreviation-to-expand
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== corpus.toml :: clean-city-of-beginning-a-party-name
+  stats: 1 blocks, 78 bytes, 1 citations
+
+== corpus.toml :: clean-school-district-is-a-19-2-k-entity
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== corpus.toml :: clean-board-of-education-is-a-19-2-k-entity
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: clean-sheriffs-department-is-a-19-2-k-entity
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== corpus.toml :: clean-a-bank-is-not-a-local-government
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== corpus.toml :: clean-a-museum-is-not-a-local-government
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== corpus.toml :: clean-city-inside-a-place-name
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== corpus.toml :: clean-city-as-an-ordinary-word-in-a-company-name
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== corpus.toml :: clean-city-name-followed-by-a-corporate-designation
+  stats: 1 blocks, 55 bytes, 1 citations
+
+== corpus.toml :: composite-entity-still-takes-the-appendix-abbreviations
+  stats: 1 blocks, 73 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 12..18 line 1 col 13
+    msg: abbreviate "County" as "Cnty." in a case name
+    snippet: "County"
+    suggest: "Cnty."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 19..25 line 1 col 20
+    msg: abbreviate "School" as "Sch." in a case name
+    snippet: "School"
+    suggest: "Sch."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 26..34 line 1 col 27
+    msg: abbreviate "District" as "Dist." in a case name
+    snippet: "District"
+    suggest: "Dist."
+
+== corpus.toml :: clean-law-as-the-first-word-of-a-party
+  stats: 1 blocks, 58 bytes, 1 citations
+
+== corpus.toml :: plural-of-an-appendix-word-is-abbreviated
+  stats: 1 blocks, 61 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 4..11 line 1 col 5
+    msg: abbreviate "Offices" as "Offs." in a case name
+    snippet: "Offices"
+    suggest: "Offs."
+
+== corpus.toml :: plural-associates-is-abbreviated
+  stats: 1 blocks, 72 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 22..32 line 1 col 23
+    msg: abbreviate "Associates" as "Assocs." in a case name
+    snippet: "Associates"
+    suggest: "Assocs."
+
+== corpus.toml :: clean-plural-assocs
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== corpus.toml :: plural-trustees-is-abbreviated
+  stats: 1 blocks, 69 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 13..21 line 1 col 14
+    msg: abbreviate "Trustees" as "Trs." in a case name
+    snippet: "Trustees"
+    suggest: "Trs."
+
+== corpus.toml :: clean-plural-of-a-two-period-abbreviation
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== corpus.toml :: plural-railroads-is-abbreviated
+  stats: 1 blocks, 66 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 20..29 line 1 col 21
+    msg: abbreviate "Railroads" as "R.R.s" in a case name
+    snippet: "Railroads"
+    suggest: "R.R.s"
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 7..19 line 1 col 8
+    msg: abbreviate "Consolidated" as "Consol." in a case name
+    snippet: "Consolidated"
+    suggest: "Consol."
+
+== corpus.toml :: clean-plural-that-would-end-in-ss
+  stats: 1 blocks, 55 bytes, 1 citations
+
+== corpus.toml :: law-not-in-first-position-does-abbreviate
+  stats: 1 blocks, 59 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 12..15 line 1 col 13
+    msg: abbreviate "Law" as "L." in a case name
+    snippet: "Law"
+    suggest: "L."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 16..23 line 1 col 17
+    msg: abbreviate "Journal" as "J." in a case name
+    snippet: "Journal"
+    suggest: "J."
+
+== corpus.toml :: guide-name-road-and-local-union
+  stats: 1 blocks, 84 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 22..27 line 1 col 23
+    msg: abbreviate "Local" as "Loc." in a case name
+    snippet: "Local"
+    suggest: "Loc."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 8..12 line 1 col 9
+    msg: abbreviate "Road" as "Rd." in a case name
+    snippet: "Road"
+    suggest: "Rd."
+
+== corpus.toml :: guide-name-local-union
+  stats: 1 blocks, 55 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 9..14 line 1 col 10
+    msg: abbreviate "Local" as "Loc." in a case name
+    snippet: "Local"
+    suggest: "Loc."
+
+== corpus.toml :: guide-name-admin-order
+  stats: 1 blocks, 63 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 13..18 line 1 col 14
+    msg: abbreviate "Order" as "Ord." in a case name
+    snippet: "Order"
+    suggest: "Ord."
+
+== corpus.toml :: guide-name-magazine
+  stats: 1 blocks, 62 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 20..28 line 1 col 21
+    msg: abbreviate "Magazine" as "Mag." in a case name
+    snippet: "Magazine"
+    suggest: "Mag."
+
+== corpus.toml :: court-subdivision-misformatted
+  stats: 1 blocks, 61 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 38..54 line 1 col 39
+    msg: "N.Y. 2d. App Div" should be written "N.Y. 2d App. Div."
+    snippet: "N.Y. 2d. App Div"
+    suggest: "N.Y. 2d App. Div."
+
+== corpus.toml :: clean-state-superior-court
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: clean-state-family-court
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== corpus.toml :: clean-state-common-pleas-appendix-form
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== corpus.toml :: common-pleas-written-out-takes-the-appendix-form
+  stats: 1 blocks, 58 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 25..51 line 1 col 26
+    msg: "Ohio Court of Common Pleas" should be written "Ohio Ct. C.P."
+    snippet: "Ohio Court of Common Pleas"
+    suggest: "Ohio Ct. C.P."
+
+== corpus.toml :: clean-historical-texas-court-of-appeals
+  stats: 1 blocks, 37 bytes, 1 citations
+
+== corpus.toml :: clean-court-subdivision-the-guide-prints
+  stats: 1 blocks, 83 bytes, 1 citations
+
+== corpus.toml :: court-parenthetical-unnecessary-on-a-state-official-reporter
+  stats: 1 blocks, 59 bytes, 1 citations
+  - court-parenthetical-unnecessary [warning] Bluebook R10.4(b)
+    at: block 0 (paragraph 1) 38..52 line 1 col 39
+    msg: omit the court: A.D.2d is published only by the New York Appellate Division
+    snippet: "N.Y. App. Div."
+    suggest: ""
+
+== corpus.toml :: clean-official-reporter-needs-no-court
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== corpus.toml :: unknown-reporter-in-a-short-form
+  stats: 1 blocks, 58 bytes, 2 citations
+  - reporter-unknown [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 41..50 line 1 col 42
+    msg: "Zq. Rptr." is not a reporter recite recognises
+    snippet: "Zq. Rptr."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - shortform-unknown-antecedent [warning] Bluebook R10.9
+    at: block 0 (paragraph 1) 34..57 line 1 col 35
+    msg: no full citation to 394 Zq. Rptr. appears anywhere in the document
+    snippet: "I, 394 Zq. Rptr. at 581"
+
+== corpus.toml :: clean-prose-that-looks-like-a-short-form
+  stats: 1 blocks, 53 bytes, 0 citations
+
+== corpus.toml :: clean-known-reporter-short-form-still-wins
+  stats: 1 blocks, 60 bytes, 2 citations
+
+== corpus.toml :: subsequent-history-carries-no-case-name
+  stats: 1 blocks, 93 bytes, 2 citations
+
+== corpus.toml :: history-same-year-repeated
+  stats: 1 blocks, 82 bytes, 2 citations
+  - history-same-year [warning] Bluebook R10.5(d)
+    at: block 0 (paragraph 1) 39..44 line 1 col 40
+    msg: the subsequent history is from 2005, the same year; give the year only in the history citation's parenthetical
+    snippet: " 2005"
+    suggest: ""
+
+== corpus.toml :: clean-cert-denied-history-same-year
+  stats: 1 blocks, 77 bytes, 2 citations
+
+== corpus.toml :: clean-history-in-a-later-year-keeps-both-years
+  stats: 1 blocks, 82 bytes, 2 citations
+
+== corpus.toml :: history-same-year-with-a-parallel-history-citation
+  stats: 1 blocks, 86 bytes, 3 citations
+  - history-same-year [warning] Bluebook R10.5(d)
+    at: block 0 (paragraph 1) 39..44 line 1 col 40
+    msg: the subsequent history is from 2005, the same year; give the year only in the history citation's parenthetical
+    snippet: " 2005"
+    suggest: ""
+
+== corpus.toml :: clean-prior-history
+  stats: 1 blocks, 102 bytes, 2 citations
+
+== corpus.toml :: history-year-order-subsequent-before-decision
+  stats: 1 blocks, 72 bytes, 2 citations
+  - history-year-order [error] Bluebook R10.7
+    at: block 0 (paragraph 1) 54..71 line 1 col 55
+    msg: aff'd points at a decision of 2003, before the 2005 decision it is the subsequent history of
+    snippet: "550 U.S. 1 (2003)"
+    note: One of the two years is wrong; check both against the reporters.
+
+== corpus.toml :: history-year-order-prior-after-decision
+  stats: 1 blocks, 102 bytes, 2 citations
+  - history-year-order [error] Bluebook R10.7
+    at: block 0 (paragraph 1) 64..101 line 1 col 65
+    msg: rev'g points at a decision of 2003, after the 2002 decision it is the prior history of
+    snippet: "137 F. Supp. 2d 821 (E.D. Mich. 2003)"
+    note: One of the two years is wrong; check both against the reporters.
+
+== corpus.toml :: history-court-mismatch-another-circuit
+  stats: 1 blocks, 84 bytes, 2 citations
+  - history-court-mismatch [warning] Bluebook R10.7
+    at: block 0 (paragraph 1) 54..83 line 1 col 55
+    msg: aff'd points at a decision of 7th Cir., which does not review 9th Cir.
+    snippet: "500 F.3d 1100 (7th Cir. 2007)"
+    note: Either the history belongs to another case, or one of the two courts is misnamed; check the citation against the reporter.
+
+== corpus.toml :: history-court-mismatch-cert-from-a-district-court
+  stats: 1 blocks, 96 bytes, 2 citations
+  - history-court-mismatch [warning] Bluebook R10.7
+    at: block 0 (paragraph 1) 61..95 line 1 col 62
+    msg: cert. denied points at a decision of N.D. Ill., which does not review 7th Cir.
+    snippet: "300 F. Supp. 2d 1 (N.D. Ill. 2006)"
+    note: Either the history belongs to another case, or one of the two courts is misnamed; check the citation against the reporter.
+
+== corpus.toml :: history-court-mismatch-prior-history-from-another-circuit
+  stats: 1 blocks, 89 bytes, 2 citations
+  - history-court-mismatch [warning] Bluebook R10.7
+    at: block 0 (paragraph 1) 54..88 line 1 col 55
+    msg: rev'g points at a decision of N.D. Cal., which 7th Cir. does not review
+    snippet: "300 F. Supp. 2d 1 (N.D. Cal. 2004)"
+    note: Either the history belongs to another case, or one of the two courts is misnamed; check the citation against the reporter.
+
+== corpus.toml :: clean-history-district-to-circuit
+  stats: 1 blocks, 87 bytes, 2 citations
+
+== corpus.toml :: clean-history-bankruptcy-to-district
+  stats: 1 blocks, 83 bytes, 2 citations
+
+== corpus.toml :: clean-history-same-court-on-rehearing
+  stats: 1 blocks, 83 bytes, 2 citations
+
+== corpus.toml :: clean-history-sub-nom-across-circuits
+  stats: 1 blocks, 108 bytes, 2 citations
+
+== corpus.toml :: clean-history-phrase-not-followed-by-its-citation
+  stats: 1 blocks, 129 bytes, 2 citations
+
+== corpus.toml :: clean-history-rehearing-denied-later
+  stats: 1 blocks, 115 bytes, 3 citations
+
+== corpus.toml :: clean-history-overruled-by-names-no-reviewing-court
+  stats: 1 blocks, 106 bytes, 2 citations
+
+== corpus.toml :: clean-circuit-justice-parenthetical
+  stats: 1 blocks, 87 bytes, 1 citations
+
+== corpus.toml :: clean-old-circuit-court-prefix
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== corpus.toml :: clean-url-on-a-citation-that-already-gives-a-date
+  stats: 1 blocks, 144 bytes, 1 citations
+
+== corpus.toml :: url-with-no-date-anywhere
+  stats: 1 blocks, 57 bytes, 1 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 31..56 line 1 col 32
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "http://example.com/report"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: citation-sentence-without-a-period
+  stats: 1 blocks, 43 bytes, 1 citations
+  - citation-sentence-period [warning] Bluebook B1.1
+    at: block 0 (paragraph 1) 43..43 line 1 col 44
+    msg: a citation sentence ends with a period
+    snippet: ""
+
+== corpus.toml :: citation-sentence-after-a-signal-without-a-period
+  stats: 1 blocks, 41 bytes, 1 citations
+  - citation-sentence-period [warning] Bluebook B1.1
+    at: block 0 (paragraph 1) 41..41 line 1 col 42
+    msg: a citation sentence ends with a period
+    snippet: ""
+
+== corpus.toml :: citation-sentence-after-prose-without-a-period
+  stats: 1 blocks, 64 bytes, 1 citations
+  - citation-sentence-period [warning] Bluebook B1.1
+    at: block 0 (paragraph 1) 64..64 line 1 col 65
+    msg: a citation sentence ends with a period
+    snippet: ""
+
+== corpus.toml :: clean-citation-clause-takes-no-period
+  stats: 1 blocks, 150 bytes, 1 citations
+
+== corpus.toml :: clean-embedded-citation-takes-no-period
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== corpus.toml :: clean-string-cite-ends-with-one-period
+  stats: 1 blocks, 85 bytes, 2 citations
+
+== corpus.toml :: clean-paragraph-pinpoint
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== corpus.toml :: clean-united-states-as-a-party
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== corpus.toml :: clean-united-states-ex-rel-as-a-party
+  stats: 1 blocks, 75 bytes, 1 citations
+
+== corpus.toml :: united-states-inside-an-entity-name-does-abbreviate
+  stats: 1 blocks, 78 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 21..31 line 1 col 22
+    msg: abbreviate "Department" as "Dep't" in a case name
+    snippet: "Department"
+    suggest: "Dep't"
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 35..42 line 1 col 36
+    msg: abbreviate "Justice" as "Just." in a case name
+    snippet: "Justice"
+    suggest: "Just."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 7..20 line 1 col 8
+    msg: abbreviate "United States" as "U.S." in a case name
+    snippet: "United States"
+    suggest: "U.S."
+
+== corpus.toml :: clean-reporter-that-does-end-in-a-period
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== corpus.toml :: clean-sentence-period-after-a-reporter-ending-cite
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== corpus.toml :: court-written-out-in-full
+  stats: 1 blocks, 72 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 44..65 line 1 col 45
+    msg: "Ohio Court of Appeals" should be written "Ohio Ct. App."
+    snippet: "Ohio Court of Appeals"
+    suggest: "Ohio Ct. App."
+
+== corpus.toml :: court-written-out-in-part
+  stats: 1 blocks, 69 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 44..62 line 1 col 45
+    msg: "Ohio Court of App." should be written "Ohio Ct. App."
+    snippet: "Ohio Court of App."
+    suggest: "Ohio Ct. App."
+
+== corpus.toml :: court-written-out-hides-the-reporter-series
+  stats: 1 blocks, 69 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 44..62 line 1 col 45
+    msg: "Ohio Court of App." should be written "Ohio Ct. App."
+    snippet: "Ohio Court of App."
+    suggest: "Ohio Ct. App."
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 27..33 line 1 col 28
+    msg: N.E.2d covers 1936–2014; a 2019 decision belongs in N.E.3d
+    snippet: "N.E.2d"
+    suggest: "N.E.3d"
+
+== corpus.toml :: circuit-ordinal-written-as-a-word
+  stats: 1 blocks, 49 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 31..42 line 1 col 32
+    msg: "7th Circuit" should be written "7th Cir."
+    snippet: "7th Circuit"
+    suggest: "7th Cir."
+
+== corpus.toml :: circuit-named-in-full
+  stats: 1 blocks, 90 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 31..83 line 1 col 32
+    msg: "United States Court of Appeals for the Ninth Circuit" should be written "9th Cir."
+    snippet: "United States Court of Appeals for the Ninth Circuit"
+    suggest: "9th Cir."
+
+== corpus.toml :: district-court-named-in-full
+  stats: 1 blocks, 103 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 34..96 line 1 col 35
+    msg: "United States District Court for the Northern District of Ohio" should be written "N.D. Ohio"
+    snippet: "United States District Court for the Northern District of Ohio"
+    suggest: "N.D. Ohio"
+
+== corpus.toml :: state-high-court-named-in-full
+  stats: 1 blocks, 61 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 33..54 line 1 col 34
+    msg: "Supreme Court of Ohio" should be written "Ohio"
+    snippet: "Supreme Court of Ohio"
+    suggest: "Ohio"
+
+== corpus.toml :: written-out-court-with-a-month-and-day
+  stats: 1 blocks, 74 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 34..59 line 1 col 35
+    msg: "Northern District of Ohio" should be written "N.D. Ohio"
+    snippet: "Northern District of Ohio"
+    suggest: "N.D. Ohio"
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 60..72 line 1 col 61
+    msg: a case cited to a print reporter gives the year of decision only: 2000
+    snippet: "Mar. 3, 2000"
+    suggest: "2000"
+
+== corpus.toml :: explanatory-parenthetical-naming-a-code-year
+  stats: 1 blocks, 74 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..73 line 1 col 1
+    msg: the citation's parenthetical gives no year of decision
+    snippet: "Doe v. Roe, 400 F.3d 100 (construing the Uniform Commercial Code of 1962)"
+
+== corpus.toml :: court-words-without-a-jurisdiction-are-not-a-court
+  stats: 1 blocks, 49 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..48 line 1 col 1
+    msg: the citation's parenthetical gives no year of decision
+    snippet: "Doe v. Roe, 400 F.3d 100 (Court of Appeals 2005)"
+
+== corpus.toml :: court-name-written-out-resolves-to-the-appendix-form
+  stats: 1 blocks, 60 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 26..53 line 1 col 27
+    msg: "Appellate Court of Maryland" should be written "Md. Ct. App."
+    snippet: "Appellate Court of Maryland"
+    suggest: "Md. Ct. App."
+
+== corpus.toml :: clean-maryland-appellate-court
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== corpus.toml :: date-missing-entirely
+  stats: 1 blocks, 49 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..29 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Doe v. Roe, 400 F.3d 100, 105"
+
+== corpus.toml :: date-missing-from-parenthetical
+  stats: 1 blocks, 41 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..40 line 1 col 1
+    msg: the citation's parenthetical gives no year of decision
+    snippet: "Doe v. Roe, 400 F.3d 100, 105 (7th Cir.)"
+
+== corpus.toml :: date-future
+  stats: 1 blocks, 46 bytes, 1 citations
+  - date-future [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 40..44 line 1 col 41
+    msg: the parenthetical year 2205 is in the future
+    snippet: "2205"
+
+== corpus.toml :: date-implausible
+  stats: 1 blocks, 45 bytes, 1 citations
+  - date-implausible [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 40..43 line 1 col 41
+    msg: 205 is not a plausible year of decision; a digit is probably missing
+    snippet: "205"
+
+== corpus.toml :: id-no-antecedent
+  stats: 1 blocks, 28 bytes, 1 citations
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 0 (paragraph 1) 0..3 line 1 col 1
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Id."
+
+== corpus.toml :: id-after-string-cite-with-abbreviated-party
+  stats: 1 blocks, 110 bytes, 3 citations
+  - id-after-string-cite [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 99..102 line 1 col 100
+    msg: the preceding citation contains 2 authorities, so "Id." is ambiguous
+    snippet: "Id."
+
+== corpus.toml :: clean-string-cite-with-abbreviated-party
+  stats: 1 blocks, 102 bytes, 2 citations
+
+== corpus.toml :: id-after-string-cite
+  stats: 1 blocks, 101 bytes, 3 citations
+  - id-after-string-cite [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 90..93 line 1 col 91
+    msg: the preceding citation contains 2 authorities, so "Id." is ambiguous
+    snippet: "Id."
+
+== corpus.toml :: id-form-ibid
+  stats: 1 blocks, 52 bytes, 2 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 39..44 line 1 col 40
+    msg: this manual's short form for the same source is "Id.", not "Ibid."
+    snippet: "Ibid."
+    suggest: "Id."
+
+== corpus.toml :: id-form-no-period
+  stats: 1 blocks, 49 bytes, 2 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 39..41 line 1 col 40
+    msg: "Id" is missing its period
+    snippet: "Id"
+    suggest: "Id."
+
+== corpus.toml :: id-form-lowercase-sentence-initial
+  stats: 1 blocks, 50 bytes, 2 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 39..42 line 1 col 40
+    msg: capitalise "Id." when it begins a citation sentence
+    snippet: "id."
+    suggest: "Id."
+
+== corpus.toml :: shortform-before-full
+  stats: 2 blocks, 81 bytes, 2 citations
+  - shortform-before-full [error] Bluebook R10.9, B10.2
+    at: block 0 (paragraph 1) 0..20 line 1 col 1
+    msg: short-form citation appears before the case is cited in full
+    snippet: "Roe, 410 U.S. at 164"
+
+== corpus.toml :: shortform-unknown-antecedent
+  stats: 1 blocks, 43 bytes, 1 citations
+  - shortform-unknown-antecedent [warning] Bluebook R10.9
+    at: block 0 (paragraph 1) 0..22 line 1 col 1
+    msg: no full citation to 505 U.S. appears anywhere in the document
+    snippet: "Casey, 505 U.S. at 846"
+
+== corpus.toml :: supra-for-a-case
+  stats: 2 blocks, 78 bytes, 2 citations
+  - supra-for-case [error] Bluebook R4.2(a)
+    at: block 1 (paragraph 2) 5..10 line 3 col 6
+    msg: "Roe" may not be cited with "supra"; use the source's own short form
+    snippet: "supra"
+    note: Cases, statutes, constitutions, regulations, and legislative materials all take their own short forms rather than supra.
+
+== corpus.toml :: supra-no-antecedent
+  stats: 1 blocks, 31 bytes, 1 citations
+  - supra-no-antecedent [error] Bluebook R4.2
+    at: block 0 (paragraph 1) 7..12 line 1 col 8
+    msg: "Tribe" is not cited in full anywhere earlier in the document
+    snippet: "supra"
+
+== corpus.toml :: signal-punctuation-see-eg
+  stats: 1 blocks, 47 bytes, 1 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 0..8 line 1 col 1
+    msg: the signal "See, e.g.," is written "See e.g."
+    snippet: "See e.g."
+    suggest: "See, e.g.,"
+
+== corpus.toml :: signal-punctuation-cf-no-period
+  stats: 1 blocks, 41 bytes, 1 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 0..2 line 1 col 1
+    msg: the signal "Cf." is written "Cf"
+    snippet: "Cf"
+    suggest: "Cf."
+
+== corpus.toml :: signal-unknown
+  stats: 1 blocks, 43 bytes, 1 citations
+  - signal-unknown [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 0..4 line 1 col 1
+    msg: "Viz." is not a recognised introductory signal
+    snippet: "Viz."
+    note: The signals are: [none], e.g., accord, see, see also, cf., compare, contrast, contra, but see, but cf., see generally.
+
+== corpus.toml :: clean-public-domain-citation
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== corpus.toml :: clean-public-domain-with-a-parallel-reporter
+  stats: 1 blocks, 74 bytes, 2 citations
+
+== corpus.toml :: clean-public-domain-unpublished-opinion
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: clean-prose-shaped-like-a-public-domain-citation
+  stats: 1 blocks, 40 bytes, 0 citations
+
+== corpus.toml :: clean-executive-order-cited-to-a-page
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== corpus.toml :: cfr-regulation-still-needs-its-section-symbol
+  stats: 1 blocks, 31 bytes, 1 citations
+  - section-symbol-missing [error] Bluebook R12.3, R3.3
+    at: block 0 (paragraph 1) 4..23 line 1 col 5
+    msg: cite the section with the section symbol: 17 C.F.R. § 240.10b-5
+    snippet: "17 C.F.R. 240.10b-5"
+    suggest: "17 C.F.R. § 240.10b-5"
+
+== corpus.toml :: clean-long-quotation-inside-a-parenthetical
+  stats: 1 blocks, 372 bytes, 1 citations
+
+== corpus.toml :: clean-state-official-reporter-parses
+  stats: 1 blocks, 95 bytes, 2 citations
+
+== corpus.toml :: clean-paragraph-list-after-a-page-pinpoint
+  stats: 1 blocks, 77 bytes, 1 citations
+
+== corpus.toml :: clean-internet-source-is-an-id-antecedent
+  stats: 1 blocks, 101 bytes, 2 citations
+
+== corpus.toml :: clean-url-date-parenthetical-with-a-timestamp
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== corpus.toml :: clean-estate-of-an-individual-party
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== corpus.toml :: united-states-of-america-as-a-party
+  stats: 1 blocks, 69 bytes, 1 citations
+  - case-name-united-states [error] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 0..24 line 1 col 1
+    msg: the United States as a party is written "United States", not "United States of America"
+    snippet: "United States of America"
+    suggest: "United States"
+
+== corpus.toml :: united-states-abbreviated-as-a-party
+  stats: 1 blocks, 40 bytes, 1 citations
+  - case-name-united-states [error] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 0..4 line 1 col 1
+    msg: the United States as a party is written "United States", not "U.S."
+    snippet: "U.S."
+    suggest: "United States"
+
+== corpus.toml :: united-states-abbreviated-as-the-second-party
+  stats: 1 blocks, 40 bytes, 1 citations
+  - case-name-united-states [error] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 9..13 line 1 col 10
+    msg: the United States as a party is written "United States", not "U.S."
+    snippet: "U.S."
+    suggest: "United States"
+
+== corpus.toml :: united-states-abbreviated-with-a-relator
+  stats: 1 blocks, 66 bytes, 1 citations
+  - case-name-united-states [error] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 0..4 line 1 col 1
+    msg: the United States as a party is written "United States", not "U.S."
+    snippet: "U.S."
+    suggest: "United States"
+
+== corpus.toml :: clean-united-states-inside-an-organisation-name
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: clean-united-states-inside-a-department-name
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== corpus.toml :: et-ux-is-omitted-like-et-al
+  stats: 1 blocks, 59 bytes, 1 citations
+  - case-name-et-al [warning] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 6..12 line 1 col 7
+    msg: omit "et ux."; name only the first party on each side
+    snippet: "et ux."
+    suggest: ""
+
+== corpus.toml :: estate-inside-an-organisation-name-still-abbreviates
+  stats: 1 blocks, 71 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 12..18 line 1 col 13
+    msg: abbreviate "Estate" as "Est." in a case name
+    snippet: "Estate"
+    suggest: "Est."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 19..27 line 1 col 20
+    msg: abbreviate "Planning" as "Plan." in a case name
+    snippet: "Planning"
+    suggest: "Plan."
+
+== corpus.toml :: nested-parenthetical-is-reported-not-swallowed
+  stats: 1 blocks, 71 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 57..64 line 1 col 58
+    msg: omit "(Ill.)": the parenthetical carries the court and the date, and nothing else
+    snippet: " (Ill.)"
+    suggest: ""
+
+== corpus.toml :: clean-subdivided-section-number-is-not-a-span
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== corpus.toml :: clean-section-span-between-subdivided-sections
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== corpus.toml :: section-span-between-subdivided-sections-takes-two-symbols
+  stats: 1 blocks, 36 bytes, 1 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 14..16 line 1 col 15
+    msg: "1.704-1.706" names more than one section, so it takes §§
+    snippet: "§"
+    suggest: "§§"
+
+== corpus.toml :: clean-pre-1874-supreme-court-reporter
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== corpus.toml :: prefer-official-still-fires-after-1874
+  stats: 1 blocks, 48 bytes, 1 citations
+  - reporter-prefer-official [warning] Bluebook R10.3.1, T1.1
+    at: block 0 (paragraph 1) 23..29 line 1 col 24
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 1966 decision has been published.
+
+== corpus.toml :: doubled-period-is-one-finding-not-two
+  stats: 1 blocks, 39 bytes, 1 citations
+  - double-punctuation [error] Bluebook R10.1
+    at: block 0 (paragraph 1) 37..39 line 1 col 38
+    msg: doubled period inside a citation
+    snippet: ".."
+
+== corpus.toml :: clean-contrast-is-a-real-signal
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== corpus.toml :: signal-order-reversed
+  stats: 1 blocks, 97 bytes, 2 citations
+  - signal-order [warning] Bluebook R1.3
+    at: block 0 (paragraph 1) 47..50 line 1 col 48
+    msg: "see" comes before "but see" in a string citation
+    snippet: "see"
+    note: Order: [no signal], e.g., accord, see, see also, cf., compare, contra, but see, but cf., see generally.
+
+== corpus.toml :: string-cite-order-lower-court-first
+  stats: 1 blocks, 89 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 51..88 line 1 col 52
+    msg: decisions of the higher court are cited first
+    snippet: "Roe v. Wade, 410 U.S. 113, 164 (1973)"
+
+== corpus.toml :: string-cite-order-chronological
+  stats: 1 blocks, 97 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 51..96 line 1 col 52
+    msg: within one court, cite in reverse chronological order: 2005 before 2002
+    snippet: "Doe v. Roe, 400 F.3d 100, 105 (7th Cir. 2005)"
+    note: Order of authorities is by court, then by date, most recent first.
+
+== corpus.toml :: section-symbol-missing
+  stats: 1 blocks, 38 bytes, 1 citations
+  - section-symbol-missing [error] Bluebook R12.3, R3.3
+    at: block 0 (paragraph 1) 23..37 line 1 col 24
+    msg: cite the section with the section symbol: 42 U.S.C. § 1983
+    snippet: "42 U.S.C. 1983"
+    suggest: "42 U.S.C. § 1983"
+
+== corpus.toml :: section-symbol-spacing
+  stats: 1 blocks, 40 bytes, 1 citations
+  - section-symbol-spacing [error] Bluebook R6.2(c)
+    at: block 0 (paragraph 1) 33..35 line 1 col 34
+    msg: put a space between the section symbol and the section number
+    snippet: "§"
+    suggest: "§ "
+
+== corpus.toml :: section-symbol-plural-needed
+  stats: 1 blocks, 27 bytes, 1 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 14..16 line 1 col 15
+    msg: "1981-1983" names more than one section, so it takes §§
+    snippet: "§"
+    suggest: "§§"
+
+== corpus.toml :: section-symbol-plural-not-needed
+  stats: 1 blocks, 24 bytes, 1 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 14..18 line 1 col 15
+    msg: "1983" is a single section, so it takes §
+    snippet: "§§"
+    suggest: "§"
+
+== corpus.toml :: usc-title-invalid
+  stats: 1 blocks, 22 bytes, 1 citations
+  - usc-title-invalid [error] Bluebook R12.3
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: there is no title 87 of the United States Code
+    snippet: "87"
+    note: The United States Code has titles 1 through 54.
+
+== corpus.toml :: clean-usc-title-34
+  stats: 1 blocks, 23 bytes, 1 citations
+
+== corpus.toml :: usc-title-53-reserved
+  stats: 1 blocks, 19 bytes, 1 citations
+  - usc-title-invalid [error] Bluebook R12.3
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: there is no title 53 of the United States Code
+    snippet: "53"
+    note: Title 53 of the United States Code is reserved and has never been used.
+
+== corpus.toml :: clean-usc-with-year-under-alwd
+  stats: 1 blocks, 29 bytes, 1 citations
+  - usc-date-parenthetical [warning] Bluebook R12.3.2
+    at: block 0 (paragraph 1) 23..27 line 1 col 23
+    msg: a citation to the current United States Code needs no (2018) parenthetical
+    snippet: "2018"
+    suggest: ""
+    note: The Bluebook gives a year only for a superseded edition of the code. ALWD 21.2(f) and Indigo R16.1.2 make the year optional.
+
+== corpus.toml :: cfr-title-invalid
+  stats: 1 blocks, 28 bytes, 1 citations
+  - cfr-title-invalid [error] Bluebook R14.2
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: there is no title 87 of the Code of Federal Regulations
+    snippet: "87"
+    note: The C.F.R. has titles 1 through 50.
+
+== corpus.toml :: code-abbreviation-form
+  stats: 1 blocks, 38 bytes, 1 citations
+  - code-abbreviation-form [warning] Bluebook R12.3, T1
+    at: block 0 (paragraph 1) 26..29 line 1 col 27
+    msg: "USC" should be written "U.S.C."
+    snippet: "USC"
+    suggest: "U.S.C."
+
+== corpus.toml :: quotation-block-required
+  stats: 1 blocks, 359 bytes, 1 citations
+  - quotation-block-required [warning] Bluebook R5.1(a)
+    at: block 0 (paragraph 1) 22..311 line 1 col 23
+    msg: this quotation runs to 51 words; set it as an indented block without quotation marks
+    snippet: "the statute is best read to require notice before the agency may act, and that requirement is not satisfied by a general announcement in the Federal Register, because the parties affected are entitled to know in advance precisely what the agency intends to do and when it intends to do it."
+    note: The threshold is 50 words.
+
+== corpus.toml :: ellipsis-form
+  stats: 1 blocks, 107 bytes, 1 citations
+  - ellipsis-form [warning] Bluebook R5.3
+    at: block 0 (paragraph 1) 46..49 line 1 col 47
+    msg: an omission inside a quotation is three spaced points, with a space before and after
+    snippet: "..."
+    suggest: " . . . "
+
+== corpus.toml :: url-missing-date
+  stats: 1 blocks, 69 bytes, 1 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 29..49 line 1 col 30
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://www.ncsc.org"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: citation-unbalanced-parens
+  stats: 1 blocks, 56 bytes, 1 citations
+  - citation-unbalanced-parens [error] Bluebook R10.1
+    at: block 0 (paragraph 1) 30..56 line 1 col 31
+    msg: a parenthetical opened here is never closed
+    snippet: "(7th Cir. 2005 (per curiam"
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..29 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Doe v. Roe, 400 F.3d 100, 105"
+
+== corpus.toml :: double-punctuation
+  stats: 1 blocks, 39 bytes, 1 citations
+  - double-punctuation [error] Bluebook R10.1
+    at: block 0 (paragraph 1) 11..13 line 1 col 12
+    msg: doubled punctuation ",," inside a citation
+    snippet: ",,"
+
+== corpus.toml :: combination-series-and-court
+  stats: 1 blocks, 46 bytes, 1 citations
+  - reporter-court-mismatch [error] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 0..45 line 1 col 1
+    msg: F.2d does not report decisions of S.D.N.Y. (federal district court)
+    snippet: "Doe v. Roe, 400 F.2d 100, 105 (S.D.N.Y. 2005)"
+    note: Decisions of that court appear in F. Supp. 2d, F.R.D.
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 16..20 line 1 col 17
+    msg: F.2d covers 1924–1993; a 2005 decision belongs in F.3d
+    snippet: "F.2d"
+    suggest: "F.3d"
+
+== corpus.toml :: combination-spacing-and-ordinal
+  stats: 1 blocks, 52 bytes, 1 citations
+  - reporter-ordinal-form [error] Bluebook R6.2(b)(i)
+    at: block 0 (paragraph 1) 20..30 line 1 col 21
+    msg: reporter series ordinal written as "F.Supp.2nd"; the citation form is "F. Supp. 2d"
+    snippet: "F.Supp.2nd"
+    suggest: "F. Supp. 2d"
+  - reporter-spacing [warning] Bluebook R6.1(a), B6
+    at: block 0 (paragraph 1) 20..30 line 1 col 21
+    msg: "F.Supp.2nd" is also spaced incorrectly; the citation form is "F. Supp. 2d"
+    snippet: "F.Supp.2nd"
+    suggest: "F. Supp. 2d"
+    note: Adjacent single capitals close up (S.W.2d); abbreviations of two or more letters are set off by a space (S. Ct., F. Supp.).
+
+== corpus.toml :: combination-everything-wrong
+  stats: 1 blocks, 43 bytes, 1 citations
+  - case-name-versus [error] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 4..7 line 1 col 5
+    msg: case names use "v.", not "vs."
+    snippet: "vs."
+    suggest: "v."
+  - court-parenthetical-redundant [error] Bluebook R10.4
+    at: block 0 (paragraph 1) 32..36 line 1 col 33
+    msg: omit the court: U.S. is published only by the Supreme Court of the United States
+    snippet: "U.S."
+    suggest: ""
+  - pincite-before-first-page [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 28..30 line 1 col 29
+    msg: pinpoint page 98 precedes page 113, where the opinion begins
+    snippet: "98"
+
+== corpus.toml :: pincite-before-first-page-with-footnote
+  stats: 1 blocks, 41 bytes, 1 citations
+  - pincite-before-first-page [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..33 line 1 col 28
+    msg: pinpoint page 98 precedes page 113, where the opinion begins
+    snippet: "98 n.5"
+
+== corpus.toml :: clean-pincite-with-footnote
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== corpus.toml :: reporter-unknown-with-internal-periods
+  stats: 1 blocks, 34 bytes, 1 citations
+  - reporter-unknown [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 17..22 line 1 col 18
+    msg: "Zq.R." is not a reporter recite recognises
+    snippet: "Zq.R."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== corpus.toml :: reporter-named-by-an-old-spelling
+  stats: 1 blocks, 35 bytes, 1 citations
+  - reporter-nonstandard-name [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 17..23 line 1 col 18
+    msg: "U.S.R." names the same reporter as "U.S.", which is the citation form
+    snippet: "U.S.R."
+    suggest: "U.S."
+
+== corpus.toml :: id-form-after-curly-quotation-mark
+  stats: 1 blocks, 82 bytes, 2 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 69..74 line 1 col 66
+    msg: this manual's short form for the same source is "Id.", not "Ibid."
+    snippet: "Ibid."
+    suggest: "Id."
+
+== corpus.toml :: pincite-at-without-a-comma
+  stats: 1 blocks, 40 bytes, 1 citations
+  - pincite-at-in-full-cite [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 25..29 line 1 col 26
+    msg: a full citation gives the pinpoint page after a comma, without "at"
+    snippet: " at "
+    suggest: ", "
+
+== corpus.toml :: shortform-initial-page-with-at
+  stats: 1 blocks, 123 bytes, 2 citations
+  - shortform-initial-page [error] Bluebook R10.9(a)
+    at: block 0 (paragraph 1) 112..119 line 1 col 113
+    msg: a short-form citation drops the initial page and gives the pinpoint after "at": Lopiano, 805 N.E.2d at 525
+    snippet: "522 at "
+    suggest: "at "
+
+== corpus.toml :: shortform-initial-page-with-a-comma
+  stats: 1 blocks, 121 bytes, 2 citations
+  - shortform-initial-page [error] Bluebook R10.9(a)
+    at: block 0 (paragraph 1) 112..117 line 1 col 113
+    msg: a short-form citation drops the initial page and gives the pinpoint after "at": Lopiano, 805 N.E.2d at 525
+    snippet: "522, "
+    suggest: "at "
+
+== corpus.toml :: shortform-initial-page-a-juvenile
+  stats: 1 blocks, 128 bytes, 2 citations
+  - shortform-initial-page [error] Bluebook R10.9(a)
+    at: block 0 (paragraph 1) 117..124 line 1 col 118
+    msg: a short-form citation drops the initial page and gives the pinpoint after "at": A Juvenile, 334 N.E.2d at 629
+    snippet: "617 at "
+    suggest: "at "
+
+== corpus.toml :: shortform-initial-page-with-at-and-no-antecedent
+  stats: 1 blocks, 31 bytes, 1 citations
+  - shortform-initial-page [error] Bluebook R10.9(a)
+    at: block 0 (paragraph 1) 20..27 line 1 col 21
+    msg: a short-form citation drops the initial page and gives the pinpoint after "at": Lopiano, 805 N.E.2d at 525
+    snippet: "522 at "
+    suggest: "at "
+
+== corpus.toml :: clean-comma-pinpoint-after-a-party-name-with-no-antecedent
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== corpus.toml :: clean-short-form-with-the-first-page-and-no-pinpoint
+  stats: 1 blocks, 116 bytes, 2 citations
+
+== corpus.toml :: clean-short-form-after-its-full-citation
+  stats: 1 blocks, 119 bytes, 2 citations
+
+== corpus.toml :: clean-full-citation-repeated-after-its-short-form
+  stats: 1 blocks, 163 bytes, 3 citations
+
+== corpus.toml :: clean-westlaw-short-form-keeps-its-identifier
+  stats: 1 blocks, 118 bytes, 2 citations
+
+== corpus.toml :: clean-parallel-short-forms-after-a-parallel-full-citation
+  stats: 1 blocks, 134 bytes, 4 citations
+
+== corpus.toml :: pincite-at-in-full-cite-in-a-parallel-chain-under-a-short-name
+  stats: 1 blocks, 61 bytes, 2 citations
+  - pincite-at-in-full-cite [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 30..34 line 1 col 31
+    msg: a full citation gives the pinpoint page after a comma, without "at"
+    snippet: " at "
+    suggest: ", "
+
+== corpus.toml :: clean-parallel-citation-with-pincites
+  stats: 1 blocks, 67 bytes, 2 citations
+
+== corpus.toml :: clean-state-parallel-citation
+  stats: 1 blocks, 53 bytes, 2 citations
+
+== corpus.toml :: clean-section-span-with-letter-suffix
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== corpus.toml :: clean-statute-followed-by-a-number-in-prose
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== corpus.toml :: clean-statute-list-of-sections
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: section-symbol-plural-for-a-worded-span
+  stats: 1 blocks, 30 bytes, 1 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 14..16 line 1 col 15
+    msg: "1983 to 1985" names more than one section, so it takes §§
+    snippet: "§"
+    suggest: "§§"
+
+== corpus.toml :: citation-unbalanced-parens-with-a-later-paren
+  stats: 1 blocks, 72 bytes, 1 citations
+  - citation-unbalanced-parens [error] Bluebook R10.1
+    at: block 0 (paragraph 1) 25..72 line 1 col 26
+    msg: a parenthetical opened here is never closed
+    snippet: "(7th Cir. 2005 (per curiam) and the case ended."
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..24 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Doe v. Roe, 400 F.3d 100"
+
+== corpus.toml :: supra-for-a-case-after-a-signal
+  stats: 1 blocks, 62 bytes, 2 citations
+  - supra-for-case [error] Bluebook R4.2(a)
+    at: block 0 (paragraph 1) 48..53 line 1 col 49
+    msg: "Roe" may not be cited with "supra"; use the source's own short form
+    snippet: "supra"
+    note: Cases, statutes, constitutions, regulations, and legislative materials all take their own short forms rather than supra.
+
+== corpus.toml :: supra-for-a-statute
+  stats: 1 blocks, 31 bytes, 2 citations
+  - supra-for-case [error] Bluebook R4.2(a)
+    at: block 0 (paragraph 1) 19..24 line 1 col 19
+    msg: the authority before "supra" is a statute, which takes its own short form
+    snippet: "supra"
+    note: Cases, statutes, constitutions, regulations, and legislative materials all take their own short forms rather than supra.
+
+== corpus.toml :: clean-supra-cross-reference
+  stats: 1 blocks, 19 bytes, 1 citations
+
+== corpus.toml :: clean-supra-note-cross-reference
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: clean-vacated-on-other-grounds
+  stats: 1 blocks, 102 bytes, 2 citations
+
+== corpus.toml :: series-year-federal-appendix-after-2021
+  stats: 1 blocks, 52 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 20..30 line 1 col 21
+    msg: F. App'x covers 2001–2021, which does not include 2024
+    snippet: "F. App’x"
+
+== corpus.toml :: clean-federal-appendix-in-range
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== corpus.toml :: case-name-missing-later-in-a-string-cite
+  stats: 1 blocks, 77 bytes, 2 citations
+  - case-name-missing [warning] Bluebook R10.2
+    at: block 0 (paragraph 1) 43..76 line 1 col 44
+    msg: full citation has no case name
+    snippet: "400 F.3d 100, 105 (7th Cir. 2005)"
+
+== corpus.toml :: clean-prose-containing-the-word-versus
+  stats: 1 blocks, 77 bytes, 1 citations
+
+== corpus.toml :: clean-prose-with-a-capitalised-lead-in
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== corpus.toml :: clean-lowercase-party-name
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== corpus.toml :: clean-two-statutes-joined-by-and
+  stats: 1 blocks, 44 bytes, 2 citations
+
+== corpus.toml :: clean-two-statutes-joined-by-ampersand
+  stats: 1 blocks, 56 bytes, 2 citations
+
+== corpus.toml :: clean-statute-and-invalid-title
+  stats: 1 blocks, 44 bytes, 2 citations
+  - usc-title-invalid [error] Bluebook R12.3
+    at: block 0 (paragraph 1) 27..29 line 1 col 27
+    msg: there is no title 53 of the United States Code
+    snippet: "53"
+    note: Title 53 of the United States Code is reserved and has never been used.
+
+== corpus.toml :: clean-id-after-a-citing-parenthetical
+  stats: 1 blocks, 146 bytes, 4 citations
+
+== corpus.toml :: clean-lowercase-id-in-a-citation-clause
+  stats: 1 blocks, 116 bytes, 2 citations
+
+== corpus.toml :: clean-lowercase-id-after-curly-quote-comma
+  stats: 1 blocks, 120 bytes, 2 citations
+
+== corpus.toml :: clean-case-then-regulation
+  stats: 1 blocks, 68 bytes, 2 citations
+
+== corpus.toml :: string-cite-order-regulation-before-case
+  stats: 1 blocks, 68 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 35..67 line 1 col 35
+    msg: cases are cited before regulations within a signal
+    snippet: "Roe v. Wade, 410 U.S. 113 (1973)"
+
+== corpus.toml :: clean-state-decisions-alphabetical
+  stats: 1 blocks, 94 bytes, 2 citations
+
+== corpus.toml :: string-cite-order-states-out-of-alphabetical-order
+  stats: 1 blocks, 94 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 54..93 line 1 col 55
+    msg: state decisions are ordered alphabetically by state: Arizona before Massachusetts
+    snippet: "State v. Adams, 100 P.3d 1 (Ariz. 2005)"
+
+== corpus.toml :: clean-different-state-courts-different-years
+  stats: 1 blocks, 86 bytes, 2 citations
+
+== corpus.toml :: string-cite-order-state-before-federal
+  stats: 1 blocks, 78 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 45..77 line 1 col 46
+    msg: federal decisions are cited before state decisions
+    snippet: "Roe v. Wade, 410 U.S. 113 (1973)"
+
+== corpus.toml :: clean-three-reporter-parallel-citation
+  stats: 1 blocks, 74 bytes, 3 citations
+
+== corpus.toml :: clean-bare-id-after-a-pincite
+  stats: 1 blocks, 121 bytes, 2 citations
+
+== corpus.toml :: pincite-missing-for-quotation-bare-id-with-no-earlier-pincite
+  stats: 1 blocks, 116 bytes, 2 citations
+  - pincite-missing-for-quotation [warning] Bluebook R3.2(a), B10.1.2
+    at: block 0 (paragraph 1) 113..116 line 1 col 114
+    msg: give the page the quotation appears on
+    snippet: "Id."
+
+== corpus.toml :: date-future-boundary-next-year
+  stats: 1 blocks, 46 bytes, 1 citations
+  - date-future [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 40..44 line 1 col 41
+    msg: the parenthetical year 2027 is in the future
+    snippet: "2027"
+
+== corpus.toml :: clean-date-current-year
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: date-implausible-boundary-1599
+  stats: 1 blocks, 46 bytes, 1 citations
+  - date-implausible [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 40..44 line 1 col 41
+    msg: 1599 is not a plausible year of decision; a digit is probably missing
+    snippet: "1599"
+
+== corpus.toml :: pincite-before-first-page-by-one
+  stats: 1 blocks, 38 bytes, 1 citations
+  - pincite-before-first-page [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..30 line 1 col 28
+    msg: pinpoint page 112 precedes page 113, where the opinion begins
+    snippet: "112"
+
+== corpus.toml :: clean-pincite-equal-to-first-page
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== corpus.toml :: reporter-series-volume-by-one
+  stats: 1 blocks, 47 bytes, 1 citations
+  - reporter-series-volume [error] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 12..21 line 1 col 13
+    msg: F.2d ended at volume 999; there is no volume 1000
+    snippet: "1000 F.2d"
+    note: Volumes after 999 appear in F.3d.
+
+== corpus.toml :: clean-reporter-series-final-volume
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: id-stale-at-gap-of-six
+  stats: 7 blocks, 73 bytes, 2 citations
+  - id-stale [warning] Bluebook R4.1
+    at: block 6 (paragraph 7) 0..3 line 13 col 1
+    msg: the authority "Id." refers to was last cited 6 blocks earlier
+    snippet: "Id."
+    note: Repeat the short form instead so the reader does not have to search.
+
+== corpus.toml :: clean-id-at-gap-of-five
+  stats: 6 blocks, 68 bytes, 2 citations
+
+== corpus.toml :: usc-title-invalid-boundary-55
+  stats: 1 blocks, 19 bytes, 1 citations
+  - usc-title-invalid [error] Bluebook R12.3
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: there is no title 55 of the United States Code
+    snippet: "55"
+    note: The United States Code has titles 1 through 54.
+
+== corpus.toml :: cfr-title-invalid-boundary-51
+  stats: 1 blocks, 28 bytes, 1 citations
+  - cfr-title-invalid [error] Bluebook R14.2
+    at: block 0 (paragraph 1) 4..6 line 1 col 5
+    msg: there is no title 51 of the Code of Federal Regulations
+    snippet: "51"
+    note: The C.F.R. has titles 1 through 50.
+
+== corpus.toml :: quotation-block-required-at-fifty-words
+  stats: 1 blocks, 383 bytes, 1 citations
+  - quotation-block-required [warning] Bluebook R5.1(a)
+    at: block 0 (paragraph 1) 22..335 line 1 col 23
+    msg: this quotation runs to 50 words; set it as an indented block without quotation marks
+    snippet: "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty one two three four five six seven eight nine ten."
+    note: The threshold is 50 words.
+
+== corpus.toml :: clean-quotation-of-forty-nine-words
+  stats: 1 blocks, 379 bytes, 1 citations
+
+== corpus.toml :: usc-date-parenthetical-under-bluebook
+  stats: 1 blocks, 29 bytes, 1 citations
+  - usc-date-parenthetical [warning] Bluebook R12.3.2
+    at: block 0 (paragraph 1) 23..27 line 1 col 23
+    msg: a citation to the current United States Code needs no (2018) parenthetical
+    snippet: "2018"
+    suggest: ""
+    note: The Bluebook gives a year only for a superseded edition of the code. ALWD 21.2(f) and Indigo R16.1.2 make the year optional.
+
+== corpus.toml :: clean-three-reporter-parallel-with-pincites
+  stats: 1 blocks, 94 bytes, 3 citations
+
+== corpus.toml :: clean-short-form-to-official-reporter-of-parallel-cite
+  stats: 1 blocks, 78 bytes, 3 citations
+
+== corpus.toml :: clean-parallel-short-forms
+  stats: 1 blocks, 113 bytes, 4 citations
+
+== corpus.toml :: pincite-missing-at-after-a-parallel-full-cite
+  stats: 1 blocks, 71 bytes, 3 citations
+  - pincite-missing-at [error] Bluebook R10.9(a)
+    at: block 0 (paragraph 1) 53..70 line 1 col 54
+    msg: short-form citation needs "at" before the pinpoint page: Roe, 410 U.S. at 164
+    snippet: "Roe, 410 U.S. 164"
+    suggest: "Roe, 410 U.S. at 164"
+
+== corpus.toml :: supra-for-case-after-a-parallel-full-cite
+  stats: 1 blocks, 68 bytes, 3 citations
+  - supra-for-case [error] Bluebook R4.2(a)
+    at: block 0 (paragraph 1) 54..59 line 1 col 55
+    msg: "Roe" may not be cited with "supra"; use the source's own short form
+    snippet: "supra"
+    note: Cases, statutes, constitutions, regulations, and legislative materials all take their own short forms rather than supra.
+
+== corpus.toml :: shortform-before-full-with-a-parallel-full-cite
+  stats: 1 blocks, 74 bytes, 3 citations
+  - shortform-before-full [error] Bluebook R10.9, B10.2
+    at: block 0 (paragraph 1) 4..24 line 1 col 5
+    msg: short-form citation appears before the case is cited in full
+    snippet: "Roe, 410 U.S. at 164"
+
+== corpus.toml :: court-parenthetical-missing-for-a-parallel-pair-of-regional-reporters
+  stats: 1 blocks, 51 bytes, 2 citations
+  - court-parenthetical-missing [error] Bluebook R10.4
+    at: block 0 (paragraph 1) 45..49 line 1 col 46
+    msg: Cal. Rptr. 3d does not identify the deciding court; name it before the year
+    snippet: "2005"
+
+== corpus.toml :: clean-parallel-pair-with-one-court-parenthetical
+  stats: 1 blocks, 56 bytes, 2 citations
+
+== corpus.toml :: clean-as-noted-supra
+  stats: 1 blocks, 95 bytes, 2 citations
+
+== corpus.toml :: clean-see-discussion-supra
+  stats: 1 blocks, 21 bytes, 1 citations
+
+== corpus.toml :: supra-for-case-with-full-name
+  stats: 1 blocks, 61 bytes, 2 citations
+  - supra-for-case [error] Bluebook R4.2(a)
+    at: block 0 (paragraph 1) 47..52 line 1 col 48
+    msg: "Wade" may not be cited with "supra"; use the source's own short form
+    snippet: "supra"
+    note: Cases, statutes, constitutions, regulations, and legislative materials all take their own short forms rather than supra.
+
+== corpus.toml :: supra-for-case-with-note-reference
+  stats: 1 blocks, 64 bytes, 2 citations
+  - supra-for-case [error] Bluebook R4.2(a)
+    at: block 0 (paragraph 1) 43..48 line 1 col 44
+    msg: "Roe" may not be cited with "supra"; use the source's own short form
+    snippet: "supra"
+    note: Cases, statutes, constitutions, regulations, and legislative materials all take their own short forms rather than supra.
+
+== corpus.toml :: clean-id-after-a-law-review-article
+  stats: 2 blocks, 110 bytes, 2 citations
+
+== corpus.toml :: clean-id-after-a-book
+  stats: 2 blocks, 72 bytes, 2 citations
+
+== corpus.toml :: clean-id-after-an-unreported-decision
+  stats: 1 blocks, 83 bytes, 2 citations
+
+== corpus.toml :: clean-quotation-then-star-pincite
+  stats: 1 blocks, 148 bytes, 2 citations
+
+== corpus.toml :: pincite-inverted-range-after-id
+  stats: 1 blocks, 49 bytes, 2 citations
+  - pincite-inverted-range [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 41..48 line 1 col 42
+    msg: page span 170–164 runs backwards
+    snippet: "170-164"
+
+== corpus.toml :: page-range-abbreviated-after-id
+  stats: 1 blocks, 49 bytes, 2 citations
+  - page-range-abbreviated [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 41..48 line 1 col 42
+    msg: drop the repetitious digits from a page span: 164-70, not 164-170
+    snippet: "164-170"
+    suggest: "164-70"
+
+== corpus.toml :: clean-accordingly-is-not-a-signal
+  stats: 1 blocks, 83 bytes, 2 citations
+
+== corpus.toml :: section-et-seq-plural
+  stats: 1 blocks, 54 bytes, 1 citations
+  - section-et-seq [warning] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 32..35 line 1 col 31
+    msg: set out the actual span of sections rather than "et seq."
+    snippet: "101"
+    note: "Et seq." means only "and the following"; give the last section.
+
+== corpus.toml :: clean-sections-actual-span
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== corpus.toml :: section-et-seq-singular
+  stats: 1 blocks, 29 bytes, 1 citations
+  - section-et-seq [warning] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 17..21 line 1 col 17
+    msg: set out the actual span of sections rather than "et seq."
+    snippet: "3601"
+    note: "Et seq." means only "and the following"; give the last section.
+
+== corpus.toml :: section-at-before-symbol-in-a-short-citation
+  stats: 1 blocks, 52 bytes, 2 citations
+  - section-at-before-symbol [error] Bluebook R3.3, R4.1
+    at: block 0 (paragraph 1) 43..48 line 1 col 44
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at §"
+    suggest: "§"
+
+== corpus.toml :: clean-section-short-citation
+  stats: 1 blocks, 46 bytes, 2 citations
+
+== corpus.toml :: case-name-versus-with-a-long-abbreviation-in-the-name
+  stats: 1 blocks, 58 bytes, 1 citations
+  - case-name-versus [error] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 6..9 line 1 col 7
+    msg: case names use "v.", not "vs."
+    snippet: "vs."
+    suggest: "v."
+
+== corpus.toml :: date-missing-with-a-long-abbreviation-in-the-name
+  stats: 1 blocks, 50 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..49 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Jones v. Acme Telecomms. Corp., 400 F.3d 100, 105"
+
+== corpus.toml :: reporter-court-mismatch-across-a-non-breaking-space
+  stats: 1 blocks, 41 bytes, 1 citations
+  - reporter-court-mismatch [error] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 0..40 line 1 col 1
+    msg: F.3d does not report decisions of S.D.N.Y. (federal district court)
+    snippet: "Doe v. Roe, 400 F.3d 100 (S.D.N.Y. 2005)"
+    note: Decisions of that court appear in F. Supp. 2d, F.R.D.
+
+== corpus.toml :: clean-non-breaking-space-before-parenthetical
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== corpus.toml :: id-after-a-non-breaking-space
+  stats: 1 blocks, 68 bytes, 2 citations
+
+== corpus.toml :: date-missing-when-only-an-explanatory-parenthetical-follows
+  stats: 1 blocks, 52 bytes, 2 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..51 line 1 col 1
+    msg: the citation's parenthetical gives no year of decision
+    snippet: "Doe v. Roe, 400 F.3d 100 (citing 42 U.S.C. § 1983)"
+
+== corpus.toml :: date-missing-when-the-parenthetical-names-an-act-year
+  stats: 1 blocks, 76 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..75 line 1 col 1
+    msg: the citation's parenthetical gives no year of decision
+    snippet: "Doe v. Roe, 400 F.3d 100 (interpreting the Securities Exchange Act of 1934)"
+
+== corpus.toml :: double-punctuation-after-the-first-page
+  stats: 1 blocks, 47 bytes, 1 citations
+  - double-punctuation [error] Bluebook R10.1
+    at: block 0 (paragraph 1) 24..26 line 1 col 25
+    msg: doubled punctuation ",," inside a citation
+    snippet: ",,"
+
+== corpus.toml :: id-form-doubled-period
+  stats: 1 blocks, 44 bytes, 2 citations
+  - double-punctuation [error] Bluebook R10.1
+    at: block 0 (paragraph 1) 36..38 line 1 col 37
+    msg: doubled period inside a citation
+    snippet: ".."
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 34..38 line 1 col 35
+    msg: "Id.." has a doubled period
+    snippet: "Id.."
+    suggest: "Id."
+
+== corpus.toml :: case-name-versus-doubled-period
+  stats: 1 blocks, 42 bytes, 1 citations
+  - case-name-versus [error] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 4..7 line 1 col 5
+    msg: case names use "v.", not "v.."
+    snippet: "v.."
+    suggest: "v."
+  - double-punctuation [error] Bluebook R10.1
+    at: block 0 (paragraph 1) 5..7 line 1 col 6
+    msg: doubled period inside a citation
+    snippet: ".."
+
+== corpus.toml :: nonconsecutive-pages-ampersand
+  stats: 1 blocks, 49 bytes, 1 citations
+  - nonconsecutive-pages-conjunction [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..41 line 1 col 28
+    msg: separate non-consecutive pages with a comma, not "&"
+    snippet: "152, 164 & 170"
+    suggest: "152, 164, 170"
+
+== corpus.toml :: nonconsecutive-pages-and
+  stats: 1 blocks, 51 bytes, 1 citations
+  - nonconsecutive-pages-conjunction [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..43 line 1 col 28
+    msg: separate non-consecutive pages with a comma, not "and"
+    snippet: "152, 164 and 170"
+    suggest: "152, 164, 170"
+
+== corpus.toml :: clean-nonconsecutive-pages
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== corpus.toml :: clean-page-and-footnote
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== corpus.toml :: clean-page-span-joined-by-to
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== corpus.toml :: page-range-abbreviated-with-to
+  stats: 1 blocks, 45 bytes, 1 citations
+  - page-range-abbreviated [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..37 line 1 col 28
+    msg: drop the repetitious digits from a page span: 164-70, not 164-170
+    snippet: "164 to 170"
+    suggest: "164-70"
+
+== corpus.toml :: clean-section-span-actual
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== corpus.toml :: clean-embedded-citation-not-abbreviated
+  stats: 1 blocks, 84 bytes, 1 citations
+
+== corpus.toml :: case-name-abbreviation-in-a-citation-sentence
+  stats: 1 blocks, 63 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 5..16 line 1 col 6
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: case-name-abbreviation-in-a-citation-sentence-after-prose
+  stats: 1 blocks, 81 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 23..34 line 1 col 24
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: case-name-abbreviation-after-a-quotation-that-ends-a-sentence
+  stats: 1 blocks, 97 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 39..50 line 1 col 36
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: clean-embedded-citation-after-a-prose-sentence
+  stats: 1 blocks, 126 bytes, 1 citations
+
+== corpus.toml :: clean-textual-sentence-subject-after-prose
+  stats: 1 blocks, 123 bytes, 1 citations
+
+== corpus.toml :: clean-textual-sentence-subject-opening-a-paragraph
+  stats: 1 blocks, 92 bytes, 1 citations
+
+== corpus.toml :: case-name-abbreviation-in-a-citation-sentence-with-history-after-prose
+  stats: 1 blocks, 108 bytes, 2 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 23..34 line 1 col 24
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: case-name-abbreviation-before-a-quoting-phrase-after-prose
+  stats: 1 blocks, 130 bytes, 2 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 33..44 line 1 col 34
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: case-name-abbreviation-before-court-written-history-after-prose
+  stats: 1 blocks, 95 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 33..44 line 1 col 34
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: case-name-abbreviation-before-transfer-denied-after-prose
+  stats: 1 blocks, 102 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 33..44 line 1 col 34
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: clean-textual-sentence-whose-verb-is-affirmed
+  stats: 1 blocks, 101 bytes, 1 citations
+
+== corpus.toml :: case-name-abbreviation-before-a-citing-phrase-after-prose
+  stats: 1 blocks, 129 bytes, 2 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 33..44 line 1 col 34
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: case-name-abbreviation-in-a-history-name
+  stats: 1 blocks, 105 bytes, 2 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 58..63 line 1 col 59
+    msg: abbreviate "Board" as "Bd." in a case name
+    snippet: "Board"
+    suggest: "Bd."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 67..76 line 1 col 68
+    msg: abbreviate "Education" as "Educ." in a case name
+    snippet: "Education"
+    suggest: "Educ."
+
+== corpus.toml :: clean-history-name-in-an-embedded-citation
+  stats: 1 blocks, 151 bytes, 2 citations
+
+== corpus.toml :: case-name-abbreviation-environmental
+  stats: 1 blocks, 71 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 5..18 line 1 col 6
+    msg: abbreviate "Environmental" as "Env't" in a case name
+    snippet: "Environmental"
+    suggest: "Env't"
+
+== corpus.toml :: clean-appendix-3e-forms
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: reporter-spacing-in-a-practice-document
+  stats: 1 blocks, 51 bytes, 1 citations
+  - reporter-spacing [warning] Bluebook R6.1(a), B6
+    at: block 0 (paragraph 1) 20..29 line 1 col 21
+    msg: "F.Supp.2d" should be written "F. Supp. 2d"
+    snippet: "F.Supp.2d"
+    suggest: "F. Supp. 2d"
+    note: Adjacent single capitals close up (S.W.2d); abbreviations of two or more letters are set off by a space (S. Ct., F. Supp.).
+
+== corpus.toml :: signal-eg-without-its-comma
+  stats: 1 blocks, 43 bytes, 1 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 0..4 line 1 col 1
+    msg: the signal "E.g.," is written "E.g."
+    snippet: "E.g."
+    suggest: "E.g.,"
+
+== corpus.toml :: clean-signal-eg-with-its-comma
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== corpus.toml :: signal-see-eg-without-the-closing-comma
+  stats: 1 blocks, 48 bytes, 1 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 0..9 line 1 col 1
+    msg: the signal "See, e.g.," is written "See, e.g."
+    snippet: "See, e.g."
+    suggest: "See, e.g.,"
+
+== corpus.toml :: signal-capitalised-after-a-semicolon
+  stats: 1 blocks, 98 bytes, 2 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 43..51 line 1 col 44
+    msg: a signal after a semicolon in a string citation is lower case: "see also"
+    snippet: "See also"
+    suggest: "see also"
+
+== corpus.toml :: clean-signal-lower-case-after-a-semicolon
+  stats: 1 blocks, 98 bytes, 2 citations
+
+== corpus.toml :: signal-lower-case-at-the-start-of-a-citation-sentence
+  stats: 1 blocks, 61 bytes, 1 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 19..22 line 1 col 20
+    msg: capitalise a signal that begins a citation sentence: "See"
+    snippet: "see"
+    suggest: "See"
+
+== corpus.toml :: clean-signal-lower-case-in-a-citation-clause
+  stats: 1 blocks, 273 bytes, 2 citations
+
+== corpus.toml :: clean-signal-as-a-verb-is-not-capitalised
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: id-form-all-capitals
+  stats: 1 blocks, 50 bytes, 2 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 39..42 line 1 col 40
+    msg: "ID." is written "Id."
+    snippet: "ID."
+    suggest: "Id."
+
+== corpus.toml :: id-form-comma-before-at
+  stats: 1 blocks, 51 bytes, 2 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 42..43 line 1 col 43
+    msg: no comma between "Id." and "at"
+    snippet: ","
+    suggest: ""
+
+== corpus.toml :: case-name-leading-the
+  stats: 1 blocks, 61 bytes, 1 citations
+  - case-name-leading-the [warning] Bluebook R10.2.1(d)
+    at: block 0 (paragraph 1) 0..4 line 1 col 1
+    msg: omit "The" as the first word of a party's name: "Florida Bar"
+    snippet: "The "
+    suggest: ""
+
+== corpus.toml :: case-name-leading-the-on-the-second-party
+  stats: 1 blocks, 59 bytes, 1 citations
+  - case-name-leading-the [warning] Bluebook R10.2.1(d)
+    at: block 0 (paragraph 1) 7..11 line 1 col 8
+    msg: omit "The" as the first word of a party's name: "Acme Corp."
+    snippet: "The "
+    suggest: ""
+
+== corpus.toml :: clean-the-queen-as-a-party
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== corpus.toml :: clean-the-in-an-in-rem-name
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== corpus.toml :: clean-the-inside-a-party-name
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== corpus.toml :: case-name-surname-suffix-jr
+  stats: 1 blocks, 57 bytes, 1 citations
+  - case-name-surname-suffix [warning] Bluebook R10.2.1(g)
+    at: block 0 (paragraph 1) 14..19 line 1 col 15
+    msg: omit the surname suffix "Jr."
+    snippet: ", Jr."
+    suggest: ""
+
+== corpus.toml :: case-name-surname-suffix-on-the-first-party
+  stats: 1 blocks, 57 bytes, 1 citations
+  - case-name-surname-suffix [warning] Bluebook R10.2.1(g)
+    at: block 0 (paragraph 1) 5..10 line 1 col 6
+    msg: omit the surname suffix "Jr."
+    snippet: ", Jr."
+    suggest: ""
+
+== corpus.toml :: case-name-surname-suffix-roman-numeral
+  stats: 1 blocks, 56 bytes, 1 citations
+  - case-name-surname-suffix [warning] Bluebook R10.2.1(g)
+    at: block 0 (paragraph 1) 14..18 line 1 col 15
+    msg: omit the surname suffix "III"
+    snippet: " III"
+    suggest: ""
+
+== corpus.toml :: clean-roman-numeral-in-an-organisation-name
+  stats: 1 blocks, 68 bytes, 1 citations
+
+== corpus.toml :: nominative-reporter-missing
+  stats: 1 blocks, 43 bytes, 1 citations
+  - nominative-reporter-missing [warning] Bluebook R10.3.2, T1.1
+    at: block 0 (paragraph 1) 22..26 line 1 col 23
+    msg: volume 5 of United States Reports is a nominative-reporter volume; cite it 5 U.S. (1 Cranch)
+    snippet: "U.S."
+    suggest: "U.S. (1 Cranch)"
+    note: Sidebar 19.4 lists the nominative reporters and their U.S. volumes.
+
+== corpus.toml :: nominative-reporter-wrong-name
+  stats: 1 blocks, 54 bytes, 1 citations
+  - nominative-reporter-mismatch [error] Bluebook R10.3.2, T1.1
+    at: block 0 (paragraph 1) 27..37 line 1 col 28
+    msg: volume 5 of United States Reports is volume 1 of Cranch, not (1 Wheat.)
+    snippet: "(1 Wheat.)"
+    suggest: "(1 Cranch)"
+
+== corpus.toml :: nominative-reporter-wrong-volume
+  stats: 1 blocks, 54 bytes, 1 citations
+  - nominative-reporter-mismatch [error] Bluebook R10.3.2, T1.1
+    at: block 0 (paragraph 1) 27..37 line 1 col 28
+    msg: volume 5 of United States Reports is volume 1 of Cranch, not (2 Cranch)
+    snippet: "(2 Cranch)"
+    suggest: "(1 Cranch)"
+
+== corpus.toml :: nominative-reporter-on-a-later-volume
+  stats: 1 blocks, 48 bytes, 1 citations
+  - nominative-reporter-mismatch [error] Bluebook R10.3.2, T1.1
+    at: block 0 (paragraph 1) 21..31 line 1 col 22
+    msg: volume 410 of United States Reports is past the nominative reporters, which end at volume 90; omit (1 Wall.)
+    snippet: " (1 Wall.)"
+    suggest: ""
+
+== corpus.toml :: clean-last-nominative-volume
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== corpus.toml :: clean-first-volume-after-the-nominatives
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== corpus.toml :: clean-dallas-and-peters
+  stats: 1 blocks, 114 bytes, 2 citations
+
+== corpus.toml :: pincite-page-abbreviation-in-a-full-citation
+  stats: 1 blocks, 41 bytes, 1 citations
+  - pincite-page-abbreviation [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..30 line 1 col 28
+    msg: drop "p." before the page number; a citation gives the page alone
+    snippet: "p. "
+    suggest: ""
+
+== corpus.toml :: pincite-page-abbreviation-after-at
+  stats: 1 blocks, 57 bytes, 2 citations
+  - pincite-page-abbreviation [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 46..50 line 1 col 47
+    msg: drop "pp." before the page number; a citation gives the page alone
+    snippet: "pp. "
+    suggest: ""
+
+== corpus.toml :: pincite-page-abbreviation-in-a-short-form
+  stats: 1 blocks, 63 bytes, 2 citations
+  - pincite-page-abbreviation [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 56..59 line 1 col 57
+    msg: drop "p." before the page number; a citation gives the page alone
+    snippet: "p. "
+    suggest: ""
+
+== corpus.toml :: star-page-missing-its-star
+  stats: 1 blocks, 71 bytes, 1 citations
+  - pincite-star-page [warning] Bluebook R10.8.1(a), B10.1.4
+    at: block 0 (paragraph 1) 44..45 line 1 col 45
+    msg: a database pinpoint is a star page: at *3
+    snippet: "3"
+    suggest: "*3"
+
+== corpus.toml :: star-page-span-with-a-second-star
+  stats: 1 blocks, 86 bytes, 1 citations
+  - pincite-star-page [warning] Bluebook R10.8.1(a), B10.1.4
+    at: block 0 (paragraph 1) 53..60 line 1 col 54
+    msg: drop the star before the concluding number of a span: *4–5, not *4–*5
+    snippet: "*4–*5"
+    suggest: "*4–5"
+
+== corpus.toml :: clean-lexis-identifier-with-a-court-prefix
+  stats: 1 blocks, 102 bytes, 1 citations
+
+== corpus.toml :: date-form-year-alone-on-a-lexis-citation
+  stats: 1 blocks, 88 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 82..86 line 1 col 83
+    msg: a case cited to a database is not in a reporter, so its parenthetical gives the exact date: Month Day, Year
+    snippet: "2012"
+    note: For example: (N.D. Ill. Jan. 5, 2005).
+
+== corpus.toml :: clean-docket-number-with-a-colon
+  stats: 1 blocks, 78 bytes, 1 citations
+
+== corpus.toml :: clean-database-short-form
+  stats: 1 blocks, 132 bytes, 2 citations
+
+== corpus.toml :: clean-lexis-plus-identifier
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: star-page-scattered-without-stars
+  stats: 1 blocks, 101 bytes, 1 citations
+  - pincite-star-page [warning] Bluebook R10.8.1(a), B10.1.4
+    at: block 0 (paragraph 1) 67..69 line 1 col 68
+    msg: each scattered star page keeps its star: *19
+    snippet: "19"
+    suggest: "*19"
+
+== corpus.toml :: star-page-kept-for-a-print-reporter
+  stats: 1 blocks, 46 bytes, 1 citations
+  - pincite-star-page [warning] Bluebook R10.8.1(a), B10.1.4
+    at: block 0 (paragraph 1) 34..38 line 1 col 35
+    msg: omit the asterisks a database shows for a print reporter's pages
+    snippet: "*580"
+    suggest: "580"
+
+== corpus.toml :: clean-star-page-span-and-list
+  stats: 1 blocks, 80 bytes, 1 citations
+
+== corpus.toml :: clean-star-page-below-the-document-number
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: district-court-division-named
+  stats: 1 blocks, 75 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 48..68 line 1 col 49
+    msg: omit the division of the district court: "S.D. Fla. Miami Div." is cited "S.D. Fla."
+    snippet: "S.D. Fla. Miami Div."
+    suggest: "S.D. Fla."
+
+== corpus.toml :: section-symbol-plural-for-subsections-of-one-section
+  stats: 1 blocks, 21 bytes, 0 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 4..8 line 1 col 5
+    msg: subdivisions within a single section or paragraph take one symbol: § 22(a)
+    snippet: "§§"
+    suggest: "§"
+
+== corpus.toml :: paragraph-symbol-plural-for-subparagraphs-of-one-paragraph
+  stats: 1 blocks, 24 bytes, 0 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 4..8 line 1 col 5
+    msg: subdivisions within a single section or paragraph take one symbol: ¶ 4120(a)
+    snippet: "¶¶"
+    suggest: "¶"
+
+== corpus.toml :: section-symbol-plural-for-scattered-subsections-of-one-section
+  stats: 1 blocks, 27 bytes, 0 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 4..8 line 1 col 5
+    msg: subdivisions within a single section or paragraph take one symbol: § 1961(a)
+    snippet: "§§"
+    suggest: "§"
+
+== corpus.toml :: clean-single-symbol-for-subsections
+  stats: 1 blocks, 37 bytes, 0 citations
+
+== corpus.toml :: clean-double-symbol-for-a-span-of-sections
+  stats: 1 blocks, 30 bytes, 0 citations
+
+== corpus.toml :: code-section-symbol-plural-for-subsections
+  stats: 1 blocks, 29 bytes, 1 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 10..14 line 1 col 11
+    msg: "2612(a)–(c)" is a single section, so it takes §
+    snippet: "§§"
+    suggest: "§"
+
+== corpus.toml :: clean-history-joined-by-and
+  stats: 1 blocks, 156 bytes, 3 citations
+
+== corpus.toml :: clean-perma-link-after-a-dated-source
+  stats: 1 blocks, 131 bytes, 1 citations
+
+== corpus.toml :: clean-url-appended-to-a-statute-citation
+  stats: 1 blocks, 174 bytes, 2 citations
+
+== corpus.toml :: url-missing-date-even-with-a-perma-link
+  stats: 1 blocks, 79 bytes, 1 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 29..49 line 1 col 30
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://www.ncsc.org"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: series-year-wash-2d-after-the-third-series-opened
+  stats: 1 blocks, 39 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 18..26 line 1 col 19
+    msg: Wash. 2d covers 1939–2023; a 2025 decision belongs in Wash. 3d
+    snippet: "Wash. 2d"
+    suggest: "Wash. 3d"
+
+== corpus.toml :: series-year-pa-super-after-it-closed
+  stats: 1 blocks, 48 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 25..35 line 1 col 26
+    msg: Pa. Super. covers 1895–1997, which does not include 2010
+    snippet: "Pa. Super."
+
+== corpus.toml :: clean-wisconsin-court-of-appeals-in-the-state-reporter
+  stats: 1 blocks, 47 bytes, 1 citations
+  - court-unknown [warning] Bluebook R10.4, T1, T7
+    at: block 0 (paragraph 1) 32..40 line 1 col 33
+    msg: "Ct. App." is not a court abbreviation recite recognises
+    snippet: "Ct. App."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== corpus.toml :: court-parenthetical-missing-for-wis-2d
+  stats: 1 blocks, 38 bytes, 1 citations
+  - court-parenthetical-missing [error] Bluebook R10.4
+    at: block 0 (paragraph 1) 32..36 line 1 col 33
+    msg: Wis. 2d does not identify the deciding court; name it before the year
+    snippet: "2007"
+
+== corpus.toml :: clean-wis-2d-with-the-court
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== corpus.toml :: clean-ohio-st-2d
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== corpus.toml :: clean-west-virginia-district-closed-up
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== corpus.toml :: west-virginia-district-spaced
+  stats: 1 blocks, 52 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 34..45 line 1 col 35
+    msg: "N.D. W. Va." should be written "N.D.W. Va."
+    snippet: "N.D. W. Va."
+    suggest: "N.D.W. Va."
+
+== corpus.toml :: clean-fisc
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== corpus.toml :: clean-navy-marine-court-typed-with-a-hyphen
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== corpus.toml :: clean-texas-court-of-appeals
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== corpus.toml :: cfr-date-missing
+  stats: 1 blocks, 27 bytes, 1 citations
+  - cfr-date-missing [warning] Bluebook R14.2
+    at: block 0 (paragraph 1) 4..26 line 1 col 5
+    msg: a citation to the Code of Federal Regulations gives the year of the edition cited
+    snippet: "17 C.F.R. § 240.10b-5"
+    note: For example: 17 C.F.R. § 240.10b-5 (2025).
+
+== corpus.toml :: clean-cfr-with-its-year
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== corpus.toml :: clean-usc-needs-no-year
+  stats: 1 blocks, 22 bytes, 1 citations
+
+== corpus.toml :: district-court-division-with-a-two-word-name
+  stats: 1 blocks, 68 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 38..61 line 1 col 39
+    msg: omit the division of the district court: "N.D. Cal. San Jose Div." is cited "N.D. Cal."
+    snippet: "N.D. Cal. San Jose Div."
+    suggest: "N.D. Cal."
+
+== corpus.toml :: district-court-division-spelled-out
+  stats: 1 blocks, 73 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 38..66 line 1 col 39
+    msg: omit the division of the district court: "E.D. Va. Alexandria Division" is cited "E.D. Va."
+    snippet: "E.D. Va. Alexandria Division"
+    suggest: "E.D. Va."
+
+== corpus.toml :: district-court-division-of-a-single-letter-district
+  stats: 1 blocks, 67 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 38..60 line 1 col 39
+    msg: omit the division of the district court: "D. Ariz. Prescott Div." is cited "D. Ariz."
+    snippet: "D. Ariz. Prescott Div."
+    suggest: "D. Ariz."
+
+== corpus.toml :: clean-district-court-without-its-division
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: clean-court-abbreviation-containing-a-month-word
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== corpus.toml :: date-form-after-a-court-that-contains-a-month-word
+  stats: 1 blocks, 73 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 59..71 line 1 col 60
+    msg: a case cited to a print reporter gives the year of decision only: 2007
+    snippet: "Jan. 5, 2007"
+    suggest: "2007"
+
+== corpus.toml :: clean-double-symbol-for-subdivisions-and-a-further-section
+  stats: 1 blocks, 23 bytes, 0 citations
+
+== corpus.toml :: clean-double-symbol-for-subdivisions-and-a-further-section-after-at
+  stats: 1 blocks, 52 bytes, 0 citations
+  - section-at-before-symbol [error] Bluebook R3.3, R4.1
+    at: block 0 (paragraph 1) 9..14 line 1 col 10
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at §"
+    suggest: "§"
+
+== corpus.toml :: section-symbol-plural-for-subdivisions-alone
+  stats: 1 blocks, 19 bytes, 0 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 4..8 line 1 col 5
+    msg: subdivisions within a single section or paragraph take one symbol: § 12(a)
+    snippet: "§§"
+    suggest: "§"
+
+== corpus.toml :: clean-double-symbol-for-two-sections-each-with-a-subdivision
+  stats: 1 blocks, 26 bytes, 0 citations
+
+== corpus.toml :: clean-cfr-repeated-after-its-full-citation
+  stats: 1 blocks, 115 bytes, 2 citations
+
+== corpus.toml :: cfr-date-missing-on-a-second-and-different-regulation
+  stats: 1 blocks, 103 bytes, 2 citations
+  - cfr-date-missing [warning] Bluebook R14.2
+    at: block 0 (paragraph 1) 72..94 line 1 col 72
+    msg: a citation to the Code of Federal Regulations gives the year of the edition cited
+    snippet: "17 C.F.R. § 240.10b-9"
+    note: For example: 17 C.F.R. § 240.10b-5 (2025).
+
+== corpus.toml :: id-form-comma-before-the-pincite
+  stats: 1 blocks, 55 bytes, 2 citations
+  - id-form [error] Bluebook R4.1
+    at: block 0 (paragraph 1) 46..47 line 1 col 47
+    msg: no comma between "Id." and "at"
+    snippet: ","
+    suggest: ""
+
+== corpus.toml :: clean-id-without-a-comma-before-the-pincite
+  stats: 1 blocks, 54 bytes, 2 citations
+
+== corpus.toml :: united-states-as-a-party-behind-a-leading-article
+  stats: 1 blocks, 68 bytes, 1 citations
+  - case-name-leading-the [warning] Bluebook R10.2.1(d)
+    at: block 0 (paragraph 1) 4..8 line 1 col 5
+    msg: omit "The" as the first word of a party's name: "United States of America"
+    snippet: "The "
+    suggest: ""
+  - case-name-united-states [error] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 8..32 line 1 col 9
+    msg: the United States as a party is written "United States", not "United States of America"
+    snippet: "United States of America"
+    suggest: "United States"
+
+== corpus.toml :: clean-united-states-as-a-party-without-an-article
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== corpus.toml :: star-page-span-with-a-second-star-after-a-hyphen
+  stats: 1 blocks, 75 bytes, 1 citations
+  - pincite-star-page [warning] Bluebook R10.8.1(a), B10.1.4
+    at: block 0 (paragraph 1) 44..49 line 1 col 45
+    msg: drop the star before the concluding number of a span: *4–5, not *4–*5
+    snippet: "*4-*5"
+    suggest: "*4-5"
+
+== corpus.toml :: clean-quotation-below-the-block-threshold
+  stats: 1 blocks, 124 bytes, 1 citations
+
+== corpus.toml :: clean-nominative-reporter-short-form
+  stats: 1 blocks, 78 bytes, 2 citations
+
+== corpus.toml :: clean-public-domain-with-a-star-pincite
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== corpus.toml :: clean-public-domain-with-an-exact-date
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== corpus.toml :: case-name-leading-the-is-reported-once
+  stats: 1 blocks, 87 bytes, 2 citations
+  - case-name-leading-the [warning] Bluebook R10.2.1(d)
+    at: block 0 (paragraph 1) 0..4 line 1 col 1
+    msg: omit "The" as the first word of a party's name: "Fla. Bar"
+    snippet: "The "
+    suggest: ""
+
+== corpus.toml :: clean-lexis-identifier-without-a-space
+  stats: 1 blocks, 61 bytes, 1 citations
+
+== corpus.toml :: clean-lexis-identifier-with-a-space
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== corpus.toml :: clean-section-symbol-in-a-web-address
+  stats: 1 blocks, 58 bytes, 1 citations
+
+== corpus.toml :: clean-section-symbol-inside-a-quotation
+  stats: 1 blocks, 56 bytes, 0 citations
+
+== corpus.toml :: section-symbol-spacing-still-fires-outside-them
+  stats: 1 blocks, 38 bytes, 0 citations
+  - section-at-before-symbol [error] Bluebook R3.3, R4.1
+    at: block 0 (paragraph 1) 9..14 line 1 col 10
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at §"
+    suggest: "§"
+  - section-symbol-spacing [error] Bluebook R6.2(c)
+    at: block 0 (paragraph 1) 12..14 line 1 col 13
+    msg: put a space between the section symbol and the section number
+    snippet: "§"
+    suggest: "§ "
+
+== corpus.toml :: clean-mass-official-code
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: clean-mass-annotated-code
+  stats: 1 blocks, 74 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 26..46 line 1 col 27
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+
+== corpus.toml :: code-divider-comma-mass
+  stats: 1 blocks, 73 bytes, 1 citations
+  - code-divider-comma [error] Bluebook T1
+    at: block 0 (paragraph 1) 51..54 line 1 col 52
+    msg: put a comma after ch. 272
+    snippet: "272"
+    suggest: "272,"
+    note: ALWD App. 1, e.g. Mass. Gen. Laws ch. 272, § 53 (2026).
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 26..46 line 1 col 27
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+
+== corpus.toml :: code-divider-comma-vermont-title
+  stats: 1 blocks, 42 bytes, 1 citations
+  - code-divider-comma [error] Bluebook T1
+    at: block 0 (paragraph 1) 24..26 line 1 col 25
+    msg: put a comma after tit. 13
+    snippet: "13"
+    suggest: "13,"
+    note: ALWD App. 1, e.g. Mass. Gen. Laws ch. 272, § 53 (2026).
+
+== corpus.toml :: clean-vermont-title
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== corpus.toml :: code-publisher-comma-west
+  stats: 1 blocks, 75 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 26..46 line 1 col 27
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 67..69 line 1 col 67
+    msg: write "West 2026", not "West, 2026"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: code-publisher-comma-and-divider-together
+  stats: 1 blocks, 74 bytes, 1 citations
+  - code-divider-comma [error] Bluebook T1
+    at: block 0 (paragraph 1) 51..54 line 1 col 52
+    msg: put a comma after ch. 272
+    snippet: "272"
+    suggest: "272,"
+    note: ALWD App. 1, e.g. Mass. Gen. Laws ch. 272, § 53 (2026).
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 26..46 line 1 col 27
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 66..68 line 1 col 66
+    msg: write "West 2026", not "West, 2026"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: clean-database-currency-keeps-its-comma
+  stats: 1 blocks, 85 bytes, 1 citations
+
+== corpus.toml :: clean-hyphenated-state-section-number
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: clean-doubly-hyphenated-state-section-number
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== corpus.toml :: clean-state-code-with-a-subject
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== corpus.toml :: clean-state-code-with-a-subject-after-a-comma
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== corpus.toml :: clean-state-code-with-a-leading-title-number
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== corpus.toml :: model-code-parenthetical-mpc
+  stats: 1 blocks, 66 bytes, 1 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 54..65 line 1 col 54
+    msg: give the publication parenthetical: Model Penal Code § 250.2(1)(a) (Am. L. Inst. <year>)
+    snippet: "250.2(1)(a)"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== corpus.toml :: clean-mpc-with-its-parenthetical
+  stats: 1 blocks, 80 bytes, 1 citations
+
+== corpus.toml :: clean-model-rules-pinpointed-with-r
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== corpus.toml :: model-code-parenthetical-asked-once-per-document
+  stats: 1 blocks, 167 bytes, 3 citations
+
+== corpus.toml :: section-subdivision-spacing-mpc
+  stats: 1 blocks, 81 bytes, 1 citations
+  - section-subdivision-spacing [error] Bluebook R3.3, R6.2(c)
+    at: block 0 (paragraph 1) 59..61 line 1 col 59
+    msg: close up § 250.2 (1) — a subdivision joins the section it belongs to
+    snippet: " ("
+    suggest: "("
+    note: ALWD 13.1(b): a subdivision is closed up to the section number it divides: § 552(b), not § 552 (b).
+
+== corpus.toml :: clean-mpc-scattered-subdivisions-with-parenthetical
+  stats: 1 blocks, 85 bytes, 1 citations
+
+== corpus.toml :: model-code-parenthetical-mpc-scattered-subdivisions
+  stats: 1 blocks, 71 bytes, 1 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 54..70 line 1 col 54
+    msg: give the publication parenthetical: Model Penal Code § 250.2(1)(a), (c) (Am. L. Inst. <year>)
+    snippet: "250.2(1)(a), (c)"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== corpus.toml :: clean-mpc-scattered-subdivisions-spelled-out-promulgator
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== corpus.toml :: clean-mpc-span-of-subdivisions
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== corpus.toml :: clean-ucc-scattered-subdivisions-with-parenthetical
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== corpus.toml :: model-code-parenthetical-ucc-scattered-subdivisions
+  stats: 1 blocks, 28 bytes, 1 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 14..27 line 1 col 14
+    msg: give the publication parenthetical: U.C.C. § 2-207(1), (2) (Am. L. Inst. & Unif. L. Comm'n <year>)
+    snippet: "2-207(1), (2)"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== corpus.toml :: model-code-parenthetical-scattered-subdivisions-before-prose
+  stats: 1 blocks, 90 bytes, 1 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 38..54 line 1 col 38
+    msg: give the publication parenthetical: Model Penal Code § 250.2(1)(a), (c) (Am. L. Inst. <year>)
+    snippet: "250.2(1)(a), (c)"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== corpus.toml :: clean-mpc-scattered-subdivisions-in-a-string-cite
+  stats: 1 blocks, 78 bytes, 2 citations
+  - usc-date-parenthetical [warning] Bluebook R12.3.2
+    at: block 0 (paragraph 1) 72..76 line 1 col 71
+    msg: a citation to the current United States Code needs no (2018) parenthetical
+    snippet: "2018"
+    suggest: ""
+    note: The Bluebook gives a year only for a superseded edition of the code. ALWD 21.2(f) and Indigo R16.1.2 make the year optional.
+
+== corpus.toml :: model-code-parenthetical-scattered-subdivisions-in-a-string-cite
+  stats: 1 blocks, 64 bytes, 2 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 24..40 line 1 col 24
+    msg: give the publication parenthetical: Model Penal Code § 250.2(1)(a), (c) (Am. L. Inst. <year>)
+    snippet: "250.2(1)(a), (c)"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+  - usc-date-parenthetical [warning] Bluebook R12.3.2
+    at: block 0 (paragraph 1) 58..62 line 1 col 57
+    msg: a citation to the current United States Code needs no (2018) parenthetical
+    snippet: "2018"
+    suggest: ""
+    note: The Bluebook gives a year only for a superseded edition of the code. ALWD 21.2(f) and Indigo R16.1.2 make the year optional.
+
+== corpus.toml :: model-code-parenthetical-scattered-subdivisions-asked-once
+  stats: 1 blocks, 172 bytes, 3 citations
+
+== corpus.toml :: section-symbol-plural-scattered-subdivisions-of-a-model-code
+  stats: 1 blocks, 57 bytes, 1 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 21..25 line 1 col 22
+    msg: "250.2(1)(a), (c)" is a single section, so it takes §
+    snippet: "§§"
+    suggest: "§"
+
+== corpus.toml :: section-subdivision-spacing-scattered-subdivisions
+  stats: 1 blocks, 52 bytes, 1 citations
+  - section-subdivision-spacing [error] Bluebook R3.3, R6.2(c)
+    at: block 0 (paragraph 1) 25..27 line 1 col 25
+    msg: close up § 250.2 (1) — a subdivision joins the section it belongs to
+    snippet: " ("
+    suggest: "("
+    note: ALWD 13.1(b): a subdivision is closed up to the section number it divides: § 552(b), not § 552 (b).
+
+== corpus.toml :: code-publisher-comma-behind-scattered-subdivisions
+  stats: 1 blocks, 83 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 26..46 line 1 col 27
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 75..77 line 1 col 75
+    msg: write "West 2026", not "West, 2026"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: clean-cfr-scattered-subdivisions-with-their-year
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: clean-mpc-span-of-subdivisions-with-to
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== corpus.toml :: clean-ucc-span-of-subdivisions-with-to
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: model-code-parenthetical-not-asked-behind-a-list-ended-with-and
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== corpus.toml :: model-code-parenthetical-not-asked-again-for-a-provision-in-a-list
+  stats: 1 blocks, 172 bytes, 3 citations
+
+== corpus.toml :: clean-cfr-provision-in-a-list-cited-again
+  stats: 1 blocks, 72 bytes, 2 citations
+
+== corpus.toml :: model-code-parenthetical-inside-a-parenthetical-before-an-enumeration
+  stats: 1 blocks, 90 bytes, 1 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 59..70 line 1 col 59
+    msg: give the publication parenthetical: Model Penal Code § 250.2(1)(a) (Am. L. Inst. <year>)
+    snippet: "250.2(1)(a)"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== corpus.toml :: model-code-parenthetical-before-an-enumeration-in-capitals
+  stats: 1 blocks, 82 bytes, 1 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 26..37 line 1 col 26
+    msg: give the publication parenthetical: Model Penal Code § 250.2(1)(a) (Am. L. Inst. <year>)
+    snippet: "250.2(1)(a)"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== corpus.toml :: section-subdivision-spacing-federal
+  stats: 1 blocks, 41 bytes, 1 citations
+  - section-subdivision-spacing [error] Bluebook R3.3, R6.2(c)
+    at: block 0 (paragraph 1) 36..38 line 1 col 36
+    msg: close up § 107 (a) — a subdivision joins the section it belongs to
+    snippet: " ("
+    suggest: "("
+    note: ALWD 13.1(b): a subdivision is closed up to the section number it divides: § 552(b), not § 552 (b).
+
+== corpus.toml :: clean-subdivision-closed-up
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: clean-year-parenthetical-is-not-a-subdivision
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== corpus.toml :: clean-publisher-parenthetical-is-not-a-subdivision
+  stats: 1 blocks, 52 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 4..24 line 1 col 5
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+
+== corpus.toml :: code-prefer-official-under-bluebook
+  stats: 1 blocks, 74 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 26..46 line 1 col 27
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+
+== corpus.toml :: case-name-stray-period-juvenile
+  stats: 1 blocks, 86 bytes, 1 citations
+  - case-name-stray-period [error] Bluebook R10.2
+    at: block 0 (paragraph 1) 50..51 line 1 col 51
+    msg: "Juvenile" is the word spelled out, not an abbreviation of it, so it takes no period
+    snippet: "."
+    suggest: ""
+    note: Appendix 3(E) abbreviates "Juvenile" to "Juv.". A period at the end of a case name belongs to an abbreviation; here it leaves the name and the citation's comma back to back.
+
+== corpus.toml :: clean-case-name-abbreviation-keeps-its-period
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== corpus.toml :: clean-anonymous-person-designation-is-not-abbreviated
+  stats: 1 blocks, 61 bytes, 1 citations
+
+== corpus.toml :: clean-anonymous-person-designation-after-prose
+  stats: 1 blocks, 85 bytes, 1 citations
+
+== corpus.toml :: clean-anonymous-person-designation-after-a-procedural-phrase
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== corpus.toml :: clean-anonymous-attorney-is-not-abbreviated
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== corpus.toml :: organisation-named-by-an-article-and-a-noun-is-abbreviated
+  stats: 1 blocks, 52 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 9..20 line 1 col 10
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: organisation-named-with-a-letter-and-an-ampersand-is-abbreviated
+  stats: 1 blocks, 64 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 6..17 line 1 col 7
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: organisation-named-with-an-initialism-is-abbreviated
+  stats: 1 blocks, 65 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 7..18 line 1 col 8
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: organisation-whose-name-opens-with-an-article-is-abbreviated
+  stats: 1 blocks, 70 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 18..26 line 1 col 19
+    msg: abbreviate "Services" as "Servs." in a case name
+    snippet: "Services"
+    suggest: "Servs."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 9..17 line 1 col 10
+    msg: abbreviate "Juvenile" as "Juv." in a case name
+    snippet: "Juvenile"
+    suggest: "Juv."
+
+== corpus.toml :: clean-company-abbreviation-keeps-its-period
+  stats: 1 blocks, 73 bytes, 1 citations
+
+== corpus.toml :: clean-department-abbreviation-keeps-its-period
+  stats: 1 blocks, 80 bytes, 1 citations
+
+== corpus.toml :: clean-publisher-alone-is-not-a-subdivision
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== corpus.toml :: clean-single-capital-subdivision-closed-up
+  stats: 1 blocks, 31 bytes, 1 citations
+
+== corpus.toml :: clean-short-form-with-comma-before-at
+  stats: 1 blocks, 61 bytes, 2 citations
+
+== corpus.toml :: clean-at-least-is-not-a-pincite
+  stats: 1 blocks, 67 bytes, 0 citations
+
+== corpus.toml :: clean-parallel-short-forms-to-a-regional-reporter
+  stats: 1 blocks, 113 bytes, 4 citations
+
+== corpus.toml :: clean-parallel-short-form-after-id
+  stats: 1 blocks, 108 bytes, 4 citations
+
+== corpus.toml :: clean-page-not-yet-assigned
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== corpus.toml :: clean-page-not-yet-assigned-then-short-form
+  stats: 1 blocks, 77 bytes, 2 citations
+
+== corpus.toml :: clean-a-blank-line-is-not-a-citation
+  stats: 1 blocks, 60 bytes, 0 citations
+
+== corpus.toml :: clean-comma-between-reporter-and-page
+  stats: 1 blocks, 82 bytes, 2 citations
+
+== corpus.toml :: clean-comma-without-a-space-is-not-a-citation
+  stats: 1 blocks, 83 bytes, 1 citations
+
+== corpus.toml :: clean-series-in-parentheses
+  stats: 1 blocks, 69 bytes, 1 citations
+  - reporter-nonstandard-name [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 37..44 line 1 col 38
+    msg: "F. (2d)" names the same reporter as "F.2d", which is the citation form
+    snippet: "F. (2d)"
+    suggest: "F.2d"
+
+== corpus.toml :: clean-short-form-with-no-page-yet
+  stats: 1 blocks, 75 bytes, 2 citations
+  - reporter-spacing [warning] Bluebook R6.1(a), B6
+    at: block 0 (paragraph 1) 30..35 line 1 col 31
+    msg: "U. S." should be written "U.S."
+    snippet: "U. S."
+    suggest: "U.S."
+    note: Adjacent single capitals close up (S.W.2d); abbreviations of two or more letters are set off by a space (S. Ct., F. Supp.).
+  - reporter-spacing [warning] Bluebook R6.1(a), B6
+    at: block 0 (paragraph 1) 61..66 line 1 col 62
+    msg: "U. S." should be written "U.S."
+    snippet: "U. S."
+    suggest: "U.S."
+    note: Adjacent single capitals close up (S.W.2d); abbreviations of two or more letters are set off by a space (S. Ct., F. Supp.).
+
+== corpus.toml :: clean-a-blank-is-not-a-short-form
+  stats: 1 blocks, 111 bytes, 1 citations
+
+== corpus.toml :: clean-pinpoint-spelling-out-page
+  stats: 1 blocks, 79 bytes, 2 citations
+  - pincite-page-abbreviation [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 70..75 line 1 col 71
+    msg: drop "page" before the page number; a citation gives the page alone
+    snippet: "page "
+    suggest: ""
+
+== corpus.toml :: clean-parallel-short-form-after-a-short-form
+  stats: 1 blocks, 114 bytes, 4 citations
+
+== corpus.toml :: clean-subject-does-not-cross-a-sentence
+  stats: 1 blocks, 76 bytes, 1 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 51..56 line 1 col 51
+    msg: give the publication parenthetical: Model Penal Code § 210.2 (Am. L. Inst. <year>)
+    snippet: "210.2"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== corpus.toml :: clean-subject-code-with-an-ampersand
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== corpus.toml :: clean-texas-subject-code-with-an-ampersand
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== corpus.toml :: clean-maryland-subject-after-a-signal
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== corpus.toml :: code-publisher-comma-maryland
+  stats: 1 blocks, 50 bytes, 1 citations
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 42..44 line 1 col 42
+    msg: write "West 2024", not "West, 2024"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: clean-article-terminal-louisiana
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: clean-article-terminal-texas
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== corpus.toml :: section-symbol-missing-state-code
+  stats: 1 blocks, 39 bytes, 1 citations
+  - section-symbol-missing [error] Bluebook R12.3, R3.3
+    at: block 0 (paragraph 1) 4..31 line 1 col 5
+    msg: cite the section with the section symbol: Mass. Gen. Laws ch. 272, § 53
+    snippet: "Mass. Gen. Laws ch. 272, 53"
+    suggest: "Mass. Gen. Laws ch. 272, § 53"
+
+== corpus.toml :: section-symbol-missing-leading-title
+  stats: 1 blocks, 35 bytes, 1 citations
+  - section-symbol-missing [error] Bluebook R12.3, R3.3
+    at: block 0 (paragraph 1) 4..27 line 1 col 5
+    msg: cite the section with the section symbol: 42 Pa. Cons. Stat. § 8542
+    snippet: "42 Pa. Cons. Stat. 8542"
+    suggest: "42 Pa. Cons. Stat. § 8542"
+
+== corpus.toml :: clean-prose-naming-a-model-code
+  stats: 1 blocks, 72 bytes, 0 citations
+
+== corpus.toml :: section-symbol-missing-wrong-pinpoint-prefix
+  stats: 1 blocks, 42 bytes, 1 citations
+  - section-symbol-missing [error] Bluebook R12.3, R3.3
+    at: block 0 (paragraph 1) 4..34 line 1 col 5
+    msg: cite the section with the section symbol: Mass. Gen. Laws ch. 272, § 53
+    snippet: "Mass. Gen. Laws ch. 272, r. 53"
+    suggest: "Mass. Gen. Laws ch. 272, § 53"
+
+== corpus.toml :: clean-divider-the-table-does-not-give
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: clean-database-currency-opening-with-a-year
+  stats: 1 blocks, 81 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 4..24 line 1 col 5
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+
+== corpus.toml :: clean-database-currency-supplement
+  stats: 1 blocks, 60 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 4..19 line 1 col 5
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Ann. Laws"
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+
+== corpus.toml :: clean-model-code-parenthetical-across-a-span
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== corpus.toml :: code-publisher-comma-across-a-span
+  stats: 1 blocks, 61 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 4..24 line 1 col 5
+    msg: Mass. Gen. Laws is the official code for Massachusetts
+    snippet: "Mass. Gen. Laws Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 53..55 line 1 col 52
+    msg: write "West 2026", not "West, 2026"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: clean-a-comma-list-does-not-eat-the-next-citation
+  stats: 1 blocks, 56 bytes, 2 citations
+
+== corpus.toml :: clean-two-federal-codes-in-a-comma-list
+  stats: 1 blocks, 63 bytes, 2 citations
+
+== corpus.toml :: string-cite-order-state-statute-after-a-case
+  stats: 1 blocks, 76 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 38..75 line 1 col 39
+    msg: statutes are cited before cases within a signal
+    snippet: "Mass. Gen. Laws ch. 272, § 53 (2026)"
+
+== corpus.toml :: clean-model-code-after-a-case
+  stats: 1 blocks, 84 bytes, 2 citations
+
+== corpus.toml :: clean-local-government-word-takes-no-abbreviation
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== corpus.toml :: url-missing-date-not-borrowed-across-a-semicolon
+  stats: 1 blocks, 62 bytes, 1 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 37..61 line 1 col 38
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://example.com/post"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: url-missing-date-not-borrowed-from-the-sentence-before
+  stats: 1 blocks, 73 bytes, 2 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 48..72 line 1 col 49
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://example.com/post"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: url-missing-date-not-borrowed-from-the-sentence-after
+  stats: 1 blocks, 90 bytes, 1 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 16..40 line 1 col 17
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://example.com/post"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: url-missing-date-on-a-post-cited-in-profile-form
+  stats: 1 blocks, 94 bytes, 1 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 29..71 line 1 col 30
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://www.tiktok.com/@janedoe/video/7301"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: clean-quotation-under-fifty-words-with-an-ellipsis
+  stats: 1 blocks, 348 bytes, 1 citations
+
+== corpus.toml :: clean-quotation-of-forty-nine-words-with-three-ellipses
+  stats: 1 blocks, 418 bytes, 1 citations
+
+== corpus.toml :: clean-quotation-with-four-ellipses-counts-its-words
+  stats: 1 blocks, 339 bytes, 1 citations
+
+== corpus.toml :: quotation-block-required-counts-words-joined-by-em-dashes
+  stats: 1 blocks, 402 bytes, 1 citations
+  - quotation-block-required [warning] Bluebook R5.1(a)
+    at: block 0 (paragraph 1) 28..359 line 1 col 27
+    msg: this quotation runs to 51 words; set it as an indented block without quotation marks
+    snippet: "[t]he State’s investigator was assisted in the search by a police detective and a victim’s advocate. The detective visited A. S.’s father’s home once and went to A. S.’s mother’s home—A. S.’s last-known residence—on numerous occasions, approximately once every three days, at different hours of the day and night."
+    note: The threshold is 50 words.
+
+== corpus.toml :: ellipsis-form-the-ellipsis-character
+  stats: 1 blocks, 104 bytes, 1 citations
+  - ellipsis-form [warning] Bluebook R5.3
+    at: block 0 (paragraph 1) 41..44 line 1 col 40
+    msg: an omission inside a quotation is three spaced points, with a space before and after
+    snippet: "…"
+    suggest: " . . . "
+    note: "…" is the single character a word processor substitutes for three typed periods; ALWD 7.8 says to override it.
+
+== corpus.toml :: ellipsis-form-no-space-after-the-points
+  stats: 1 blocks, 107 bytes, 1 citations
+  - ellipsis-form [warning] Bluebook R5.3
+    at: block 0 (paragraph 1) 41..47 line 1 col 40
+    msg: an omission inside a quotation is three spaced points, with a space before and after
+    snippet: " . . ."
+    suggest: " . . . "
+
+== corpus.toml :: ellipsis-form-opening-a-quotation
+  stats: 1 blocks, 91 bytes, 1 citations
+  - ellipsis-form [warning] Bluebook R5.3
+    at: block 0 (paragraph 1) 18..24 line 1 col 17
+    msg: a quotation never begins with an ellipsis
+    snippet: ". . . "
+    suggest: ""
+    note: ALWD 7.9(a): no ellipsis at the very start of a quoted passage.
+
+== corpus.toml :: ellipsis-form-in-a-parenthetical-quotation
+  stats: 1 blocks, 108 bytes, 1 citations
+  - ellipsis-form [warning] Bluebook R5.3
+    at: block 0 (paragraph 1) 83..86 line 1 col 82
+    msg: an omission inside a quotation is three spaced points, with a space before and after
+    snippet: "..."
+    suggest: " . . . "
+
+== corpus.toml :: ellipsis-form-four-points-closed-up
+  stats: 1 blocks, 233 bytes, 1 citations
+  - ellipsis-form [warning] Bluebook R5.3
+    at: block 0 (paragraph 1) 77..81 line 1 col 76
+    msg: an omission inside a quotation is three spaced points, with a space before and after
+    snippet: "...."
+    suggest: ". . . . "
+
+== corpus.toml :: clean-ellipsis-after-the-prior-sentences-period
+  stats: 1 blocks, 237 bytes, 1 citations
+
+== corpus.toml :: clean-ellipsis-before-a-question-mark
+  stats: 1 blocks, 312 bytes, 1 citations
+
+== corpus.toml :: clean-no-break-spaces-inside-a-citation
+  stats: 1 blocks, 105 bytes, 2 citations
+
+== corpus.toml :: clean-blank-official-cite-after-a-no-break-space
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== corpus.toml :: clean-quotation-ending-in-a-capitalised-word-before-a-case-name
+  stats: 1 blocks, 86 bytes, 1 citations
+
+== corpus.toml :: clean-popular-case-name-after-a-signal
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== corpus.toml :: clean-in-rem-case-name-keeps-the
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== corpus.toml :: case-name-missing-after-a-sentence-beginning-the
+  stats: 1 blocks, 38 bytes, 1 citations
+  - case-name-missing [warning] Bluebook R10.2
+    at: block 0 (paragraph 1) 18..37 line 1 col 19
+    msg: full citation has no case name
+    snippet: "234 U.S. 548 (1914)"
+
+== corpus.toml :: case-name-abbreviation-beside-a-local-government
+  stats: 1 blocks, 67 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 5..16 line 1 col 6
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: clean-city-and-county-is-a-local-government
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== corpus.toml :: clean-charter-township-is-a-local-government
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: local-government-misabbreviated-county
+  stats: 1 blocks, 56 bytes, 1 citations
+  - case-name-local-government [warning] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 13..17 line 1 col 14
+    msg: "Cty." is not abbreviated when the local government is itself a party
+    snippet: "Cty."
+    suggest: "County"
+
+== corpus.toml :: clean-humanity-and-lawyer-abbreviated
+  stats: 1 blocks, 124 bytes, 2 citations
+
+== corpus.toml :: case-name-abbreviation-national-association
+  stats: 1 blocks, 80 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 27..47 line 1 col 28
+    msg: abbreviate "National Association" as "N.A." in a case name
+    snippet: "National Association"
+    suggest: "N.A."
+
+== corpus.toml :: clean-national-association-designation
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: clean-national-association-of-manufacturers
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== corpus.toml :: clean-national-trust-and-savings-association
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== corpus.toml :: clean-state-name-in-an-agency-name
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== corpus.toml :: case-name-abbreviation-state-name-in-an-agency-name
+  stats: 1 blocks, 81 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 23..33 line 1 col 24
+    msg: abbreviate "University" as "Univ." in a case name
+    snippet: "University"
+    suggest: "Univ."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 34..43 line 1 col 35
+    msg: abbreviate "Hospitals" as "Hosps." in a case name
+    snippet: "Hospitals"
+    suggest: "Hosps."
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 9..22 line 1 col 10
+    msg: abbreviate "West Virginia" as "W. Va." in a case name
+    snippet: "West Virginia"
+    suggest: "W. Va."
+
+== corpus.toml :: clean-surname-that-is-an-appendix-word
+  stats: 1 blocks, 82 bytes, 2 citations
+
+== corpus.toml :: case-name-abbreviation-commissioner-of-internal-revenue
+  stats: 1 blocks, 61 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 9..41 line 1 col 10
+    msg: the Commissioner of Internal Revenue is written "Comm'r" in a case name, without "of Internal Revenue"
+    snippet: "Commissioner of Internal Revenue"
+    suggest: "Comm'r"
+
+== corpus.toml :: case-name-abbreviation-plural-in-ies
+  stats: 1 blocks, 64 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 14..26 line 1 col 15
+    msg: abbreviate "Technologies" as "Techs." in a case name
+    snippet: "Technologies"
+    suggest: "Techs."
+
+== corpus.toml :: clean-plural-in-ies-abbreviated
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== corpus.toml :: case-name-abbreviation-form-curly-apostrophe
+  stats: 1 blocks, 60 bytes, 1 citations
+  - case-name-abbreviation-form [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 9..17 line 1 col 10
+    msg: "Dep’t." is not the citation form; this manual abbreviates it "Dep’t"
+    snippet: "Dep’t."
+    suggest: "Dep’t"
+
+== corpus.toml :: clean-enumerated-short-name
+  stats: 1 blocks, 91 bytes, 2 citations
+
+== corpus.toml :: clean-numbered-organisation
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== corpus.toml :: clean-organisation-named-after-a-person-with-a-suffix
+  stats: 1 blocks, 113 bytes, 1 citations
+
+== corpus.toml :: case-name-abbreviation-in-a-citation-clause
+  stats: 1 blocks, 82 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 30..41 line 1 col 31
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+
+== corpus.toml :: clean-roman-numeral-v-in-a-party
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== corpus.toml :: case-name-united-states-usa
+  stats: 1 blocks, 44 bytes, 1 citations
+  - case-name-united-states [error] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 0..3 line 1 col 1
+    msg: the United States as a party is written "United States", not "USA"
+    snippet: "USA"
+    suggest: "United States"
+
+== corpus.toml :: case-name-et-al-set-off-by-a-comma
+  stats: 1 blocks, 63 bytes, 1 citations
+  - case-name-et-al [warning] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 26..34 line 1 col 27
+    msg: omit "et al."; name only the first party on each side
+    snippet: ", et al."
+    suggest: ""
+
+== corpus.toml :: case-name-rules-see-a-name-before-its-parenthetical
+  stats: 1 blocks, 68 bytes, 1 citations
+  - case-name-abbreviation [warning] Bluebook R10.2.1(c), R10.2.2, T6
+    at: block 0 (paragraph 1) 13..24 line 1 col 14
+    msg: abbreviate "Corporation" as "Corp." in a case name
+    snippet: "Corporation"
+    suggest: "Corp."
+  - case-name-versus [error] Bluebook R10.2.1(a)
+    at: block 0 (paragraph 1) 4..7 line 1 col 5
+    msg: case names use "v.", not "vs."
+    snippet: "vs."
+    suggest: "v."
+
+== corpus.toml :: case-name-united-states-before-a-popular-name
+  stats: 1 blocks, 64 bytes, 1 citations
+  - case-name-united-states [error] Bluebook R10.2.2
+    at: block 0 (paragraph 1) 0..4 line 1 col 1
+    msg: the United States as a party is written "United States", not "U.S."
+    snippet: "U.S."
+    suggest: "United States"
+
+== corpus.toml :: clean-in-re-bound-with-a-no-break-space
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== corpus.toml :: clean-ex-rel-bound-with-a-no-break-space
+  stats: 1 blocks, 73 bytes, 1 citations
+
+== corpus.toml :: clean-history-phrase-with-a-no-break-space
+  stats: 1 blocks, 87 bytes, 2 citations
+
+== corpus.toml :: history-year-order-with-a-no-break-space
+  stats: 1 blocks, 87 bytes, 2 citations
+  - history-year-order [error] Bluebook R10.7
+    at: block 0 (paragraph 1) 66..86 line 1 col 67
+    msg: cert. denied points at a decision of 2006, before the 2007 decision it is the subsequent history of
+    snippet: "552 U.S. 1105 (2006)"
+    note: One of the two years is wrong; check both against the reporters.
+
+== corpus.toml :: model-code-parenthetical-missing-after-a-comment
+  stats: 1 blocks, 38 bytes, 1 citations
+  - model-code-parenthetical [error] Bluebook R12.9.5
+    at: block 0 (paragraph 1) 24..28 line 1 col 24
+    msg: give the publication parenthetical: Model Penal Code § 2.05 illus. 1 (Am. L. Inst. <year>)
+    snippet: "2.05"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== corpus.toml :: clean-ucc-comment-with-its-parenthetical
+  stats: 1 blocks, 61 bytes, 1 citations
+
+== corpus.toml :: clean-ucc-short-form-to-another-section
+  stats: 1 blocks, 77 bytes, 2 citations
+
+== corpus.toml :: clean-elided-span-after-to-in-a-multi-hyphen-code
+  stats: 1 blocks, 91 bytes, 2 citations
+
+== corpus.toml :: clean-elided-span-after-to-in-the-usc
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== corpus.toml :: clean-elided-decimal-span
+  stats: 1 blocks, 85 bytes, 2 citations
+
+== corpus.toml :: clean-en-dash-span-of-hyphenated-sections
+  stats: 1 blocks, 88 bytes, 2 citations
+
+== corpus.toml :: section-symbol-plural-on-one-multi-hyphen-section
+  stats: 1 blocks, 37 bytes, 1 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 18..22 line 1 col 19
+    msg: "16-5-1" is a single section, so it takes §
+    snippet: "§§"
+    suggest: "§"
+
+== corpus.toml :: clean-nebraska-section-with-an-internal-comma
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== corpus.toml :: section-et-seq-misspelt
+  stats: 1 blocks, 32 bytes, 1 citations
+  - section-et-seq [warning] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 19..23 line 1 col 18
+    msg: set out the actual span of sections rather than "et seq."
+    snippet: "2601"
+    note: "Et seq." means only "and the following"; give the last section.
+
+== corpus.toml :: clean-scattered-notes-on-one-page-in-a-case
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== corpus.toml :: clean-hyphenated-page-after-id
+  stats: 2 blocks, 77 bytes, 2 citations
+
+== corpus.toml :: consecutive-pages-listed-across-a-hundred
+  stats: 1 blocks, 43 bytes, 1 citations
+  - consecutive-pages-listed [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..35 line 1 col 28
+    msg: pages 199 and 200 are consecutive; write them as the span 199-200
+    snippet: "199, 200"
+    suggest: "199-200"
+
+== corpus.toml :: nonconsecutive-pages-conjunction-after-a-serial-comma
+  stats: 1 blocks, 52 bytes, 1 citations
+  - nonconsecutive-pages-conjunction [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..44 line 1 col 28
+    msg: separate non-consecutive pages with a comma, not "and"
+    snippet: "152, 164, and 170"
+    suggest: "152, 164, 170"
+
+== corpus.toml :: nonconsecutive-pages-conjunction-after-id
+  stats: 2 blocks, 56 bytes, 2 citations
+  - nonconsecutive-pages-conjunction [error] Bluebook R3.2(a)
+    at: block 1 (paragraph 2) 7..17 line 3 col 8
+    msg: separate non-consecutive pages with a comma, not "&"
+    snippet: "5, 14 & 26"
+    suggest: "5, 14, 26"
+
+== corpus.toml :: clean-page-and-note-after-id
+  stats: 2 blocks, 56 bytes, 2 citations
+
+== corpus.toml :: clean-cfr-span-with-to-and-its-year
+  stats: 1 blocks, 83 bytes, 2 citations
+
+== corpus.toml :: clean-cfr-subdivision-span-with-its-year
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== corpus.toml :: cfr-date-missing-on-an-executive-order
+  stats: 1 blocks, 37 bytes, 1 citations
+  - cfr-date-missing [warning] Bluebook R14.2
+    at: block 0 (paragraph 1) 24..36 line 1 col 25
+    msg: a citation to the Code of Federal Regulations gives the year of the edition cited
+    snippet: "3 C.F.R. 333"
+    note: For example: 17 C.F.R. § 240.10b-5 (2025).
+
+== corpus.toml :: clean-section-forms-inside-a-quotation
+  stats: 1 blocks, 142 bytes, 2 citations
+
+== corpus.toml :: clean-at-before-a-section-in-prose
+  stats: 1 blocks, 62 bytes, 0 citations
+
+== corpus.toml :: section-symbol-spacing-paragraph-symbol
+  stats: 1 blocks, 35 bytes, 0 citations
+  - section-symbol-spacing [error] Bluebook R6.2(c)
+    at: block 0 (paragraph 1) 30..32 line 1 col 31
+    msg: put a space between the paragraph symbol and the paragraph number
+    snippet: "¶"
+    suggest: "¶ "
+
+== corpus.toml :: section-symbol-spacing-between-two-symbols
+  stats: 1 blocks, 32 bytes, 0 citations
+  - section-symbol-spacing [error] Bluebook R6.2(c)
+    at: block 0 (paragraph 1) 14..19 line 1 col 15
+    msg: write the doubled symbol closed up, with no space inside it
+    snippet: "§ §"
+    suggest: "§§"
+
+== corpus.toml :: code-publisher-comma-usca
+  stats: 1 blocks, 37 bytes, 1 citations
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 29..31 line 1 col 29
+    msg: write "West 2018", not "West, 2018"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: clean-usca-database-currency-after-a-comma
+  stats: 1 blocks, 68 bytes, 1 citations
+
+== corpus.toml :: code-publisher-comma-before-a-supplement
+  stats: 1 blocks, 63 bytes, 1 citations
+  - code-prefer-official [warning] Bluebook R12.2.1
+    at: block 0 (paragraph 1) 4..19 line 1 col 5
+    msg: Fla. Stat. is the official code for Florida
+    snippet: "Fla. Stat. Ann."
+    note: ALWD 21.1 prefers the official code without requiring it; cite the unofficial one where it is what you read.
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 37..39 line 1 col 37
+    msg: write "West 2007 & Cum. Supp. 2015", not "West, 2007 & Cum. Supp. 2015"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: code-publisher-comma-alwd-maryland-subject
+  stats: 1 blocks, 65 bytes, 1 citations
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 57..59 line 1 col 57
+    msg: write "LexisNexis 2020", not "LexisNexis, 2020"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: code-publisher-comma-alwd-new-york-subject
+  stats: 1 blocks, 53 bytes, 1 citations
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 45..47 line 1 col 43
+    msg: write "McKinney 2020", not "McKinney, 2020"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: code-publisher-comma-alwd-california-subject
+  stats: 1 blocks, 47 bytes, 1 citations
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 39..41 line 1 col 39
+    msg: write "West 2020", not "West, 2020"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: code-publisher-comma-alwd-texas-subject
+  stats: 1 blocks, 50 bytes, 1 citations
+  - code-publisher-comma [error] Bluebook R12.3.1(d)
+    at: block 0 (paragraph 1) 42..44 line 1 col 42
+    msg: write "West 2019", not "West, 2019"
+    snippet: ", "
+    suggest: " "
+    note: ALWD 21.2(f) separates publisher from year with one space. Its comma is for a commercial database, whose currency follows rather than a year.
+
+== corpus.toml :: clean-paragraph-pinpoint-in-a-database-citation
+  stats: 1 blocks, 82 bytes, 1 citations
+
+== corpus.toml :: page-range-abbreviated-partly-elided
+  stats: 1 blocks, 45 bytes, 1 citations
+  - page-range-abbreviated [warning] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..37 line 1 col 28
+    msg: drop the repetitious digits from a page span: 1736-38, not 1736-738
+    snippet: "1736–738"
+    suggest: "1736–38"
+
+== corpus.toml :: pincite-inverted-range-before-a-note
+  stats: 1 blocks, 46 bytes, 1 citations
+  - pincite-inverted-range [error] Bluebook R3.2(a)
+    at: block 0 (paragraph 1) 27..38 line 1 col 28
+    msg: page span 170–164 runs backwards
+    snippet: "170-164 n.5"
+
+== corpus.toml :: clean-page-abbreviation-in-an-internal-cross-reference
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== corpus.toml :: pincite-star-page-span-after-id
+  stats: 2 blocks, 87 bytes, 2 citations
+  - pincite-star-page [warning] Bluebook R10.8.1(a), B10.1.4
+    at: block 1 (paragraph 2) 7..14 line 3 col 8
+    msg: drop the star before the concluding number of a span: *4–5, not *4–*5
+    snippet: "*4–*5"
+    suggest: "*4–5"
+
+== corpus.toml :: section-subdivision-spacing-after-id
+  stats: 2 blocks, 39 bytes, 2 citations
+  - section-subdivision-spacing [error] Bluebook R3.3, R6.2(c)
+    at: block 1 (paragraph 2) 10..12 line 3 col 10
+    msg: close up § 107 (a) — a subdivision joins the section it belongs to
+    snippet: " ("
+    suggest: "("
+    note: ALWD 13.1(b): a subdivision is closed up to the section number it divides: § 552(b), not § 552 (b).
+  - usc-date-parenthetical [warning] Bluebook R12.3.2
+    at: block 0 (paragraph 1) 18..22 line 1 col 18
+    msg: a citation to the current United States Code needs no (2018) parenthetical
+    snippet: "2018"
+    suggest: ""
+    note: The Bluebook gives a year only for a superseded edition of the code. ALWD 21.2(f) and Indigo R16.1.2 make the year optional.
+
+== corpus.toml :: clean-bare-section-with-a-year
+  stats: 1 blocks, 19 bytes, 0 citations
+
+== corpus.toml :: pincite-star-page-spaced-from-its-page
+  stats: 1 blocks, 82 bytes, 1 citations
+  - pincite-star-page [warning] Bluebook R10.8.1(a), B10.1.4
+    at: block 0 (paragraph 1) 54..56 line 1 col 55
+    msg: a star page is one asterisk, closed up to the page number: *3
+    snippet: "* "
+    suggest: "*"
+
+== corpus.toml :: pincite-star-page-doubled
+  stats: 1 blocks, 82 bytes, 1 citations
+  - pincite-star-page [warning] Bluebook R10.8.1(a), B10.1.4
+    at: block 0 (paragraph 1) 54..56 line 1 col 55
+    msg: a star page is one asterisk, closed up to the page number: *3
+    snippet: "**"
+    suggest: "*"
+
+== corpus.toml :: clean-short-form-of-a-reporter-only-the-imported-table-has
+  stats: 2 blocks, 73 bytes, 2 citations
+
+== corpus.toml :: clean-no-break-space-inside-a-reporter
+  stats: 3 blocks, 117 bytes, 3 citations
+  - reporter-prefer-official [warning] Bluebook R10.3.1, T1.1
+    at: block 0 (paragraph 1) 15..21 line 1 col 16
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 1966 decision has been published.
+
+== corpus.toml :: clean-typographic-apostrophe-in-a-reporter
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== corpus.toml :: reporter-abbreviation-form-doubled-final-period
+  stats: 1 blocks, 33 bytes, 1 citations
+  - double-punctuation [error] Bluebook R10.1
+    at: block 0 (paragraph 1) 19..21 line 1 col 20
+    msg: doubled period inside a citation
+    snippet: ".."
+  - reporter-abbreviation-form [warning] Bluebook R6.1(b), R6.2(b), T1
+    at: block 0 (paragraph 1) 20..21 line 1 col 21
+    msg: "U.S." takes one period at the end; delete the extra one
+    snippet: "."
+    suggest: ""
+
+== corpus.toml :: reporter-series-year-on-the-first-member-of-a-parallel-citation
+  stats: 1 blocks, 91 bytes, 2 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 45..49 line 1 col 46
+    msg: A.D. covers 1896–1955; a 2007 decision belongs in A.D.3d
+    snippet: "A.D."
+    suggest: "A.D.3d"
+
+== corpus.toml :: reporter-volume-year-anchor-on-the-first-member-of-a-parallel-citation
+  stats: 1 blocks, 60 bytes, 2 citations
+  - reporter-volume-year-anchor [warning] Bluebook R10.3.2, T1.1
+    at: block 0 (paragraph 1) 12..20 line 1 col 13
+    msg: 214 U.S. covers roughly 1910, but the parenthetical says 1995
+    snippet: "214 U.S."
+    note: Volume and year disagree by 85 years; the tolerance is 6.
+
+== corpus.toml :: reporter-series-year-on-a-middle-member-of-a-parallel-citation
+  stats: 1 blocks, 79 bytes, 3 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 34..40 line 1 col 35
+    msg: L. Ed. covers 1790–1956; a 1969 decision belongs in L. Ed. 2d
+    snippet: "L. Ed."
+    suggest: "L. Ed. 2d"
+
+== corpus.toml :: clean-parallel-citation-whose-members-all-hold-the-year
+  stats: 1 blocks, 93 bytes, 2 citations
+
+== corpus.toml :: reporter-series-year-first-series-after-it-ended
+  stats: 1 blocks, 35 bytes, 1 citations
+  - reporter-series-year [warning] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 14..23 line 1 col 15
+    msg: Am. Samoa covers 1900–1975; a 1990 decision belongs in Am. Samoa 2d
+    snippet: "Am. Samoa"
+    suggest: "Am. Samoa 2d"
+
+== corpus.toml :: reporter-prefer-official-beside-another-decision-cited-to-us
+  stats: 1 blocks, 88 bytes, 2 citations
+  - reporter-prefer-official [warning] Bluebook R10.3.1, T1.1
+    at: block 0 (paragraph 1) 69..75 line 1 col 70
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 1966 decision has been published.
+
+== corpus.toml :: clean-pre-1969-in-chambers-opinion-in-s-ct
+  stats: 1 blocks, 58 bytes, 1 citations
+
+== corpus.toml :: clean-appendix-7a-agency-reporters
+  stats: 10 blocks, 380 bytes, 10 citations
+
+== corpus.toml :: clean-appendix-1-unstarred-reporters
+  stats: 7 blocks, 294 bytes, 7 citations
+
+== corpus.toml :: clean-f2d-for-the-territorial-district-of-alaska
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== corpus.toml :: reporter-court-mismatch-f2d-for-alaska-after-1946
+  stats: 1 blocks, 59 bytes, 1 citations
+  - reporter-court-mismatch [error] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 0..58 line 1 col 1
+    msg: F.2d does not report decisions of D. Alaska (federal district court)
+    snippet: "United States v. Smith, 180 F.2d 123, 125 (D. Alaska 1950)"
+    note: Decisions of that court appear in F. Supp., F.R.D.
+
+== corpus.toml :: clean-guam-reports-for-the-district-court-of-guam
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== corpus.toml :: reporter-year-before-series-northern-mariana-islands
+  stats: 1 blocks, 40 bytes, 1 citations
+  - reporter-year-before-series [error] Bluebook R10.3.2, T1
+    at: block 0 (paragraph 1) 18..28 line 1 col 19
+    msg: N. Mar. I. began publication in 1989; a 1980 decision cannot appear in it
+    snippet: "N. Mar. I."
+
+== corpus.toml :: clean-misspelt-state-reporter-is-not-montana-reports
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== corpus.toml :: nominative-reporter-form-missing-period
+  stats: 1 blocks, 41 bytes, 1 citations
+  - nominative-reporter-mismatch [error] Bluebook R10.3.2, T1.1
+    at: block 0 (paragraph 1) 20..29 line 1 col 21
+    msg: Sidebar 19.4 writes the nominative reporter (4 Wheat.), not (4 Wheat)
+    snippet: "(4 Wheat)"
+    suggest: "(4 Wheat.)"
+
+== corpus.toml :: nominative-reporter-form-extra-period
+  stats: 1 blocks, 42 bytes, 1 citations
+  - nominative-reporter-mismatch [error] Bluebook R10.3.2, T1.1
+    at: block 0 (paragraph 1) 19..30 line 1 col 20
+    msg: Sidebar 19.4 writes the nominative reporter (1 Cranch), not (1 Cranch.)
+    snippet: "(1 Cranch.)"
+    suggest: "(1 Cranch)"
+
+== corpus.toml :: clean-nominative-reporter-as-a-parallel-citation
+  stats: 1 blocks, 44 bytes, 2 citations
+
+== corpus.toml :: reporter-court-mismatch-regional-reporter-of-another-state
+  stats: 1 blocks, 35 bytes, 1 citations
+  - reporter-court-mismatch [error] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 0..34 line 1 col 1
+    msg: A.2d does not report decisions of Cal. (state court of last resort)
+    snippet: "Doe v. Roe, 100 A.2d 1 (Cal. 1953)"
+    note: Decisions of that court appear in P.2d.
+
+== corpus.toml :: reporter-court-mismatch-state-reporter-of-another-state
+  stats: 1 blocks, 54 bytes, 1 citations
+  - reporter-court-mismatch [error] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 0..53 line 1 col 1
+    msg: Cal. Rptr. 3d does not report decisions of N.Y. App. Div. (state intermediate appellate court)
+    snippet: "Doe v. Roe, 100 Cal. Rptr. 3d 1 (N.Y. App. Div. 2009)"
+    note: Decisions of that court appear in N.E.2d, N.Y.S.2d.
+
+== corpus.toml :: clean-regional-reporters-of-their-own-states
+  stats: 4 blocks, 155 bytes, 4 citations
+
+== corpus.toml :: clean-state-order-by-name-maine-maryland-massachusetts
+  stats: 1 blocks, 142 bytes, 3 citations
+
+== corpus.toml :: clean-state-order-by-name-new-york-north-carolina
+  stats: 1 blocks, 135 bytes, 3 citations
+
+== corpus.toml :: clean-state-order-by-name-washington-west-virginia
+  stats: 1 blocks, 191 bytes, 4 citations
+
+== corpus.toml :: string-cite-order-massachusetts-before-maine
+  stats: 1 blocks, 81 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 47..80 line 1 col 48
+    msg: state decisions are ordered alphabetically by state: Maine before Massachusetts
+    snippet: "Doe v. Roe, 200 A.2d 1 (Me. 2001)"
+
+== corpus.toml :: clean-string-cite-order-ignores-prior-history
+  stats: 1 blocks, 185 bytes, 4 citations
+
+== corpus.toml :: clean-string-cite-order-ignores-a-related-authority
+  stats: 1 blocks, 145 bytes, 3 citations
+
+== corpus.toml :: string-cite-order-history-does-not-hide-an-inversion
+  stats: 1 blocks, 124 bytes, 3 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 86..123 line 1 col 85
+    msg: decisions of the higher court are cited first
+    snippet: "Cee v. Dee, 200 F.3d 1 (2d Cir. 1994)"
+
+== corpus.toml :: clean-court-of-claims-before-district-court
+  stats: 1 blocks, 101 bytes, 2 citations
+
+== corpus.toml :: clean-bap-before-district-court
+  stats: 1 blocks, 96 bytes, 2 citations
+
+== corpus.toml :: clean-federal-claims-before-tax-court-whatever-the-years
+  stats: 1 blocks, 93 bytes, 2 citations
+
+== corpus.toml :: string-cite-order-bankruptcy-court-before-court-of-federal-claims
+  stats: 1 blocks, 101 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 56..100 line 1 col 57
+    msg: decisions of the higher court are cited first
+    snippet: "In re Roe, 400 B.R. 1 (Bankr. S.D.N.Y. 2009)"
+
+== corpus.toml :: clean-supra-to-a-single-author-multivolume-work
+  stats: 2 blocks, 120 bytes, 2 citations
+
+== corpus.toml :: clean-supra-to-an-author-named-like-a-party
+  stats: 3 blocks, 126 bytes, 3 citations
+
+== corpus.toml :: supra-for-case-when-only-the-case-has-the-name
+  stats: 2 blocks, 65 bytes, 2 citations
+  - supra-for-case [error] Bluebook R4.2(a)
+    at: block 1 (paragraph 2) 7..12 line 3 col 8
+    msg: "Nixon" may not be cited with "supra"; use the source's own short form
+    snippet: "supra"
+    note: Cases, statutes, constitutions, regulations, and legislative materials all take their own short forms rather than supra.
+
+== corpus.toml :: clean-id-after-the-federalist
+  stats: 2 blocks, 45 bytes, 1 citations
+
+== corpus.toml :: clean-id-after-an-undated-speech
+  stats: 2 blocks, 101 bytes, 1 citations
+
+== corpus.toml :: id-no-antecedent-after-an-internal-cross-reference
+  stats: 2 blocks, 22 bytes, 2 citations
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 1 (paragraph 2) 0..3 line 3 col 1
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Id."
+
+== corpus.toml :: clean-short-form-after-the-same-year-history-form
+  stats: 2 blocks, 95 bytes, 3 citations
+
+== corpus.toml :: short-form-after-an-undated-full-citation-is-reported-once
+  stats: 2 blocks, 47 bytes, 2 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..25 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Roe v. Wade, 410 U.S. 113"
+
+== corpus.toml :: clean-see-after-contra-is-but-see-without-its-but
+  stats: 1 blocks, 96 bytes, 2 citations
+
+== corpus.toml :: clean-cf-after-but-see-is-but-cf-without-its-but
+  stats: 1 blocks, 97 bytes, 2 citations
+
+== corpus.toml :: signal-order-but-kept-after-contra
+  stats: 1 blocks, 94 bytes, 2 citations
+  - signal-order [warning] Bluebook R1.3
+    at: block 0 (paragraph 1) 46..53 line 1 col 47
+    msg: omit "but" after a signal indicating contradiction: "see"
+    snippet: "but see"
+    suggest: "see"
+
+== corpus.toml :: signal-order-see-after-compare-with
+  stats: 1 blocks, 149 bytes, 3 citations
+  - signal-order [warning] Bluebook R1.3
+    at: block 0 (paragraph 1) 99..102 line 1 col 100
+    msg: "see" comes before "compare" in a string citation
+    snippet: "see"
+    note: Order: [no signal], e.g., accord, see, see also, cf., compare, contra, but see, but cf., see generally.
+
+== corpus.toml :: id-after-string-cite-after-compare-with
+  stats: 2 blocks, 93 bytes, 3 citations
+  - id-after-string-cite [error] Bluebook R4.1
+    at: block 1 (paragraph 2) 0..3 line 3 col 1
+    msg: the preceding citation contains 2 authorities, so "Id." is ambiguous
+    snippet: "Id."
+
+== corpus.toml :: id-after-string-cite-with-a-constitution-in-the-string
+  stats: 2 blocks, 83 bytes, 2 citations
+  - id-after-string-cite [error] Bluebook R4.1
+    at: block 1 (paragraph 2) 0..3 line 3 col 1
+    msg: the preceding citation contains 2 authorities, so "Id." is ambiguous
+    snippet: "Id."
+
+== corpus.toml :: clean-contra-costa-is-a-party
+  stats: 1 blocks, 125 bytes, 2 citations
+
+== corpus.toml :: signal-punctuation-capitalised-signal-in-a-citation-clause
+  stats: 1 blocks, 138 bytes, 1 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 45..48 line 1 col 46
+    msg: a signal that begins a citation clause is lower case: "see"
+    snippet: "See"
+    suggest: "see"
+
+== corpus.toml :: signal-punctuation-see-also-capitalised
+  stats: 1 blocks, 47 bytes, 1 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 0..8 line 1 col 1
+    msg: the signal "See also" is written "See Also"
+    snippet: "See Also"
+    suggest: "See also"
+
+== corpus.toml :: clean-no-break-space-inside-a-signal
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== corpus.toml :: string-cite-order-state-statute-before-federal
+  stats: 1 blocks, 58 bytes, 2 citations
+  - string-cite-order [warning] Bluebook R1.4
+    at: block 0 (paragraph 1) 40..57 line 1 col 40
+    msg: federal statutes are cited before state statutes
+    snippet: "42 U.S.C. § 1983"
+
+== corpus.toml :: clean-federal-statutes-by-title-then-section
+  stats: 1 blocks, 82 bytes, 4 citations
+
+== corpus.toml :: citation-sentence-period-after-id-with-a-pinpoint
+  stats: 2 blocks, 98 bytes, 2 citations
+  - citation-sentence-period [warning] Bluebook B1.1
+    at: block 1 (paragraph 2) 42..42 line 3 col 43
+    msg: a citation sentence ends with a period
+    snippet: ""
+
+== corpus.toml :: citation-sentence-period-after-subsequent-history
+  stats: 1 blocks, 75 bytes, 2 citations
+  - citation-sentence-period [warning] Bluebook B1.1
+    at: block 0 (paragraph 1) 75..75 line 1 col 74
+    msg: a citation sentence ends with a period
+    snippet: ""
+
+== corpus.toml :: signal-punctuation-after-an-opening-parenthesis
+  stats: 1 blocks, 77 bytes, 1 citations
+  - signal-punctuation [warning] Bluebook R1.2
+    at: block 0 (paragraph 1) 23..25 line 1 col 24
+    msg: the signal "cf." is written "cf"
+    snippet: "cf"
+    suggest: "cf."
+
+== corpus.toml :: pincite-missing-at-after-a-multi-word-short-name
+  stats: 2 blocks, 112 bytes, 2 citations
+  - pincite-missing-at [error] Bluebook R10.9(a)
+    at: block 1 (paragraph 2) 0..32 line 3 col 1
+    msg: short-form citation needs "at" before the pinpoint page: Ill. Bell Tel. Co., 157 F.3d at 501
+    snippet: "Ill. Bell Tel. Co., 157 F.3d 501"
+    suggest: "Ill. Bell Tel. Co., 157 F.3d at 501"
+
+== corpus.toml :: shortform-initial-page-after-a-word-inside-a-party
+  stats: 2 blocks, 128 bytes, 2 citations
+  - shortform-initial-page [error] Bluebook R10.9(a)
+    at: block 1 (paragraph 2) 19..24 line 3 col 20
+    msg: a short-form citation drops the initial page and gives the pinpoint after "at": Stanford, 563 U.S. at 780
+    snippet: "776, "
+    suggest: "at "
+
+== corpus.toml :: date-missing-database-parallel-to-an-undated-case
+  stats: 1 blocks, 47 bytes, 2 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 35..46 line 1 col 36
+    msg: full citation has no court-and-date parenthetical
+    snippet: "2009 WL 123"
+
+== corpus.toml :: date-missing-southern-reporter-without-the-louisiana-public-domain-half
+  stats: 1 blocks, 36 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..35 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Smith v. Jones, 700 So. 2d 400, 404"
+
+== corpus.toml :: date-missing-alr-citation-not-marked-as-an-annotation
+  stats: 1 blocks, 38 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..28 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Doe v. Roe, 57 A.L.R.6th 451"
+
+== corpus.toml :: date-missing-south-dakota-reports-volume
+  stats: 1 blocks, 24 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..23 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Doe v. Roe, 80 S.D. 456"
+
+== corpus.toml :: clean-federal-circuit-reviews-a-district-court
+  stats: 1 blocks, 85 bytes, 2 citations
+
+== corpus.toml :: clean-fifth-circuit-unit-b-reviews-a-georgia-district
+  stats: 1 blocks, 94 bytes, 2 citations
+
+== corpus.toml :: clean-pre-split-fifth-circuit-reviews-a-georgia-district
+  stats: 1 blocks, 80 bytes, 2 citations
+
+== corpus.toml :: history-court-mismatch-post-split-fifth-circuit-over-georgia
+  stats: 1 blocks, 80 bytes, 2 citations
+  - history-court-mismatch [warning] Bluebook R10.7
+    at: block 0 (paragraph 1) 53..79 line 1 col 52
+    msg: aff'd points at a decision of 5th Cir., which does not review N.D. Ga.
+    snippet: "600 F.2d 1 (5th Cir. 1991)"
+    note: Either the history belongs to another case, or one of the two courts is misnamed; check the citation against the reporter.
+
+== corpus.toml :: clean-prior-history-in-the-same-year
+  stats: 1 blocks, 117 bytes, 2 citations
+  - history-same-year [warning] Bluebook R10.5(d)
+    at: block 0 (paragraph 1) 62..67 line 1 col 63
+    msg: the subsequent history is from 2005, the same year; give the year only in the history citation's parenthetical
+    snippet: " 2005"
+    suggest: ""
+
+== corpus.toml :: date-missing-before-prior-history
+  stats: 1 blocks, 94 bytes, 2 citations
+
+== corpus.toml :: history-same-year-year-only-parenthetical
+  stats: 1 blocks, 70 bytes, 2 citations
+  - history-same-year [warning] Bluebook R10.5(d)
+    at: block 0 (paragraph 1) 25..32 line 1 col 26
+    msg: the subsequent history is from 1973, the same year; give the year only in the history citation's parenthetical
+    snippet: " (1973)"
+    suggest: ""
+
+== corpus.toml :: clean-state-court-with-a-relevant-department
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== corpus.toml :: clean-state-court-with-a-numbered-division
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== corpus.toml :: clean-state-court-with-a-district-by-direction
+  stats: 1 blocks, 61 bytes, 1 citations
+
+== corpus.toml :: court-abbreviation-form-state-supreme-court-spelled-out
+  stats: 1 blocks, 47 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 26..40 line 1 col 27
+    msg: "Wash. Sup. Ct." should be written "Wash."
+    snippet: "Wash. Sup. Ct."
+    suggest: "Wash."
+
+== corpus.toml :: court-abbreviation-form-appendix-4-name
+  stats: 1 blocks, 65 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 37..58 line 1 col 38
+    msg: "Alabama Supreme Court" should be written "Ala."
+    snippet: "Alabama Supreme Court"
+    suggest: "Ala."
+
+== corpus.toml :: court-abbreviation-form-district-named-in-full
+  stats: 1 blocks, 75 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 42..68 line 1 col 43
+    msg: "Middle District of Alabama" should be written "M.D. Ala."
+    snippet: "Middle District of Alabama"
+    suggest: "M.D. Ala."
+
+== corpus.toml :: court-abbreviation-form-not-date-missing-for-a-half-abbreviated-court
+  stats: 1 blocks, 62 bytes, 1 citations
+  - court-abbreviation-form [warning] Bluebook R10.4, T1
+    at: block 0 (paragraph 1) 32..55 line 1 col 33
+    msg: "Texas Ct. of Crim. App." should be written "Tex. Crim. App."
+    snippet: "Texas Ct. of Crim. App."
+    suggest: "Tex. Crim. App."
+
+== corpus.toml :: date-form-month-spelled-out-in-a-database-citation
+  stats: 1 blocks, 92 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 76..84 line 1 col 77
+    msg: abbreviate the month as Appendix 3(A) does: Mar.
+    snippet: "March 17"
+    suggest: "Mar. 17"
+
+== corpus.toml :: date-form-ordinal-day
+  stats: 1 blocks, 75 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 58..67 line 1 col 59
+    msg: a date takes a cardinal day, not an ordinal one (11.3(c))
+    snippet: "Oct. 14th"
+    suggest: "Oct. 14"
+
+== corpus.toml :: date-form-print-reporter-with-a-spelled-out-month
+  stats: 1 blocks, 52 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 35..50 line 1 col 36
+    msg: a case cited to a print reporter gives the year of decision only: 2005
+    snippet: "January 5, 2005"
+    suggest: "2005"
+
+== corpus.toml :: clean-appendix-1-former-indiana-appellate-court
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== corpus.toml :: clean-appendix-1-northern-mariana-islands-supreme-court
+  stats: 1 blocks, 73 bytes, 1 citations
+
+== corpus.toml :: clean-appendix-1-guam-trial-and-appellate-division
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== corpus.toml :: clean-appendix-1-army-court-of-military-review
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== corpus.toml :: clean-appendix-1-navy-marine-spelling
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== corpus.toml :: clean-trial-court-built-from-appendix-4c
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== corpus.toml :: clean-florida-county-court
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== corpus.toml :: court-unknown-new-jersey-division-is-not-the-supreme-court
+  stats: 1 blocks, 58 bytes, 1 citations
+  - court-unknown [warning] Bluebook R10.4, T1, T7
+    at: block 0 (paragraph 1) 30..51 line 1 col 31
+    msg: "N.J. Super. App. Div." is not a court abbreviation recite recognises
+    snippet: "N.J. Super. App. Div."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== corpus.toml :: date-form-fifth-circuit-unit-without-its-month
+  stats: 1 blocks, 57 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 51..55 line 1 col 52
+    msg: a Fifth Circuit unit adds the abbreviated month of decision before the year (19.6(c)(2))
+    snippet: "1981"
+
+== corpus.toml :: date-form-looseleaf-with-the-year-only
+  stats: 1 blocks, 45 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 39..43 line 1 col 40
+    msg: a case in a looseleaf service gives the exact date: Month Day, Year
+    snippet: "2007"
+    note: For example: (U.S. Dec. 11, 2012).
+
+== corpus.toml :: date-form-database-month-without-a-day
+  stats: 1 blocks, 69 bytes, 1 citations
+  - date-form [warning] Bluebook R10.5(a), R10.5(b), R10.8.1
+    at: block 0 (paragraph 1) 63..67 line 1 col 64
+    msg: a case cited to a database is not in a reporter, so its parenthetical gives the exact date: Month Day, Year
+    snippet: "2005"
+    note: For example: (N.D. Ill. Jan. 5, 2005).
+
+== corpus.toml :: clean-footnote-on-the-first-page
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== corpus.toml :: clean-no-break-space-inside-a-court-abbreviation
+  stats: 1 blocks, 76 bytes, 1 citations
+
+== corpus.toml :: court-unknown-bankruptcy-prefix-on-a-state
+  stats: 1 blocks, 50 bytes, 1 citations
+  - court-unknown [warning] Bluebook R10.4, T1, T7
+    at: block 0 (paragraph 1) 32..43 line 1 col 33
+    msg: "Bankr. Tex." is not a court abbreviation recite recognises
+    snippet: "Bankr. Tex."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== corpus.toml :: court-unknown-appellate-panel-prefix-on-a-district
+  stats: 1 blocks, 54 bytes, 1 citations
+  - court-unknown [warning] Bluebook R10.4, T1, T7
+    at: block 0 (paragraph 1) 32..47 line 1 col 33
+    msg: "B.A.P. S.D.N.Y." is not a court abbreviation recite recognises
+    snippet: "B.A.P. S.D.N.Y."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== corpus.toml :: clean-en-dash-inside-one-section
+  stats: 1 blocks, 27 bytes, 1 citations
+
+== corpus.toml :: clean-en-dash-inside-one-lettered-section
+  stats: 1 blocks, 25 bytes, 1 citations
+
+== corpus.toml :: section-symbol-plural-en-dash-span
+  stats: 1 blocks, 36 bytes, 1 citations
+  - section-symbol-plural [error] Bluebook R3.3(b)
+    at: block 0 (paragraph 1) 14..16 line 1 col 15
+    msg: "1981–1983" names more than one section, so it takes §§
+    snippet: "§"
+    suggest: "§§"
+  - usc-date-parenthetical [warning] Bluebook R12.3.2
+    at: block 0 (paragraph 1) 30..34 line 1 col 28
+    msg: a citation to the current United States Code needs no (2018) parenthetical
+    snippet: "2018"
+    suggest: ""
+    note: The Bluebook gives a year only for a superseded edition of the code. ALWD 21.2(f) and Indigo R16.1.2 make the year optional.
+
+== corpus.toml :: date-missing-database-after-a-docket-number
+  stats: 1 blocks, 44 bytes, 1 citations
+  - date-missing [error] Bluebook R10.5
+    at: block 0 (paragraph 1) 0..43 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Smith v. Jones, No. 05-1234, 2005 WL 123456"
+
+== corpus.toml :: url-missing-date-not-from-an-earlier-sentence
+  stats: 1 blocks, 141 bytes, 2 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 109..140 line 1 col 110
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://www.law.cornell.edu/roe"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: url-missing-date-a-word-that-starts-like-a-month
+  stats: 1 blocks, 61 bytes, 1 citations
+  - url-missing-date [warning] Bluebook R18.2.2
+    at: block 0 (paragraph 1) 29..60 line 1 col 30
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://www.novartis.com/report"
+    note: For example: (last visited Mar. 4, 2024).
+
+== corpus.toml :: id-no-antecedent-after-a-time-of-day
+  stats: 2 blocks, 50 bytes, 1 citations
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 1 (paragraph 2) 0..3 line 3 col 1
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Id."
+
+== corpus.toml :: id-no-antecedent-after-a-section-named-in-prose
+  stats: 2 blocks, 38 bytes, 1 citations
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 1 (paragraph 2) 0..3 line 3 col 1
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Id."
+
+== corpus.toml :: id-no-antecedent-after-a-parenthetical-sentence-with-a-year
+  stats: 2 blocks, 59 bytes, 1 citations
+  - id-no-antecedent [error] Bluebook R4.1, B4
+    at: block 1 (paragraph 2) 0..3 line 3 col 1
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Id."
+
+== corpus.toml :: clean-id-after-a-deposition
+  stats: 2 blocks, 28 bytes, 1 citations
+
+== corpus.toml :: clean-two-word-county-court
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== corpus.toml :: parallel-in-parentheses-is-not-a-court-and-date
+  stats: 1 blocks, 56 bytes, 2 citations
+
+== corpus.toml :: parallel-in-parentheses-two-digit-volume
+  stats: 1 blocks, 55 bytes, 2 citations
+

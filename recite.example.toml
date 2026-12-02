@@ -1,0 +1,210 @@
+# recite configuration.
+#
+# Copy this to `recite.toml` in your project root (or any parent directory of
+# the documents you lint) and delete what you do not need — every value below is
+# already the default. `recite --list-rules` prints the effective rule table.
+
+[general]
+# "alwd" (the default), "bluebook", "indigo" (The Indigo Book) or "mcgill" (the
+# Canadian Guide to Uniform Legal Citation). The schema decides which manual's rule
+# numbers are printed and which rules are on. ALWD 21.2(f) makes the publication
+# date of a current U.S.C. citation optional, so `usc-date-parenthetical` is off
+# under "alwd" and on under "bluebook".
+schema = "alwd"
+
+# "practice" (the default), "court", or "academic". The manuals give court filings
+# and academic footnotes their own typographic conventions, and getting this wrong
+# makes the typeface and spacing rules fire on every citation:
+#   court     ALWD 9.2(e) lets you close up reporter abbreviations (F.Supp.3d) to
+#             save words, so `reporter-spacing` accepts the closed form. "brief" and
+#             "filing" mean the same; "memo" means "practice".
+#   academic  ALWD 19.2(a)(2) sets a full citation's case name in ordinary type, so
+#             `case-name-not-italic` is not applied to it.
+document_type = "practice"
+
+# Refuse inputs larger than this many bytes.
+max_file_size = 67108864          # 64 MiB
+
+# Exit non-zero on warnings as well as errors.
+warnings_as_errors = false
+
+# Report errors only.
+no_warnings = false
+
+
+[docx]
+# Legal writing puts most citations in the footnotes; they are read by default,
+# in the order the body references them.
+include_footnotes = true
+include_endnotes = true
+
+# Headers and footers usually repeat on every page, which produces the same
+# finding many times over.
+include_headers = false
+include_footers = false
+
+include_tables = true
+include_comments = false
+
+# Read the document as if all tracked changes were accepted ("accept") or
+# rejected ("reject").
+tracked_changes = "accept"
+
+# Refuse an archive whose parts expand beyond this, so that a hostile or broken
+# file cannot make the linter do unbounded work.
+max_uncompressed_bytes = 536870912   # 512 MiB
+
+
+[options]
+# Reporters publish a year or two behind the decisions they carry, so a series
+# boundary is not a hard line. Slack allowed at each end, in years.
+series_year_tolerance = 1
+
+# United States Reports volumes advance at a steady rate, which catches a
+# transposed year (410 U.S. 113 (1873)). How far volume and year may disagree.
+us_volume_year_tolerance = 6
+
+# How many blocks — paragraphs, footnotes — may separate `Id.` from the
+# authority it refers to before the reference is called stale.
+id_max_block_gap = 5
+
+# A quotation of this many words or more must be set as a block quotation.
+block_quote_word_threshold = 50
+
+# Quotations shorter than this do not need a pinpoint page of their own.
+quotation_min_words_for_pincite = 5
+
+# How long after a decision the official reporter citation is assumed to exist,
+# before `reporter-prefer-official` objects to an S. Ct. citation.
+official_reporter_lag_years = 3
+
+# Report an unrecognised reporter only when the surrounding text looks like a
+# citation. Turning this off finds more, at the cost of false positives in
+# ordinary prose.
+require_citation_context = true
+
+# Pin the current year to make `date-future` reproducible; otherwise the system
+# clock is used.
+# current_year = 2026
+
+
+[lookup]
+# Verification against CourtListener's citation-lookup API — the one thing recite
+# does online. It runs only when COURT_LISTENER_API_KEY is set in the environment
+# (the key is never read from this file), and sends the distinct full case
+# citations of a run in batches: volume, reporter and page, nothing else.
+# Findings come back under the `lookup-*` rules, whose severities are set in
+# [severity] like any other. Unpublished decisions cited to Westlaw or Lexis,
+# public domain citations and short forms are not sent.
+enabled = true
+
+# The endpoint. A self-hosted instance is named with the COURT_LISTENER_URL
+# environment variable, NOT here: a recite.toml can arrive with a repository you
+# are merely linting, so a config file may not choose where your API key is sent.
+# Setting this to another host is refused rather than silently obeyed.
+url = "https://www.courtlistener.com/api/rest/v4/citation-lookup/"
+
+# How long one request may take before it is abandoned.
+timeout_ms = 30000
+
+# CourtListener throttles both the citations it will check and the requests it
+# will accept, and says how long to wait when it refuses one. This is the total
+# recite will spend waiting across a run before giving up; a refusal that does
+# not say how long to wait stops the run immediately rather than sleeping blind.
+max_wait_ms = 180000
+
+
+[connect]
+# Reading Google Drive, OneDrive and SharePoint links. Each source is off until it is
+# switched on here; a link to a source that is off is reported as a failure naming the
+# setting, and nothing is contacted.
+google = false      # Google Drive and Google Docs
+microsoft = false   # OneDrive and SharePoint
+
+# Where a Google Drive, OneDrive or SharePoint link is fetched from. Only the API
+# hosts are configuration, and only so that a national cloud can be named: this file
+# may choose among the providers' own hosts and no other, because the host is where
+# your token is sent and a recite.toml can arrive with a repository you are merely
+# linting. The Graph hosts it accepts are graph.microsoft.com, graph.microsoft.us,
+# dod-graph.microsoft.us and microsoftgraph.chinacloudapi.cn. Anywhere else is named
+# with RECITE_GOOGLE_API_URL or RECITE_MS_GRAPH_URL, beside the token. No token is ever
+# read from this file: set RECITE_GOOGLE_TOKEN or RECITE_MS_TOKEN in the environment
+# (for example from `gcloud auth print-access-token` or `az account get-access-token
+# --resource https://graph.microsoft.com`).
+google_api = "https://www.googleapis.com"
+microsoft_graph = "https://graph.microsoft.com"
+
+
+[authority]
+# The court this document is going to. Naming it switches on the mandatory /
+# persuasive analysis: `authority-persuasive` reports each authority that does
+# not bind that court, and --table-of-authorities gains a column saying which
+# of your authorities bind it, which bind it on some questions, and which only
+# persuade. Without it recite says nothing about precedence, because
+# "persuasive" has no meaning until you say persuasive to whom.
+#
+# Use the abbreviation from Appendix 1 or 4, as the court table spells it:
+#   court = "9th Cir."        a federal court of appeals
+#   court = "S.D.N.Y."        a federal district court
+#   court = "Cal. Ct. App."   a state intermediate appellate court
+#   court = "Cal."            a state court of last resort
+# A name recite cannot place in the hierarchy is a configuration error rather
+# than a silent misreading of every authority in the document.
+# court = "9th Cir."
+
+
+# Per-rule severity. "off", "warning", or "error".
+[severity]
+# "reporter-series-year" = "error"
+# "page-range-abbreviated" = "off"
+# "case-name-abbreviation" = "off"
+# "lookup-not-found" = "error"
+# "authority-persuasive" = "off"
+
+
+# Correct or refine the manual rule number printed with a finding. recite
+# ships the classic ALWD numbering; if your edition differs, fix it here rather
+# than living with a wrong reference.
+[schema_rules]
+# "reporter-series-year" = "R12.4(c)"
+
+
+# Reporters your jurisdiction uses that are not in the built-in table, or
+# replacements for built-in entries (matched by abbreviation).
+#
+# [[reporters]]
+# abbrev = "Wn.2d"
+# name = "Washington Reports, Second Series"
+# family = "wn"            # groups the series together, so recite can say
+# series = 2               # "a 2020 decision belongs in the next series"
+# start = 1939
+# end = 2024               # omit while the series is still being published
+# max_volume = 200         # final volume of a closed series
+# kind = "official"        # official | unofficial | regional
+# jurisdiction = "wa"
+# court_classes = ["state-high"]     # which courts report to it
+# court_required = false             # must the parenthetical name the court?
+# implies_court = "Wash."            # a court that must NOT appear, because the
+#                                    # reporter alone identifies it
+
+
+# Courts your jurisdiction uses that are not in the built-in table.
+#
+# [[courts]]
+# abbrev = "Wash. Ct. App. Div. 1"
+# name = "Washington Court of Appeals, Division One"
+# class = "state-inter"    # scotus | circuit | specialized | district |
+#                          # bankruptcy | state-high | state-inter | state-trial
+# jurisdiction = "state"
+#
+# For the mandatory / persuasive analysis, a court also needs its place in the
+# hierarchy. Without these it is reported as ungraded rather than guessed at:
+# place = "wa"             # the state or territory, as a two-letter code
+# circuit = "9th Cir."     # federal courts only: the circuit it belongs to
+# appeals_to = "Fed. Cir." # the court a statute puts over it, where that is not
+#                          # its circuit
+# adopted_by = ["9th Cir."]  # courts that took its decisions over as their own
+#                            # binding precedent
+# subject = "criminal"     # which half of a split court of last resort it is
+# prior_panels_bind = true # a published decision binds this court's later panels
+# inter_binds_statewide = false   # it binds only its own appellate district

@@ -1,0 +1,727 @@
+# ---------------------------------------------------------------------------
+# Canadian reporters, for the McGill Guide.
+#
+# A separate table from the American one, selected by `system = "ca"` on a
+# schema. Nothing is shared: `S.C.R.` is not a Canadian reporter and `SCR` is
+# not an American one, and neither table can see the other.
+#
+# Two fields carry conventions the American table has no use for:
+#
+#   `year_brackets` — McGill 3.7.1. A reporter whose volumes are organised by
+#     year, or which has no volume number at all, puts the year in SQUARE
+#     brackets, where it is part of the citation and cannot be omitted:
+#     `[2001] 1 SCR 3`. A reporter with consecutive volume numbers running
+#     independently of the year puts the year in ROUND brackets, or omits it
+#     where a neutral citation already gives it: `(1990) 74 DLR (4th) 321`.
+#
+#   `series_parenthesised` — McGill writes a reporter's series in parentheses,
+#     `DLR (4th)`, where the American reporters write `F.4th`. It is recorded so
+#     that a citation writing one system's form under the other schema is
+#     reported rather than silently unrecognised.
+#
+# `court_classes` uses the Canadian classes defined in courts_ca.toml.
+# ---------------------------------------------------------------------------
+
+# --- Supreme Court of Canada ------------------------------------------------
+
+[[reporter]]
+abbrev = "SCR"
+name = "Canada Supreme Court Reports"
+family = "scr"
+series = 1
+start = 1876
+kind = "official"
+jurisdiction = "canada"
+court_classes = ["scc"]
+implies_court = "SCC"
+year_brackets = "square"
+
+[[reporter]]
+abbrev = "RCS"
+name = "Recueil des arrets de la Cour supreme du Canada"
+family = "rcs"
+series = 1
+start = 1876
+kind = "official"
+jurisdiction = "canada"
+court_classes = ["scc"]
+# "SCC", not "CSC". `implies_court` is compared by string equality against the court's own
+# `abbrev`, and "CSC" is only one of that court's aliases — so the French reporter used to
+# get no court-parenthetical check at all while its English twin got one.
+implies_court = "SCC"
+year_brackets = "square"
+
+# --- Federal courts ---------------------------------------------------------
+
+[[reporter]]
+abbrev = "Ex CR"
+name = "Canada Exchequer Court Reports"
+family = "excr"
+series = 1
+start = 1875
+end = 1971
+kind = "official"
+jurisdiction = "canada"
+court_classes = ["fed-trial"]
+implies_court = "Ex Ct"
+year_brackets = "square"
+
+[[reporter]]
+abbrev = "FC"
+name = "Canada Federal Court Reports"
+family = "fc"
+series = 1
+start = 1971
+end = 2003
+kind = "official"
+jurisdiction = "canada"
+court_classes = ["fed-appeal", "fed-trial"]
+court_required = true
+year_brackets = "square"
+
+[[reporter]]
+abbrev = "FCR"
+name = "Canada Federal Courts Reports"
+family = "fcr"
+series = 1
+start = 2004
+kind = "official"
+jurisdiction = "canada"
+court_classes = ["fed-appeal", "fed-trial"]
+court_required = true
+year_brackets = "square"
+
+[[reporter]]
+abbrev = "FTR"
+name = "Federal Trial Reports"
+family = "ftr"
+series = 1
+start = 1986
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["fed-trial"]
+implies_court = "FC"
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "NR"
+name = "National Reporter"
+family = "nr"
+series = 1
+start = 1973
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "CTC"
+name = "Canada Tax Cases"
+family = "ctc"
+series = 1
+start = 1917
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["specialized", "fed-trial", "fed-appeal", "scc"]
+court_required = true
+year_brackets = "square"
+
+[[reporter]]
+abbrev = "DTC"
+name = "Dominion Tax Cases"
+family = "dtc"
+series = 1
+start = 1920
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["specialized", "fed-trial", "fed-appeal", "scc"]
+court_required = true
+year_brackets = "round"
+
+# --- National reporters -----------------------------------------------------
+
+[[reporter]]
+abbrev = "DLR"
+name = "Dominion Law Reports"
+family = "dlr"
+series = 1
+start = 1912
+end = 1955
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial", "prov-appeal", "prov-superior", "prov-inferior", "specialized"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "DLR (2d)"
+name = "Dominion Law Reports, Second Series"
+family = "dlr"
+series = 2
+start = 1956
+end = 1968
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial", "prov-appeal", "prov-superior", "prov-inferior", "specialized"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "DLR (3d)"
+name = "Dominion Law Reports, Third Series"
+family = "dlr"
+series = 3
+start = 1969
+end = 1984
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial", "prov-appeal", "prov-superior", "prov-inferior", "specialized"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "DLR (4th)"
+name = "Dominion Law Reports, Fourth Series"
+family = "dlr"
+series = 4
+start = 1984
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial", "prov-appeal", "prov-superior", "prov-inferior", "specialized"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "CCC"
+name = "Canadian Criminal Cases"
+family = "ccc"
+series = 1
+start = 1893
+end = 1962
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "CCC (2d)"
+name = "Canadian Criminal Cases, Second Series"
+family = "ccc"
+series = 2
+start = 1971
+end = 1983
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "CCC (3d)"
+name = "Canadian Criminal Cases, Third Series"
+family = "ccc"
+series = 3
+start = 1983
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "CR"
+name = "Criminal Reports"
+family = "cr"
+series = 1
+start = 1946
+end = 1967
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "CR (3d)"
+name = "Criminal Reports, Third Series"
+family = "cr"
+series = 3
+start = 1978
+end = 1991
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "CR (4th)"
+name = "Criminal Reports, Fourth Series"
+family = "cr"
+series = 4
+start = 1991
+end = 1997
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "CR (5th)"
+name = "Criminal Reports, Fifth Series"
+family = "cr"
+series = 5
+start = 1997
+end = 2002
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "CR (6th)"
+name = "Criminal Reports, Sixth Series"
+family = "cr"
+series = 6
+start = 2002
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "RFL"
+name = "Reports of Family Law"
+family = "rfl"
+series = 1
+start = 1971
+end = 1978
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "RFL (3d)"
+name = "Reports of Family Law, Third Series"
+family = "rfl"
+series = 3
+start = 1986
+end = 1994
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "RFL (4th)"
+name = "Reports of Family Law, Fourth Series"
+family = "rfl"
+series = 4
+start = 1994
+end = 2000
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "CPR (4th)"
+name = "Canadian Patent Reporter, Fourth Series"
+family = "cpr"
+series = 4
+start = 2000
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial", "prov-appeal", "prov-superior", "specialized"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "CNLR"
+name = "Canadian Native Law Reporter"
+family = "cnlr"
+series = 1
+start = 1979
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "square"
+
+[[reporter]]
+abbrev = "Admin LR"
+name = "Administrative Law Reports"
+family = "adminlr"
+series = 1
+start = 1983
+end = 1991
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial", "prov-appeal", "prov-superior", "specialized"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "CCLT"
+name = "Canadian Cases on the Law of Torts"
+family = "cclt"
+series = 1
+start = 1976
+end = 1990
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "MVR"
+name = "Motor Vehicle Reports"
+family = "mvr"
+series = 1
+start = 1979
+end = 1988
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "WWR"
+name = "Western Weekly Reports"
+family = "wwr"
+series = 1
+start = 1911
+kind = "unofficial"
+jurisdiction = "west"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "square"
+
+# --- Provincial reporters ---------------------------------------------------
+
+[[reporter]]
+abbrev = "OR"
+name = "Ontario Reports"
+family = "or"
+series = 1
+start = 1882
+end = 1973
+kind = "official"
+jurisdiction = "on"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "square"
+
+[[reporter]]
+abbrev = "OR (2d)"
+name = "Ontario Reports, Second Series"
+family = "or"
+series = 2
+start = 1974
+end = 1991
+kind = "official"
+jurisdiction = "on"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "OR (3d)"
+name = "Ontario Reports, Third Series"
+family = "or"
+series = 3
+start = 1991
+kind = "official"
+jurisdiction = "on"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "OAC"
+name = "Ontario Appeal Cases"
+family = "oac"
+series = 1
+start = 1984
+kind = "unofficial"
+jurisdiction = "on"
+court_classes = ["prov-appeal", "prov-superior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "BCLR"
+name = "British Columbia Law Reports"
+family = "bclr"
+series = 1
+start = 1977
+end = 1986
+kind = "unofficial"
+jurisdiction = "bc"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "BCLR (3d)"
+name = "British Columbia Law Reports, Third Series"
+family = "bclr"
+series = 3
+start = 1995
+end = 2001
+kind = "unofficial"
+jurisdiction = "bc"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "BCLR (4th)"
+name = "British Columbia Law Reports, Fourth Series"
+family = "bclr"
+series = 4
+start = 2001
+end = 2008
+kind = "unofficial"
+jurisdiction = "bc"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "BCLR (5th)"
+name = "British Columbia Law Reports, Fifth Series"
+family = "bclr"
+series = 5
+start = 2008
+kind = "unofficial"
+jurisdiction = "bc"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "Alta LR"
+name = "Alberta Law Reports"
+family = "altalr"
+series = 1
+start = 1908
+end = 1932
+kind = "unofficial"
+jurisdiction = "ab"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "Alta LR (3d)"
+name = "Alberta Law Reports, Third Series"
+family = "altalr"
+series = 3
+start = 1992
+end = 2002
+kind = "unofficial"
+jurisdiction = "ab"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "Alta LR (4th)"
+name = "Alberta Law Reports, Fourth Series"
+family = "altalr"
+series = 4
+start = 2002
+end = 2010
+kind = "unofficial"
+jurisdiction = "ab"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "Alta LR (5th)"
+name = "Alberta Law Reports, Fifth Series"
+family = "altalr"
+series = 5
+start = 2010
+kind = "unofficial"
+jurisdiction = "ab"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "Man R (2d)"
+name = "Manitoba Reports, Second Series"
+family = "manr"
+series = 2
+start = 1979
+kind = "unofficial"
+jurisdiction = "mb"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "Sask R"
+name = "Saskatchewan Reports"
+family = "saskr"
+series = 1
+start = 1979
+kind = "unofficial"
+jurisdiction = "sk"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "NSR (2d)"
+name = "Nova Scotia Reports, Second Series"
+family = "nsr"
+series = 2
+start = 1969
+kind = "unofficial"
+jurisdiction = "ns"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "NBR (2d)"
+name = "New Brunswick Reports, Second Series"
+family = "nbr"
+series = 2
+start = 1969
+kind = "unofficial"
+jurisdiction = "nb"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "Nfld & PEIR"
+name = "Newfoundland and Prince Edward Island Reports"
+family = "nfldpeir"
+series = 1
+start = 1971
+kind = "unofficial"
+jurisdiction = "nl"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "RJQ"
+name = "Recueils de jurisprudence du Quebec"
+family = "rjq"
+series = 1
+start = 1975
+kind = "official"
+jurisdiction = "qc"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "square"
+
+# A database identifier, not a reporter: `1998 CanLII 5115 (ONCA)`. Its "volume" is the
+# year and its "page" the document number, so it carries its own date. It does not
+# identify the court, which is why the parenthetical is required — the one way it differs
+# from a neutral citation, which it otherwise resembles.
+[[reporter]]
+abbrev = "CanLII"
+name = "Canadian Legal Information Institute"
+family = "canlii"
+series = 1
+start = 1993
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "fed-appeal", "fed-trial", "prov-appeal", "prov-superior", "prov-inferior", "specialized"]
+court_required = true
+year_brackets = "none"
+volume_is_year = true
+
+[[reporter]]
+abbrev = "CR (NS)"
+name = "Criminal Reports, New Series"
+family = "cr"
+series = 2
+start = 1967
+end = 1978
+kind = "unofficial"
+jurisdiction = "canada"
+court_classes = ["scc", "prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+series_parenthesised = true
+
+[[reporter]]
+abbrev = "AR"
+name = "Alberta Reports"
+family = "ar"
+series = 1
+start = 1977
+kind = "unofficial"
+jurisdiction = "ab"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "ER"
+name = "English Reports"
+family = "er"
+series = 1
+start = 1220
+end = 1873
+kind = "unofficial"
+jurisdiction = "uk"
+court_classes = ["prov-appeal", "prov-superior"]
+court_required = true
+year_brackets = "round"
+
+[[reporter]]
+abbrev = "OWN"
+name = "Ontario Weekly Notes"
+family = "own"
+series = 1
+start = 1909
+end = 1962
+kind = "unofficial"
+jurisdiction = "on"
+court_classes = ["prov-appeal", "prov-superior", "prov-inferior"]
+court_required = true
+year_brackets = "square"

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recite — legal citation linter</title>
+<meta name="description" content="Check the citations in a brief against the ALWD Guide to Legal Citation, the Bluebook, the Indigo Book or the McGill Guide. Runs entirely in your browser; the document is never uploaded.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="modulepreload" href="/pkg/recite.js">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">recite</span>
+    <span class="brand-tag">legal citation linter</span>
+  </a>
+  <div class="topbar-actions">
+    <button type="button" class="chip" id="schema-chip" aria-describedby="schema-chip-hint">
+      <span id="schema-chip-label">ALWD</span>
+      <span class="chip-sep">·</span>
+      <span id="doctype-chip-label">practice</span>
+    </button>
+    <span class="visually-hidden" id="schema-chip-hint">Open settings to change how a document is checked</span>
+    <button type="button" class="btn btn-quiet" id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button>
+    <button type="button" class="btn btn-quiet" id="about-btn">About</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── intake ─────────────────────────────────────────────────────────── -->
+  <section class="intake" id="intake" aria-labelledby="intake-heading">
+    <h1 id="intake-heading">Check the citations in a brief.</h1>
+    <p class="intake-lede">
+      recite reads <b>.docx</b> and <b>.pdf</b> — footnotes and italics included — and
+      reports every citation that departs from the
+      <span id="intake-manual">ALWD Guide to Legal Citation</span>, with the rule it comes from.
+    </p>
+
+    <div class="dropzone" id="dropzone" tabindex="0" role="button"
+         aria-label="Choose a document, or drop one here">
+      <svg class="dropzone-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+        <path d="M13 6h14l8 8v28a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"
+              stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M27 6v9h8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M17 26h14M17 32h14M17 20h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p class="dropzone-main">Drop a document here</p>
+      <p class="dropzone-sub">or <span class="link-like">choose a file</span> — .docx, .pdf, .md, .txt</p>
+      <input type="file" id="file-input" accept=".docx,.docm,.pdf,.md,.markdown,.txt,.text" hidden>
+    </div>
+
+    <p class="status" id="intake-status" role="status" aria-live="polite"></p>
+
+    <p class="privacy">
+      <svg viewBox="0 0 16 16" class="privacy-icon" aria-hidden="true" fill="none">
+        <path d="M8 1.5 13 3.5v4.2c0 3.2-2 5.8-5 6.8-3-1-5-3.6-5-6.8V3.5L8 1.5Z"
+              stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="m5.8 8 1.6 1.6L10.4 6.4" stroke="currentColor" stroke-width="1.4"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      The linter is WebAssembly running in this tab. Your document is read here and never
+      sent anywhere — this page has no server to send it to.
+    </p>
+
+    <div class="intake-alt">
+      <!-- Hidden until the page has asked whether this deployment has a Google or Microsoft
+           OAuth client, and left hidden where it has not. Absent rather than disabled, for the
+           reason the CourtListener control is: a button nobody can press is still a claim that
+           the page talks to something. `connect.js` fills the label with the sources that exist. -->
+      <button type="button" class="btn cloud-btn" id="cloud-btn" hidden></button>
+      <button type="button" class="btn" id="sample-btn">Lint a sample brief</button>
+      <button type="button" class="btn btn-quiet" id="paste-btn" aria-expanded="false" aria-controls="paste-panel">Paste text instead</button>
+    </div>
+
+    <div class="paste-panel" id="paste-panel" hidden>
+      <label class="visually-hidden" for="paste-area">Text to check</label>
+      <textarea id="paste-area" spellcheck="false"
+        placeholder="See, e.g., Doe v. Roe, 400 F.2d 100, 105 (S.D.N.Y. 2005)."></textarea>
+      <div class="paste-actions">
+        <span class="hint">Typeface rules stay quiet on plain text — it carries no italics to judge.</span>
+        <button type="button" class="btn btn-primary" id="paste-lint">Check</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── results ────────────────────────────────────────────────────────── -->
+  <section class="results" id="results" hidden>
+    <div class="summary" id="summary">
+      <div class="summary-file">
+        <span class="format-chip" id="summary-format">docx</span>
+        <h2 id="summary-name">brief.docx</h2>
+        <button type="button" class="btn btn-quiet btn-small" id="new-file-btn">Check another</button>
+      </div>
+      <dl class="tallies" id="tallies"></dl>
+    </div>
+
+    <!-- Where the document came from, when it came from Google Drive, OneDrive or SharePoint
+         rather than from a dropped file: the source, its path, the revision, when it was
+         fetched, a link back and a Refresh. Absent for a file. -->
+    <div class="source" id="source-line" hidden></div>
+
+    <p class="read-warnings" id="read-warnings" hidden></p>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Filter by severity">
+        <button type="button" class="seg-btn is-on" data-sev="all">All</button>
+        <button type="button" class="seg-btn" data-sev="error">Errors</button>
+        <button type="button" class="seg-btn" data-sev="warning">Warnings</button>
+      </div>
+      <div class="search">
+        <label class="visually-hidden" for="finding-search">Search findings</label>
+        <input type="search" id="finding-search" placeholder="Filter by rule, message or text…" spellcheck="false">
+      </div>
+      <div class="seg" role="group" aria-label="Order findings">
+        <button type="button" class="seg-btn is-on" data-group="document">In order</button>
+        <button type="button" class="seg-btn" data-group="rule">By rule</button>
+      </div>
+      <div class="toolbar-end">
+        <!-- Hidden until the page has asked whether this deployment has a CourtListener
+             key, and left hidden where it has not. Absent rather than disabled: a
+             control somebody cannot press is still a claim that the page talks to
+             something, and on a deployment without a key it does not. -->
+        <button type="button" class="btn btn-small btn-quiet" id="verify-btn" hidden></button>
+        <button type="button" class="btn btn-small btn-primary" id="walk-btn">Walk through</button>
+        <button type="button" class="btn btn-quiet btn-small" id="export-btn">Export</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="View">
+      <button type="button" class="tab is-on" role="tab" aria-selected="true" data-tab="findings">Findings</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="document">Document</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="authorities">Authorities</button>
+    </div>
+
+    <div class="panes" id="panes">
+      <section class="pane pane-doc" id="pane-document" aria-label="Document">
+        <div class="doc-legend">
+          <label class="doc-legend-toggle">
+            <input type="checkbox" id="show-clean" checked>
+            <span>Mark citations with nothing found against them</span>
+          </label>
+          <span class="doc-legend-key"><span class="cit cit-clean">example</span><span class="cit-tick" aria-hidden="true"></span></span>
+        </div>
+        <div class="doc" id="doc"></div>
+      </section>
+      <section class="pane pane-findings" id="pane-findings" aria-label="Findings">
+        <ol class="findings" id="findings"></ol>
+        <p class="empty" id="findings-empty" hidden></p>
+      </section>
+
+      <!-- The walkthrough stands where the findings list does, rather than over it.
+           A bar across the bottom would have to be paid for out of the panes' height,
+           and a citation with three findings is 300px of card — half a laptop screen.
+           Here it has a column's full height, the document stays beside it, and nothing
+           can occlude the thing the scroll is pointing at. -->
+      <section class="pane pane-walk" id="walk" aria-label="Citation walkthrough" hidden></section>
+
+      <!-- The table of authorities stands in the same column, for the same reason: the
+           document stays beside it, so picking a place in the table shows it there. -->
+      <section class="pane pane-toa" id="pane-authorities" aria-label="Table of authorities"></section>
+    </div>
+  </section>
+</main>
+
+<!-- ── settings ─────────────────────────────────────────────────────────── -->
+<aside class="drawer" id="settings" hidden aria-labelledby="settings-heading">
+  <div class="drawer-head">
+    <h2 id="settings-heading">Settings</h2>
+    <button type="button" class="icon-btn" id="settings-close" aria-label="Close settings">✕</button>
+  </div>
+  <div class="drawer-body" id="settings-body"></div>
+  <div class="drawer-foot">
+    <button type="button" class="btn btn-quiet btn-small" id="settings-reset">Reset to defaults</button>
+    <button type="button" class="btn btn-quiet btn-small" id="settings-copy-toml">Copy recite.toml</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ── about ────────────────────────────────────────────────────────────── -->
+<dialog class="dialog" id="about-dialog" aria-labelledby="about-heading">
+  <h2 id="about-heading">About recite</h2>
+  <p>
+    recite checks the <em>form</em> of a citation and its internal consistency against
+    the ALWD Guide to Legal Citation, the Bluebook, the Indigo Book or the McGill Guide —
+    the manual is yours to choose in Settings. It reads WordprocessingML directly, so footnotes arrive
+    in reference order and the typeface rules can see the italics that a plain-text
+    pipeline would lose.
+  </p>
+  <p>
+    A <b>PDF</b> records where the ink goes and not what the paragraphs are, so those are
+    worked out from the page: lines from the positions of the glyphs, paragraphs from
+    where a line stops early or a new one is indented, footnotes from the smaller type at
+    the foot of the page, and running headers from their recurring on every page. Italics
+    come from the font, and underlining — which ALWD permits in its place — from the rule
+    drawn beneath the words. It is inference, and a page laid out in two columns will
+    defeat it. A PDF of scanned images has no text at all, and recite says so rather than
+    reporting nothing wrong.
+  </p>
+  <p>
+    <b>Errors</b> are citations that cannot be correct as written — a pinpoint page before
+    the first page of the opinion, a district court cited to F.3d, <span class="cite">Id.</span>
+    with no antecedent. <b>Warnings</b> are deviations from convention and heuristics that
+    can misfire. Every rule's severity is yours to set.
+  </p>
+  <p class="about-limits">
+    recite reads the form of a citation. It cannot tell you that the pincite says what you
+    claim, or that the decision has not been overruled.
+  </p>
+  <!-- Which of these two is shown is decided at runtime, from the same
+       /api/lookup/status the verification control is gated on, because the honest
+       sentence differs between a deployment with a CourtListener key and one without —
+       and this is the page's privacy disclosure, so it has to be true of the deployment
+       the reader is actually looking at. See `describe` in verify-ui.js. -->
+  <p class="about-limits" id="about-no-lookup">
+    Nothing is verified against a database, so recite cannot tell you the case exists.
+  </p>
+  <p class="about-limits" id="about-lookup" hidden>
+    This deployment can also check a citation against CourtListener, if you ask it to.
+    That is off until you allow it in Settings and then press the button, and what it
+    sends is the volume, reporter and page — <span class="cite">410 U.S. 113</span> — and
+    nothing else. The dialog shows the exact lines before any of them go. CourtListener
+    holds American case law, so the check is offered under the American manuals and not
+    under the McGill Guide, whose reporters it does not carry and whose rules recite does
+    not state for it.
+  </p>
+  <!-- Shown only on a deployment with an OAuth client configured, from the same probe the
+       picker is gated on. It is a privacy disclosure and has to be true of this deployment. -->
+  <p class="about-limits" id="about-connect" hidden>
+    This deployment can also open a brief straight from <span id="about-connect-sources"></span>.
+    You sign in with your organisation’s own login; the document travels from the provider’s
+    API into this tab, and this site’s server sees only the sign-in exchange, never the document.
+    Where you choose to stay signed in, a sign-in token is kept in this browser’s storage and
+    nowhere else; signing out removes it.
+  </p>
+  <p class="about-privacy">
+    <b>Your document stays in your tab.</b> The page loads a WebAssembly build of the
+    linter and a static shell, the linter runs here rather than on a server, and the
+    content security policy permits no network origin but the one this page was served
+    from — and, where a deployment has configured one, the API of the source a document
+    is opened from.
+  </p>
+  <p class="about-meta" id="about-meta"></p>
+  <p class="about-meta" id="about-build"></p>
+  <form method="dialog"><button type="submit" class="btn">Close</button></form>
+</dialog>
+
+<!-- ── export ───────────────────────────────────────────────────────────── -->
+<dialog class="dialog" id="export-dialog" aria-labelledby="export-heading">
+  <h2 id="export-heading">Export the report</h2>
+  <p class="dialog-lede">Written from what is already in this tab; nothing is sent anywhere.</p>
+  <div class="export-choices">
+    <button type="button" class="export-choice" data-export="text">
+      <b>Plain text</b><span>The report as the command line prints it.</span>
+    </button>
+    <button type="button" class="export-choice" data-export="json">
+      <b>JSON</b><span>Every finding with its location, rule, suggestion and the text around it. Not the document itself.</span>
+    </button>
+    <button type="button" class="export-choice" data-export="toml">
+      <b>recite.toml</b><span>These settings, for the command-line linter.</span>
+    </button>
+  </div>
+  <form method="dialog"><button type="submit" class="btn">Close</button></form>
+</dialog>
+
+<!-- The standing permission, before the switch in Settings goes on. This is the one
+     place the page says, unprompted by a document, what a check would send and to whom;
+     the dialog below it shows the literal text of one request when the time comes.
+     Nothing in here sends anything: Allow only makes the button appear. -->
+<dialog class="dialog" id="lookup-allow-dialog" aria-labelledby="lookup-allow-heading">
+  <h2 id="lookup-allow-heading">Allow checking against CourtListener?</h2>
+  <p class="dialog-lede">
+    Checking whether a cited case exists means sending the citation to a database that
+    is not part of this page.
+  </p>
+  <ul class="dialog-list">
+    <li><b>What is sent:</b> the volume, reporter and page of each full case citation —
+      <span class="cite">410 U.S. 113</span> — once each. Not the document, not the case
+      names, not a word of the text around them.</li>
+    <li><b>Where it goes:</b> to this site, which adds its API key and passes the lines on
+      to courtlistener.com, run by the Free Law Project. Your browser never contacts
+      CourtListener itself.</li>
+    <li><b>When:</b> never on its own. Allowing this only puts a <b>Check</b> button over
+      the findings. Pressing it shows the exact lines that would go, and nothing is sent
+      until you confirm them.</li>
+    <li><b>What comes back:</b> the name and date of the case at each citation, which
+      recite compares with what the document says and shows in the report.</li>
+  </ul>
+  <p class="verify-note">
+    This choice is remembered in this browser and can be turned off again in Settings.
+  </p>
+  <form method="dialog" class="dialog-actions">
+    <button type="submit" class="btn" value="cancel">Cancel</button>
+    <button type="submit" class="btn btn-primary" value="allow">Allow</button>
+  </form>
+</dialog>
+
+<!-- What will be sent, before it is sent. The `<pre>` is filled from the linter's own
+     `lookup_plan`, which is the same function that produces the request body, so this is
+     not a description of the payload — it is the payload. -->
+<dialog class="dialog" id="verify-dialog" aria-labelledby="verify-heading">
+  <h2 id="verify-heading">Check these citations against CourtListener</h2>
+  <p class="dialog-lede" id="verify-lede"></p>
+  <pre class="verify-payload" id="verify-payload" tabindex="0" aria-label="The exact text that will be sent"></pre>
+  <p class="verify-note">
+    <b>Your document is not sent</b> — only the volume, reporter and page above, which is
+    what a citation already tells anyone who reads it. The request goes to this site,
+    which adds the API key and passes it on; your browser never contacts CourtListener.
+  </p>
+  <form method="dialog" class="dialog-actions">
+    <button type="submit" class="btn" value="cancel">Cancel</button>
+    <button type="submit" class="btn btn-primary" value="send">Send</button>
+  </form>
+</dialog>
+
+<!-- What CourtListener said, in full. A second dialog rather than a second act of the
+     first one: #verify-dialog shows the literal text of a request before it goes and
+     has to go on showing exactly that, and a dialog that showed a request on the way
+     out and a summary on the way back would be one edit away from summarising both.
+     Nothing in here is sent — the retry inside it goes back through #verify-dialog. -->
+<dialog class="dialog dialog-wide" id="lookups-dialog" aria-labelledby="lookups-heading">
+  <!-- `autofocus` on the heading, with `tabindex="-1"` to make it focusable at all.
+       Without one `showModal` focuses the first focusable descendant — a case name
+       several rows down — and scrolls the dialog to it, so the panel opened past its
+       own title and summary. It is also the announcement a screen reader wants. -->
+  <h2 id="lookups-heading" tabindex="-1" autofocus>What CourtListener said</h2>
+  <div id="lookups-body"></div>
+  <p class="verify-note">
+    <b>Nothing was sent but the citations</b> — the volume, reporter and page of each one.
+    The names and dates above came back from CourtListener; the citation forms beside them
+    were assembled here, from recite's own tables.
+  </p>
+  <form method="dialog" class="dialog-actions">
+    <button type="submit" class="btn" value="close">Close</button>
+  </form>
+</dialog>
+
+<!-- The picker: one search over Google Drive, OneDrive and SharePoint, the same browse view
+     for all three, and a pasted link recognised in the same field. Built by picker.js; empty
+     here because everything in it depends on which sources this deployment has. -->
+<dialog class="picker" id="picker" aria-label="Open a document from Google Drive, OneDrive or SharePoint"></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+# ---------------------------------------------------------------------------
+# The Indigo Book (2d ed.), transcribed from the book's own examples (the book is CC0),
+# except where an example the book shares with another manual has been swapped for an
+# authority of the same form, so that no manual's example ships in this repository.
+#
+# `expect` is the EXACT set of rule ids the input must produce under this schema.
+# Entries with `expect = []` are the false-positive suite. `gap` is present only
+# where the manual's own printed example disagrees with the manual's own rule, or
+# with what recite can model, and says which.
+#
+# All checks run with `current_year = 2026`.
+# ---------------------------------------------------------------------------
+
+[[check]]
+id = "full-scotus"
+verdict = "correct"
+text = "Manhattan Cmty. Access Corp. v. Halleck, 139 S. Ct. 1921 (2019)."
+rule = "R11.1"
+illustrates = "court omitted because the reporter identifies it"
+expect = ["reporter-prefer-official"]
+gap = "the book cites a 2019 decision to S. Ct.; R11.6.2 prefers U.S. once it is published, which it now is"
+
+[[check]]
+id = "full-circuit"
+verdict = "correct"
+text = "Seltzer v. Green Day, 725 F.3d 1170 (9th Cir. 2013)."
+rule = "R11.1"
+illustrates = "circuit court with a court-and-year parenthetical"
+expect = []
+
+[[check]]
+id = "full-district-pincite"
+verdict = "correct"
+text = "Leonard v. Pepsico, Inc., 88 F. Supp. 2d 116, 127 (S.D.N.Y. 1999)."
+rule = "R11.1"
+illustrates = "district court with a pinpoint page"
+expect = []
+
+[[check]]
+id = "full-state-high"
+verdict = "correct"
+text = "SciGrip, Inc. v. Osae, 838 S.E.2d 334 (N.C. 2020)."
+rule = "R11.1"
+illustrates = "state high court in a regional reporter"
+expect = []
+
+[[check]]
+id = "full-state-inter"
+verdict = "correct"
+text = "Mercer Univ. v. Stofer, 841 S.E.2d 224 (Ga. Ct. App. 2020)."
+rule = "R11.1"
+illustrates = "state intermediate appellate court"
+expect = []
+
+[[check]]
+id = "full-nevada"
+verdict = "correct"
+text = "Terrible v. Terrible, 534 P.2d 919 (Nev. 1975)."
+rule = "R11.6"
+illustrates = "volume, reporter and first page with no pinpoint"
+expect = []
+
+[[check]]
+id = "court-omitted"
+verdict = "correct"
+text = "Kewanee Oil Corp. v. Bicron Co., 416 U.S. 470 (1974)."
+rule = "R12.3.1"
+illustrates = "court omitted where the reporter is unambiguous"
+expect = []
+
+[[check]]
+id = "louisiana-court"
+verdict = "correct"
+text = "Alexander v. Gen. Acc. Fire & Life Assurance Corp., 98 So. 2d 730 (La. Ct. App. 1957)."
+rule = "R12.1"
+illustrates = "court abbreviation built from the tables"
+expect = []
+
+[[check]]
+id = "official-state-reporter"
+verdict = "correct"
+text = "Camp v. Superman, 119 Vt. 62 (1955)."
+rule = "R11.6.1"
+illustrates = "official state reporter alone"
+expect = []
+
+[[check]]
+id = "in-rem-party"
+verdict = "correct"
+text = "United States v. $124,570 U.S. Currency, 873 F.2d 1240 (9th Cir. 1989)."
+rule = "R11.5"
+illustrates = "property as a party"
+expect = []
+
+[[check]]
+id = "parallel-state"
+verdict = "correct"
+text = "Mercer Univ. v. Stofer, 306 Ga. 191, 830 S.E.2d 169 (2019)."
+rule = "R11.1.1"
+illustrates = "official and regional reporters in parallel"
+expect = []
+
+[[check]]
+id = "parallel-with-pincites"
+verdict = "correct"
+text = "Harden v. Playboy Enterprises, Inc., 261 Ill. App. 3d 443, 444, 633 N.E.2d 764, 765 (1993)."
+rule = "R11.6.3"
+illustrates = "a pinpoint for each reporter of a parallel citation"
+expect = ["case-name-abbreviation"]
+gap = "the book prints Playboy Enterprises unabbreviated, against its own R11.3.1 and Table T11"
+
+[[check]]
+id = "pincite-with-parenthetical"
+verdict = "correct"
+text = "Mattel, Inc. v. MCA Records, Inc., 296 F.3d 894, 908 (9th Cir. 2002) (holding the parties should chill)."
+rule = "R11.7"
+illustrates = "pinpoint followed by an explanatory parenthetical"
+expect = ["case-name-abbreviation"]
+gap = "the book prints MCA Records unabbreviated, against its own R11.3.1"
+
+[[check]]
+id = "nonconsecutive-pages"
+verdict = "correct"
+text = "Gordon v. Secretary of State of New Jersey, 460 F. Supp. 1026, 1026, 1028 (D.N.J. 1978)."
+rule = "R11.7.1"
+illustrates = "non-sequential pages separated by commas"
+expect = ["case-name-abbreviation"]
+gap = "the book prints Secretary of State unabbreviated, against its own R11.3.1"
+
+[[check]]
+id = "elided-span"
+verdict = "correct"
+text = "Helton v. State, 311 So. 2d 381, 382-84 (Fla. Dist. Ct. App. 1975)."
+rule = "R5.1.2"
+illustrates = "elided page span joined by a hyphen"
+expect = []
+
+[[check]]
+id = "elided-span-en-dash"
+verdict = "correct"
+text = "Helton v. State, 311 So. 2d 381, 382\u201384 (Fla. Dist. Ct. App. 1975)."
+rule = "R5.1.2"
+illustrates = "the same span with an en dash, which R5.1.2 also permits"
+expect = []
+
+[[check]]
+id = "elided-span-district"
+verdict = "correct"
+text = "Selmon v. Hasbro Bradley, Inc., 669 F. Supp. 1267, 1272-73 (S.D.N.Y. 1987)."
+rule = "R5.1.2"
+illustrates = "elided span in a district court citation"
+expect = []
+
+[[check]]
+id = "span-across-a-hundred"
+verdict = "correct"
+text = "McDonnell Douglas Corp. v. Green, 411 U.S. 792, 799-801 (1973)."
+rule = "R5.1.2"
+illustrates = "a span crossing a hundred keeps its digits"
+expect = []
+
+[[check]]
+id = "footnote-pincite"
+verdict = "correct"
+text = "Davis v. City of New York, 902 F. Supp. 2d 405, 412 n.22 (S.D.N.Y. 2012)."
+rule = "R5.1.3"
+illustrates = "footnote pinpoint with no space after n."
+expect = []
+
+[[check]]
+id = "star-pagination"
+verdict = "correct"
+text = "Yates v. United States, No. 13-7451, 2015 U.S. LEXIS 1503, at *40 (Feb. 25, 2015)."
+rule = "R12.4.1"
+illustrates = "star page on a database citation with an exact date"
+expect = []
+
+[[check]]
+id = "star-pagination-westlaw"
+verdict = "correct"
+text = "State v. Green, No. 2012AP1475-CR, 2013 WL 5811261, at *7 (Wis. Ct. App. Oct. 30, 2013)."
+rule = "R12.4.1"
+illustrates = "Westlaw identifier with court and full date"
+expect = []
+
+[[check]]
+id = "united-states-party"
+verdict = "correct"
+text = "United States v. Ninety Five Barrels, More or Less, 250 U.S. 264 (1919)."
+rule = "R11.5.8"
+illustrates = "United States spelled out as a party"
+expect = []
+
+[[check]]
+id = "state-party"
+verdict = "correct"
+text = "Western Union Telegraph Co. v. Pennsylvania, 368 U.S. 71 (1961)."
+rule = "R11.5.9"
+illustrates = "a state as a party keeps its name"
+expect = ["case-name-abbreviation"]
+gap = "written as the book writes its own example of a state party, with the other party unabbreviated, against its own R11.3.1"
+
+[[check]]
+id = "agency-initials"
+verdict = "correct"
+text = "Red Lion Broadcasting Co. v. FCC, 395 U.S. 367 (1969)."
+rule = "R11.5.3"
+illustrates = "commonly recognised agency initials"
+expect = ["case-name-abbreviation"]
+gap = "the book prints Broadcasting unabbreviated, against its own R11.3.1"
+
+[[check]]
+id = "agency-initials-first"
+verdict = "correct"
+text = "FBI v. Abramson, 456 U.S. 615 (1982)."
+rule = "R11.5.3"
+illustrates = "agency initials as the first party"
+expect = []
+
+[[check]]
+id = "abbreviated-name"
+verdict = "correct"
+text = "Cont'l Paper Bag Co. v. E. Paper Bag Co., 210 U.S. 405 (1908)."
+rule = "R11.3.1"
+illustrates = "common words and a geographical term abbreviated"
+expect = []
+
+[[check]]
+id = "history-affirmed"
+verdict = "correct"
+text = "Leonard v. Pepsico, Inc., 88 F. Supp. 2d 116, 127 (S.D.N.Y. 1999), aff'd, 210 F.3d 88 (2d Cir. 2000) (per curiam)."
+rule = "R11.1.3"
+illustrates = "aff'd followed by a per curiam parenthetical"
+expect = []
+
+[[check]]
+id = "history-chain"
+verdict = "correct"
+text = "Energy & Env't Legal Inst. v. Epel, 43 F. Supp. 3d 1171 (D. Colo. 2014), aff'd, 793 F.3d 1169 (10th Cir. 2015), cert. denied, 577 U.S. 1043 (2015)."
+rule = "R14.2.1"
+illustrates = "a three-level history chain"
+expect = []
+
+[[check]]
+id = "history-sub-nom"
+verdict = "correct"
+text = "Lerman v. Comm'r, 939 F.2d 44 (3d Cir. 1991), rev'd sub nom. Horn v. Comm'r, 968 F.2d 1229 (D.C. Cir. 1992)."
+rule = "R14.3"
+illustrates = "sub nom. with no comma after it"
+expect = []
+
+[[check]]
+id = "weight-dissent"
+verdict = "correct"
+text = "Ward v. Rock Against Racism, 491 U.S. 781 (1989) (Marshall, J., dissenting)."
+rule = "R13.1"
+illustrates = "dissent parenthetical"
+expect = []
+
+[[check]]
+id = "weight-per-curiam"
+verdict = "correct"
+text = "Harris v. State, 887 S.W.2d 514 (Ark. 1994) (per curiam)."
+rule = "R13.1"
+illustrates = "per curiam parenthetical"
+expect = []
+
+[[check]]
+id = "weight-enslaved"
+verdict = "correct"
+text = "Rives v. Wilborne, 6 Ala. 45, 47 (1844) (enslaved people at issue)."
+rule = "R14.4"
+illustrates = "the parenthetical R14.4 requires, new in the second edition"
+expect = []
+
+[[check]]
+id = "short-form-case"
+verdict = "correct"
+text = "Naked Cowboy v. CBS, 844 F. Supp. 2d 510, 517 (S.D.N.Y. 2012). The court explained. Naked Cowboy, 844 F. Supp. 2d at 518."
+rule = "R15.2.2"
+illustrates = "case short form with at"
+expect = []
+
+[[check]]
+id = "short-form-second-party"
+verdict = "correct"
+text = "United States v. Carmel, 548 F.3d 571, 572 (7th Cir. 2008). The court held. Carmel, 548 F.3d at 573."
+rule = "R15.2.3"
+illustrates = "the second party names the case where the first is a common litigant"
+expect = []
+
+[[check]]
+id = "id-after-single-source"
+verdict = "correct"
+text = "Google LLC v. Oracle Am., Inc., 141 S. Ct. 1183, 1199 (2021). The question is legal. Id. at 1200."
+rule = "R15.3.2"
+illustrates = "Id. with a new page"
+expect = ["reporter-prefer-official"]
+gap = "the book cites a 2021 decision to S. Ct.; R11.6.2 prefers U.S. once it is published"
+
+[[check]]
+id = "supra-for-a-book"
+verdict = "correct"
+text = "Anjali Vats, The Color of Creatorship 35 (2020). The point recurs. Vats, supra, at 100."
+rule = "R6.2.3"
+illustrates = "supra for a book, which R6.2.3 permits"
+expect = []
+
+[[check]]
+id = "signal-eg"
+verdict = "correct"
+text = "E.g., State v. Purrier, 336 P.3d 574, 576 (Or. Ct. App. 2014)."
+rule = "R4.6.2"
+illustrates = "E.g., with its comma"
+expect = []
+
+[[check]]
+id = "signal-see-eg"
+verdict = "correct"
+text = "See, e.g., Colo. Rev. Stat. Ann. \u00a7 18-8-115 (West 2014)."
+rule = "R4.6.2"
+illustrates = "See, e.g., with both commas"
+expect = []
+
+[[check]]
+id = "signal-see"
+verdict = "correct"
+text = "See Nix v. Heden, 149 U.S. 304 (1893)."
+rule = "R4.5.1"
+illustrates = "a capitalised signal opening a citation sentence"
+expect = []
+
+[[check]]
+id = "signal-but-see"
+verdict = "correct"
+text = "But see Manhattan Cmty. Access Corp. v. Halleck, 139 S. Ct. 1921 (2019)."
+rule = "R4.8.2"
+illustrates = "but see"
+expect = ["reporter-prefer-official"]
+gap = "the book cites a 2019 decision to S. Ct.; R11.6.2 prefers U.S. once it is published"
+
+[[check]]
+id = "signal-cf"
+verdict = "correct"
+text = "Cf. Carter v. Reese, 133 N.E.3d 178 (Ohio 2019) (holding the Good Samaritan law protects any rescuer)."
+rule = "R4.6.6"
+illustrates = "cf. with the parenthetical R4.6.6 requires"
+expect = []
+
+[[check]]
+id = "usc-no-year"
+verdict = "correct"
+text = "17 U.S.C. \u00a7 107."
+rule = "R16.1.1"
+illustrates = "the U.S.C. publication year is optional under R16.1.2"
+expect = []
+
+[[check]]
+id = "usc-span"
+verdict = "correct"
+text = "Federal Food, Drug, and Cosmetic Act, 21 U.S.C. \u00a7\u00a7 301-399i."
+rule = "R16.1.1"
+illustrates = "a named act with an elided section span"
+expect = []
+
+[[check]]
+id = "usc-supplement"
+verdict = "correct"
+text = "Communications Act of 1934, 47 U.S.C. \u00a7 223 (2012 & Supp. I 2013)."
+rule = "R16.1.3"
+illustrates = "a historical edition with a supplement"
+expect = []
+
+[[check]]
+id = "usc-annotated"
+verdict = "correct"
+text = "5 U.S.C.A. \u00a7 572 (West)."
+rule = "R16.1.5"
+illustrates = "an unofficial code with its publisher"
+expect = []
+
+[[check]]
+id = "cfr-with-year"
+verdict = "correct"
+text = "36 C.F.R. \u00a7 272.1 (2020)."
+rule = "R19.1.1"
+illustrates = "the C.F.R. year, which R19.1.1 requires"
+expect = []
+
+[[check]]
+id = "cfr-scattered"
+verdict = "correct"
+text = "N.Y. Comp. Codes R. & Regs. tit. 16, \u00a7\u00a7 895.1(f), 897.1(b) (2021)."
+rule = "R5.2.3"
+illustrates = "scattered sections separated by commas"
+expect = []
+
+[[check]]
+id = "statute-span-to"
+verdict = "correct"
+text = "The Genetic Information Nondiscrimination Act of 2008, 42 U.S.C. \u00a7\u00a7 2000ff to 2000ff-11."
+rule = "R5.2.3"
+illustrates = "a span written with the word to"
+expect = []
+
+[[check]]
+id = "spaced-ellipsis"
+verdict = "correct"
+text = "The court wrote that \"the difference between actual and red flag knowledge is . . . between a subjective and an objective standard.\" Google LLC v. Oracle Am., Inc., 141 S. Ct. 1183, 1199 (2021)."
+rule = "R8.3.3"
+illustrates = "an omission shown by spaced periods"
+expect = ["reporter-prefer-official"]
+gap = "the book cites a 2021 decision to S. Ct.; R11.6.2 prefers U.S. once it is published"
+
+[[check]]
+id = "et-seq-forbidden"
+verdict = "incorrect"
+text = "See 29 U.S.C. \u00a7\u00a7 2601 et seq."
+rule = "R5.2.3"
+illustrates = "R5.2.3 forbids et seq. outright"
+expect = ["section-et-seq"]
+
+[[check]]
+id = "cfr-without-a-year"
+verdict = "incorrect"
+text = "See 17 C.F.R. \u00a7 240.10b-5."
+rule = "R19.1.1"
+illustrates = "the C.F.R. year is required, unlike the U.S.C."
+expect = ["cfr-date-missing"]
+
+[[check]]
+id = "unspaced-section-symbol"
+verdict = "incorrect"
+text = "The claim arises under 42 U.S.C. \u00a71983."
+rule = "R5.2.1"
+illustrates = "a warning here, not an error: R5.2.1's commentary blesses closing the space"
+expect = ["section-symbol-spacing"]
+
+[[check]]
+id = "page-abbreviation"
+verdict = "incorrect"
+text = "Roe v. Wade, 410 U.S. 113, p. 164 (1973)."
+rule = "R5.1.1"
+illustrates = "R5.1.1 forbids p. and pp."
+expect = ["pincite-page-abbreviation"]
+
+[[check]]
+id = "supra-for-a-case"
+verdict = "incorrect"
+text = "Roe v. Wade, 410 U.S. 113, 152 (1973). The Court returned to it. Roe, supra, at 164."
+rule = "R6.2.3"
+illustrates = "supra may not stand for a case"
+expect = ["supra-for-case"]
+
+[[check]]
+id = "id-after-a-string-citation"
+verdict = "incorrect"
+text = "See Hormel Foods Corp. v. Jim Henson Prods., Inc., 73 F.3d 497, 504 (2d Cir. 1996); Naked Cowboy v. CBS, 844 F. Supp. 2d 510, 517 (S.D.N.Y. 2012). Id. at 518."
+rule = "R15.3.3"
+illustrates = "Id. may not follow a citation to two sources"
+expect = ["id-after-string-cite"]
+
+[[check]]
+id = "us-abbreviated-as-a-party"
+verdict = "incorrect"
+text = "U.S. v. Ninety Five Barrels, More or Less, 250 U.S. 264 (1919)."
+rule = "R11.5.8"
+illustrates = "the book's own R11.5.8 counter-example"
+expect = ["case-name-united-states"]
+
+[[check]]
+id = "et-al-in-a-case-name"
+verdict = "incorrect"
+text = "Zurich American Insurance Co. et al. v. Nokia, Inc., 100 F.3d 1, 4 (1st Cir. 1996)."
+rule = "R11.5.5"
+illustrates = "et al. is deleted from a case name"
+expect = ["case-name-abbreviation", "case-name-et-al"]
+# Note: the book's counter-example also leaves American Insurance unabbreviated, against its own R11.3.1
+[[check]]
+id = "ordinal-form"
+verdict = "incorrect"
+text = "Doe v. Roe, 12 F.3rd 45 (2d Cir. 1993)."
+rule = "R7.2"
+illustrates = "2d and 3d, never 2nd or 3rd"
+expect = ["reporter-ordinal-form"]
+
+[[check]]
+id = "session-law"
+verdict = "correct"
+text = "Patient Protection and Affordable Care Act, Pub. L. No. 111-148, \u00a7 1101, 124 Stat. 119, 141-43 (2010)."
+rule = "R16.1.7"
+illustrates = "a session law with a Statutes at Large pinpoint"
+expect = []
+
+[[check]]
+id = "session-law-no-pincite"
+verdict = "correct"
+text = "Family Sponsor Immigration Act of 2002, Pub. L. No. 107-150, 116 Stat. 74."
+rule = "R16.1.7"
+illustrates = "a session law with no pinpoint"
+expect = []
+
+[[check]]
+id = "id-after-a-session-law"
+verdict = "correct"
+text = "First Step Act of 2018, Pub. L. No. 115-391, 132 Stat. 5194. Id. \u00a7 401."
+rule = "R16.2"
+illustrates = "Id. after a session law, which is an authority"
+expect = []
+

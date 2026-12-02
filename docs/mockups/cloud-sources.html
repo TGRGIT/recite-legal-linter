@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Sources Mockups</title>
+<meta name="description" content="Static screens for opening a document from Google Drive, OneDrive or SharePoint in recite: one picker, one search bar across every source, the same browse view for all three.">
+<meta name="color-scheme" content="light dark">
+<style>
+/* ── the application's tokens, verbatim from web/public/assets/app.css ─────────────── */
+:root {
+  --paper:        #fbfaf7;
+  --paper-raised: #ffffff;
+  --paper-sunk:   #f3f1ec;
+  --ink:          #1c1b18;
+  --ink-soft:     #56534c;
+  --ink-faint:    #8a867d;
+  --rule:         #e3dfd6;
+  --rule-strong:  #cfcabd;
+  --error:      #9d2f34;
+  --error-bg:   #fbeeee;
+  --error-edge: #e6b8b8;
+  --warn:       #8a6212;
+  --warn-bg:    #fbf4e4;
+  --warn-edge:  #e3cf9e;
+  --accent:     #2f5169;
+  --accent-bg:  #eaf0f4;
+  --good:       #3a6b46;
+  --good-bg:    #e7f1e9;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(28 27 24 / 6%), 0 8px 24px -12px rgb(28 27 24 / 18%);
+  --topbar-h: 56px;
+  /* three sources, one per hue; muted so the rows stay quiet */
+  --src-drive: #3a6b46;
+  --src-onedrive: #2f5169;
+  --src-sharepoint: #5e4a86;
+  --src-ink: #ffffff;
+  /* the picker's own depth */
+  --pick-shadow: 0 40px 90px -40px rgb(28 27 24 / 45%), 0 2px 6px rgb(28 27 24 / 8%);
+  /* the gallery around the frames */
+  --stage: #ecebe6;
+  --stage-ink: #6a665e;
+  --frame-bar: #e6e3dc;
+  --marker: #2f5169;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #16161a; --paper-raised: #1d1d22; --paper-sunk: #111114;
+    --ink: #e8e5df; --ink-soft: #a6a29a; --ink-faint: #76726b;
+    --rule: #2e2e35; --rule-strong: #43434c;
+    --error: #e8888c; --error-bg: #2c1c1e; --error-edge: #5d3336;
+    --warn: #dcb15f; --warn-bg: #2a2317; --warn-edge: #574627;
+    --accent: #8fb6d1; --accent-bg: #1a232b; --good: #86bd94; --good-bg: #1a2e21;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px -12px rgb(0 0 0 / 60%);
+    --src-drive: #6fae7f; --src-onedrive: #8fb6d1; --src-sharepoint: #a48fcf; --src-ink: #10141a;
+    --pick-shadow: 0 40px 90px -40px rgb(0 0 0 / 80%), 0 2px 6px rgb(0 0 0 / 40%);
+    --stage: #0e0e11; --stage-ink: #8d897f; --frame-bar: #23232a; --marker: #8fb6d1;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #16161a; --paper-raised: #1d1d22; --paper-sunk: #111114;
+  --ink: #e8e5df; --ink-soft: #a6a29a; --ink-faint: #76726b;
+  --rule: #2e2e35; --rule-strong: #43434c;
+  --error: #e8888c; --error-bg: #2c1c1e; --error-edge: #5d3336;
+  --warn: #dcb15f; --warn-bg: #2a2317; --warn-edge: #574627;
+  --accent: #8fb6d1; --accent-bg: #1a232b; --good: #86bd94; --good-bg: #1a2e21;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px -12px rgb(0 0 0 / 60%);
+  --src-drive: #6fae7f; --src-onedrive: #8fb6d1; --src-sharepoint: #a48fcf; --src-ink: #10141a;
+  --pick-shadow: 0 40px 90px -40px rgb(0 0 0 / 80%), 0 2px 6px rgb(0 0 0 / 40%);
+  --stage: #0e0e11; --stage-ink: #8d897f; --frame-bar: #23232a; --marker: #8fb6d1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--stage); color: var(--ink); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+button, input { font: inherit; color: inherit; }
+svg { display: inline-block; vertical-align: -0.15em; }
+.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+kbd { font: 11px/1 var(--mono); padding: 3px 6px; border: 1px solid var(--rule-strong); border-bottom-width: 2px; border-radius: 5px; color: var(--ink-faint); background: var(--paper-raised); }
+
+/* ── the gallery ───────────────────────────────────────────────────────────────────── */
+.gallery { max-width: 1240px; margin: 0 auto; padding: 0 16px 80px; }
+.gal-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 40px 0 22px; border-bottom: 1px solid color-mix(in srgb, var(--stage-ink) 30%, transparent); margin-bottom: 36px; }
+.gal-head .kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--stage-ink); margin: 0 0 8px; }
+.gal-head h1 { font-family: var(--serif); font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.02em; }
+.gal-head p { margin: 10px 0 0; color: var(--stage-ink); max-width: 66ch; font-size: 14.5px; }
+.theme { display: inline-flex; border: 1px solid color-mix(in srgb, var(--stage-ink) 40%, transparent); border-radius: 7px; overflow: hidden; background: var(--paper-raised); }
+.theme button { padding: 6px 12px; border: 0; background: transparent; cursor: pointer; font-size: 13px; color: var(--ink-soft); }
+.theme button + button { border-left: 1px solid color-mix(in srgb, var(--stage-ink) 40%, transparent); }
+.theme button.is-on { background: var(--ink); color: var(--paper); }
+
+.screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 36px; margin-bottom: 64px; align-items: start; }
+@media (min-width: 1040px) { .screen { grid-template-columns: minmax(0, 1fr) 300px; } .screen.narrow { grid-template-columns: 460px minmax(0, 1fr); } }
+.notes { font-size: 14px; color: var(--stage-ink); }
+.notes h2 { font-family: var(--serif); color: var(--ink); font-size: 22px; letter-spacing: -0.01em; margin-bottom: 6px; }
+.notes .n { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--marker); color: var(--paper-raised); font-size: 11.5px; font-weight: 600; margin-right: 8px; flex: none; }
+.notes ol { list-style: none; padding: 0; margin: 14px 0 0; }
+.notes li { display: flex; align-items: flex-start; margin: 0 0 12px; line-height: 1.5; }
+.notes li span { padding-top: 1px; }
+.notes code { font-family: var(--mono); font-size: .88em; background: color-mix(in srgb, var(--stage-ink) 14%, transparent); padding: .05em .3em; border-radius: 4px; }
+.states { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+.states button { padding: 4px 11px; border: 1px solid color-mix(in srgb, var(--stage-ink) 40%, transparent); border-radius: 999px; background: transparent; color: var(--stage-ink); cursor: pointer; font-size: 12.5px; }
+.states button.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.frame { border-radius: 12px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow); border: 1px solid color-mix(in srgb, var(--stage-ink) 22%, transparent); position: relative; }
+.frame-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: var(--frame-bar); border-bottom: 1px solid color-mix(in srgb, var(--stage-ink) 18%, transparent); }
+.frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--stage-ink) 35%, transparent); }
+.frame-bar span { margin-left: 10px; font-family: var(--mono); font-size: 11px; color: var(--stage-ink); }
+.frame.phone { width: 380px; max-width: 100%; margin: 0 auto; border-radius: 28px; border: 6px solid #2a2a2e; }
+.frame.phone .frame-bar { height: 26px; justify-content: center; }
+.frame.phone .frame-bar i { display: none; }
+.frame.phone .frame-bar span { margin: 0; }
+.mk { position: absolute; z-index: 6; width: 20px; height: 20px; border-radius: 50%; background: var(--marker); color: var(--paper-raised); font-size: 11.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px var(--paper); }
+
+/* ── the application's components, as app.css draws them ──────────────────────────── */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--topbar-h); padding: 0 20px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.brand { display: flex; align-items: baseline; gap: 10px; color: inherit; }
+.brand-mark { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -0.015em; }
+.brand-tag { color: var(--ink-faint); font-size: 12.5px; }
+.topbar-actions { display: flex; align-items: center; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--paper-raised); color: var(--ink-soft); font-size: 12.5px; }
+.chip-sep { color: var(--ink-faint); }
+.btn { padding: 6px 13px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--paper-raised); cursor: pointer; font-size: 13.5px; line-height: 1.4; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-soft); }
+.btn-small { padding: 3px 9px; font-size: 12.5px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--paper-raised); font-weight: 500; }
+:root[data-theme="dark"] .btn-primary { color: #10171d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary { color: #10171d; } }
+.btn .ic { color: var(--ink-faint); }
+.btn-primary .ic { color: inherit; }
+.btn kbd { margin-left: 4px; }
+
+.intake { max-width: 620px; margin: 0 auto; padding: 44px 24px 56px; }
+.intake h1 { font-family: var(--serif); font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
+.intake-lede { color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; margin: 0 0 28px; }
+.intake-lede b { color: var(--ink); font-weight: 600; }
+.dropzone { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 38px 24px; border: 1.5px dashed var(--rule-strong); border-radius: var(--radius); background: var(--paper-raised); text-align: center; }
+.dropzone-icon { width: 40px; height: 40px; color: var(--ink-faint); margin-bottom: 10px; }
+.dropzone-main { margin: 0; font-size: 16px; font-weight: 500; }
+.dropzone-sub { margin: 0; color: var(--ink-faint); font-size: 13px; }
+.link-like { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.privacy { display: flex; gap: 9px; align-items: flex-start; margin: 18px 2px 0; color: var(--ink-faint); font-size: 12.5px; line-height: 1.5; }
+.privacy .ic { width: 15px; height: 15px; flex: none; margin-top: 2px; color: var(--good); }
+.intake-alt { display: flex; gap: 8px; margin-top: 26px; flex-wrap: wrap; align-items: center; }
+.cloud-btn { border-color: var(--rule-strong); gap: 10px; padding-right: 9px; }
+.cloud-btn .marks { display: inline-flex; gap: 3px; }
+
+/* source marks: one hue per source, one shape for all three */
+.sm { width: 16px; height: 16px; border-radius: 4px; font: 600 9.5px/1 var(--sans); display: inline-flex; align-items: center; justify-content: center; color: var(--src-ink); flex: none; letter-spacing: 0; }
+.sm-g { background: var(--src-drive); }
+.sm-o { background: var(--src-onedrive); }
+.sm-s { background: var(--src-sharepoint); }
+.sm.lg { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
+.sm.off { background: transparent; color: var(--ink-faint); box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
+
+/* ── the picker ────────────────────────────────────────────────────────────────────── */
+.stage-dim { padding: 34px 24px 40px; background: rgb(18 17 15 / 34%); display: flex; justify-content: center; }
+.picker { width: 820px; max-width: 100%; height: 580px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; border-radius: 16px; background: var(--paper); border: 1px solid var(--rule); box-shadow: var(--pick-shadow); overflow: hidden; position: relative; }
+.pk-search { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
+.pk-search > .ic { width: 20px; height: 20px; color: var(--ink-faint); flex: none; }
+.pk-q { flex: 1; min-width: 0; font-size: 17px; color: var(--ink); display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+.pk-q.empty { color: var(--ink-faint); }
+.pk-q .caret { display: inline-block; width: 1.5px; height: 20px; background: var(--accent); margin-left: 1px; }
+.pk-q.url { font-family: var(--mono); font-size: 14px; }
+.pk-search kbd { flex: none; }
+.pk-search .clear { flex: none; color: var(--ink-faint); }
+.pk-filters { display: flex; align-items: center; gap: 6px; padding: 10px 20px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.src { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 7px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--paper-raised); font-size: 12.5px; color: var(--ink-soft); cursor: pointer; }
+.src.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.src.is-on .sm { box-shadow: 0 0 0 1px var(--paper); }
+.src .n { font-variant-numeric: tabular-nums; color: var(--ink-faint); }
+.src.is-on .n { color: var(--paper); opacity: .7; }
+.src.off { color: var(--ink-faint); border-style: dashed; }
+.pk-filters .sep { width: 1px; height: 18px; background: var(--rule); margin: 0 4px; }
+.pk-body { display: grid; grid-template-columns: 196px minmax(0, 1fr); min-height: 0; }
+.pk-nav { border-right: 1px solid var(--rule); padding: 10px 8px; overflow: auto; font-size: 13px; }
+.pk-nav h4 { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin: 10px 8px 6px; }
+.pk-nav h4:first-child { margin-top: 2px; }
+.nav-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; color: var(--ink-soft); cursor: pointer; white-space: nowrap; }
+.nav-item .ic { width: 14px; height: 14px; color: var(--ink-faint); flex: none; }
+.nav-item.is-on { background: var(--paper-sunk); color: var(--ink); font-weight: 500; }
+.nav-item.sub { padding-left: 32px; font-size: 12.5px; }
+.nav-item .cnt { margin-left: auto; font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.nav-item .connect { margin-left: auto; font-size: 11px; color: var(--accent); }
+.pk-main { display: flex; flex-direction: column; min-height: 0; }
+.pk-status { display: flex; align-items: center; gap: 8px; padding: 9px 16px 7px; font-size: 12.5px; color: var(--ink-faint); border-bottom: 1px solid var(--rule); min-height: 34px; }
+.pk-status b { color: var(--ink-soft); font-weight: 500; }
+.pk-status .spin { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--rule-strong); border-top-color: var(--accent); flex: none; }
+.pk-status .end { margin-left: auto; display: flex; gap: 10px; white-space: nowrap; }
+.pk-status.warn { background: var(--warn-bg); color: var(--warn); border-bottom-color: var(--warn-edge); }
+.pk-status.warn b { color: var(--warn); }
+.crumbs { display: flex; align-items: center; gap: 6px; padding: 10px 16px 8px; font-size: 13px; color: var(--ink-faint); border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.crumbs b { color: var(--ink); font-weight: 500; }
+.crumbs .ic { width: 12px; height: 12px; }
+.crumbs .end { margin-left: auto; font-size: 12px; }
+.rows { list-style: none; margin: 0; padding: 6px 0; overflow: auto; }
+.row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 16px; gap: 1px 12px; align-items: center; padding: 8px 16px 8px 14px; border-left: 2px solid transparent; cursor: pointer; }
+.row:hover { background: var(--paper-sunk); }
+.row.is-sel { background: var(--accent-bg); border-left-color: var(--accent); }
+.row > .ic { width: 18px; height: 18px; color: var(--ink-faint); grid-row: span 2; }
+.row .name { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .name mark { background: none; color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 2px; }
+.row .path { grid-column: 2; font-size: 12px; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .when { grid-row: span 2; font-size: 12px; color: var(--ink-faint); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row .sm { grid-row: span 2; }
+.row.folder .name { font-weight: 500; }
+.row.dim { opacity: .55; }
+.rows .ghost { display: grid; grid-template-columns: 22px 1fr auto 16px; gap: 12px; align-items: center; padding: 10px 16px 10px 14px; }
+.rows .ghost i { display: block; height: 10px; border-radius: 5px; background: var(--paper-sunk); }
+.rows .ghost i:nth-child(1) { width: 18px; height: 18px; border-radius: 4px; }
+.rows .ghost i:nth-child(3) { width: 90px; }
+.rows .ghost i:nth-child(4) { width: 16px; height: 16px; border-radius: 4px; }
+.group { padding: 10px 16px 4px; font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.empty { padding: 60px 24px; text-align: center; color: var(--ink-soft); font-size: 14px; }
+.empty b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; font-size: 15px; }
+.pk-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 20px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-faint); background: var(--paper-sunk); }
+.pk-foot .keys { display: flex; gap: 12px; align-items: center; }
+.pk-foot .keys span { display: inline-flex; gap: 5px; align-items: center; }
+.pk-foot .priv { display: flex; gap: 6px; align-items: center; }
+.pk-foot .priv .ic { color: var(--good); }
+
+/* the link card, and the notices, in the picker's main area */
+.card { margin: 14px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-raised); padding: 16px 18px; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px 14px; align-items: start; }
+.card > .ic { width: 34px; height: 34px; color: var(--ink-faint); grid-row: span 3; margin-top: 2px; }
+.card .name { font-size: 16px; font-weight: 550; }
+.card .path { grid-column: 2; font-size: 13px; color: var(--ink-soft); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.card .meta { grid-column: 2; font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+.card .act { grid-row: span 3; align-self: center; display: flex; gap: 8px; }
+.card.error { border-color: var(--error-edge); background: var(--error-bg); }
+.card.error > .ic, .card.error .name { color: var(--error); }
+.card.warn { border-color: var(--warn-edge); background: var(--warn-bg); }
+.card.warn > .ic, .card.warn .name { color: var(--warn); }
+.card p { grid-column: 2; margin: 4px 0 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+.card .acts { grid-column: 2; display: flex; gap: 8px; margin-top: 10px; }
+
+/* connect sheet, inside the picker */
+.sheet { margin: 26px auto; width: 460px; max-width: calc(100% - 32px); border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-raised); padding: 22px 24px; box-shadow: var(--shadow); }
+.sheet h3 { font-family: var(--serif); font-size: 19px; display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.sheet p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+.scopes { margin: 0 0 14px; padding: 10px 12px; background: var(--paper-sunk); border: 1px solid var(--rule); border-radius: 8px; font-size: 13px; line-height: 1.55; color: var(--ink); list-style: none; }
+.scopes li { display: flex; gap: 8px; align-items: flex-start; }
+.scopes .ic { color: var(--good); flex: none; margin-top: 4px; }
+.check { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 10px; margin: 0 0 16px; align-items: start; }
+.check input { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--accent); }
+.check label { font-size: 14px; font-weight: 500; }
+.check .help { grid-column: 2; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+.check .help b { color: var(--ink); }
+.sheet .acts { display: flex; justify-content: flex-end; gap: 9px; }
+
+/* fetching, results, settings */
+.progress { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-raised); }
+.progress-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.progress-head b { font-weight: 500; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+.steps { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 10px; font-size: 12.5px; color: var(--ink-faint); }
+.steps .done { color: var(--good); }
+.steps .now { color: var(--ink); font-weight: 500; }
+.steps .ic { width: 13px; height: 13px; }
+.bar { height: 3px; border-radius: 2px; background: var(--paper-sunk); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 62%; background: var(--accent); border-radius: 2px; }
+.summary { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 20px 24px 14px; border-bottom: 1px solid var(--rule); }
+.summary-file { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.summary-file h2 { font-size: 17px; font-weight: 550; letter-spacing: -0.01em; white-space: nowrap; }
+.format-chip { padding: 2px 7px; border-radius: 5px; background: var(--paper-sunk); color: var(--ink-faint); font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; flex: none; }
+.tallies { display: flex; gap: 22px; margin: 0; flex-wrap: wrap; }
+.tallies div { display: flex; align-items: baseline; gap: 6px; }
+.tallies dt { order: 2; color: var(--ink-faint); font-size: 12.5px; }
+.tallies dd { order: 1; margin: 0; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tally-error dd { color: var(--error); }
+.tally-warn dd { color: var(--warn); }
+.source { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 24px; border-bottom: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-soft); }
+.source .crumb { color: var(--ink-faint); }
+.source .crumb b { color: var(--ink-soft); font-weight: 500; }
+.source .end { margin-left: auto; display: flex; gap: 6px; }
+.source.newer { background: var(--accent-bg); color: var(--ink); }
+.source.newer .ic { color: var(--accent); }
+.toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 24px; border-bottom: 1px solid var(--rule); }
+.toolbar-end { margin-left: auto; display: flex; gap: 6px; }
+.seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 7px; overflow: hidden; }
+.seg-btn { padding: 4px 11px; border: 0; background: var(--paper-raised); font-size: 12.5px; color: var(--ink-soft); }
+.seg-btn + .seg-btn { border-left: 1px solid var(--rule-strong); }
+.seg-btn.is-on { background: var(--ink); color: var(--paper); }
+.search { flex: 1; min-width: 160px; padding: 5px 10px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--paper-raised); color: var(--ink-faint); font-size: 13px; }
+.tabs { display: flex; gap: 2px; padding: 0 24px; border-bottom: 1px solid var(--rule); }
+.tab { padding: 9px 12px; color: var(--ink-soft); font-size: 13.5px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab.is-on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
+.ghostf { padding: 22px 24px 30px; display: grid; gap: 10px; }
+.ghostf i { display: block; height: 58px; border-radius: 8px; background: var(--paper-raised); border: 1px solid var(--rule); border-left: 3px solid var(--warn-edge); }
+.ghostf i:nth-child(2) { border-left-color: var(--error-edge); }
+.drawer { width: 100%; background: var(--paper); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--rule); }
+.drawer-head h2 { font-family: var(--serif); font-size: 19px; letter-spacing: 0; }
+.drawer-body { padding: 16px 20px 22px; display: grid; gap: 18px; }
+.set-group { display: grid; gap: 7px; }
+.set-group h3 { font: 600 11px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.set-help { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+.faint-group { opacity: .55; }
+.acct-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 1px 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper-raised); }
+.acct-row .sm { grid-row: span 2; }
+.acct-row .who { font-size: 14px; font-weight: 500; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.acct-row .what { grid-column: 2; font-size: 12px; color: var(--ink-faint); }
+.acct-row .btn { grid-row: span 2; }
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; background: var(--good-bg); color: var(--good); }
+.tag .ic { width: 11px; height: 11px; }
+.acct-row + .set-help { margin: -2px 0 4px; }
+
+/* phone picker */
+.phone .picker { width: 100%; height: 640px; border-radius: 0; border: 0; box-shadow: none; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.phone .pk-search { padding: 12px 14px; }
+.phone .pk-q { font-size: 16px; }
+.phone .pk-filters { padding: 8px 14px; overflow-x: auto; flex-wrap: nowrap; }
+.phone .pk-body { grid-template-columns: 1fr; }
+.phone .pk-nav { display: none; }
+.phone .row { grid-template-columns: 20px minmax(0, 1fr) 16px; padding: 9px 14px 9px 12px; }
+.phone .row .when { display: none; }
+.phone .row .path { font-size: 11.5px; }
+.phone .pk-foot { padding: 8px 14px; }
+.phone .pk-foot .keys { display: none; }
+.phone .pk-status { padding: 8px 14px 6px; }
+.phone .crumbs { padding: 8px 14px 6px; }
+
+footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 40px; color: var(--stage-ink); font-size: 13px; }
+footer code { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div class="gallery">
+
+<header class="gal-head">
+  <div>
+    <p class="kicker">recite · cloud sources · interface mockups · v2</p>
+    <h1>One picker for Google Drive, OneDrive and SharePoint</h1>
+    <p>One search bar that asks every connected source at once and merges the answers into one list. The same rows, the same browse view and the same folder tree whichever source a document lives in, told apart by a small mark and nothing else. Drawn in the application's own tokens and components; static, with the states switchable under each frame.</p>
+  </div>
+  <div class="theme" role="group" aria-label="Colour scheme">
+    <button type="button" data-theme="auto" class="is-on">Auto</button>
+    <button type="button" data-theme="light">Light</button>
+    <button type="button" data-theme="dark">Dark</button>
+  </div>
+</header>
+
+<!-- ── 1 · intake ────────────────────────────────────────────────────────────────── -->
+<section class="screen" id="s1">
+  <div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>recite.firm.example</span></div>
+      <div class="topbar">
+        <a class="brand"><span class="brand-mark">recite</span><span class="brand-tag">legal citation linter</span></a>
+        <div class="topbar-actions"><span class="chip">ALWD <span class="chip-sep">·</span> practice</span><span class="btn btn-quiet">Settings</span><span class="btn btn-quiet">About</span></div>
+      </div>
+      <div class="intake">
+        <h1>Check the citations in a brief.</h1>
+        <p class="intake-lede">recite reads <b>.docx</b> and <b>.pdf</b> — footnotes and italics included — and reports every citation that departs from the ALWD Guide to Legal Citation, with the rule it comes from.</p>
+        <div class="dropzone">
+          <svg class="dropzone-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 6h14l8 8v28a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M27 6v9h8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 26h14M17 32h14M17 20h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <p class="dropzone-main">Drop a document here</p>
+          <p class="dropzone-sub">or <span class="link-like">choose a file</span> — .docx, .pdf, .md, .txt</p>
+        </div>
+        <p class="privacy"><svg class="ic" viewBox="0 0 16 16"><path d="M8 1.5 13 3.5v4.2c0 3.2-2 5.8-5 6.8-3-1-5-3.6-5-6.8V3.5L8 1.5Z"/><path d="m5.8 8 1.6 1.6L10.4 6.4"/></svg>The linter is WebAssembly running in this tab. Your document is read here and never sent anywhere — this page has no server to send it to.</p>
+        <div class="intake-alt">
+          <span class="btn cloud-btn" style="position:relative"><span class="marks"><span class="sm sm-g">G</span><span class="sm sm-o">O</span><span class="sm sm-s">S</span></span>Open from Drive, OneDrive or SharePoint <kbd>⌘K</kbd><span class="mk" style="top:-10px;right:-8px">1</span></span>
+          <span class="btn">Lint a sample brief</span>
+          <span class="btn btn-quiet">Paste text instead</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h2>1 · Intake</h2>
+    <p>One way in for all three sources, not one per provider. The dropzone stays first.</p>
+    <ol>
+      <li><span class="n">1</span><span>A single button carrying the three source marks and a shortcut. <kbd>⌘K</kbd> opens the picker from anywhere on the page, results screen included, because "check the other brief" is the second thing a lawyer does.</span></li>
+      <li><span class="n">·</span><span>The three marks are the whole of the branding: one hue per source, one shape, letter inside. They recur on every row, chip and card so a source is always legible at a glance and never shouts.</span></li>
+      <li><span class="n">·</span><span>On a deployment with no client configured the button does not exist and this is today's screen.</span></li>
+    </ol>
+  </aside>
+</section>
+
+<!-- ── 2 · the picker: search ───────────────────────────────────────────────────── -->
+<section class="screen" id="s2">
+  <div>
+    <div class="states" data-switch>
+      <button type="button" class="is-on" data-show="s2-merged">Merged results</button>
+      <button type="button" data-show="s2-slow">One source still answering</button>
+      <button type="button" data-show="s2-fail">One source failed</button>
+      <button type="button" data-show="s2-none">Nothing found</button>
+      <button type="button" data-show="s2-link">Link pasted</button>
+    </div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>recite.firm.example</span></div>
+      <div class="stage-dim">
+        <div class="picker">
+          <span class="mk" style="top:14px;left:-2px">2</span>
+          <div class="pk-search">
+            <svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+            <span class="pk-q" data-state="s2-merged">motion dismiss<span class="caret"></span></span>
+            <span class="pk-q" data-state="s2-slow" hidden>motion dismiss<span class="caret"></span></span>
+            <span class="pk-q" data-state="s2-fail" hidden>motion dismiss<span class="caret"></span></span>
+            <span class="pk-q" data-state="s2-none" hidden>certiorari petition okafor<span class="caret"></span></span>
+            <span class="pk-q url" data-state="s2-link" hidden>https://contoso.sharepoint.com/:w:/r/sites/Litigation/Shared%20Documents/Matter%20123/Reply.docx<span class="caret"></span></span>
+            <span class="clear"><svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="m5.5 5.5 5 5m0-5-5 5"/></svg></span>
+            <kbd>esc</kbd>
+          </div>
+          <div class="pk-filters" style="position:relative">
+            <span class="mk" style="top:-10px;left:14px">3</span>
+            <span class="src is-on"><span class="marks" style="display:inline-flex;gap:2px"><span class="sm sm-g" style="width:12px;height:12px;font-size:7.5px">G</span><span class="sm sm-o" style="width:12px;height:12px;font-size:7.5px">O</span><span class="sm sm-s" style="width:12px;height:12px;font-size:7.5px">S</span></span>All sources <span class="n">12</span></span>
+            <span class="src"><span class="sm sm-g">G</span>Google Drive <span class="n">5</span></span>
+            <span class="src"><span class="sm sm-o">O</span>OneDrive <span class="n">2</span></span>
+            <span class="src"><span class="sm sm-s">S</span>SharePoint <span class="n">5</span></span>
+            <span class="sep"></span>
+            <span class="src">Documents only</span>
+            <span class="src">Changed this month</span>
+          </div>
+          <div class="pk-body">
+            <nav class="pk-nav">
+              <h4>Here</h4>
+              <span class="nav-item is-on"><svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>Search results</span>
+              <span class="nav-item"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v5.5l3 2"/><circle cx="8" cy="8" r="6.5"/></svg>Recent</span>
+              <h4>Browse</h4>
+              <span class="nav-item"><span class="sm sm-g">G</span>Google Drive</span>
+              <span class="nav-item sub">My Drive</span>
+              <span class="nav-item sub">Shared drives <span class="cnt">4</span></span>
+              <span class="nav-item"><span class="sm sm-o">O</span>OneDrive</span>
+              <span class="nav-item sub">My files</span>
+              <span class="nav-item sub">Shared with me</span>
+              <span class="nav-item"><span class="sm sm-s">S</span>SharePoint</span>
+              <span class="nav-item sub">Litigation</span>
+              <span class="nav-item sub">Appeals</span>
+              <span class="nav-item sub">All sites <span class="cnt">11</span></span>
+            </nav>
+
+            <!-- merged -->
+            <div class="pk-main" data-state="s2-merged">
+              <div class="pk-status" style="position:relative"><span class="mk" style="top:-10px;right:14px">4</span><b>12 results</b> across Google Drive, OneDrive and SharePoint · 0.4 s <span class="end">Sorted by <b>best match</b> · <span style="color:var(--accent)">last changed</span></span></div>
+              <ul class="rows">
+                <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Draft 4</span><span class="path">Litigation › Matter 123</span><span class="when">14:02 today · R. Okafor</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Reply.docx</span><span class="path">Litigation › Shared Documents › Matter 123</span><span class="when">Yesterday · you</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Opposition to <mark>Motion</mark> to <mark>Dismiss</mark>.docx</span><span class="path">My files › Hale v. Corder</span><span class="when">Mon · you</span><span class="sm sm-o">O</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Draft 3</span><span class="path">Litigation › Matter 123 › Superseded</span><span class="when">9 Sep · R. Okafor</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Order on <mark>Motion</mark> to <mark>Dismiss</mark> (Doc. 42).pdf</span><span class="path">Litigation › Shared Documents › Matter 118 › Orders</span><span class="when">2 Sep · T. Lindqvist</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Memo — <mark>dismiss</mark>al standard under Rule 12(b)(6)</span><span class="path">My Drive › Working</span><span class="when">28 Aug · you</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Hale (filed).pdf</span><span class="path">Appeals › Shared Documents › Hale v. Corder</span><span class="when">14 Aug · R. Okafor</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Reply in support of <mark>motion</mark>.docx</span><span class="path">My files › Drafts</span><span class="when">3 Aug · you</span><span class="sm sm-o">O</span></li>
+              </ul>
+            </div>
+
+            <!-- one slow -->
+            <div class="pk-main" data-state="s2-slow" hidden>
+              <div class="pk-status"><span class="spin"></span><b>7 results</b> so far · SharePoint is still answering</div>
+              <ul class="rows">
+                <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Draft 4</span><span class="path">Litigation › Matter 123</span><span class="when">14:02 today · R. Okafor</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Opposition to <mark>Motion</mark> to <mark>Dismiss</mark>.docx</span><span class="path">My files › Hale v. Corder</span><span class="when">Mon · you</span><span class="sm sm-o">O</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Draft 3</span><span class="path">Litigation › Matter 123 › Superseded</span><span class="when">9 Sep · R. Okafor</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Memo — <mark>dismiss</mark>al standard under Rule 12(b)(6)</span><span class="path">My Drive › Working</span><span class="when">28 Aug · you</span><span class="sm sm-g">G</span></li>
+                <li class="ghost"><i></i><i></i><i></i><i></i></li>
+                <li class="ghost"><i></i><i style="width:60%"></i><i></i><i></i></li>
+                <li class="ghost"><i></i><i style="width:75%"></i><i></i><i></i></li>
+              </ul>
+            </div>
+
+            <!-- one failed -->
+            <div class="pk-main" data-state="s2-fail" hidden>
+              <div class="pk-status warn"><svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5M8 11h.01"/></svg><b>Google Drive did not answer.</b> Showing 7 results from OneDrive and SharePoint. <span class="end"><span style="color:var(--accent);cursor:pointer">Retry Google Drive</span></span></div>
+              <ul class="rows">
+                <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Reply.docx</span><span class="path">Litigation › Shared Documents › Matter 123</span><span class="when">Yesterday · you</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Opposition to <mark>Motion</mark> to <mark>Dismiss</mark>.docx</span><span class="path">My files › Hale v. Corder</span><span class="when">Mon · you</span><span class="sm sm-o">O</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Order on <mark>Motion</mark> to <mark>Dismiss</mark> (Doc. 42).pdf</span><span class="path">Litigation › Shared Documents › Matter 118 › Orders</span><span class="when">2 Sep · T. Lindqvist</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Hale (filed).pdf</span><span class="path">Appeals › Shared Documents › Hale v. Corder</span><span class="when">14 Aug · R. Okafor</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Reply in support of <mark>motion</mark>.docx</span><span class="path">My files › Drafts</span><span class="when">3 Aug · you</span><span class="sm sm-o">O</span></li>
+              </ul>
+            </div>
+
+            <!-- none -->
+            <div class="pk-main" data-state="s2-none" hidden>
+              <div class="pk-status"><b>No results</b> across Google Drive, OneDrive and SharePoint · 0.6 s</div>
+              <div class="empty"><b>Nothing matches “certiorari petition okafor”</b>Every connected source answered. Try fewer words, or browse the matter's folder on the left.</div>
+            </div>
+
+            <!-- link -->
+            <div class="pk-main" data-state="s2-link" hidden>
+              <div class="pk-status"><span class="sm sm-s">S</span>A SharePoint link · resolved in 0.3 s</div>
+              <div class="card" style="position:relative">
+                <span class="mk" style="top:-10px;right:14px">5</span>
+                <svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg>
+                <span class="name">Motion to Dismiss — Reply.docx</span>
+                <span class="path"><span class="sm sm-s">S</span>Litigation › Shared Documents › Matter 123</span>
+                <span class="meta">Word · 388 KB · changed yesterday 17:41 by you · revision 4.0</span>
+                <span class="act"><span class="btn btn-primary">Open <kbd style="border-color:transparent;background:transparent;color:inherit">↵</kbd></span></span>
+              </div>
+              <div class="empty" style="padding-top:20px">A link to a folder or a library lists it here instead. A Google Docs, Drive, OneDrive or SharePoint link in any shape is recognised as you paste it.</div>
+            </div>
+          </div>
+          <div class="pk-foot">
+            <span class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>⌘</kbd><kbd>↵</kbd> open in its app</span><span><kbd>tab</kbd> filters</span></span>
+            <span class="priv"><svg class="ic" viewBox="0 0 16 16"><path d="M8 1.5 13 3.5v4.2c0 3.2-2 5.8-5 6.8-3-1-5-3.6-5-6.8V3.5L8 1.5Z"/><path d="m5.8 8 1.6 1.6L10.4 6.4"/></svg>Documents travel from their source to this tab. recite's server never sees one.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h2>2 · The picker: search</h2>
+    <p>A command-palette shape: search on top, everything else beneath it. It opens with the cursor in the field and a recent list already showing, so the first keystroke is the query.</p>
+    <ol>
+      <li><span class="n">2</span><span>One field, three uses: type to search every connected source at once; paste a link and the field recognises it and resolves it; leave it empty and it is the recent list. Debounced at 200 ms; both backends are asked in parallel.</span></li>
+      <li><span class="n">3</span><span>Source chips filter the same list rather than switching tabs — the count on each says what it holds before you click. Two facet chips after the divider; nothing more, because the field does the work.</span></li>
+      <li><span class="n">4</span><span>The status line is honest about a federated search: how many, from where, how long; a source still answering shows its skeleton rows beneath the ones that arrived; a source that failed is named, its results are absent, the others stay, and one word retries it.</span></li>
+      <li><span class="n">5</span><span>A pasted link becomes one card with what the metadata call returned — name, place, size, revision — before a byte of the document is downloaded. <kbd>↵</kbd> opens it.</span></li>
+      <li><span class="n">·</span><span>Rows are identical for all three sources: kind glyph, name with the matched words emphasised, path, when and by whom, the source mark last. Ranked by match then recency across sources, never grouped by provider — the provider is where it lives, not what it is.</span></li>
+    </ol>
+  </aside>
+</section>
+
+<!-- ── 3 · the picker: browse ───────────────────────────────────────────────────── -->
+<section class="screen" id="s3">
+  <div>
+    <div class="states" data-switch>
+      <button type="button" class="is-on" data-show="s3-g">Google Drive · shared drive</button>
+      <button type="button" data-show="s3-o">OneDrive · my files</button>
+      <button type="button" data-show="s3-s">SharePoint · site library</button>
+    </div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>recite.firm.example</span></div>
+      <div class="stage-dim">
+        <div class="picker">
+          <div class="pk-search">
+            <svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+            <span class="pk-q empty">Search Drive, OneDrive and SharePoint, or paste a link<span class="caret"></span></span>
+            <kbd>esc</kbd>
+          </div>
+          <div class="pk-filters">
+            <span class="src is-on"><span class="marks" style="display:inline-flex;gap:2px"><span class="sm sm-g" style="width:12px;height:12px;font-size:7.5px">G</span><span class="sm sm-o" style="width:12px;height:12px;font-size:7.5px">O</span><span class="sm sm-s" style="width:12px;height:12px;font-size:7.5px">S</span></span>All sources</span>
+            <span class="src"><span class="sm sm-g">G</span>Google Drive</span>
+            <span class="src"><span class="sm sm-o">O</span>OneDrive</span>
+            <span class="src"><span class="sm sm-s">S</span>SharePoint</span>
+            <span class="sep"></span>
+            <span class="src">Documents only</span>
+            <span class="src">Changed this month</span>
+          </div>
+          <div class="pk-body">
+            <nav class="pk-nav" style="position:relative">
+              <span class="mk" style="top:8px;right:8px">6</span>
+              <h4>Here</h4>
+              <span class="nav-item"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v5.5l3 2"/><circle cx="8" cy="8" r="6.5"/></svg>Recent</span>
+              <h4>Browse</h4>
+              <span class="nav-item" data-state="s3-g"><span class="sm sm-g">G</span>Google Drive</span>
+              <span class="nav-item" data-state="s3-o" hidden><span class="sm sm-g">G</span>Google Drive</span>
+              <span class="nav-item" data-state="s3-s" hidden><span class="sm sm-g">G</span>Google Drive</span>
+              <span class="nav-item sub">My Drive</span>
+              <span class="nav-item sub is-on" data-state="s3-g">Shared drives <span class="cnt">4</span></span>
+              <span class="nav-item sub" data-state="s3-o" hidden>Shared drives <span class="cnt">4</span></span>
+              <span class="nav-item sub" data-state="s3-s" hidden>Shared drives <span class="cnt">4</span></span>
+              <span class="nav-item"><span class="sm sm-o">O</span>OneDrive</span>
+              <span class="nav-item sub is-on" data-state="s3-o" hidden>My files</span>
+              <span class="nav-item sub" data-state="s3-g">My files</span>
+              <span class="nav-item sub" data-state="s3-s" hidden>My files</span>
+              <span class="nav-item sub">Shared with me</span>
+              <span class="nav-item"><span class="sm sm-s">S</span>SharePoint</span>
+              <span class="nav-item sub is-on" data-state="s3-s" hidden>Litigation</span>
+              <span class="nav-item sub" data-state="s3-g">Litigation</span>
+              <span class="nav-item sub" data-state="s3-o" hidden>Litigation</span>
+              <span class="nav-item sub">Appeals</span>
+              <span class="nav-item sub">All sites <span class="cnt">11</span></span>
+            </nav>
+
+            <div class="pk-main" data-state="s3-g">
+              <div class="crumbs" style="position:relative"><span class="mk" style="top:-10px;left:14px">7</span><span class="sm sm-g">G</span>Shared drives <svg class="ic" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg> Litigation <svg class="ic" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg> <b>Matter 123</b><span class="end">3 folders · 9 documents</span></div>
+              <ul class="rows">
+                <li class="row folder"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 4.5h4l1.5 1.5h7.5v7h-13z"/></svg><span class="name">Exhibits</span><span class="path">22 items</span><span class="when">Yesterday</span><span class="sm sm-g">G</span></li>
+                <li class="row folder"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 4.5h4l1.5 1.5h7.5v7h-13z"/></svg><span class="name">Research</span><span class="path">14 items</span><span class="when">9 Sep</span><span class="sm sm-g">G</span></li>
+                <li class="row folder"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 4.5h4l1.5 1.5h7.5v7h-13z"/></svg><span class="name">Superseded</span><span class="path">6 items</span><span class="when">9 Sep</span><span class="sm sm-g">G</span></li>
+                <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Motion to Dismiss — Draft 4</span><span class="path">Google Doc · 412 KB as Word</span><span class="when">14:02 today · R. Okafor</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Statement of Facts</span><span class="path">Google Doc</span><span class="when">Yesterday · you</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Proposed Order.docx</span><span class="path">Word · 61 KB</span><span class="when">Mon · T. Lindqvist</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Complaint (as filed).pdf</span><span class="path">PDF · 2.1 MB</span><span class="when">12 Aug · R. Okafor</span><span class="sm sm-g">G</span></li>
+                <li class="row dim"><svg class="ic" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M2.5 6.5h11M6.5 2.5v11"/></svg><span class="name">Damages model</span><span class="path">Google Sheet · not a document recite reads</span><span class="when">28 Aug · you</span><span class="sm sm-g">G</span></li>
+              </ul>
+            </div>
+
+            <div class="pk-main" data-state="s3-o" hidden>
+              <div class="crumbs"><span class="sm sm-o">O</span>My files <svg class="ic" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg> <b>Hale v. Corder</b><span class="end">2 folders · 6 documents</span></div>
+              <ul class="rows">
+                <li class="row folder"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 4.5h4l1.5 1.5h7.5v7h-13z"/></svg><span class="name">Drafts</span><span class="path">9 items</span><span class="when">Mon</span><span class="sm sm-o">O</span></li>
+                <li class="row folder"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 4.5h4l1.5 1.5h7.5v7h-13z"/></svg><span class="name">Record excerpts</span><span class="path">31 items</span><span class="when">14 Aug</span><span class="sm sm-o">O</span></li>
+                <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Opposition to Motion to Dismiss.docx</span><span class="path">Word · 290 KB</span><span class="when">Mon · you</span><span class="sm sm-o">O</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Reply Brief (Ninth Circuit).docx</span><span class="path">Word · 512 KB</span><span class="when">Yesterday · you</span><span class="sm sm-o">O</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Standard of review — notes.md</span><span class="path">Markdown · 8 KB</span><span class="when">3 Sep · you</span><span class="sm sm-o">O</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Excerpts of Record vol. 2.pdf</span><span class="path">PDF · 18 MB</span><span class="when">14 Aug · you</span><span class="sm sm-o">O</span></li>
+              </ul>
+            </div>
+
+            <div class="pk-main" data-state="s3-s" hidden>
+              <div class="crumbs"><span class="sm sm-s">S</span>Litigation <svg class="ic" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg> Shared Documents <svg class="ic" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg> <b>Matter 123</b><span class="end">2 folders · 7 documents</span></div>
+              <ul class="rows">
+                <li class="row folder"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 4.5h4l1.5 1.5h7.5v7h-13z"/></svg><span class="name">Correspondence</span><span class="path">48 items</span><span class="when">Today</span><span class="sm sm-s">S</span></li>
+                <li class="row folder"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 4.5h4l1.5 1.5h7.5v7h-13z"/></svg><span class="name">Filed</span><span class="path">12 items</span><span class="when">2 Sep</span><span class="sm sm-s">S</span></li>
+                <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Motion to Dismiss — Reply.docx</span><span class="path">Word · 388 KB · checked out to you</span><span class="when">Yesterday · you</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Declaration of A. Ferreira.docx</span><span class="path">Word · 74 KB</span><span class="when">Yesterday · you</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Joint Case Management Statement.docx</span><span class="path">Word · 130 KB</span><span class="when">28 Aug · T. Lindqvist</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Order on Motion to Dismiss (Doc. 42).pdf</span><span class="path">PDF · 640 KB</span><span class="when">2 Sep · T. Lindqvist</span><span class="sm sm-s">S</span></li>
+                <li class="row dim"><svg class="ic" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M2.5 6.5h11M6.5 2.5v11"/></svg><span class="name">Privilege log.xlsx</span><span class="path">Excel · not a document recite reads</span><span class="when">1 Sep · you</span><span class="sm sm-s">S</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="pk-foot">
+            <span class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>←</kbd> up a level</span><span><kbd>⌘</kbd><kbd>↵</kbd> open in its app</span></span>
+            <span class="priv"><svg class="ic" viewBox="0 0 16 16"><path d="M8 1.5 13 3.5v4.2c0 3.2-2 5.8-5 6.8-3-1-5-3.6-5-6.8V3.5L8 1.5Z"/><path d="m5.8 8 1.6 1.6L10.4 6.4"/></svg>Documents travel from their source to this tab. recite's server never sees one.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h2>3 · The picker: browse</h2>
+    <p>Switch the three states and notice what does not change: the columns, the row height, the glyphs, the breadcrumb, the keys. Only the mark and the words in the path differ. That is the whole design.</p>
+    <ol>
+      <li><span class="n">6</span><span>One tree on the left for all three sources, each with its own roots — <em>My Drive</em> and <em>Shared drives</em>; <em>My files</em> and <em>Shared with me</em>; the sites you use most and <em>All sites</em>. The roots are the only vocabulary the providers get to keep.</span></li>
+      <li><span class="n">7</span><span>The breadcrumb starts with the source mark and ends with the count. Every segment is a link; <kbd>←</kbd> goes up. Folders first, then documents, each sorted by name; a spreadsheet or a deck is listed dimmed with the reason, so a folder's contents are complete and nothing is quietly missing.</span></li>
+      <li><span class="n">·</span><span>Rows carry the kind and size where the source gives them (a Google Doc shows the size of its Word export), and a SharePoint check-out because a lawyer wants to know before opening. The provider's own terminology — <em>library</em>, <em>shared drive</em> — appears only in the crumb.</span></li>
+      <li><span class="n">·</span><span>The normalisation that makes this possible — one <code>Entry</code> shape from three APIs — lives in <code>recite-connect</code>, so the page has one row component and the command line prints one listing.</span></li>
+    </ol>
+  </aside>
+</section>
+
+<!-- ── 4 · connecting a source ─────────────────────────────────────────────────── -->
+<section class="screen" id="s4">
+  <div>
+    <div class="states" data-switch>
+      <button type="button" class="is-on" data-show="s4-off">A source not connected</button>
+      <button type="button" data-show="s4-sheet">Connecting it</button>
+    </div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>recite.firm.example</span></div>
+      <div class="stage-dim">
+        <div class="picker">
+          <div class="pk-search">
+            <svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+            <span class="pk-q empty">Search Drive and OneDrive, or paste a link<span class="caret"></span></span>
+            <kbd>esc</kbd>
+          </div>
+          <div class="pk-filters" style="position:relative">
+            <span class="mk" style="top:-10px;right:14px" data-state="s4-off">8</span>
+            <span class="src is-on"><span class="marks" style="display:inline-flex;gap:2px"><span class="sm sm-g" style="width:12px;height:12px;font-size:7.5px">G</span><span class="sm sm-o" style="width:12px;height:12px;font-size:7.5px">O</span></span>All sources</span>
+            <span class="src"><span class="sm sm-g">G</span>Google Drive</span>
+            <span class="src"><span class="sm sm-o">O</span>OneDrive</span>
+            <span class="src off"><span class="sm sm-s off">S</span>SharePoint · connect</span>
+            <span class="sep"></span>
+            <span class="src">Documents only</span>
+          </div>
+          <div class="pk-body">
+            <nav class="pk-nav">
+              <h4>Here</h4>
+              <span class="nav-item is-on"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v5.5l3 2"/><circle cx="8" cy="8" r="6.5"/></svg>Recent</span>
+              <h4>Browse</h4>
+              <span class="nav-item"><span class="sm sm-g">G</span>Google Drive</span>
+              <span class="nav-item sub">My Drive</span>
+              <span class="nav-item sub">Shared drives <span class="cnt">4</span></span>
+              <span class="nav-item"><span class="sm sm-o">O</span>OneDrive</span>
+              <span class="nav-item sub">My files</span>
+              <span class="nav-item sub">Shared with me</span>
+              <span class="nav-item" style="color:var(--ink-faint)"><span class="sm sm-s off">S</span>SharePoint <span class="connect">Connect</span></span>
+            </nav>
+            <div class="pk-main" data-state="s4-off">
+              <div class="pk-status"><b>Recent</b> across Google Drive and OneDrive</div>
+              <ul class="rows">
+                <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Motion to Dismiss — Draft 4</span><span class="path">Litigation › Matter 123</span><span class="when">14:02 today · R. Okafor</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Reply Brief (Ninth Circuit).docx</span><span class="path">My files › Hale v. Corder</span><span class="when">Yesterday · you</span><span class="sm sm-o">O</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Memorandum re Standing</span><span class="path">My Drive › Working</span><span class="when">Mon · you</span><span class="sm sm-g">G</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Opposition to Motion to Dismiss.docx</span><span class="path">My files › Hale v. Corder</span><span class="when">Mon · you</span><span class="sm sm-o">O</span></li>
+              </ul>
+              <div class="card" style="margin-top:4px;grid-template-columns:22px minmax(0,1fr) auto;padding:12px 16px">
+                <span class="sm sm-s off" style="margin-top:3px">S</span>
+                <span class="name" style="font-size:14px">SharePoint is not connected</span>
+                <p style="margin-top:2px">Sign in once and its libraries join this list, the search and the tree on the left. Read-only, under your organisation's login.</p>
+                <span class="act"><span class="btn">Connect SharePoint</span></span>
+              </div>
+            </div>
+            <div class="pk-main" data-state="s4-sheet" hidden>
+              <div class="sheet" style="position:relative">
+                <span class="mk" style="top:-10px;left:14px">9</span>
+                <h3><span class="sm sm-s lg">S</span>Connect SharePoint</h3>
+                <p>You sign in with your Microsoft work account in a new window, under your organisation's own policy. This page never sees your password.</p>
+                <ul class="scopes">
+                  <li><svg class="ic" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Read files in SharePoint libraries and OneDrive folders you can already open</span></li>
+                  <li><svg class="ic" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Nothing else — recite cannot change, share or delete anything</span></li>
+                </ul>
+                <div class="check">
+                  <input type="checkbox" id="c1" checked data-help>
+                  <label for="c1">Stay signed in on this device</label>
+                  <span class="help" data-on>A sign-in token is kept in this browser's storage, so the next visit needs no sign-in. <b>Sign out</b> removes it from this browser; Microsoft lets it expire on its own.</span>
+                  <span class="help" data-off hidden>Nothing is stored. Your sign-in ends when you close this tab.</span>
+                </div>
+                <div class="acts"><span class="btn">Cancel</span><span class="btn btn-primary">Continue with Microsoft</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="pk-foot">
+            <span class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>⌘</kbd><kbd>↵</kbd> open in its app</span></span>
+            <span class="priv"><svg class="ic" viewBox="0 0 16 16"><path d="M8 1.5 13 3.5v4.2c0 3.2-2 5.8-5 6.8-3-1-5-3.6-5-6.8V3.5L8 1.5Z"/><path d="m5.8 8 1.6 1.6L10.4 6.4"/></svg>Documents travel from their source to this tab. recite's server never sees one.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h2>4 · Connecting a source</h2>
+    <p>Sources are connected from inside the picker, one at a time, and the picker is useful before any of them is: the drop zone and paste are still behind it.</p>
+    <ol>
+      <li><span class="n">8</span><span>A source that is configured on this deployment but not yet signed in is present and hollow — dashed chip, outlined mark, <em>connect</em> in place of a count. The placeholder in the field names only the connected sources, so the promise the field makes is true.</span></li>
+      <li><span class="n">9</span><span>The sign-in sheet opens in the picker's own body rather than as a second dialog: what it will read, the <em>Stay signed in</em> choice with its sentence, one button. The provider's popup follows. On success the sheet gives way to the list, now with the new source's rows merged in.</span></li>
+      <li><span class="n">·</span><span>OneDrive and SharePoint are one Microsoft sign-in and one set of scopes; connecting either connects both. The picker still shows them as two sources because they are two places, with different roots, and a lawyer thinks of them that way.</span></li>
+    </ol>
+  </aside>
+</section>
+
+<!-- ── 5 · fetching and results ────────────────────────────────────────────────── -->
+<section class="screen" id="s5">
+  <div>
+    <div class="states" data-switch>
+      <button type="button" class="is-on" data-show="s5-fetch">Fetching</button>
+      <button type="button" data-show="s5-cur">Results · current revision</button>
+      <button type="button" data-show="s5-new">Results · newer revision saved</button>
+    </div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>recite.firm.example</span></div>
+      <div data-state="s5-fetch">
+        <div class="topbar"><a class="brand"><span class="brand-mark">recite</span><span class="brand-tag">legal citation linter</span></a><div class="topbar-actions"><span class="chip">ALWD <span class="chip-sep">·</span> practice</span><span class="btn btn-quiet">Settings</span><span class="btn btn-quiet">About</span></div></div>
+        <div class="intake" style="padding-top:26px;padding-bottom:40px">
+          <div class="intake-alt" style="margin-top:0"><span class="btn cloud-btn"><span class="marks"><span class="sm sm-g">G</span><span class="sm sm-o">O</span><span class="sm sm-s">S</span></span>Open from Drive, OneDrive or SharePoint <kbd>⌘K</kbd></span><span class="btn">Lint a sample brief</span><span class="btn btn-quiet">Paste text instead</span></div>
+          <div class="progress" style="position:relative">
+            <span class="mk" style="top:-10px;left:-10px">10</span>
+            <div class="progress-head"><b><span class="sm sm-g">G</span>Opening <em>Motion to Dismiss — Draft 4</em></b><span class="btn btn-quiet btn-small">Cancel</span></div>
+            <div class="steps">
+              <span class="done"><svg class="ic" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg> Read the file's details · 412 KB · revision of 14:02</span>
+              <span class="now">Downloading 256 of 412 KB</span>
+              <span>Checking citations</span>
+            </div>
+            <div class="bar"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div data-state="s5-cur" hidden>
+        <div class="topbar"><a class="brand"><span class="brand-mark">recite</span><span class="brand-tag">legal citation linter</span></a><div class="topbar-actions"><span class="chip">ALWD <span class="chip-sep">·</span> practice</span><span class="btn btn-quiet">Settings</span><span class="btn btn-quiet">About</span></div></div>
+        <div class="summary"><div class="summary-file"><span class="format-chip">docx</span><h2>Motion to Dismiss — Draft 4.docx</h2><span class="btn btn-quiet btn-small">Check another <kbd>⌘K</kbd></span></div><dl class="tallies"><div class="tally-error"><dd>3</dd><dt>errors</dt></div><div class="tally-warn"><dd>9</dd><dt>warnings</dt></div><div><dd>214</dd><dt>citations</dt></div><div><dd>31 ms</dd><dt>checked in</dt></div></dl></div>
+        <div class="source" style="position:relative"><span class="mk" style="top:-10px;left:8px">11</span><span class="sm sm-g">G</span><span class="crumb">Shared drives › Litigation › Matter 123 › <b>Motion to Dismiss — Draft 4</b></span><span class="crumb">revision saved 14:02 today by R. Okafor · fetched 14:05</span><span class="end"><span class="btn btn-quiet btn-small">Open in Drive <svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px"><path d="M6 3h7v7M13 3 5 11"/></svg></span><span class="btn btn-small"><svg class="ic" viewBox="0 0 16 16"><path d="M13 8a5 5 0 0 1-8.7 3.4M3 8a5 5 0 0 1 8.7-3.4"/><path d="M11.5 1.5v3h-3M4.5 14.5v-3h3"/></svg>Refresh</span></span></div>
+        <div class="toolbar"><div class="seg"><span class="seg-btn is-on">All</span><span class="seg-btn">Errors</span><span class="seg-btn">Warnings</span></div><span class="search">Filter by rule, message or text…</span><div class="seg"><span class="seg-btn is-on">In order</span><span class="seg-btn">By rule</span></div><div class="toolbar-end"><span class="btn btn-small btn-quiet">Check 37 citations</span><span class="btn btn-small btn-primary">Walk through</span><span class="btn btn-quiet btn-small">Export</span></div></div>
+        <div class="tabs"><span class="tab is-on">Findings</span><span class="tab">Document</span><span class="tab">Authorities</span></div>
+        <div class="ghostf"><i></i><i></i><i></i></div>
+      </div>
+      <div data-state="s5-new" hidden>
+        <div class="topbar"><a class="brand"><span class="brand-mark">recite</span><span class="brand-tag">legal citation linter</span></a><div class="topbar-actions"><span class="chip">ALWD <span class="chip-sep">·</span> practice</span><span class="btn btn-quiet">Settings</span><span class="btn btn-quiet">About</span></div></div>
+        <div class="summary"><div class="summary-file"><span class="format-chip">docx</span><h2>Motion to Dismiss — Draft 4.docx</h2><span class="btn btn-quiet btn-small">Check another <kbd>⌘K</kbd></span></div><dl class="tallies"><div class="tally-error"><dd>3</dd><dt>errors</dt></div><div class="tally-warn"><dd>9</dd><dt>warnings</dt></div><div><dd>214</dd><dt>citations</dt></div><div><dd>31 ms</dd><dt>checked in</dt></div></dl></div>
+        <div class="source newer"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v5.5l3 2"/><circle cx="8" cy="8" r="6.5"/></svg><span><b>A newer revision was saved at 14:37</b> by R. Okafor. This report is of the 14:02 revision.</span><span class="end"><span class="btn btn-quiet btn-small">Open in Drive <svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px"><path d="M6 3h7v7M13 3 5 11"/></svg></span><span class="btn btn-small btn-primary"><svg class="ic" viewBox="0 0 16 16"><path d="M13 8a5 5 0 0 1-8.7 3.4M3 8a5 5 0 0 1 8.7-3.4"/><path d="M11.5 1.5v3h-3M4.5 14.5v-3h3"/></svg>Check the latest</span></span></div>
+        <div class="toolbar"><div class="seg"><span class="seg-btn is-on">All</span><span class="seg-btn">Errors</span><span class="seg-btn">Warnings</span></div><span class="search">Filter by rule, message or text…</span><div class="seg"><span class="seg-btn is-on">In order</span><span class="seg-btn">By rule</span></div><div class="toolbar-end"><span class="btn btn-small btn-quiet">Check 37 citations</span><span class="btn btn-small btn-primary">Walk through</span><span class="btn btn-quiet btn-small">Export</span></div></div>
+        <div class="tabs"><span class="tab is-on">Findings</span><span class="tab">Document</span><span class="tab">Authorities</span></div>
+        <div class="ghostf"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h2>5 · Fetching, and the report</h2>
+    <p>The picker closes on <kbd>↵</kbd> and the page shows the fetch where the report is about to appear. The report itself is the one that exists, plus one line.</p>
+    <ol>
+      <li><span class="n">10</span><span>Three steps, because the metadata was already read when the row was listed: the size and revision are shown before a byte is downloaded, and the size check against the limit happened there. Cancel returns to the picker with the row still selected.</span></li>
+      <li><span class="n">11</span><span>The source line: mark, full path, revision, fetched when. <em>Refresh</em> re-fetches the current revision. <em>Check another</em> reopens the picker where it was left. The same facts go into the exports as <code>provenance</code>.</span></li>
+      <li><span class="n">·</span><span>When a newer revision exists — noticed on Refresh or when the picker is reopened, never by polling — the line becomes a notice and the refresh becomes primary. Nothing is fetched without a press.</span></li>
+    </ol>
+  </aside>
+</section>
+
+<!-- ── 6 · refusals ─────────────────────────────────────────────────────────────── -->
+<section class="screen" id="s6">
+  <div>
+    <div class="states" data-switch>
+      <button type="button" class="is-on" data-show="s6-403">No access</button>
+      <button type="button" data-show="s6-kind">Not a document</button>
+      <button type="button" data-show="s6-size">Over the limit</button>
+      <button type="button" data-show="s6-exp">Sign-in expired</button>
+    </div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>recite.firm.example</span></div>
+      <div class="stage-dim" style="padding-bottom:34px">
+        <div class="picker" style="height:400px">
+          <div class="pk-search">
+            <svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+            <span class="pk-q url" data-state="s6-403">https://docs.google.com/document/d/1Qp7…/edit<span class="caret"></span></span>
+            <span class="pk-q url" data-state="s6-kind" hidden>https://docs.google.com/spreadsheets/d/1Zt2…/edit<span class="caret"></span></span>
+            <span class="pk-q url" data-state="s6-size" hidden>https://contoso.sharepoint.com/:b:/r/sites/Litigation/Shared%20Documents/Matter%20123/Exhibit%20binder.pdf<span class="caret"></span></span>
+            <span class="pk-q" data-state="s6-exp" hidden>motion dismiss<span class="caret"></span></span>
+            <span class="clear"><svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="m5.5 5.5 5 5m0-5-5 5"/></svg></span>
+            <kbd>esc</kbd>
+          </div>
+          <div class="pk-filters">
+            <span class="src is-on"><span class="marks" style="display:inline-flex;gap:2px"><span class="sm sm-g" style="width:12px;height:12px;font-size:7.5px">G</span><span class="sm sm-o" style="width:12px;height:12px;font-size:7.5px">O</span><span class="sm sm-s" style="width:12px;height:12px;font-size:7.5px">S</span></span>All sources</span>
+            <span class="src"><span class="sm sm-g">G</span>Google Drive</span>
+            <span class="src"><span class="sm sm-o">O</span>OneDrive</span>
+            <span class="src"><span class="sm sm-s">S</span>SharePoint</span>
+          </div>
+          <div class="pk-body" style="grid-template-columns:1fr">
+            <div class="pk-main" data-state="s6-403">
+              <div class="pk-status"><span class="sm sm-g">G</span>A Google Drive link</div>
+              <div class="card error" style="position:relative">
+                <span class="mk" style="top:-10px;left:14px">12</span>
+                <svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5M8 11h.01"/></svg>
+                <span class="name">You don't have access to this document.</span>
+                <p>It is in <em>Litigation › Matter 123</em>, owned by R. Okafor. Ask them to share it with ana.ferreira@firm.example. Nothing was downloaded.</p>
+                <div class="acts"><span class="btn btn-small">Request access in Drive <svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px"><path d="M6 3h7v7M13 3 5 11"/></svg></span></div>
+              </div>
+            </div>
+            <div class="pk-main" data-state="s6-kind" hidden>
+              <div class="pk-status"><span class="sm sm-g">G</span>A Google Drive link</div>
+              <div class="card warn">
+                <svg class="ic" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M2.5 6.5h11M6.5 2.5v11"/></svg>
+                <span class="name"><em>Quarterly damages model</em> is a Google Sheet.</span>
+                <p>recite reads documents — Google Docs, Word, PDF, Markdown and text — and has no way to read a spreadsheet as a brief. Nothing was downloaded.</p>
+              </div>
+            </div>
+            <div class="pk-main" data-state="s6-size" hidden>
+              <div class="pk-status"><span class="sm sm-s">S</span>A SharePoint link · resolved in 0.3 s</div>
+              <div class="card warn">
+                <svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg>
+                <span class="name"><em>Exhibit binder.pdf</em> is 91 MB; the limit is 64 MB.</span>
+                <p>The size came from the file's details, so nothing was downloaded. A brief that large is usually exhibits; the memorandum on its own will fit.</p>
+              </div>
+            </div>
+            <div class="pk-main" data-state="s6-exp" hidden>
+              <div class="pk-status warn"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v5.5l3 2"/><circle cx="8" cy="8" r="6.5"/></svg><b>Your Google sign-in has expired or was revoked.</b> Showing 7 results from OneDrive and SharePoint. <span class="end"><span style="color:var(--accent);cursor:pointer">Sign in to Google again</span></span></div>
+              <ul class="rows">
+                <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Reply.docx</span><span class="path">Litigation › Shared Documents › Matter 123</span><span class="when">Yesterday · you</span><span class="sm sm-s">S</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Opposition to <mark>Motion</mark> to <mark>Dismiss</mark>.docx</span><span class="path">My files › Hale v. Corder</span><span class="when">Mon · you</span><span class="sm sm-o">O</span></li>
+                <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Order on <mark>Motion</mark> to <mark>Dismiss</mark> (Doc. 42).pdf</span><span class="path">Litigation › Shared Documents › Matter 118 › Orders</span><span class="when">2 Sep · T. Lindqvist</span><span class="sm sm-s">S</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="pk-foot">
+            <span class="keys"><span><kbd>esc</kbd> back to the list</span></span>
+            <span class="priv"><svg class="ic" viewBox="0 0 16 16"><path d="M8 1.5 13 3.5v4.2c0 3.2-2 5.8-5 6.8-3-1-5-3.6-5-6.8V3.5L8 1.5Z"/><path d="m5.8 8 1.6 1.6L10.4 6.4"/></svg>Documents travel from their source to this tab. recite's server never sees one.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h2>6 · Refusals</h2>
+    <p>A refusal is shown where the link or the row was, in the picker, as the same card a resolved link gets — coloured for whose problem it is.</p>
+    <ol>
+      <li><span class="n">12</span><span>Red is <em>you cannot</em>, amber is <em>recite will not</em>, and a failed sign-in is a status line over the results that still work, not a wall in front of them. Every card ends with the same fact — <em>nothing was downloaded</em>.</span></li>
+      <li><span class="n">·</span><span>No access names the owner and the folder, which the metadata call returns even when the download would be refused, and links to the provider's own request-access page.</span></li>
+      <li><span class="n">·</span><span>An expired or revoked saved sign-in is what the refresh token introduces: <code>invalid_grant</code> clears storage, the source goes hollow in the chips and the tree, and the other sources carry on. The query is kept.</span></li>
+    </ol>
+  </aside>
+</section>
+
+<!-- ── 7 · settings ─────────────────────────────────────────────────────────────── -->
+<section class="screen narrow" id="s7">
+  <div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>Settings</span></div>
+      <div class="drawer">
+        <div class="drawer-head"><h2>Settings</h2><span class="btn btn-quiet btn-small">✕</span></div>
+        <div class="drawer-body">
+          <div class="set-group faint-group"><h3>The manual</h3><div class="set-help">ALWD Guide to Legal Citation (8th ed.) · practice</div></div>
+          <div class="set-group faint-group"><h3>Court the document is going to</h3><div class="set-help">9th Cir.</div></div>
+          <div class="set-group" style="position:relative">
+            <span class="mk" style="top:-3px;right:0">13</span>
+            <h3>Connected sources</h3>
+            <div class="acct-row"><span class="sm sm-g">G</span><span class="who">Google Drive <span class="tag"><svg class="ic" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>stays signed in</span></span><span class="what">ana.ferreira@firm.example · since 12 Sep</span><span class="btn btn-small">Sign out</span></div>
+            <div class="set-help">Sign out removes the saved sign-in from this browser and revokes it with Google, so a copy of it would stop working too.</div>
+            <div class="acct-row"><span class="sm sm-o">O</span><span class="who">OneDrive <span class="tag"><svg class="ic" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>stays signed in</span></span><span class="what">ana.ferreira@firm.example · since today · one Microsoft sign-in with SharePoint</span><span class="btn btn-small">Sign out</span></div>
+            <div class="acct-row"><span class="sm sm-s">S</span><span class="who">SharePoint <span class="tag"><svg class="ic" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>stays signed in</span></span><span class="what">ana.ferreira@firm.example · since today · one Microsoft sign-in with OneDrive</span><span class="btn btn-small">Sign out</span></div>
+            <div class="set-help">Sign out removes the saved Microsoft sign-in from this browser, for OneDrive and SharePoint together. Microsoft does not revoke one on its own; it expires when unused, and you can end it for every device at myaccount.microsoft.com.</div>
+          </div>
+          <div class="set-group faint-group"><h3>Rules</h3><div class="set-help">82 rules under ALWD · 3 changed from the defaults</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h2>7 · Settings › Connected sources</h2>
+    <p>A group in the existing drawer, in its vocabulary. Three rows, one per source, the same shape as a picker row.</p>
+    <ol>
+      <li><span class="n">13</span><span>OneDrive and SharePoint each have a row because each is a source in the picker, and each row says it shares one Microsoft sign-in with the other — so that signing out of one and seeing the other go too is expected, not a bug.</span></li>
+      <li><span class="n">·</span><span>The help sentence under Google says <em>revokes</em>; the one under Microsoft says <em>expires</em>. A sentence that served both would be false for one.</span></li>
+      <li><span class="n">·</span><span>A source the deployment has not configured has no row. A signed-out one shows <em>Connect</em> in place of <em>Sign out</em>, as the picker does.</span></li>
+    </ol>
+  </aside>
+</section>
+
+<!-- ── 8 · phone ────────────────────────────────────────────────────────────────── -->
+<section class="screen narrow" id="s8">
+  <div>
+    <div class="frame phone">
+      <div class="frame-bar"><span>14:05</span></div>
+      <div class="picker" style="position:relative">
+        <span class="mk" style="top:10px;right:10px">14</span>
+        <div class="pk-search">
+          <svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+          <span class="pk-q">motion dismiss<span class="caret"></span></span>
+          <span class="btn btn-quiet btn-small" style="margin-right:-8px">Cancel</span>
+        </div>
+        <div class="pk-filters">
+          <span class="src is-on">All <span class="n">12</span></span>
+          <span class="src"><span class="sm sm-g">G</span>Drive <span class="n">5</span></span>
+          <span class="src"><span class="sm sm-o">O</span>OneDrive <span class="n">2</span></span>
+          <span class="src"><span class="sm sm-s">S</span>SharePoint <span class="n">5</span></span>
+          <span class="src"><svg class="ic" viewBox="0 0 16 16"><path d="M1.5 4.5h4l1.5 1.5h7.5v7h-13z"/></svg>Browse</span>
+        </div>
+        <div class="pk-body">
+          <div class="pk-main">
+            <div class="pk-status"><b>12 results</b> · 0.4 s</div>
+            <ul class="rows">
+              <li class="row is-sel"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Draft 4</span><span class="path">Litigation › Matter 123 · 14:02 · R. Okafor</span><span class="sm sm-g">G</span></li>
+              <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Reply.docx</span><span class="path">Litigation › Matter 123 · yesterday · you</span><span class="sm sm-s">S</span></li>
+              <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Opposition to <mark>Motion</mark> to <mark>Dismiss</mark>.docx</span><span class="path">My files › Hale v. Corder · Mon · you</span><span class="sm sm-o">O</span></li>
+              <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Draft 3</span><span class="path">Litigation › Matter 123 › Superseded · 9 Sep</span><span class="sm sm-g">G</span></li>
+              <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Order on <mark>Motion</mark> to <mark>Dismiss</mark> (Doc. 42).pdf</span><span class="path">Matter 118 › Orders · 2 Sep · T. Lindqvist</span><span class="sm sm-s">S</span></li>
+              <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name">Memo — <mark>dismiss</mark>al standard under Rule 12(b)(6)</span><span class="path">My Drive › Working · 28 Aug · you</span><span class="sm sm-g">G</span></li>
+              <li class="row"><svg class="ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/><path d="M6 8h4M6 10.5h4"/></svg><span class="name"><mark>Motion</mark> to <mark>Dismiss</mark> — Hale (filed).pdf</span><span class="path">Appeals › Hale v. Corder · 14 Aug</span><span class="sm sm-s">S</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pk-foot"><span class="priv"><svg class="ic" viewBox="0 0 16 16"><path d="M8 1.5 13 3.5v4.2c0 3.2-2 5.8-5 6.8-3-1-5-3.6-5-6.8V3.5L8 1.5Z"/><path d="m5.8 8 1.6 1.6L10.4 6.4"/></svg>From its source to this tab. Never to recite's server.</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h2>8 · On a phone</h2>
+    <p>The picker is the whole screen. Search first, because on a phone you type; browse is one chip away.</p>
+    <ol>
+      <li><span class="n">14</span><span>The tree folds into a <em>Browse</em> chip at the end of the filter row, which opens the same roots as a list. Rows keep glyph, name, path-and-when, and the source mark; the separate time column goes, folded into the path line.</span></li>
+      <li><span class="n">·</span><span>The sign-in popup is a new tab; the callback page closes it and the <code>BroadcastChannel</code> reaches this one. If the popup is blocked, the sheet's button opens the sign-in in this tab and returns here.</span></li>
+    </ol>
+  </aside>
+</section>
+
+</div>
+<footer>Drawn from <code>web/public/assets/app.css</code>'s tokens and components. Plan: <code>docs/CLOUD-SOURCES.md</code>. Nothing here is implemented.</footer>
+
+<script>
+for (const group of document.querySelectorAll('[data-switch]')) {
+  const frame = group.nextElementSibling;
+  group.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-show]');
+    if (!b) return;
+    for (const o of group.querySelectorAll('button')) o.classList.toggle('is-on', o === b);
+    for (const s of frame.querySelectorAll('[data-state]')) s.hidden = s.dataset.state !== b.dataset.show;
+  });
+}
+for (const box of document.querySelectorAll('input[data-help]')) {
+  const wrap = box.closest('.check');
+  box.addEventListener('change', () => {
+    wrap.querySelector('[data-on]').hidden = !box.checked;
+    wrap.querySelector('[data-off]').hidden = box.checked;
+  });
+}
+const theme = document.querySelector('.theme');
+theme.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-theme]');
+  if (!b) return;
+  for (const o of theme.querySelectorAll('button')) o.classList.toggle('is-on', o === b);
+  if (b.dataset.theme === 'auto') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = b.dataset.theme;
+});
+</script>
+</body>
+</html>

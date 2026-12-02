@@ -1,0 +1,7 @@
+# The workspace's clippy.toml denies the calls that compile for wasm32-unknown-unknown and
+# then panic in a browser tab. Nothing in this directory is compiled for that target or
+# shipped anywhere: the fuzz targets run on the host, under libFuzzer, and the
+# `fuzz_target!` macro itself opens a file (libfuzzer-sys writes inputs out when
+# RUST_LIBFUZZER_DEBUG_PATH is set). Clippy reads the nearest clippy.toml, so this one
+# stands in for the workspace's here, and lists nothing.
+disallowed-methods = []

@@ -1,0 +1,287 @@
+== indigo.toml :: full-scotus
+  stats: 1 blocks, 64 bytes, 1 citations
+  - reporter-prefer-official [warning] Indigo R11.6.2, T1.1
+    at: block 0 (paragraph 1) 45..51 line 1 col 46
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 2019 decision has been published.
+
+== indigo.toml :: full-circuit
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== indigo.toml :: full-district-pincite
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== indigo.toml :: full-state-high
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== indigo.toml :: full-state-inter
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== indigo.toml :: full-nevada
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== indigo.toml :: court-omitted
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== indigo.toml :: louisiana-court
+  stats: 1 blocks, 86 bytes, 1 citations
+
+== indigo.toml :: official-state-reporter
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== indigo.toml :: in-rem-party
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== indigo.toml :: parallel-state
+  stats: 1 blocks, 59 bytes, 2 citations
+
+== indigo.toml :: parallel-with-pincites
+  stats: 1 blocks, 91 bytes, 2 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 18..29 line 1 col 19
+    msg: abbreviate "Enterprises" as "Enters." in a case name
+    snippet: "Enterprises"
+    suggest: "Enters."
+
+== indigo.toml :: pincite-with-parenthetical
+  stats: 1 blocks, 104 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 20..27 line 1 col 21
+    msg: abbreviate "Records" as "Recs." in a case name
+    snippet: "Records"
+    suggest: "Recs."
+
+== indigo.toml :: nonconsecutive-pages
+  stats: 1 blocks, 88 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 10..19 line 1 col 11
+    msg: abbreviate "Secretary" as "Sec'y" in a case name
+    snippet: "Secretary"
+    suggest: "Sec'y"
+
+== indigo.toml :: elided-span
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== indigo.toml :: elided-span-en-dash
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== indigo.toml :: elided-span-district
+  stats: 1 blocks, 75 bytes, 1 citations
+
+== indigo.toml :: span-across-a-hundred
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== indigo.toml :: footnote-pincite
+  stats: 1 blocks, 73 bytes, 1 citations
+
+== indigo.toml :: star-pagination
+  stats: 1 blocks, 82 bytes, 1 citations
+
+== indigo.toml :: star-pagination-westlaw
+  stats: 1 blocks, 88 bytes, 1 citations
+
+== indigo.toml :: united-states-party
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== indigo.toml :: state-party
+  stats: 1 blocks, 64 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 0..7 line 1 col 1
+    msg: abbreviate "Western" as "W." in a case name
+    snippet: "Western"
+    suggest: "W."
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 14..23 line 1 col 15
+    msg: abbreviate "Telegraph" as "Tel." in a case name
+    snippet: "Telegraph"
+    suggest: "Tel."
+
+== indigo.toml :: agency-initials
+  stats: 1 blocks, 54 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 9..21 line 1 col 10
+    msg: abbreviate "Broadcasting" as "Broad." in a case name
+    snippet: "Broadcasting"
+    suggest: "Broad."
+
+== indigo.toml :: agency-initials-first
+  stats: 1 blocks, 37 bytes, 1 citations
+
+== indigo.toml :: abbreviated-name
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== indigo.toml :: history-affirmed
+  stats: 1 blocks, 114 bytes, 2 citations
+
+== indigo.toml :: history-chain
+  stats: 1 blocks, 147 bytes, 3 citations
+
+== indigo.toml :: history-sub-nom
+  stats: 1 blocks, 108 bytes, 2 citations
+
+== indigo.toml :: weight-dissent
+  stats: 1 blocks, 76 bytes, 1 citations
+
+== indigo.toml :: weight-per-curiam
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== indigo.toml :: weight-enslaved
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== indigo.toml :: short-form-case
+  stats: 1 blocks, 121 bytes, 2 citations
+
+== indigo.toml :: short-form-second-party
+  stats: 1 blocks, 100 bytes, 2 citations
+
+== indigo.toml :: id-after-single-source
+  stats: 1 blocks, 97 bytes, 2 citations
+  - reporter-prefer-official [warning] Indigo R11.6.2, T1.1
+    at: block 0 (paragraph 1) 36..42 line 1 col 37
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 2021 decision has been published.
+
+== indigo.toml :: supra-for-a-book
+  stats: 1 blocks, 87 bytes, 2 citations
+
+== indigo.toml :: signal-eg
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== indigo.toml :: signal-see-eg
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== indigo.toml :: signal-see
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== indigo.toml :: signal-but-see
+  stats: 1 blocks, 72 bytes, 1 citations
+  - reporter-prefer-official [warning] Indigo R11.6.2, T1.1
+    at: block 0 (paragraph 1) 53..59 line 1 col 54
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 2019 decision has been published.
+
+== indigo.toml :: signal-cf
+  stats: 1 blocks, 102 bytes, 1 citations
+
+== indigo.toml :: usc-no-year
+  stats: 1 blocks, 17 bytes, 1 citations
+
+== indigo.toml :: usc-span
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== indigo.toml :: usc-supplement
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== indigo.toml :: usc-annotated
+  stats: 1 blocks, 25 bytes, 1 citations
+
+== indigo.toml :: cfr-with-year
+  stats: 1 blocks, 26 bytes, 1 citations
+
+== indigo.toml :: cfr-scattered
+  stats: 1 blocks, 68 bytes, 0 citations
+
+== indigo.toml :: statute-span-to
+  stats: 1 blocks, 90 bytes, 1 citations
+
+== indigo.toml :: spaced-ellipsis
+  stats: 1 blocks, 194 bytes, 1 citations
+  - reporter-prefer-official [warning] Indigo R11.6.2, T1.1
+    at: block 0 (paragraph 1) 169..175 line 1 col 170
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 2021 decision has been published.
+
+== indigo.toml :: et-seq-forbidden
+  stats: 1 blocks, 31 bytes, 1 citations
+  - section-et-seq [warning] Indigo R5.2.3
+    at: block 0 (paragraph 1) 19..23 line 1 col 18
+    msg: set out the actual span of sections rather than "et seq."
+    snippet: "2601"
+    note: "Et seq." means only "and the following"; give the last section.
+
+== indigo.toml :: cfr-without-a-year
+  stats: 1 blocks, 27 bytes, 1 citations
+  - cfr-date-missing [warning] Indigo R19.1.1
+    at: block 0 (paragraph 1) 4..26 line 1 col 5
+    msg: a citation to the Code of Federal Regulations gives the year of the edition cited
+    snippet: "17 C.F.R. § 240.10b-5"
+    note: For example: 17 C.F.R. § 240.10b-5 (2025).
+
+== indigo.toml :: unspaced-section-symbol
+  stats: 1 blocks, 40 bytes, 1 citations
+  - section-symbol-spacing [warning] Indigo R5.2.1
+    at: block 0 (paragraph 1) 33..35 line 1 col 34
+    msg: put a space between the section symbol and the section number
+    snippet: "§"
+    suggest: "§ "
+
+== indigo.toml :: page-abbreviation
+  stats: 1 blocks, 41 bytes, 1 citations
+  - pincite-page-abbreviation [warning] Indigo R5.1.1
+    at: block 0 (paragraph 1) 27..30 line 1 col 28
+    msg: drop "p." before the page number; a citation gives the page alone
+    snippet: "p. "
+    suggest: ""
+
+== indigo.toml :: supra-for-a-case
+  stats: 1 blocks, 84 bytes, 2 citations
+  - supra-for-case [error] Indigo R6.2.3
+    at: block 0 (paragraph 1) 70..75 line 1 col 71
+    msg: "Roe" may not be cited with "supra"; use the source's own short form
+    snippet: "supra"
+    note: Cases, statutes, constitutions, regulations, and legislative materials all take their own short forms rather than supra.
+
+== indigo.toml :: id-after-a-string-citation
+  stats: 1 blocks, 158 bytes, 3 citations
+  - id-after-string-cite [error] Indigo R15.3.3
+    at: block 0 (paragraph 1) 147..150 line 1 col 148
+    msg: the preceding citation contains 2 authorities, so "Id." is ambiguous
+    snippet: "Id."
+
+== indigo.toml :: us-abbreviated-as-a-party
+  stats: 1 blocks, 63 bytes, 1 citations
+  - case-name-united-states [error] Indigo R11.5.8
+    at: block 0 (paragraph 1) 0..4 line 1 col 1
+    msg: the United States as a party is written "United States", not "U.S."
+    snippet: "U.S."
+    suggest: "United States"
+
+== indigo.toml :: et-al-in-a-case-name
+  stats: 1 blocks, 83 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 16..25 line 1 col 17
+    msg: abbreviate "Insurance" as "Ins." in a case name
+    snippet: "Insurance"
+    suggest: "Ins."
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 7..15 line 1 col 8
+    msg: abbreviate "American" as "Am." in a case name
+    snippet: "American"
+    suggest: "Am."
+  - case-name-et-al [warning] Indigo R11.5.5
+    at: block 0 (paragraph 1) 30..36 line 1 col 31
+    msg: omit "et al."; name only the first party on each side
+    snippet: "et al."
+    suggest: ""
+
+== indigo.toml :: ordinal-form
+  stats: 1 blocks, 39 bytes, 1 citations
+  - reporter-ordinal-form [error] Indigo R7.2
+    at: block 0 (paragraph 1) 15..20 line 1 col 16
+    msg: reporter series ordinal written as "F.3rd"; the citation form is "F.3d"
+    snippet: "F.3rd"
+    suggest: "F.3d"
+
+== indigo.toml :: session-law
+  stats: 1 blocks, 103 bytes, 1 citations
+
+== indigo.toml :: session-law-no-pincite
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== indigo.toml :: id-after-a-session-law
+  stats: 1 blocks, 72 bytes, 2 citations
+

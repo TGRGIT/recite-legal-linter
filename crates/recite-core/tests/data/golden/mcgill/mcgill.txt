@@ -1,0 +1,331 @@
+== mcgill.toml :: neutral-scc
+  stats: 1 blocks, 24 bytes, 1 citations
+
+== mcgill.toml :: neutral-onca
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== mcgill.toml :: neutral-bcca
+  stats: 1 blocks, 27 bytes, 1 citations
+
+== mcgill.toml :: neutral-abca
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== mcgill.toml :: neutral-nspc
+  stats: 1 blocks, 28 bytes, 1 citations
+
+== mcgill.toml :: neutral-bcsc
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== mcgill.toml :: neutral-scc-accent
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== mcgill.toml :: neutral-skca
+  stats: 1 blocks, 24 bytes, 1 citations
+
+== mcgill.toml :: neutral-abkb
+  stats: 1 blocks, 26 bytes, 1 citations
+
+== mcgill.toml :: neutral-abqb
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== mcgill.toml :: neutral-pinpoint
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== mcgill.toml :: neutral-para-span
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== mcgill.toml :: neutral-para-list
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== mcgill.toml :: neutral-fca
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== mcgill.toml :: neutral-scc-para
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== mcgill.toml :: neutral-agency-party
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== mcgill.toml :: neutral-parallel-scr
+  stats: 1 blocks, 46 bytes, 2 citations
+
+== mcgill.toml :: neutral-parallel-pinpoint
+  stats: 1 blocks, 61 bytes, 2 citations
+
+== mcgill.toml :: neutral-parallel-dlr
+  stats: 1 blocks, 57 bytes, 2 citations
+
+== mcgill.toml :: neutral-parallel-arsenault
+  stats: 1 blocks, 69 bytes, 2 citations
+
+== mcgill.toml :: square-scr-parallel
+  stats: 1 blocks, 48 bytes, 2 citations
+
+== mcgill.toml :: square-scr-alone
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== mcgill.toml :: square-scr-kmart
+  stats: 1 blocks, 74 bytes, 2 citations
+
+== mcgill.toml :: square-wwr
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== mcgill.toml :: square-scr-page-pinpoint
+  stats: 1 blocks, 60 bytes, 2 citations
+
+== mcgill.toml :: square-fc
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== mcgill.toml :: round-sask-r
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== mcgill.toml :: round-sask-r-ca
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== mcgill.toml :: round-bclr
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== mcgill.toml :: round-bclr-span
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== mcgill.toml :: round-bclr-first-series
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== mcgill.toml :: round-or-2d
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== mcgill.toml :: round-dlr-4th
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== mcgill.toml :: round-er
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== mcgill.toml :: round-dlr-ont-hc
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== mcgill.toml :: canlii-onca
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== mcgill.toml :: canlii-scc
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== mcgill.toml :: canlii-para
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== mcgill.toml :: ibid-after-full
+  stats: 1 blocks, 41 bytes, 2 citations
+
+== mcgill.toml :: ibid-bare-ends-the-sentence
+  stats: 1 blocks, 29 bytes, 2 citations
+
+== mcgill.toml :: supra-for-a-case
+  stats: 1 blocks, 99 bytes, 2 citations
+
+== mcgill.toml :: supra-for-a-case-bare
+  stats: 1 blocks, 96 bytes, 2 citations
+
+== mcgill.toml :: signal-see
+  stats: 1 blocks, 28 bytes, 1 citations
+
+== mcgill.toml :: signal-see-eg
+  stats: 1 blocks, 37 bytes, 1 citations
+
+== mcgill.toml :: signal-but-see
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== mcgill.toml :: signal-contra
+  stats: 1 blocks, 31 bytes, 1 citations
+
+== mcgill.toml :: signal-cf
+  stats: 1 blocks, 27 bytes, 1 citations
+
+== mcgill.toml :: signal-see-generally
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== mcgill.toml :: statute-criminal-code
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== mcgill.toml :: statute-multiple-sections
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== mcgill.toml :: statute-dotted-chapter
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== mcgill.toml :: statute-annual
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== mcgill.toml :: statute-supplement
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== mcgill.toml :: prose-not-a-neutral-citation
+  stats: 1 blocks, 34 bytes, 0 citations
+
+== mcgill.toml :: prose-plain
+  stats: 1 blocks, 67 bytes, 0 citations
+
+== mcgill.toml :: square-year-on-a-volume-reporter
+  stats: 1 blocks, 48 bytes, 1 citations
+  - year-bracket-form [error] McGill 3.4, 3.7
+    at: block 0 (paragraph 1) 15..21 line 1 col 16
+    msg: DLR (4th) is organised by volume, so its year takes round brackets: (1990)
+    snippet: "[1990]"
+    suggest: "(1990)"
+    note: A reporter whose volume numbers restart each year carries the year in square brackets, where it is part of the citation; one whose volumes run on carries it in round brackets, where it is not.
+
+== mcgill.toml :: round-year-on-a-yearly-reporter
+  stats: 1 blocks, 42 bytes, 1 citations
+  - year-bracket-form [error] McGill 3.4, 3.7
+    at: block 0 (paragraph 1) 14..20 line 1 col 15
+    msg: WWR is organised by year, so its year takes square brackets: [2003]
+    snippet: "(2003)"
+    suggest: "[2003]"
+    note: A reporter whose volume numbers restart each year carries the year in square brackets, where it is part of the citation; one whose volumes run on carries it in round brackets, where it is not.
+
+== mcgill.toml :: missing-comma-after-a-round-year
+  stats: 1 blocks, 47 bytes, 1 citations
+  - year-bracket-comma [warning] McGill 3.4
+    at: block 0 (paragraph 1) 14..20 line 1 col 15
+    msg: a round-bracketed year is not part of the citation, so the comma after the style of cause comes after it
+    snippet: "(1990)"
+
+== mcgill.toml :: american-versus-separator
+  stats: 1 blocks, 25 bytes, 1 citations
+  - case-name-versus [error] McGill 3.3
+    at: block 0 (paragraph 1) 2..4 line 1 col 3
+    msg: case names use "v", not "v."
+    snippet: "v."
+    suggest: "v"
+
+== mcgill.toml :: american-id-keyword
+  stats: 1 blocks, 39 bytes, 2 citations
+  - id-form [error] McGill 1.4.2
+    at: block 0 (paragraph 1) 25..28 line 1 col 26
+    msg: this manual's short form for the same source is "Ibid", not "Id."
+    snippet: "Id."
+    suggest: "Ibid"
+
+== mcgill.toml :: ibid-with-a-period
+  stats: 1 blocks, 41 bytes, 2 citations
+  - id-form [error] McGill 1.4.2
+    at: block 0 (paragraph 1) 25..30 line 1 col 26
+    msg: "Ibid." takes no period in this manual
+    snippet: "Ibid."
+    suggest: "Ibid"
+
+== mcgill.toml :: american-section-symbol
+  stats: 1 blocks, 40 bytes, 1 citations
+  - statute-section-symbol [error] McGill 2.1
+    at: block 0 (paragraph 1) 33..35 line 1 col 34
+    msg: this manual writes a statutory section "s", not "§"
+    snippet: "§"
+    suggest: "s"
+
+== mcgill.toml :: american-signal-commas
+  stats: 1 blocks, 35 bytes, 1 citations
+  - signal-punctuation [warning] McGill 1.3.6
+    at: block 0 (paragraph 1) 0..10 line 1 col 1
+    msg: the signal "See e.g." is written "See, e.g.,"
+    snippet: "See, e.g.,"
+    suggest: "See e.g."
+
+== mcgill.toml :: canlii-without-a-court
+  stats: 1 blocks, 29 bytes, 1 citations
+  - court-parenthetical-missing [error] McGill 3.9, App B
+    at: block 0 (paragraph 1) 17..23 line 1 col 18
+    msg: CanLII does not identify the deciding court; name it before the year
+    snippet: "CanLII"
+
+== mcgill.toml :: american-corporate-period
+  stats: 1 blocks, 33 bytes, 1 citations
+  - case-name-abbreviation-form [warning] McGill 3.3
+    at: block 0 (paragraph 1) 13..17 line 1 col 14
+    msg: "Ltd." is not the citation form; this manual abbreviates it "Ltd"
+    snippet: "Ltd."
+    suggest: "Ltd"
+
+== mcgill.toml :: ibid-after-a-statute
+  stats: 1 blocks, 52 bytes, 2 citations
+
+== mcgill.toml :: statute-regulation
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== mcgill.toml :: statute-sor
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== mcgill.toml :: statute-manitoba
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== mcgill.toml :: statute-session
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== mcgill.toml :: supra-after-a-statute
+  stats: 1 blocks, 75 bytes, 2 citations
+
+== mcgill.toml :: square-year-missing-its-comma
+  stats: 1 blocks, 30 bytes, 1 citations
+  - year-bracket-comma [warning] McGill 3.4
+    at: block 0 (paragraph 1) 14..20 line 1 col 15
+    msg: a square-bracketed year is part of the citation, so the comma after the style of cause comes before it
+    snippet: "[1987]"
+
+== mcgill.toml :: clean-square-year-with-its-comma
+  stats: 1 blocks, 31 bytes, 1 citations
+
+== mcgill.toml :: clean-leading-year-and-court-parenthetical
+  stats: 1 blocks, 51 bytes, 1 citations
+  - court-parenthetical-unnecessary [warning] McGill 3.9, App B
+    at: block 0 (paragraph 1) 46..49 line 1 col 47
+    msg: omit the court: SCR is published only by the Supreme Court of Canada
+    snippet: "SCC"
+    suggest: ""
+
+== mcgill.toml :: clean-non-breaking-space-before-the-year
+  stats: 1 blocks, 41 bytes, 1 citations
+  - court-parenthetical-unnecessary [warning] McGill 3.9, App B
+    at: block 0 (paragraph 1) 31..34 line 1 col 32
+    msg: omit the court: SCR is published only by the Supreme Court of Canada
+    snippet: "SCC"
+    suggest: ""
+
+== mcgill.toml :: squashed-court-identifier-is-reported-not-dropped
+  stats: 1 blocks, 26 bytes, 1 citations
+  - reporter-unknown [warning] McGill 3.7.2, App C
+    at: block 0 (paragraph 1) 16..21 line 1 col 17
+    msg: "SUPCT" is not a reporter recite recognises
+    snippet: "SUPCT"
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+
+== mcgill.toml :: clean-section-symbol-inside-a-quotation
+  stats: 1 blocks, 68 bytes, 0 citations
+
+== mcgill.toml :: section-symbol-on-a-canadian-statute
+  stats: 1 blocks, 33 bytes, 0 citations
+  - statute-section-symbol [error] McGill 2.1
+    at: block 0 (paragraph 1) 18..20 line 1 col 19
+    msg: this manual writes a statutory section "s", not "§"
+    snippet: "§"
+    suggest: "s"
+
+== mcgill.toml :: ontario-reports-third-series
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== mcgill.toml :: ontario-reports-written-the-american-way
+  stats: 1 blocks, 61 bytes, 1 citations
+  - reporter-series-year [warning] McGill 3.7.3
+    at: block 0 (paragraph 1) 47..51 line 1 col 48
+    msg: OR covers 1882–1973; a 2003 decision belongs in OR (3d)
+    snippet: "O.R."
+    suggest: "OR (3d)"
+  - reporter-spacing [warning] McGill 3.7, App C
+    at: block 0 (paragraph 1) 47..51 line 1 col 48
+    msg: "O.R." should be written "OR"
+    snippet: "O.R."
+    suggest: "OR"
+    note: Adjacent single capitals close up (S.W.2d); abbreviations of two or more letters are set off by a space (S. Ct., F. Supp.).
+  - year-bracket-form [error] McGill 3.4, 3.7
+    at: block 0 (paragraph 1) 36..42 line 1 col 37
+    msg: OR is organised by year, so its year takes square brackets: [2003]
+    snippet: "(2003)"
+    suggest: "[2003]"
+    note: A reporter whose volume numbers restart each year carries the year in square brackets, where it is part of the citation; one whose volumes run on carries it in round brackets, where it is not.
+

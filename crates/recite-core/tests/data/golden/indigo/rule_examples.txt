@@ -1,0 +1,3771 @@
+== rule_examples.toml :: ch02-placement#001
+  stats: 1 blocks, 115 bytes, 1 citations
+
+== rule_examples.toml :: ch02-placement#002
+  stats: 1 blocks, 260 bytes, 2 citations
+
+== rule_examples.toml :: ch02-placement#003
+  stats: 1 blocks, 94 bytes, 1 citations
+
+== rule_examples.toml :: ch02-placement#004
+  stats: 1 blocks, 222 bytes, 1 citations
+
+== rule_examples.toml :: ch02-placement#005
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: ch02-placement#006
+  stats: 2 blocks, 153 bytes, 1 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 1 (paragraph 2) 0..29 line 3 col 1
+    msg: full citation has no case name
+    snippet: "259 U.S. 276, 284–85 (1922)"
+
+== rule_examples.toml :: ch02-placement#007
+  stats: 2 blocks, 129 bytes, 1 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 1 (paragraph 2) 0..29 line 3 col 1
+    msg: full citation has no case name
+    snippet: "259 U.S. 276, 284–85 (1922)"
+
+== rule_examples.toml :: ch02-placement#008
+  stats: 3 blocks, 512 bytes, 3 citations
+
+== rule_examples.toml :: ch03-signals#001
+  stats: 1 blocks, 141 bytes, 1 citations
+
+== rule_examples.toml :: ch03-signals#002
+  stats: 1 blocks, 191 bytes, 1 citations
+
+== rule_examples.toml :: ch03-signals#003
+  stats: 1 blocks, 195 bytes, 1 citations
+
+== rule_examples.toml :: ch03-signals#004
+  stats: 1 blocks, 169 bytes, 1 citations
+
+== rule_examples.toml :: ch03-signals#005
+  stats: 1 blocks, 252 bytes, 2 citations
+
+== rule_examples.toml :: ch03-signals#006
+  stats: 1 blocks, 252 bytes, 2 citations
+  - signal-punctuation [warning] Indigo R4.5, R4.6.2
+    at: block 0 (paragraph 1) 82..85 line 1 col 83
+    msg: a signal that begins a citation clause is lower case: "see"
+    snippet: "See"
+    suggest: "see"
+
+== rule_examples.toml :: ch03-signals#007
+  stats: 1 blocks, 407 bytes, 4 citations
+
+== rule_examples.toml :: ch03-signals#008
+  stats: 1 blocks, 244 bytes, 3 citations
+
+== rule_examples.toml :: ch03-signals#009
+  stats: 2 blocks, 248 bytes, 3 citations
+
+== rule_examples.toml :: ch03-signals#010
+  stats: 2 blocks, 133 bytes, 1 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 1 (paragraph 2) 0..19 line 3 col 1
+    msg: full citation has no case name
+    snippet: "508 U.S. 248 (1993)"
+
+== rule_examples.toml :: ch03-signals#011
+  stats: 2 blocks, 137 bytes, 1 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 1 (paragraph 2) 4..23 line 3 col 5
+    msg: full citation has no case name
+    snippet: "508 U.S. 248 (1993)"
+
+== rule_examples.toml :: ch03-signals#012
+  stats: 1 blocks, 141 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 99..109 line 1 col 100
+    msg: abbreviate "Associates" as "Assocs." in a case name
+    snippet: "Associates"
+    suggest: "Assocs."
+
+== rule_examples.toml :: ch03-signals#013
+  stats: 1 blocks, 145 bytes, 1 citations
+
+== rule_examples.toml :: ch03-signals#014
+  stats: 1 blocks, 138 bytes, 1 citations
+
+== rule_examples.toml :: ch04-order#001
+  stats: 1 blocks, 312 bytes, 4 citations
+
+== rule_examples.toml :: ch04-order#002
+  stats: 1 blocks, 266 bytes, 3 citations
+
+== rule_examples.toml :: ch05-parentheticals#001
+  stats: 1 blocks, 274 bytes, 2 citations
+
+== rule_examples.toml :: ch05-parentheticals#002
+  stats: 1 blocks, 117 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#003
+  stats: 1 blocks, 185 bytes, 2 citations
+
+== rule_examples.toml :: ch05-parentheticals#004
+  stats: 1 blocks, 260 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#005
+  stats: 1 blocks, 205 bytes, 2 citations
+
+== rule_examples.toml :: ch05-parentheticals#006
+  stats: 1 blocks, 106 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#007
+  stats: 1 blocks, 169 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#008
+  stats: 1 blocks, 106 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#009
+  stats: 1 blocks, 103 bytes, 2 citations
+
+== rule_examples.toml :: ch05-parentheticals#010
+  stats: 1 blocks, 104 bytes, 2 citations
+
+== rule_examples.toml :: ch05-parentheticals#011
+  stats: 1 blocks, 136 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#012
+  stats: 1 blocks, 208 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#013
+  stats: 1 blocks, 208 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#014
+  stats: 1 blocks, 236 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#015
+  stats: 1 blocks, 180 bytes, 1 citations
+
+== rule_examples.toml :: ch05-parentheticals#016
+  stats: 1 blocks, 236 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#001
+  stats: 1 blocks, 142 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#002
+  stats: 1 blocks, 336 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#003
+  stats: 1 blocks, 256 bytes, 2 citations
+
+== rule_examples.toml :: ch06-quotations#004
+  stats: 1 blocks, 242 bytes, 2 citations
+
+== rule_examples.toml :: ch06-quotations#005
+  stats: 2 blocks, 210 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#006
+  stats: 3 blocks, 668 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#007
+  stats: 3 blocks, 698 bytes, 2 citations
+
+== rule_examples.toml :: ch06-quotations#008
+  stats: 1 blocks, 500 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#009
+  stats: 4 blocks, 704 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#010
+  stats: 3 blocks, 653 bytes, 3 citations
+  - id-form [error] Indigo R6.2.2
+    at: block 1 (paragraph 2) 429..430 line 3 col 418
+    msg: no comma between "Id." and "at"
+    snippet: ","
+    suggest: ""
+  - id-form [error] Indigo R6.2.2
+    at: block 1 (paragraph 2) 529..530 line 3 col 514
+    msg: no comma between "Id." and "at"
+    snippet: ","
+    suggest: ""
+  - id-no-antecedent [error] Indigo R6.2.2
+    at: block 1 (paragraph 2) 426..429 line 3 col 415
+    msg: "Id." has no preceding authority to refer to
+    snippet: "Id."
+
+== rule_examples.toml :: ch06-quotations#011
+  stats: 3 blocks, 499 bytes, 3 citations
+  - page-range-abbreviated [warning] Indigo R5.1.2
+    at: block 1 (paragraph 2) 373..382 line 3 col 370
+    msg: drop the repetitious digits from a page span: 571-74, not 571-574
+    snippet: "571–574"
+    suggest: "571–74"
+
+== rule_examples.toml :: ch06-quotations#012
+  stats: 1 blocks, 364 bytes, 2 citations
+
+== rule_examples.toml :: ch06-quotations#013
+  stats: 1 blocks, 302 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#014
+  stats: 1 blocks, 364 bytes, 2 citations
+
+== rule_examples.toml :: ch06-quotations#015
+  stats: 1 blocks, 283 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#016
+  stats: 1 blocks, 122 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#017
+  stats: 1 blocks, 254 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#018
+  stats: 1 blocks, 152 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#001
+  stats: 1 blocks, 122 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#019
+  stats: 1 blocks, 254 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#002
+  stats: 1 blocks, 313 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#003
+  stats: 1 blocks, 243 bytes, 1 citations
+
+== rule_examples.toml :: ch02-placement#009
+  stats: 1 blocks, 220 bytes, 2 citations
+
+== rule_examples.toml :: ch07-omissions#004
+  stats: 3 blocks, 530 bytes, 2 citations
+
+== rule_examples.toml :: ch02-placement#010
+  stats: 1 blocks, 278 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#005
+  stats: 1 blocks, 181 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#006
+  stats: 1 blocks, 179 bytes, 1 citations
+  - ellipsis-form [warning] Indigo R8.3.1
+    at: block 0 (paragraph 1) 41..46 line 1 col 40
+    msg: an omission inside a quotation is three spaced points, with a space before and after
+    snippet: " … "
+    suggest: " . . . "
+    note: "…" is the single character a word processor substitutes for three typed periods; ALWD 7.8 says to override it.
+
+== rule_examples.toml :: ch07-omissions#007
+  stats: 1 blocks, 139 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#008
+  stats: 1 blocks, 138 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#009
+  stats: 1 blocks, 252 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#010
+  stats: 1 blocks, 307 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#011
+  stats: 1 blocks, 149 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#012
+  stats: 1 blocks, 191 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#013
+  stats: 1 blocks, 203 bytes, 1 citations
+  - ellipsis-form [warning] Indigo R8.3.1
+    at: block 0 (paragraph 1) 61..67 line 1 col 56
+    msg: a quotation never begins with an ellipsis
+    snippet: ". . . "
+    suggest: ""
+    note: ALWD 7.9(a): no ellipsis at the very start of a quoted passage.
+
+== rule_examples.toml :: ch07-omissions#014
+  stats: 1 blocks, 349 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#015
+  stats: 1 blocks, 353 bytes, 1 citations
+  - ellipsis-form [warning] Indigo R8.3.1
+    at: block 0 (paragraph 1) 3..9 line 1 col 2
+    msg: a quotation never begins with an ellipsis
+    snippet: ". . . "
+    suggest: ""
+    note: ALWD 7.9(a): no ellipsis at the very start of a quoted passage.
+
+== rule_examples.toml :: ch07-omissions#016
+  stats: 1 blocks, 185 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#017
+  stats: 1 blocks, 191 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#018
+  stats: 1 blocks, 350 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#019
+  stats: 1 blocks, 425 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#020
+  stats: 1 blocks, 418 bytes, 1 citations
+
+== rule_examples.toml :: ch07-omissions#021
+  stats: 1 blocks, 463 bytes, 1 citations
+
+== rule_examples.toml :: ch06-quotations#020
+  stats: 1 blocks, 165 bytes, 1 citations
+
+== rule_examples.toml :: ch08-typeface#001
+  stats: 1 blocks, 125 bytes, 2 citations
+
+== rule_examples.toml :: ch08-typeface#002
+  stats: 1 blocks, 218 bytes, 2 citations
+
+== rule_examples.toml :: ch08-typeface#003
+  stats: 1 blocks, 135 bytes, 1 citations
+
+== rule_examples.toml :: ch08-typeface#004
+  stats: 1 blocks, 89 bytes, 1 citations
+
+== rule_examples.toml :: ch08-typeface#005
+  stats: 1 blocks, 128 bytes, 1 citations
+
+== rule_examples.toml :: ch08-typeface#006
+  stats: 1 blocks, 31 bytes, 1 citations
+
+== rule_examples.toml :: ch08-typeface#007
+  stats: 1 blocks, 79 bytes, 0 citations
+
+== rule_examples.toml :: ch08-typeface#008
+  stats: 1 blocks, 93 bytes, 0 citations
+
+== rule_examples.toml :: ch09-abbrev#001
+  stats: 1 blocks, 37 bytes, 1 citations
+
+== rule_examples.toml :: ch09-abbrev#002
+  stats: 1 blocks, 188 bytes, 1 citations
+
+== rule_examples.toml :: ch09-abbrev#003
+  stats: 1 blocks, 173 bytes, 1 citations
+
+== rule_examples.toml :: ch10-capitalization#001
+  stats: 1 blocks, 136 bytes, 0 citations
+
+== rule_examples.toml :: ch11-numbers#001
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== rule_examples.toml :: ch11-numbers#002
+  stats: 1 blocks, 198 bytes, 1 citations
+
+== rule_examples.toml :: ch11-numbers#003
+  stats: 1 blocks, 199 bytes, 1 citations
+
+== rule_examples.toml :: ch11-numbers#004
+  stats: 1 blocks, 21 bytes, 0 citations
+
+== rule_examples.toml :: ch11-numbers#005
+  stats: 1 blocks, 21 bytes, 0 citations
+
+== rule_examples.toml :: ch11-numbers#006
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== rule_examples.toml :: ch11-numbers#007
+  stats: 1 blocks, 177 bytes, 1 citations
+  - section-symbol-plural [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 130..132 line 1 col 129
+    msg: "1132(c)(1)" names more than one section, so it takes §§
+    snippet: "§"
+    suggest: "§§"
+
+== rule_examples.toml :: ch11-numbers#008
+  stats: 1 blocks, 87 bytes, 1 citations
+
+== rule_examples.toml :: ch11-numbers#009
+  stats: 1 blocks, 99 bytes, 1 citations
+
+== rule_examples.toml :: ch11-numbers#010
+  stats: 1 blocks, 88 bytes, 1 citations
+
+== rule_examples.toml :: ch11-numbers#011
+  stats: 1 blocks, 95 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#001
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#002
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#003
+  stats: 1 blocks, 90 bytes, 0 citations
+
+== rule_examples.toml :: ch12-pages#004
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#005
+  stats: 1 blocks, 52 bytes, 0 citations
+
+== rule_examples.toml :: ch12-pages#006
+  stats: 1 blocks, 63 bytes, 0 citations
+
+== rule_examples.toml :: ch12-pages#007
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#008
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#009
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#010
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#011
+  stats: 1 blocks, 68 bytes, 1 citations
+  - nonconsecutive-pages-conjunction [error] Indigo R11.7.1
+    at: block 0 (paragraph 1) 51..60 line 1 col 52
+    msg: separate non-consecutive pages with a comma, not "&"
+    snippet: "142 & 146"
+    suggest: "142, 146"
+
+== rule_examples.toml :: ch12-pages#012
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#013
+  stats: 1 blocks, 63 bytes, 1 citations
+  - pincite-star-page [warning] Indigo R12.4.1
+    at: block 0 (paragraph 1) 51..55 line 1 col 52
+    msg: omit the asterisks a database shows for a print reporter's pages
+    snippet: "*147"
+    suggest: "147"
+
+== rule_examples.toml :: ch12-pages#014
+  stats: 1 blocks, 125 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#015
+  stats: 1 blocks, 126 bytes, 1 citations
+  - pincite-star-page [warning] Indigo R12.4.1
+    at: block 0 (paragraph 1) 93..100 line 1 col 94
+    msg: drop the star before the concluding number of a span: *4–5, not *4–*5
+    snippet: "*2–*3"
+    suggest: "*2–3"
+
+== rule_examples.toml :: ch12-pages#016
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#017
+  stats: 1 blocks, 104 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#018
+  stats: 1 blocks, 91 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#019
+  stats: 1 blocks, 106 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#020
+  stats: 1 blocks, 92 bytes, 1 citations
+  - pincite-star-page [warning] Indigo R12.4.1
+    at: block 0 (paragraph 1) 59..66 line 1 col 60
+    msg: drop the star before the concluding number of a span: *4–5, not *4–*5
+    snippet: "*2–*3"
+    suggest: "*2–3"
+
+== rule_examples.toml :: ch12-pages#021
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#022
+  stats: 1 blocks, 95 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#023
+  stats: 1 blocks, 90 bytes, 1 citations
+  - pincite-star-page [warning] Indigo R12.4.1
+    at: block 0 (paragraph 1) 63..64 line 1 col 64
+    msg: each scattered star page keeps its star: *3
+    snippet: "3"
+    suggest: "*3"
+
+== rule_examples.toml :: ch12-pages#024
+  stats: 1 blocks, 58 bytes, 1 citations
+  - nonconsecutive-pages-conjunction [error] Indigo R11.7.1
+    at: block 0 (paragraph 1) 41..50 line 1 col 42
+    msg: separate non-consecutive pages with a comma, not "&"
+    snippet: "251 & 255"
+    suggest: "251, 255"
+
+== rule_examples.toml :: ch12-pages#025
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#026
+  stats: 1 blocks, 64 bytes, 1 citations
+  - date-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 0..39 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Mertens v. Hewitt Assocs., 508 U.S. 248"
+
+== rule_examples.toml :: ch12-pages#027
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== rule_examples.toml :: ch12-pages#028
+  stats: 1 blocks, 64 bytes, 1 citations
+  - double-punctuation [error] Indigo R11.1
+    at: block 0 (paragraph 1) 47..49 line 1 col 48
+    msg: doubled period inside a citation
+    snippet: ".."
+
+== rule_examples.toml :: ch12-pages#029
+  stats: 1 blocks, 55 bytes, 1 citations
+  - date-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 0..39 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Mertens v. Hewitt Assocs., 508 U.S. 248"
+
+== rule_examples.toml :: ch13-sections#001
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#002
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#003
+  stats: 1 blocks, 31 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#004
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#005
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#006
+  stats: 1 blocks, 281 bytes, 2 citations
+
+== rule_examples.toml :: ch13-sections#007
+  stats: 1 blocks, 284 bytes, 2 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 0 (paragraph 1) 267..272 line 1 col 267
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at §"
+    suggest: "§"
+
+== rule_examples.toml :: ch13-sections#008
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#009
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#010
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#011
+  stats: 1 blocks, 35 bytes, 1 citations
+  - section-et-seq [warning] Indigo R5.2.3
+    at: block 0 (paragraph 1) 15..19 line 1 col 14
+    msg: set out the actual span of sections rather than "et seq."
+    snippet: "1681"
+    note: "Et seq." means only "and the following"; give the last section.
+
+== rule_examples.toml :: ch13-sections#012
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#013
+  stats: 1 blocks, 37 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#014
+  stats: 1 blocks, 36 bytes, 1 citations
+  - section-symbol-plural [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 10..14 line 1 col 11
+    msg: "1446(b)–(c)" is a single section, so it takes §
+    snippet: "§§"
+    suggest: "§"
+
+== rule_examples.toml :: ch13-sections#015
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#016
+  stats: 1 blocks, 89 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#017
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#018
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== rule_examples.toml :: ch13-sections#019
+  stats: 1 blocks, 172 bytes, 2 citations
+
+== rule_examples.toml :: ch13-sections#020
+  stats: 1 blocks, 89 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#021
+  stats: 1 blocks, 151 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#022
+  stats: 1 blocks, 126 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#023
+  stats: 1 blocks, 61 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#024
+  stats: 1 blocks, 42 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#025
+  stats: 1 blocks, 41 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#026
+  stats: 1 blocks, 41 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#027
+  stats: 1 blocks, 81 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#028
+  stats: 1 blocks, 83 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#029
+  stats: 1 blocks, 83 bytes, 0 citations
+  - section-symbol-plural [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 48..52 line 1 col 49
+    msg: subdivisions within a single section or paragraph take one symbol: ¶ 12.04(a)
+    snippet: "¶¶"
+    suggest: "¶"
+
+== rule_examples.toml :: ch13-sections#030
+  stats: 1 blocks, 85 bytes, 0 citations
+  - section-symbol-plural [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 48..52 line 1 col 49
+    msg: subdivisions within a single section or paragraph take one symbol: ¶ 14-210(b)
+    snippet: "¶¶"
+    suggest: "¶"
+
+== rule_examples.toml :: ch13-sections#031
+  stats: 1 blocks, 85 bytes, 0 citations
+
+== rule_examples.toml :: ch13-sections#032
+  stats: 1 blocks, 87 bytes, 0 citations
+  - section-symbol-plural [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 48..52 line 1 col 49
+    msg: subdivisions within a single section or paragraph take one symbol: ¶ 12.04(a)
+    snippet: "¶¶"
+    suggest: "¶"
+
+== rule_examples.toml :: ch13-sections#033
+  stats: 1 blocks, 86 bytes, 0 citations
+
+== rule_examples.toml :: ch14-notes#001
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch14-notes#002
+  stats: 1 blocks, 68 bytes, 1 citations
+
+== rule_examples.toml :: ch14-notes#003
+  stats: 1 blocks, 73 bytes, 1 citations
+
+== rule_examples.toml :: ch14-notes#004
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch14-notes#005
+  stats: 1 blocks, 83 bytes, 2 citations
+
+== rule_examples.toml :: ch14-notes#006
+  stats: 1 blocks, 296 bytes, 2 citations
+
+== rule_examples.toml :: ch15-supplements#001
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== rule_examples.toml :: ch15-supplements#002
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== rule_examples.toml :: ch15-supplements#003
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch16-appended#001
+  stats: 1 blocks, 71 bytes, 1 citations
+  - date-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 0..51 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Morales v. Trans World Airlines, Inc., 504 U.S. 374"
+
+== rule_examples.toml :: ch16-subdivisions#001
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== rule_examples.toml :: ch17-crossrefs#001
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: ch17-crossrefs#002
+  stats: 1 blocks, 21 bytes, 1 citations
+
+== rule_examples.toml :: ch17-crossrefs#003
+  stats: 1 blocks, 100 bytes, 1 citations
+
+== rule_examples.toml :: ch17-crossrefs#004
+  stats: 1 blocks, 23 bytes, 1 citations
+
+== rule_examples.toml :: ch17-crossrefs#005
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: ch17-crossrefs#006
+  stats: 1 blocks, 20 bytes, 1 citations
+
+== rule_examples.toml :: ch17-crossrefs#007
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== rule_examples.toml :: ch17-crossrefs#008
+  stats: 1 blocks, 19 bytes, 1 citations
+
+== rule_examples.toml :: ch18-shortforms#001
+  stats: 1 blocks, 233 bytes, 2 citations
+
+== rule_examples.toml :: ch18-shortforms#002
+  stats: 1 blocks, 233 bytes, 2 citations
+  - id-form [error] Indigo R6.2.2
+    at: block 0 (paragraph 1) 222..225 line 1 col 221
+    msg: capitalise "Id." when it begins a citation sentence
+    snippet: "id."
+    suggest: "Id."
+
+== rule_examples.toml :: ch18-shortforms#003
+  stats: 1 blocks, 389 bytes, 3 citations
+
+== rule_examples.toml :: ch18-shortforms#004
+  stats: 1 blocks, 332 bytes, 3 citations
+
+== rule_examples.toml :: ch18-shortforms#005
+  stats: 1 blocks, 189 bytes, 2 citations
+
+== rule_examples.toml :: ch18-shortforms#006
+  stats: 1 blocks, 227 bytes, 2 citations
+
+== rule_examples.toml :: ch18-shortforms#007
+  stats: 1 blocks, 208 bytes, 2 citations
+
+== rule_examples.toml :: ch18-shortforms#008
+  stats: 1 blocks, 380 bytes, 3 citations
+
+== rule_examples.toml :: ch18-shortforms#009
+  stats: 1 blocks, 299 bytes, 3 citations
+
+== rule_examples.toml :: ch18-shortforms#010
+  stats: 1 blocks, 390 bytes, 4 citations
+
+== rule_examples.toml :: ch18-shortforms#011
+  stats: 2 blocks, 103 bytes, 2 citations
+
+== rule_examples.toml :: ch18-shortforms#012
+  stats: 1 blocks, 240 bytes, 2 citations
+
+== rule_examples.toml :: ch18-shortforms#013
+  stats: 2 blocks, 204 bytes, 1 citations
+
+== rule_examples.toml :: ch18-shortforms#014
+  stats: 3 blocks, 269 bytes, 4 citations
+
+== rule_examples.toml :: ch18-shortforms#015
+  stats: 3 blocks, 343 bytes, 2 citations
+
+== rule_examples.toml :: ch18-shortforms#016
+  stats: 3 blocks, 343 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#001
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#002
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#003
+  stats: 1 blocks, 41 bytes, 1 citations
+  - case-name-surname-suffix [warning] Indigo R11.5.1
+    at: block 0 (paragraph 1) 5..10 line 1 col 6
+    msg: omit the surname suffix "Jr."
+    snippet: ", Jr."
+    suggest: ""
+
+== rule_examples.toml :: ch19-cases-a#004
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#005
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#006
+  stats: 1 blocks, 92 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#007
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#008
+  stats: 1 blocks, 79 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#009
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#010
+  stats: 1 blocks, 67 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 15..28 line 1 col 16
+    msg: abbreviate "Manufacturers" as "Mfrs." in a case name
+    snippet: "Manufacturers"
+    suggest: "Mfrs."
+
+== rule_examples.toml :: ch19-cases-a#011
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#012
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#013
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#014
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#015
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#016
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#017
+  stats: 1 blocks, 72 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 0..13 line 1 col 1
+    msg: abbreviate "United States" as "U.S." in a case name
+    snippet: "United States"
+    suggest: "U.S."
+
+== rule_examples.toml :: ch19-cases-a#018
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#019
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#020
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#021
+  stats: 1 blocks, 77 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#022
+  stats: 1 blocks, 86 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 0..13 line 1 col 1
+    msg: abbreviate "United States" as "U.S." in a case name
+    snippet: "United States"
+    suggest: "U.S."
+
+== rule_examples.toml :: ch19-cases-a#023
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#024
+  stats: 1 blocks, 85 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#025
+  stats: 1 blocks, 125 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#026
+  stats: 1 blocks, 86 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#027
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#028
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#029
+  stats: 1 blocks, 84 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#030
+  stats: 1 blocks, 62 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#031
+  stats: 1 blocks, 91 bytes, 1 citations
+  - case-name-et-al [warning] Indigo R11.5.5
+    at: block 0 (paragraph 1) 53..59 line 1 col 54
+    msg: omit "et al."; name only the first party on each side
+    snippet: "et al."
+    suggest: ""
+
+== rule_examples.toml :: ch19-cases-a#032
+  stats: 1 blocks, 76 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#033
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#034
+  stats: 1 blocks, 33 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#035
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#036
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#037
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#038
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#039
+  stats: 1 blocks, 86 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#040
+  stats: 1 blocks, 91 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#041
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#042
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#043
+  stats: 1 blocks, 73 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#044
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#045
+  stats: 1 blocks, 77 bytes, 1 citations
+  - case-name-leading-the [warning] Indigo R11.5.12
+    at: block 0 (paragraph 1) 25..29 line 1 col 26
+    msg: omit "The" as the first word of a party's name: "Goodyear Tire & Rubber Co."
+    snippet: "The "
+    suggest: ""
+
+== rule_examples.toml :: ch19-cases-a#046
+  stats: 1 blocks, 32 bytes, 1 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 0 (paragraph 1) 12..31 line 1 col 13
+    msg: full citation has no case name
+    snippet: "114 U.S. 355 (1885)"
+
+== rule_examples.toml :: ch19-cases-a#047
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#048
+  stats: 1 blocks, 62 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-a#049
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#050
+  stats: 1 blocks, 47 bytes, 1 citations
+  - nominative-reporter-mismatch [error] Indigo T1.1
+    at: block 0 (paragraph 1) 24..35 line 1 col 25
+    msg: volume 25 of United States Reports is volume 12 of Wheat., not (11 Wheat.)
+    snippet: "(11 Wheat.)"
+    suggest: "(12 Wheat.)"
+
+== rule_examples.toml :: ch19-cases-a#051
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#052
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#053
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#054
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#055
+  stats: 1 blocks, 77 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#056
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#057
+  stats: 1 blocks, 82 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#058
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#059
+  stats: 1 blocks, 90 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#060
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#061
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#062
+  stats: 1 blocks, 57 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#063
+  stats: 1 blocks, 57 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#064
+  stats: 1 blocks, 88 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#065
+  stats: 1 blocks, 100 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#066
+  stats: 1 blocks, 93 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#067
+  stats: 1 blocks, 104 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#068
+  stats: 1 blocks, 68 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#069
+  stats: 1 blocks, 73 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#070
+  stats: 1 blocks, 72 bytes, 1 citations
+  - page-range-over-elided [warning] Indigo R5.1.2
+    at: block 0 (paragraph 1) 57..64 line 1 col 58
+    msg: a page span keeps the last two digits of the concluding number: 471-72, not 471-2
+    snippet: "471–2"
+    suggest: "471–72"
+
+== rule_examples.toml :: ch02-placement#011
+  stats: 1 blocks, 225 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#071
+  stats: 2 blocks, 96 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#072
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#073
+  stats: 3 blocks, 128 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#074
+  stats: 1 blocks, 112 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-a#075
+  stats: 1 blocks, 55 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#076
+  stats: 2 blocks, 182 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#077
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#078
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#079
+  stats: 1 blocks, 65 bytes, 1 citations
+  - case-name-united-states [error] Indigo R11.5.8
+    at: block 0 (paragraph 1) 0..24 line 1 col 1
+    msg: the United States as a party is written "United States", not "United States of America"
+    snippet: "United States of America"
+    suggest: "United States"
+
+== rule_examples.toml :: ch19-cases-a#080
+  stats: 1 blocks, 58 bytes, 1 citations
+  - court-parenthetical-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 52..56 line 1 col 53
+    msg: F. App'x does not identify the deciding court; name it before the year
+    snippet: "2011"
+
+== rule_examples.toml :: ch19-cases-a#081
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#082
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#083
+  stats: 1 blocks, 77 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#084
+  stats: 1 blocks, 102 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#085
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#086
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#087
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#088
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#089
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#090
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#091
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#092
+  stats: 1 blocks, 97 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#093
+  stats: 1 blocks, 109 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#094
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#095
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#096
+  stats: 1 blocks, 37 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#097
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#098
+  stats: 1 blocks, 55 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#099
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#100
+  stats: 1 blocks, 82 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#101
+  stats: 1 blocks, 106 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#102
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#103
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#104
+  stats: 1 blocks, 72 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#105
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#106
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#107
+  stats: 1 blocks, 37 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#108
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#109
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#110
+  stats: 1 blocks, 77 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#111
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#112
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#113
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#114
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#115
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#116
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#117
+  stats: 1 blocks, 45 bytes, 1 citations
+  - case-name-local-government [warning] Indigo R11.3.2
+    at: block 0 (paragraph 1) 0..5 line 1 col 1
+    msg: "Cnty." is not abbreviated when the local government is itself a party
+    snippet: "Cnty."
+    suggest: "County"
+
+== rule_examples.toml :: ch19-cases-a#118
+  stats: 1 blocks, 44 bytes, 1 citations
+  - case-name-local-government [warning] Indigo R11.3.2
+    at: block 0 (paragraph 1) 9..13 line 1 col 10
+    msg: "Twp." is not abbreviated when the local government is itself a party
+    snippet: "Twp."
+    suggest: "Township"
+
+== rule_examples.toml :: ch19-cases-a#119
+  stats: 1 blocks, 98 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-a#120
+  stats: 1 blocks, 94 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-a#121
+  stats: 1 blocks, 88 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-a#122
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#123
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-a#124
+  stats: 1 blocks, 42 bytes, 1 citations
+  - pincite-before-first-page [error] Indigo R11.7
+    at: block 0 (paragraph 1) 32..34 line 1 col 33
+    msg: pinpoint page 22 precedes page 160, where the opinion begins
+    snippet: "22"
+
+== rule_examples.toml :: ch19-cases-a#125
+  stats: 1 blocks, 48 bytes, 1 citations
+  - pincite-at-in-full-cite [error] Indigo R11.7
+    at: block 0 (paragraph 1) 32..35 line 1 col 33
+    msg: a full citation gives the pinpoint page after a comma, without "at"
+    snippet: "at "
+    suggest: ""
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 0 (paragraph 1) 32..37 line 1 col 33
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at ¶"
+    suggest: "¶"
+
+== rule_examples.toml :: ch19-cases-b#001
+  stats: 1 blocks, 86 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#002
+  stats: 1 blocks, 127 bytes, 5 citations
+
+== rule_examples.toml :: ch19-cases-b#003
+  stats: 1 blocks, 105 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#004
+  stats: 1 blocks, 127 bytes, 5 citations
+
+== rule_examples.toml :: ch19-cases-b#005
+  stats: 1 blocks, 127 bytes, 5 citations
+
+== rule_examples.toml :: ch19-cases-b#006
+  stats: 1 blocks, 188 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#007
+  stats: 1 blocks, 50 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#008
+  stats: 1 blocks, 58 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#009
+  stats: 1 blocks, 55 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#010
+  stats: 1 blocks, 84 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#011
+  stats: 1 blocks, 79 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#012
+  stats: 1 blocks, 208 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#013
+  stats: 1 blocks, 102 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#014
+  stats: 1 blocks, 61 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#015
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#016
+  stats: 1 blocks, 58 bytes, 1 citations
+  - court-parenthetical-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 52..56 line 1 col 53
+    msg: N.W.2d does not identify the deciding court; name it before the year
+    snippet: "2014"
+
+== rule_examples.toml :: ch19-cases-b#017
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#018
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#019
+  stats: 1 blocks, 54 bytes, 1 citations
+  - court-parenthetical-redundant [error] Indigo R12.3.1
+    at: block 0 (paragraph 1) 43..47 line 1 col 44
+    msg: omit the court: U.S. is published only by the Supreme Court of the United States
+    snippet: "U.S."
+    suggest: ""
+
+== rule_examples.toml :: ch19-cases-b#020
+  stats: 1 blocks, 59 bytes, 1 citations
+  - court-parenthetical-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 44..57 line 1 col 45
+    msg: U.S.L.W. does not identify the deciding court; name it before the year
+    snippet: "June 17, 2013"
+
+== rule_examples.toml :: ch19-cases-b#021
+  stats: 1 blocks, 48 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#022
+  stats: 1 blocks, 56 bytes, 1 citations
+  - date-form [warning] Indigo R12.1, R12.4.1
+    at: block 0 (paragraph 1) 42..54 line 1 col 43
+    msg: a case cited to a print reporter gives the year of decision only: 1996
+    snippet: "Feb. 5, 1996"
+    suggest: "1996"
+
+== rule_examples.toml :: ch19-cases-b#023
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#024
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#025
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#026
+  stats: 1 blocks, 94 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#027
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#028
+  stats: 1 blocks, 88 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#029
+  stats: 1 blocks, 56 bytes, 1 citations
+  - court-unknown [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 39..49 line 1 col 40
+    msg: "Minn. App." is not a court abbreviation recite recognises
+    snippet: "Minn. App."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== rule_examples.toml :: ch19-cases-b#030
+  stats: 1 blocks, 138 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#031
+  stats: 1 blocks, 202 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#032
+  stats: 1 blocks, 138 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#033
+  stats: 1 blocks, 100 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#034
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#035
+  stats: 1 blocks, 72 bytes, 1 citations
+  - court-abbreviation-form [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 48..65 line 1 col 49
+    msg: omit the division of the district court: "S.D. Ohio E. Div." is cited "S.D. Ohio"
+    snippet: "S.D. Ohio E. Div."
+    suggest: "S.D. Ohio"
+
+== rule_examples.toml :: ch19-cases-b#036
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#037
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#038
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#039
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#040
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#041
+  stats: 1 blocks, 164 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#042
+  stats: 1 blocks, 169 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#043
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#044
+  stats: 1 blocks, 57 bytes, 1 citations
+  - court-unknown [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 37..50 line 1 col 38
+    msg: "9th Cir. Cal." is not a court abbreviation recite recognises
+    snippet: "9th Cir. Cal."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== rule_examples.toml :: ch19-cases-b#045
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#046
+  stats: 1 blocks, 37 bytes, 1 citations
+  - reporter-prefer-official [warning] Indigo R11.6.2, T1.1
+    at: block 0 (paragraph 1) 19..25 line 1 col 20
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 2010 decision has been published.
+
+== rule_examples.toml :: ch19-cases-b#047
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#048
+  stats: 1 blocks, 56 bytes, 1 citations
+  - reporter-series-year [warning] Indigo R11.6.2, T1, T3
+    at: block 0 (paragraph 1) 31..35 line 1 col 32
+    msg: F.2d covers 1924–1993; a 2012 decision belongs in F.3d
+    snippet: "F.2d"
+    suggest: "F.3d"
+
+== rule_examples.toml :: ch19-cases-b#049
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#050
+  stats: 1 blocks, 57 bytes, 1 citations
+  - reporter-volume-year-anchor [warning] Indigo R11.6, T1.1
+    at: block 0 (paragraph 1) 37..45 line 1 col 38
+    msg: 373 U.S. covers roughly 1962, but the parenthetical says 1985
+    snippet: "373 U.S."
+    note: Volume and year disagree by 23 years; the tolerance is 6.
+
+== rule_examples.toml :: ch19-cases-b#051
+  stats: 1 blocks, 125 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#052
+  stats: 1 blocks, 93 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#053
+  stats: 1 blocks, 77 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#054
+  stats: 1 blocks, 117 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#055
+  stats: 1 blocks, 104 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#056
+  stats: 1 blocks, 94 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#057
+  stats: 1 blocks, 95 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#058
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#059
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#060
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#061
+  stats: 1 blocks, 76 bytes, 1 citations
+  - court-unknown [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 42..64 line 1 col 43
+    msg: "Former 5th Cir. Unit B" is not a court abbreviation recite recognises
+    snippet: "Former 5th Cir. Unit B"
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== rule_examples.toml :: ch19-cases-b#062
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#063
+  stats: 1 blocks, 90 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#064
+  stats: 1 blocks, 83 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#065
+  stats: 1 blocks, 149 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#066
+  stats: 1 blocks, 145 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#067
+  stats: 1 blocks, 115 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#068
+  stats: 1 blocks, 102 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#069
+  stats: 1 blocks, 115 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#070
+  stats: 1 blocks, 114 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-b#071
+  stats: 1 blocks, 290 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#072
+  stats: 1 blocks, 61 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#073
+  stats: 1 blocks, 290 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#074
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#075
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#076
+  stats: 1 blocks, 104 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#077
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#078
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#079
+  stats: 1 blocks, 58 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#080
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#081
+  stats: 3 blocks, 145 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#082
+  stats: 3 blocks, 126 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-b#083
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-b#084
+  stats: 1 blocks, 69 bytes, 1 citations
+  - reporter-prefer-official [warning] Indigo R11.6.2, T1.1
+    at: block 0 (paragraph 1) 27..33 line 1 col 28
+    msg: cite Supreme Court decisions to U.S.; S. Ct. is used only until the official citation is available
+    snippet: "S. Ct."
+    note: The U.S. citation for a 2009 decision has been published.
+
+== rule_examples.toml :: ch19-cases-c#001
+  stats: 2 blocks, 77 bytes, 4 citations
+
+== rule_examples.toml :: ch19-cases-c#002
+  stats: 2 blocks, 72 bytes, 4 citations
+
+== rule_examples.toml :: ch19-cases-c#003
+  stats: 2 blocks, 85 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#004
+  stats: 2 blocks, 83 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#005
+  stats: 2 blocks, 90 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#006
+  stats: 2 blocks, 172 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#007
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#008
+  stats: 1 blocks, 72 bytes, 1 citations
+  - reporter-nonstandard-name [warning] Indigo R11.6.2, T1, T3
+    at: block 0 (paragraph 1) 37..47 line 1 col 38
+    msg: "Fed. Appx." names the same reporter as "F. App'x", which is the citation form
+    snippet: "Fed. Appx."
+    suggest: "F. App'x"
+
+== rule_examples.toml :: ch19-cases-c#009
+  stats: 1 blocks, 116 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#010
+  stats: 1 blocks, 120 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#011
+  stats: 1 blocks, 113 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#012
+  stats: 2 blocks, 155 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#013
+  stats: 1 blocks, 107 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#014
+  stats: 1 blocks, 92 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#015
+  stats: 1 blocks, 104 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-b#085
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#016
+  stats: 1 blocks, 131 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#017
+  stats: 1 blocks, 242 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#018
+  stats: 1 blocks, 236 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#019
+  stats: 2 blocks, 137 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#020
+  stats: 2 blocks, 115 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#021
+  stats: 2 blocks, 128 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#022
+  stats: 1 blocks, 66 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#023
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#024
+  stats: 1 blocks, 69 bytes, 2 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 0 (paragraph 1) 44..49 line 1 col 45
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at ¶"
+    suggest: "¶"
+
+== rule_examples.toml :: ch19-cases-c#025
+  stats: 1 blocks, 86 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#026
+  stats: 2 blocks, 100 bytes, 4 citations
+
+== rule_examples.toml :: app2-local-rules#001
+  stats: 2 blocks, 93 bytes, 3 citations
+
+== rule_examples.toml :: app2-local-rules#002
+  stats: 2 blocks, 96 bytes, 3 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 1 (paragraph 2) 23..28 line 3 col 24
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at ¶"
+    suggest: "¶"
+
+== rule_examples.toml :: ch19-cases-c#027
+  stats: 1 blocks, 215 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#028
+  stats: 1 blocks, 189 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#029
+  stats: 1 blocks, 195 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#030
+  stats: 3 blocks, 380 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#031
+  stats: 3 blocks, 363 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#032
+  stats: 3 blocks, 303 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#033
+  stats: 3 blocks, 357 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#034
+  stats: 3 blocks, 349 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#035
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#036
+  stats: 1 blocks, 138 bytes, 3 citations
+
+== rule_examples.toml :: ch19-cases-c#037
+  stats: 2 blocks, 118 bytes, 1 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 1 (paragraph 2) 0..33 line 3 col 1
+    msg: full citation has no case name
+    snippet: "670 F.3d 569, 572 (4th Cir. 2012)"
+
+== rule_examples.toml :: ch19-cases-c#038
+  stats: 3 blocks, 307 bytes, 4 citations
+
+== rule_examples.toml :: ch19-cases-c#039
+  stats: 2 blocks, 77 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#040
+  stats: 2 blocks, 90 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#041
+  stats: 2 blocks, 104 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#042
+  stats: 2 blocks, 84 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#043
+  stats: 1 blocks, 86 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#044
+  stats: 1 blocks, 76 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#045
+  stats: 1 blocks, 78 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#046
+  stats: 1 blocks, 79 bytes, 0 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 0 (paragraph 1) 40..45 line 1 col 41
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at ¶"
+    suggest: "¶"
+
+== rule_examples.toml :: ch19-cases-c#047
+  stats: 1 blocks, 103 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#048
+  stats: 1 blocks, 89 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#049
+  stats: 1 blocks, 95 bytes, 1 citations
+  - date-form [warning] Indigo R12.1, R12.4.1
+    at: block 0 (paragraph 1) 89..93 line 1 col 90
+    msg: a case cited to a database is not in a reporter, so its parenthetical gives the exact date: Month Day, Year
+    snippet: "2026"
+    note: For example: (N.D. Ill. Jan. 5, 2005).
+
+== rule_examples.toml :: ch19-cases-c#050
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#051
+  stats: 1 blocks, 160 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#052
+  stats: 1 blocks, 163 bytes, 1 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 0 (paragraph 1) 31..36 line 1 col 32
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at ¶"
+    suggest: "¶"
+
+== rule_examples.toml :: ch19-cases-c#053
+  stats: 1 blocks, 122 bytes, 1 citations
+
+== rule_examples.toml :: ch19-cases-c#054
+  stats: 1 blocks, 133 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#055
+  stats: 1 blocks, 218 bytes, 2 citations
+
+== rule_examples.toml :: ch19-cases-c#056
+  stats: 1 blocks, 309 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#057
+  stats: 1 blocks, 127 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#058
+  stats: 3 blocks, 221 bytes, 8 citations
+
+== rule_examples.toml :: ch19-cases-c#059
+  stats: 3 blocks, 174 bytes, 4 citations
+
+== rule_examples.toml :: ch19-cases-c#060
+  stats: 3 blocks, 181 bytes, 6 citations
+
+== rule_examples.toml :: ch19-cases-c#061
+  stats: 3 blocks, 212 bytes, 8 citations
+  - date-missing [error] Indigo R12.1
+    at: block 2 (paragraph 3) 39..55 line 5 col 40
+    msg: full citation has no court-and-date parenthetical
+    snippet: "95 Ill. Dec. 815"
+  - pincite-missing-at [error] Indigo R15.2.2
+    at: block 2 (paragraph 3) 0..21 line 5 col 1
+    msg: short-form citation needs "at" before the pinpoint page: Mega, 111 Ill. 2d at 422
+    snippet: "Mega, 111 Ill. 2d 422"
+    suggest: "Mega, 111 Ill. 2d at 422"
+
+== rule_examples.toml :: ch19-cases-c#062
+  stats: 3 blocks, 171 bytes, 4 citations
+
+== rule_examples.toml :: ch19-cases-c#063
+  stats: 3 blocks, 185 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#064
+  stats: 3 blocks, 197 bytes, 0 citations
+
+== rule_examples.toml :: ch19-cases-c#065
+  stats: 3 blocks, 166 bytes, 0 citations
+
+== rule_examples.toml :: ch20-constitutions#001
+  stats: 1 blocks, 33 bytes, 0 citations
+
+== rule_examples.toml :: ch20-constitutions#002
+  stats: 1 blocks, 33 bytes, 0 citations
+
+== rule_examples.toml :: ch20-constitutions#003
+  stats: 2 blocks, 52 bytes, 1 citations
+
+== rule_examples.toml :: ch20-constitutions#004
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== rule_examples.toml :: ch20-constitutions#005
+  stats: 3 blocks, 84 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#001
+  stats: 1 blocks, 18 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#002
+  stats: 1 blocks, 15 bytes, 1 citations
+  - section-symbol-missing [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 0..14 line 1 col 1
+    msg: cite the section with the section symbol: 38 U.S.C. § 4312
+    snippet: "38 U.S.C. 4312"
+    suggest: "38 U.S.C. § 4312"
+
+== rule_examples.toml :: ch21-statutes#003
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#004
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#005
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#006
+  stats: 1 blocks, 27 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#007
+  stats: 1 blocks, 55 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#008
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#009
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#010
+  stats: 1 blocks, 68 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#011
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#012
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#013
+  stats: 2 blocks, 49 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#014
+  stats: 2 blocks, 52 bytes, 2 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 1 (paragraph 2) 4..9 line 3 col 5
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at §"
+    suggest: "§"
+
+== rule_examples.toml :: ch21-statutes#015
+  stats: 3 blocks, 77 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#016
+  stats: 3 blocks, 129 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#017
+  stats: 1 blocks, 58 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#018
+  stats: 1 blocks, 85 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#019
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#020
+  stats: 3 blocks, 132 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#021
+  stats: 3 blocks, 155 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#022
+  stats: 3 blocks, 140 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#023
+  stats: 1 blocks, 92 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#024
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#025
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#026
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#027
+  stats: 1 blocks, 21 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#028
+  stats: 1 blocks, 25 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#029
+  stats: 1 blocks, 26 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#030
+  stats: 1 blocks, 34 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#031
+  stats: 1 blocks, 32 bytes, 1 citations
+  - section-symbol-plural [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 10..12 line 1 col 11
+    msg: "1441–1446" names more than one section, so it takes §§
+    snippet: "§"
+    suggest: "§§"
+
+== rule_examples.toml :: ch21-statutes#032
+  stats: 1 blocks, 30 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#033
+  stats: 1 blocks, 32 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#034
+  stats: 1 blocks, 33 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#035
+  stats: 1 blocks, 29 bytes, 0 citations
+
+== rule_examples.toml :: ch21-statutes#036
+  stats: 1 blocks, 30 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#037
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#038
+  stats: 1 blocks, 58 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#039
+  stats: 1 blocks, 31 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#040
+  stats: 1 blocks, 24 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#041
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#042
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#043
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#044
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#045
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#046
+  stats: 1 blocks, 116 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#047
+  stats: 1 blocks, 188 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#048
+  stats: 1 blocks, 141 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#049
+  stats: 1 blocks, 38 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#050
+  stats: 1 blocks, 28 bytes, 0 citations
+
+== rule_examples.toml :: ch21-statutes#051
+  stats: 1 blocks, 31 bytes, 0 citations
+
+== rule_examples.toml :: ch21-statutes#052
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#053
+  stats: 1 blocks, 122 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#054
+  stats: 1 blocks, 33 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#055
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#056
+  stats: 1 blocks, 126 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#057
+  stats: 1 blocks, 86 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#058
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#059
+  stats: 1 blocks, 33 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#060
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#061
+  stats: 1 blocks, 36 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#062
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#063
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#064
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#065
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#066
+  stats: 1 blocks, 58 bytes, 0 citations
+
+== rule_examples.toml :: ch21-statutes#067
+  stats: 1 blocks, 118 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#068
+  stats: 1 blocks, 139 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#069
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#070
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#071
+  stats: 1 blocks, 139 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#072
+  stats: 2 blocks, 42 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#073
+  stats: 1 blocks, 31 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#074
+  stats: 3 blocks, 84 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#075
+  stats: 3 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#076
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#077
+  stats: 3 blocks, 146 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#078
+  stats: 3 blocks, 109 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#079
+  stats: 3 blocks, 120 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#080
+  stats: 3 blocks, 116 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#081
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#082
+  stats: 3 blocks, 145 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#083
+  stats: 3 blocks, 130 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#084
+  stats: 3 blocks, 121 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#085
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#086
+  stats: 3 blocks, 130 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#087
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#088
+  stats: 3 blocks, 183 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#089
+  stats: 3 blocks, 167 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#090
+  stats: 3 blocks, 157 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#091
+  stats: 1 blocks, 149 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#092
+  stats: 3 blocks, 205 bytes, 4 citations
+
+== rule_examples.toml :: ch21-statutes#093
+  stats: 3 blocks, 58 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#094
+  stats: 2 blocks, 52 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#095
+  stats: 3 blocks, 87 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#096
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#097
+  stats: 2 blocks, 50 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#098
+  stats: 7 blocks, 268 bytes, 7 citations
+
+== rule_examples.toml :: ch21-statutes#099
+  stats: 7 blocks, 245 bytes, 6 citations
+
+== rule_examples.toml :: ch21-statutes#100
+  stats: 3 blocks, 116 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#101
+  stats: 1 blocks, 121 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#102
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#103
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#104
+  stats: 1 blocks, 76 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#105
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#106
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#107
+  stats: 1 blocks, 101 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#108
+  stats: 1 blocks, 94 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#109
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#110
+  stats: 1 blocks, 76 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#111
+  stats: 1 blocks, 112 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#112
+  stats: 1 blocks, 110 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#113
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#114
+  stats: 1 blocks, 129 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#115
+  stats: 1 blocks, 147 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#116
+  stats: 1 blocks, 91 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#117
+  stats: 1 blocks, 82 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#118
+  stats: 1 blocks, 108 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#119
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#120
+  stats: 3 blocks, 132 bytes, 3 citations
+  - reporter-unknown [warning] Indigo R11.6.2, T1, T3
+    at: block 2 (paragraph 3) 5..15 line 5 col 6
+    msg: "Cal. Stat." is not a reporter recite recognises
+    snippet: "Cal. Stat."
+    note: Checked against every reporter table recite ships for this manual. Add the reporter under [[reporters]] in recite.toml if your jurisdiction uses it.
+  - shortform-unknown-antecedent [warning] Indigo R15.2.1
+    at: block 2 (paragraph 3) 0..23 line 5 col 1
+    msg: no full citation to 2019 Cal. Stat. appears anywhere in the document
+    snippet: "2019 Cal. Stat. at 3750"
+
+== rule_examples.toml :: ch21-statutes#121
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#122
+  stats: 1 blocks, 96 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#123
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch21-statutes#124
+  stats: 3 blocks, 124 bytes, 2 citations
+
+== rule_examples.toml :: ch21-statutes#125
+  stats: 3 blocks, 140 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#126
+  stats: 3 blocks, 137 bytes, 3 citations
+
+== rule_examples.toml :: ch21-statutes#127
+  stats: 4 blocks, 186 bytes, 4 citations
+
+== rule_examples.toml :: ch22-legislation#001
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#002
+  stats: 3 blocks, 305 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#003
+  stats: 3 blocks, 119 bytes, 3 citations
+
+== rule_examples.toml :: ch22-legislation#004
+  stats: 1 blocks, 86 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#005
+  stats: 1 blocks, 69 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#006
+  stats: 1 blocks, 142 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#007
+  stats: 1 blocks, 77 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#008
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#009
+  stats: 3 blocks, 118 bytes, 3 citations
+
+== rule_examples.toml :: ch22-legislation#010
+  stats: 2 blocks, 96 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#011
+  stats: 3 blocks, 135 bytes, 3 citations
+
+== rule_examples.toml :: ch22-legislation#012
+  stats: 2 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#013
+  stats: 1 blocks, 79 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#014
+  stats: 1 blocks, 76 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#015
+  stats: 1 blocks, 181 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#016
+  stats: 1 blocks, 126 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#017
+  stats: 3 blocks, 212 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#018
+  stats: 1 blocks, 145 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#019
+  stats: 1 blocks, 83 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#020
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#021
+  stats: 1 blocks, 43 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#022
+  stats: 1 blocks, 46 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#023
+  stats: 1 blocks, 84 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#024
+  stats: 1 blocks, 209 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#025
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#026
+  stats: 2 blocks, 50 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#027
+  stats: 1 blocks, 220 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#028
+  stats: 2 blocks, 209 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#029
+  stats: 3 blocks, 73 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#030
+  stats: 1 blocks, 119 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#031
+  stats: 1 blocks, 120 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#032
+  stats: 1 blocks, 121 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#033
+  stats: 1 blocks, 83 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#034
+  stats: 3 blocks, 201 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#035
+  stats: 3 blocks, 172 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#036
+  stats: 3 blocks, 131 bytes, 3 citations
+
+== rule_examples.toml :: ch22-legislation#037
+  stats: 3 blocks, 115 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#038
+  stats: 1 blocks, 75 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#039
+  stats: 1 blocks, 82 bytes, 1 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 0 (paragraph 1) 60..81 line 1 col 61
+    msg: full citation has no case name
+    snippet: "1990 WL 256464 (1990)"
+  - date-form [warning] Indigo R12.1, R12.4.1
+    at: block 0 (paragraph 1) 76..80 line 1 col 77
+    msg: a case cited to a database is not in a reporter, so its parenthetical gives the exact date: Month Day, Year
+    snippet: "1990"
+    note: For example: (N.D. Ill. Jan. 5, 2005).
+
+== rule_examples.toml :: ch22-legislation#040
+  stats: 2 blocks, 140 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#041
+  stats: 2 blocks, 130 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#042
+  stats: 3 blocks, 165 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#043
+  stats: 1 blocks, 83 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#044
+  stats: 3 blocks, 225 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#045
+  stats: 3 blocks, 218 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#046
+  stats: 1 blocks, 99 bytes, 1 citations
+
+== rule_examples.toml :: ch22-legislation#047
+  stats: 1 blocks, 103 bytes, 0 citations
+
+== rule_examples.toml :: ch22-legislation#048
+  stats: 3 blocks, 227 bytes, 2 citations
+
+== rule_examples.toml :: ch22-legislation#049
+  stats: 3 blocks, 223 bytes, 2 citations
+
+== rule_examples.toml :: ch23-court-rules#001
+  stats: 2 blocks, 24 bytes, 1 citations
+
+== rule_examples.toml :: ch23-court-rules#002
+  stats: 1 blocks, 68 bytes, 1 citations
+
+== rule_examples.toml :: ch23-court-rules#003
+  stats: 1 blocks, 88 bytes, 1 citations
+
+== rule_examples.toml :: ch23-court-rules#004
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch23-court-rules#005
+  stats: 3 blocks, 170 bytes, 0 citations
+
+== rule_examples.toml :: ch23-court-rules#006
+  stats: 3 blocks, 192 bytes, 2 citations
+
+== rule_examples.toml :: ch23-court-rules#007
+  stats: 2 blocks, 138 bytes, 2 citations
+
+== rule_examples.toml :: ch23-court-rules#008
+  stats: 3 blocks, 199 bytes, 2 citations
+
+== rule_examples.toml :: ch23-court-rules#009
+  stats: 3 blocks, 202 bytes, 2 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 2 (paragraph 3) 36..41 line 5 col 37
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at §"
+    suggest: "§"
+
+== rule_examples.toml :: ch23-court-rules#010
+  stats: 1 blocks, 172 bytes, 1 citations
+
+== rule_examples.toml :: ch23-court-rules#011
+  stats: 1 blocks, 91 bytes, 1 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 0 (paragraph 1) 64..90 line 1 col 65
+    msg: full citation has no case name
+    snippet: "596 S.W.3d 265 (Tex. 2020)"
+
+== rule_examples.toml :: ch23-court-rules#012
+  stats: 1 blocks, 99 bytes, 1 citations
+
+== rule_examples.toml :: ch24-ordinances#001
+  stats: 1 blocks, 129 bytes, 2 citations
+
+== rule_examples.toml :: ch24-ordinances#002
+  stats: 3 blocks, 108 bytes, 2 citations
+
+== rule_examples.toml :: ch24-ordinances#003
+  stats: 2 blocks, 54 bytes, 2 citations
+
+== rule_examples.toml :: ch24-ordinances#004
+  stats: 3 blocks, 131 bytes, 2 citations
+
+== rule_examples.toml :: ch24-ordinances#005
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== rule_examples.toml :: ch24-ordinances#006
+  stats: 1 blocks, 48 bytes, 0 citations
+
+== rule_examples.toml :: ch24-ordinances#007
+  stats: 1 blocks, 40 bytes, 0 citations
+
+== rule_examples.toml :: ch25-administrative#001
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#002
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#003
+  stats: 1 blocks, 33 bytes, 1 citations
+  - section-symbol-plural [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 10..12 line 1 col 11
+    msg: "60.18, 63.11" names more than one section, so it takes §§
+    snippet: "§"
+    suggest: "§§"
+
+== rule_examples.toml :: ch25-administrative#004
+  stats: 1 blocks, 32 bytes, 0 citations
+
+== rule_examples.toml :: ch25-administrative#005
+  stats: 1 blocks, 28 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#006
+  stats: 1 blocks, 21 bytes, 1 citations
+  - cfr-date-missing [warning] Indigo R19.1.1
+    at: block 0 (paragraph 1) 0..20 line 1 col 1
+    msg: a citation to the Code of Federal Regulations gives the year of the edition cited
+    snippet: "47 C.F.R. § 73.3555"
+    note: For example: 17 C.F.R. § 240.10b-5 (2025).
+
+== rule_examples.toml :: ch25-administrative#007
+  stats: 1 blocks, 118 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#008
+  stats: 1 blocks, 42 bytes, 0 citations
+
+== rule_examples.toml :: ch25-administrative#009
+  stats: 1 blocks, 137 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#010
+  stats: 1 blocks, 128 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#011
+  stats: 1 blocks, 44 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#012
+  stats: 1 blocks, 97 bytes, 0 citations
+
+== rule_examples.toml :: ch25-administrative#013
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#014
+  stats: 1 blocks, 88 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#015
+  stats: 1 blocks, 126 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#016
+  stats: 3 blocks, 168 bytes, 3 citations
+
+== rule_examples.toml :: ch25-administrative#017
+  stats: 1 blocks, 114 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#018
+  stats: 3 blocks, 199 bytes, 3 citations
+
+== rule_examples.toml :: ch25-administrative#019
+  stats: 1 blocks, 112 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#020
+  stats: 3 blocks, 121 bytes, 3 citations
+  - cfr-date-missing [warning] Indigo R19.1.1
+    at: block 2 (paragraph 3) 0..25 line 5 col 1
+    msg: a citation to the Code of Federal Regulations gives the year of the edition cited
+    snippet: "40 C.F.R. § 52.21(b)(50)"
+    note: For example: 17 C.F.R. § 240.10b-5 (2025).
+
+== rule_examples.toml :: ch25-administrative#021
+  stats: 3 blocks, 111 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#022
+  stats: 1 blocks, 166 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#023
+  stats: 1 blocks, 132 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#024
+  stats: 1 blocks, 134 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#025
+  stats: 1 blocks, 140 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#026
+  stats: 1 blocks, 133 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#027
+  stats: 1 blocks, 147 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#028
+  stats: 3 blocks, 256 bytes, 3 citations
+
+== rule_examples.toml :: ch25-administrative#029
+  stats: 1 blocks, 83 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#030
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#031
+  stats: 1 blocks, 91 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#032
+  stats: 1 blocks, 98 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#033
+  stats: 1 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#034
+  stats: 1 blocks, 113 bytes, 2 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 0 (paragraph 1) 61..95 line 1 col 62
+    msg: full citation has no case name
+    snippet: "115 SEC Docket 2796 (Nov. 7, 2016)"
+
+== rule_examples.toml :: ch25-administrative#035
+  stats: 1 blocks, 112 bytes, 2 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 0 (paragraph 1) 53..94 line 1 col 54
+    msg: full citation has no case name
+    snippet: "111 SEC Docket 3765 (A.L.J. June 4, 2015)"
+  - court-unknown [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 74..80 line 1 col 75
+    msg: "A.L.J." is not a court abbreviation recite recognises
+    snippet: "A.L.J."
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== rule_examples.toml :: ch25-administrative#036
+  stats: 1 blocks, 123 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#037
+  stats: 3 blocks, 179 bytes, 3 citations
+
+== rule_examples.toml :: ch25-administrative#038
+  stats: 1 blocks, 138 bytes, 1 citations
+  - court-unknown [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 99..122 line 1 col 100
+    msg: "Cal. Pub. Utils. Comm'n" is not a court abbreviation recite recognises
+    snippet: "Cal. Pub. Utils. Comm'n"
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== rule_examples.toml :: ch25-administrative#039
+  stats: 1 blocks, 105 bytes, 2 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 0 (paragraph 1) 53..87 line 1 col 54
+    msg: full citation has no case name
+    snippet: "111 SEC Docket 3765 (June 4, 2015)"
+
+== rule_examples.toml :: ch25-administrative#040
+  stats: 1 blocks, 122 bytes, 2 citations
+  - pincite-star-page [warning] Indigo R12.4.1
+    at: block 0 (paragraph 1) 115..121 line 1 col 116
+    msg: a database pinpoint is a star page: at *7–11
+    snippet: "7–11"
+    suggest: "*7–11"
+
+== rule_examples.toml :: ch25-administrative#041
+  stats: 1 blocks, 145 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 29..32 line 1 col 30
+    msg: abbreviate "and" as "&" in a case name
+    snippet: "and"
+    suggest: "&"
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 52..61 line 1 col 53
+    msg: abbreviate "Resources" as "Res." in a case name
+    snippet: "Resources"
+    suggest: "Res."
+  - court-unknown [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 106..129 line 1 col 107
+    msg: "Cal. Pub. Utils. Comm'n" is not a court abbreviation recite recognises
+    snippet: "Cal. Pub. Utils. Comm'n"
+    note: Add it under [[courts]] in recite.toml if it is a court your jurisdiction uses.
+
+== rule_examples.toml :: ch25-administrative#042
+  stats: 1 blocks, 61 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#043
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#044
+  stats: 1 blocks, 49 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#045
+  stats: 1 blocks, 39 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#046
+  stats: 1 blocks, 26 bytes, 0 citations
+
+== rule_examples.toml :: ch25-administrative#047
+  stats: 1 blocks, 29 bytes, 0 citations
+
+== rule_examples.toml :: ch25-administrative#048
+  stats: 1 blocks, 56 bytes, 2 citations
+  - code-abbreviation-form [warning] Indigo R16.1.1
+    at: block 0 (paragraph 1) 34..37 line 1 col 34
+    msg: "CFR" should be written "C.F.R."
+    snippet: "CFR"
+    suggest: "C.F.R."
+  - section-symbol-missing [error] Indigo R5.2.1
+    at: block 0 (paragraph 1) 31..47 line 1 col 31
+    msg: cite the section with the section symbol: 29 CFR § 1910.1030
+    snippet: "29 CFR 1910.1030"
+    suggest: "29 CFR § 1910.1030"
+
+== rule_examples.toml :: ch25-administrative#049
+  stats: 1 blocks, 62 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#050
+  stats: 1 blocks, 20 bytes, 0 citations
+
+== rule_examples.toml :: ch25-administrative#051
+  stats: 1 blocks, 29 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#052
+  stats: 1 blocks, 23 bytes, 0 citations
+
+== rule_examples.toml :: ch25-administrative#053
+  stats: 3 blocks, 109 bytes, 3 citations
+
+== rule_examples.toml :: ch25-administrative#054
+  stats: 3 blocks, 223 bytes, 2 citations
+
+== rule_examples.toml :: ch25-administrative#055
+  stats: 3 blocks, 135 bytes, 3 citations
+
+== rule_examples.toml :: ch25-administrative#056
+  stats: 1 blocks, 42 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#057
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#058
+  stats: 1 blocks, 77 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#059
+  stats: 1 blocks, 70 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#060
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#061
+  stats: 1 blocks, 76 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#062
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#063
+  stats: 1 blocks, 50 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#064
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#065
+  stats: 1 blocks, 59 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#066
+  stats: 1 blocks, 73 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#067
+  stats: 1 blocks, 53 bytes, 1 citations
+
+== rule_examples.toml :: ch25-administrative#068
+  stats: 1 blocks, 76 bytes, 1 citations
+
+== rule_examples.toml :: ch26-treaties#001
+  stats: 1 blocks, 89 bytes, 1 citations
+
+== rule_examples.toml :: ch26-treaties#002
+  stats: 3 blocks, 253 bytes, 2 citations
+
+== rule_examples.toml :: ch26-treaties#003
+  stats: 1 blocks, 106 bytes, 0 citations
+
+== rule_examples.toml :: ch26-treaties#004
+  stats: 1 blocks, 130 bytes, 0 citations
+
+== rule_examples.toml :: ch26-treaties#005
+  stats: 1 blocks, 96 bytes, 0 citations
+
+== rule_examples.toml :: ch26-treaties#006
+  stats: 3 blocks, 174 bytes, 3 citations
+
+== rule_examples.toml :: ch26-treaties#007
+  stats: 3 blocks, 313 bytes, 2 citations
+
+== rule_examples.toml :: ch26-treaties#008
+  stats: 3 blocks, 316 bytes, 2 citations
+
+== rule_examples.toml :: ch26-treaties#009
+  stats: 1 blocks, 236 bytes, 1 citations
+
+== rule_examples.toml :: ch26-treaties#010
+  stats: 1 blocks, 80 bytes, 0 citations
+
+== rule_examples.toml :: ch26-treaties#011
+  stats: 1 blocks, 79 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#001
+  stats: 2 blocks, 87 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#002
+  stats: 3 blocks, 184 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#003
+  stats: 3 blocks, 152 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#004
+  stats: 3 blocks, 154 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#005
+  stats: 3 blocks, 138 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#006
+  stats: 3 blocks, 136 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#007
+  stats: 3 blocks, 226 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#008
+  stats: 1 blocks, 85 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#009
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#010
+  stats: 1 blocks, 102 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#011
+  stats: 1 blocks, 108 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#012
+  stats: 3 blocks, 168 bytes, 2 citations
+
+== rule_examples.toml :: ch27-books#013
+  stats: 2 blocks, 201 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#014
+  stats: 3 blocks, 180 bytes, 2 citations
+
+== rule_examples.toml :: ch27-books#015
+  stats: 3 blocks, 173 bytes, 2 citations
+
+== rule_examples.toml :: ch27-books#016
+  stats: 3 blocks, 191 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#017
+  stats: 3 blocks, 141 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#018
+  stats: 3 blocks, 216 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#019
+  stats: 3 blocks, 192 bytes, 3 citations
+
+== rule_examples.toml :: ch27-books#020
+  stats: 2 blocks, 158 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#021
+  stats: 2 blocks, 113 bytes, 1 citations
+
+== rule_examples.toml :: ch27-books#022
+  stats: 2 blocks, 152 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#001
+  stats: 3 blocks, 162 bytes, 3 citations
+
+== rule_examples.toml :: ch28-periodicals#002
+  stats: 1 blocks, 84 bytes, 0 citations
+
+== rule_examples.toml :: ch28-periodicals#003
+  stats: 1 blocks, 71 bytes, 0 citations
+
+== rule_examples.toml :: ch28-periodicals#004
+  stats: 1 blocks, 68 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#005
+  stats: 3 blocks, 162 bytes, 3 citations
+
+== rule_examples.toml :: ch28-periodicals#006
+  stats: 3 blocks, 147 bytes, 3 citations
+
+== rule_examples.toml :: ch28-periodicals#007
+  stats: 4 blocks, 193 bytes, 4 citations
+
+== rule_examples.toml :: ch38-internet#001
+  stats: 3 blocks, 268 bytes, 3 citations
+
+== rule_examples.toml :: ch28-periodicals#008
+  stats: 1 blocks, 145 bytes, 2 citations
+
+== rule_examples.toml :: ch28-periodicals#009
+  stats: 1 blocks, 210 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#010
+  stats: 1 blocks, 210 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#011
+  stats: 1 blocks, 98 bytes, 0 citations
+
+== rule_examples.toml :: ch28-periodicals#012
+  stats: 1 blocks, 98 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#013
+  stats: 1 blocks, 124 bytes, 0 citations
+
+== rule_examples.toml :: ch28-periodicals#014
+  stats: 1 blocks, 101 bytes, 0 citations
+
+== rule_examples.toml :: ch28-periodicals#015
+  stats: 1 blocks, 86 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#016
+  stats: 1 blocks, 149 bytes, 0 citations
+
+== rule_examples.toml :: ch28-periodicals#017
+  stats: 1 blocks, 187 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#018
+  stats: 1 blocks, 187 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#019
+  stats: 1 blocks, 225 bytes, 1 citations
+
+== rule_examples.toml :: ch28-periodicals#020
+  stats: 1 blocks, 124 bytes, 1 citations
+
+== rule_examples.toml :: ch29-encyclopedias#001
+  stats: 3 blocks, 167 bytes, 3 citations
+
+== rule_examples.toml :: ch29-encyclopedias#002
+  stats: 3 blocks, 192 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#003
+  stats: 2 blocks, 90 bytes, 1 citations
+
+== rule_examples.toml :: ch29-encyclopedias#004
+  stats: 3 blocks, 145 bytes, 3 citations
+
+== rule_examples.toml :: ch29-encyclopedias#005
+  stats: 3 blocks, 214 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#006
+  stats: 3 blocks, 226 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#007
+  stats: 3 blocks, 124 bytes, 1 citations
+
+== rule_examples.toml :: ch29-encyclopedias#008
+  stats: 3 blocks, 203 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#009
+  stats: 2 blocks, 85 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#010
+  stats: 3 blocks, 224 bytes, 3 citations
+
+== rule_examples.toml :: ch29-encyclopedias#011
+  stats: 1 blocks, 119 bytes, 0 citations
+
+== rule_examples.toml :: ch29-encyclopedias#012
+  stats: 1 blocks, 124 bytes, 1 citations
+
+== rule_examples.toml :: ch29-encyclopedias#013
+  stats: 1 blocks, 113 bytes, 1 citations
+
+== rule_examples.toml :: ch29-encyclopedias#014
+  stats: 1 blocks, 140 bytes, 1 citations
+
+== rule_examples.toml :: ch29-encyclopedias#015
+  stats: 3 blocks, 169 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#016
+  stats: 3 blocks, 176 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#017
+  stats: 3 blocks, 168 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#018
+  stats: 3 blocks, 159 bytes, 2 citations
+
+== rule_examples.toml :: ch29-encyclopedias#019
+  stats: 1 blocks, 131 bytes, 1 citations
+
+== rule_examples.toml :: ch29-encyclopedias#020
+  stats: 3 blocks, 246 bytes, 3 citations
+
+== rule_examples.toml :: ch29-encyclopedias#021
+  stats: 1 blocks, 114 bytes, 1 citations
+  - url-missing-date [warning] Indigo R33.5
+    at: block 0 (paragraph 1) 29..75 line 1 col 30
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://pellingham.example.org/lexicon/estover"
+    note: For example: (last visited Mar. 4, 2024).
+
+== rule_examples.toml :: ch29-encyclopedias#022
+  stats: 1 blocks, 144 bytes, 1 citations
+
+== rule_examples.toml :: ch29-encyclopedias#023
+  stats: 1 blocks, 142 bytes, 0 citations
+
+== rule_examples.toml :: ch29-encyclopedias#024
+  stats: 1 blocks, 135 bytes, 1 citations
+
+== rule_examples.toml :: ch30-model-codes#001
+  stats: 1 blocks, 77 bytes, 1 citations
+  - model-code-parenthetical [error] Indigo R18
+    at: block 0 (paragraph 1) 33..38 line 1 col 33
+    msg: give the publication parenthetical: U.S. Sent'g Guidelines Manual § 3B1.2 cmt. n.3 (U.S. Sent'g Comm'n <year>)
+    snippet: "3B1.2"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== rule_examples.toml :: ch30-model-codes#002
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== rule_examples.toml :: ch30-model-codes#003
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: ch30-model-codes#004
+  stats: 3 blocks, 142 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#001
+  stats: 1 blocks, 52 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#002
+  stats: 1 blocks, 48 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#003
+  stats: 1 blocks, 45 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#004
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#005
+  stats: 1 blocks, 55 bytes, 1 citations
+  - model-code-parenthetical [error] Indigo R18
+    at: block 0 (paragraph 1) 33..38 line 1 col 33
+    msg: give the publication parenthetical: U.S. Sent'g Guidelines Manual § 2B1.1 cmt. n.3 (U.S. Sent'g Comm'n <year>)
+    snippet: "2B1.1"
+    note: The parenthetical names the promulgator and the year of adoption, not of publication. Later references drop it.
+
+== rule_examples.toml :: ch30-restatements#006
+  stats: 1 blocks, 48 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#007
+  stats: 1 blocks, 52 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#008
+  stats: 1 blocks, 153 bytes, 2 citations
+
+== rule_examples.toml :: ch30-restatements#009
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#010
+  stats: 3 blocks, 163 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#011
+  stats: 2 blocks, 84 bytes, 2 citations
+
+== rule_examples.toml :: ch30-restatements#012
+  stats: 2 blocks, 87 bytes, 2 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 1 (paragraph 2) 4..9 line 3 col 5
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at §"
+    suggest: "§"
+
+== rule_examples.toml :: ch30-restatements#013
+  stats: 3 blocks, 122 bytes, 3 citations
+
+== rule_examples.toml :: ch30-restatements#014
+  stats: 1 blocks, 54 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#015
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#016
+  stats: 1 blocks, 58 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#017
+  stats: 1 blocks, 55 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#018
+  stats: 3 blocks, 138 bytes, 3 citations
+
+== rule_examples.toml :: ch30-restatements#019
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#020
+  stats: 1 blocks, 78 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#021
+  stats: 1 blocks, 55 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#022
+  stats: 2 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#023
+  stats: 3 blocks, 157 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#024
+  stats: 3 blocks, 249 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#025
+  stats: 3 blocks, 165 bytes, 2 citations
+
+== rule_examples.toml :: ch30-restatements#026
+  stats: 2 blocks, 78 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#027
+  stats: 1 blocks, 112 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#028
+  stats: 1 blocks, 218 bytes, 2 citations
+
+== rule_examples.toml :: ch30-restatements#029
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#030
+  stats: 1 blocks, 79 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#031
+  stats: 1 blocks, 76 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#032
+  stats: 1 blocks, 180 bytes, 2 citations
+
+== rule_examples.toml :: ch30-restatements#033
+  stats: 1 blocks, 151 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#034
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#035
+  stats: 1 blocks, 86 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#036
+  stats: 1 blocks, 81 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#037
+  stats: 1 blocks, 113 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#038
+  stats: 2 blocks, 67 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#039
+  stats: 3 blocks, 151 bytes, 3 citations
+
+== rule_examples.toml :: ch30-restatements#040
+  stats: 3 blocks, 216 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#041
+  stats: 3 blocks, 176 bytes, 2 citations
+
+== rule_examples.toml :: ch30-restatements#042
+  stats: 2 blocks, 70 bytes, 1 citations
+  - section-at-before-symbol [error] Indigo R6.2.2, R5.3
+    at: block 1 (paragraph 2) 4..9 line 3 col 5
+    msg: drop "at" before a section or paragraph symbol
+    snippet: "at §"
+    suggest: "§"
+
+== rule_examples.toml :: ch30-restatements#043
+  stats: 2 blocks, 90 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#044
+  stats: 1 blocks, 63 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#045
+  stats: 1 blocks, 94 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#046
+  stats: 1 blocks, 74 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#047
+  stats: 1 blocks, 90 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#048
+  stats: 1 blocks, 75 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#049
+  stats: 1 blocks, 46 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#050
+  stats: 1 blocks, 51 bytes, 1 citations
+
+== rule_examples.toml :: ch30-restatements#051
+  stats: 1 blocks, 54 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#052
+  stats: 1 blocks, 51 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#053
+  stats: 1 blocks, 82 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#054
+  stats: 1 blocks, 81 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#055
+  stats: 1 blocks, 88 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#056
+  stats: 1 blocks, 75 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#057
+  stats: 1 blocks, 79 bytes, 0 citations
+
+== rule_examples.toml :: ch30-restatements#058
+  stats: 7 blocks, 364 bytes, 7 citations
+
+== rule_examples.toml :: ch30-restatements#059
+  stats: 7 blocks, 350 bytes, 7 citations
+
+== rule_examples.toml :: ch30-uniform-laws#001
+  stats: 1 blocks, 56 bytes, 1 citations
+
+== rule_examples.toml :: ch31-looseleaf#001
+  stats: 3 blocks, 239 bytes, 1 citations
+
+== rule_examples.toml :: ch31-looseleaf#002
+  stats: 1 blocks, 122 bytes, 0 citations
+
+== rule_examples.toml :: ch31-looseleaf#003
+  stats: 1 blocks, 115 bytes, 0 citations
+
+== rule_examples.toml :: ch32-court-documents#001
+  stats: 2 blocks, 65 bytes, 1 citations
+
+== rule_examples.toml :: ch32-court-documents#002
+  stats: 2 blocks, 67 bytes, 1 citations
+  - id-form [error] Indigo R6.2.2
+    at: block 1 (paragraph 2) 0..5 line 3 col 1
+    msg: this manual's short form for the same source is "Id.", not "Ibid."
+    snippet: "Ibid."
+    suggest: "Id."
+
+== rule_examples.toml :: ch32-court-documents#003
+  stats: 4 blocks, 194 bytes, 3 citations
+  - double-punctuation [error] Indigo R11.1
+    at: block 1 (paragraph 2) 52..54 line 3 col 53
+    msg: doubled period inside a citation
+    snippet: ".."
+  - double-punctuation [error] Indigo R11.1
+    at: block 2 (paragraph 3) 56..58 line 5 col 57
+    msg: doubled period inside a citation
+    snippet: ".."
+  - double-punctuation [error] Indigo R11.1
+    at: block 3 (paragraph 4) 35..37 line 7 col 36
+    msg: doubled period inside a citation
+    snippet: ".."
+
+== rule_examples.toml :: ch32-court-documents#004
+  stats: 4 blocks, 205 bytes, 3 citations
+  - double-punctuation [error] Indigo R11.1
+    at: block 1 (paragraph 2) 58..60 line 3 col 59
+    msg: doubled period inside a citation
+    snippet: ".."
+  - double-punctuation [error] Indigo R11.1
+    at: block 2 (paragraph 3) 61..63 line 5 col 62
+    msg: doubled period inside a citation
+    snippet: ".."
+  - double-punctuation [error] Indigo R11.1
+    at: block 3 (paragraph 4) 35..37 line 7 col 36
+    msg: doubled period inside a citation
+    snippet: ".."
+
+== rule_examples.toml :: ch32-court-documents#005
+  stats: 4 blocks, 116 bytes, 3 citations
+  - double-punctuation [error] Indigo R11.1
+    at: block 1 (paragraph 2) 24..26 line 3 col 24
+    msg: doubled period inside a citation
+    snippet: ".."
+  - double-punctuation [error] Indigo R11.1
+    at: block 3 (paragraph 4) 21..23 line 7 col 21
+    msg: doubled period inside a citation
+    snippet: ".."
+
+== rule_examples.toml :: ch32-court-documents#006
+  stats: 3 blocks, 98 bytes, 2 citations
+  - double-punctuation [error] Indigo R11.1
+    at: block 1 (paragraph 2) 28..30 line 3 col 28
+    msg: doubled period inside a citation
+    snippet: ".."
+  - double-punctuation [error] Indigo R11.1
+    at: block 2 (paragraph 3) 31..33 line 5 col 31
+    msg: doubled period inside a citation
+    snippet: ".."
+
+== rule_examples.toml :: ch32-court-documents#007
+  stats: 3 blocks, 119 bytes, 0 citations
+
+== rule_examples.toml :: ch33-speeches#001
+  stats: 1 blocks, 111 bytes, 0 citations
+
+== rule_examples.toml :: ch33-speeches#002
+  stats: 1 blocks, 85 bytes, 1 citations
+
+== rule_examples.toml :: ch33-speeches#003
+  stats: 1 blocks, 233 bytes, 1 citations
+
+== rule_examples.toml :: ch33-speeches#004
+  stats: 1 blocks, 239 bytes, 2 citations
+
+== rule_examples.toml :: ch33-speeches#005
+  stats: 1 blocks, 122 bytes, 0 citations
+
+== rule_examples.toml :: ch33-speeches#006
+  stats: 1 blocks, 241 bytes, 1 citations
+
+== rule_examples.toml :: ch33-speeches#007
+  stats: 1 blocks, 125 bytes, 0 citations
+
+== rule_examples.toml :: ch34-letters#001
+  stats: 3 blocks, 198 bytes, 1 citations
+
+== rule_examples.toml :: ch34-letters#002
+  stats: 1 blocks, 101 bytes, 0 citations
+
+== rule_examples.toml :: ch34-letters#003
+  stats: 1 blocks, 174 bytes, 1 citations
+
+== rule_examples.toml :: ch34-letters#004
+  stats: 1 blocks, 188 bytes, 1 citations
+
+== rule_examples.toml :: ch34-letters#005
+  stats: 4 blocks, 343 bytes, 3 citations
+
+== rule_examples.toml :: ch34-letters#006
+  stats: 3 blocks, 247 bytes, 2 citations
+
+== rule_examples.toml :: ch34-letters#007
+  stats: 1 blocks, 104 bytes, 0 citations
+
+== rule_examples.toml :: ch34-letters#008
+  stats: 1 blocks, 181 bytes, 1 citations
+
+== rule_examples.toml :: ch34-letters#009
+  stats: 1 blocks, 184 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#001
+  stats: 2 blocks, 62 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#002
+  stats: 3 blocks, 111 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#003
+  stats: 3 blocks, 176 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#004
+  stats: 3 blocks, 89 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#005
+  stats: 1 blocks, 178 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#006
+  stats: 1 blocks, 167 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#007
+  stats: 1 blocks, 165 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#008
+  stats: 1 blocks, 96 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#009
+  stats: 1 blocks, 90 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#010
+  stats: 1 blocks, 201 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#011
+  stats: 1 blocks, 63 bytes, 0 citations
+
+== rule_examples.toml :: ch35-media#012
+  stats: 1 blocks, 57 bytes, 0 citations
+
+== rule_examples.toml :: ch35-media#013
+  stats: 1 blocks, 83 bytes, 0 citations
+
+== rule_examples.toml :: ch35-media#014
+  stats: 1 blocks, 60 bytes, 0 citations
+
+== rule_examples.toml :: ch35-media#015
+  stats: 1 blocks, 52 bytes, 0 citations
+
+== rule_examples.toml :: ch35-media#016
+  stats: 1 blocks, 167 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#017
+  stats: 1 blocks, 175 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#018
+  stats: 1 blocks, 219 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#019
+  stats: 1 blocks, 216 bytes, 1 citations
+
+== rule_examples.toml :: ch35-media#020
+  stats: 1 blocks, 181 bytes, 1 citations
+
+== rule_examples.toml :: ch36-unpublished#001
+  stats: 1 blocks, 139 bytes, 1 citations
+
+== rule_examples.toml :: ch36-unpublished#002
+  stats: 1 blocks, 168 bytes, 2 citations
+
+== rule_examples.toml :: ch36-unpublished#003
+  stats: 1 blocks, 166 bytes, 2 citations
+
+== rule_examples.toml :: ch36-unpublished#004
+  stats: 1 blocks, 174 bytes, 2 citations
+
+== rule_examples.toml :: ch36-unpublished#005
+  stats: 1 blocks, 174 bytes, 1 citations
+
+== rule_examples.toml :: ch36-unpublished#006
+  stats: 1 blocks, 160 bytes, 2 citations
+
+== rule_examples.toml :: ch36-unpublished#007
+  stats: 3 blocks, 148 bytes, 2 citations
+
+== rule_examples.toml :: ch36-unpublished#008
+  stats: 3 blocks, 191 bytes, 2 citations
+
+== rule_examples.toml :: ch36-unpublished#009
+  stats: 3 blocks, 195 bytes, 1 citations
+
+== rule_examples.toml :: ch36-unpublished#010
+  stats: 1 blocks, 209 bytes, 0 citations
+
+== rule_examples.toml :: ch36-unpublished#011
+  stats: 1 blocks, 179 bytes, 1 citations
+
+== rule_examples.toml :: ch37-electronic#001
+  stats: 1 blocks, 187 bytes, 1 citations
+
+== rule_examples.toml :: ch37-electronic#002
+  stats: 1 blocks, 196 bytes, 1 citations
+
+== rule_examples.toml :: ch37-electronic#003
+  stats: 1 blocks, 190 bytes, 1 citations
+
+== rule_examples.toml :: ch37-electronic#004
+  stats: 1 blocks, 155 bytes, 1 citations
+
+== rule_examples.toml :: ch37-electronic#005
+  stats: 1 blocks, 171 bytes, 2 citations
+
+== rule_examples.toml :: ch37-electronic#006
+  stats: 1 blocks, 169 bytes, 3 citations
+
+== rule_examples.toml :: ch37-electronic#007
+  stats: 1 blocks, 171 bytes, 2 citations
+
+== rule_examples.toml :: ch37-electronic#008
+  stats: 1 blocks, 74 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#002
+  stats: 1 blocks, 205 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#003
+  stats: 1 blocks, 197 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#004
+  stats: 1 blocks, 168 bytes, 1 citations
+  - url-missing-date [warning] Indigo R33.5
+    at: block 0 (paragraph 1) 81..129 line 1 col 82
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://lcba.example.org/referral/practice-areas"
+    note: For example: (last visited Mar. 4, 2024).
+
+== rule_examples.toml :: ch38-internet#005
+  stats: 1 blocks, 137 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#006
+  stats: 1 blocks, 110 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#007
+  stats: 1 blocks, 161 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#008
+  stats: 1 blocks, 145 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#009
+  stats: 1 blocks, 117 bytes, 2 citations
+
+== rule_examples.toml :: ch38-internet#010
+  stats: 1 blocks, 189 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#011
+  stats: 1 blocks, 139 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#012
+  stats: 1 blocks, 186 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#013
+  stats: 1 blocks, 124 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#014
+  stats: 1 blocks, 124 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#015
+  stats: 1 blocks, 138 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#016
+  stats: 1 blocks, 205 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#017
+  stats: 1 blocks, 192 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#018
+  stats: 1 blocks, 217 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#019
+  stats: 1 blocks, 192 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#020
+  stats: 1 blocks, 254 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#021
+  stats: 1 blocks, 167 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#022
+  stats: 3 blocks, 201 bytes, 2 citations
+
+== rule_examples.toml :: ch38-internet#023
+  stats: 1 blocks, 152 bytes, 1 citations
+  - url-missing-date [warning] Indigo R33.5
+    at: block 0 (paragraph 1) 79..129 line 1 col 80
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://clerksdesk.example.com/2025/04/five-things"
+    note: For example: (last visited Mar. 4, 2024).
+
+== rule_examples.toml :: ch38-internet#024
+  stats: 1 blocks, 162 bytes, 2 citations
+
+== rule_examples.toml :: ch38-internet#025
+  stats: 1 blocks, 204 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#026
+  stats: 1 blocks, 192 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#027
+  stats: 1 blocks, 204 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#028
+  stats: 1 blocks, 172 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#029
+  stats: 1 blocks, 144 bytes, 1 citations
+  - url-missing-date [warning] Indigo R33.5
+    at: block 0 (paragraph 1) 73..121 line 1 col 74
+    msg: an internet source needs a date, or a "last visited" parenthetical
+    snippet: "https://x.example.com/clerkmarchetti/status/1877"
+    note: For example: (last visited Mar. 4, 2024).
+
+== rule_examples.toml :: ch38-internet#030
+  stats: 1 blocks, 165 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#031
+  stats: 1 blocks, 165 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#032
+  stats: 1 blocks, 118 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#033
+  stats: 1 blocks, 281 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#034
+  stats: 1 blocks, 230 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#035
+  stats: 1 blocks, 192 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#036
+  stats: 1 blocks, 192 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#037
+  stats: 3 blocks, 184 bytes, 2 citations
+
+== rule_examples.toml :: ch38-internet#038
+  stats: 4 blocks, 292 bytes, 4 citations
+
+== rule_examples.toml :: ch38-internet#039
+  stats: 4 blocks, 288 bytes, 4 citations
+
+== rule_examples.toml :: ch38-internet#040
+  stats: 1 blocks, 208 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#041
+  stats: 1 blocks, 220 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#042
+  stats: 1 blocks, 196 bytes, 1 citations
+
+== rule_examples.toml :: ch38-internet#043
+  stats: 1 blocks, 208 bytes, 1 citations
+
+== rule_examples.toml :: ch39-databases#001
+  stats: 1 blocks, 107 bytes, 0 citations
+
+== rule_examples.toml :: ch39-databases#002
+  stats: 3 blocks, 141 bytes, 1 citations
+
+== rule_examples.toml :: ch39-databases#003
+  stats: 1 blocks, 106 bytes, 0 citations
+
+== rule_examples.toml :: ch39-databases#004
+  stats: 1 blocks, 139 bytes, 2 citations
+
+== rule_examples.toml :: ch39-databases#005
+  stats: 1 blocks, 92 bytes, 1 citations
+
+== rule_examples.toml :: ch39-databases#006
+  stats: 1 blocks, 125 bytes, 2 citations
+
+== rule_examples.toml :: ch39-databases#007
+  stats: 3 blocks, 191 bytes, 3 citations
+
+== rule_examples.toml :: ch39-databases#008
+  stats: 3 blocks, 190 bytes, 3 citations
+  - pincite-star-page [warning] Indigo R12.4.1
+    at: block 2 (paragraph 3) 28..29 line 5 col 29
+    msg: a database pinpoint is a star page: at *7
+    snippet: "7"
+    suggest: "*7"
+
+== rule_examples.toml :: ch39-databases#009
+  stats: 3 blocks, 140 bytes, 1 citations
+
+== rule_examples.toml :: app2-local-rules#003
+  stats: 1 blocks, 35 bytes, 1 citations
+
+== rule_examples.toml :: app2-local-rules#004
+  stats: 2 blocks, 101 bytes, 4 citations
+
+== rule_examples.toml :: app2-local-rules#005
+  stats: 1 blocks, 68 bytes, 2 citations
+  - date-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 55..67 line 1 col 55
+    msg: full citation has no court-and-date parenthetical
+    snippet: "265 P.3d 705"
+
+== rule_examples.toml :: app2-local-rules#006
+  stats: 1 blocks, 80 bytes, 2 citations
+
+== rule_examples.toml :: app2-local-rules#007
+  stats: 1 blocks, 79 bytes, 1 citations
+
+== rule_examples.toml :: app2-local-rules#008
+  stats: 1 blocks, 60 bytes, 1 citations
+
+== rule_examples.toml :: app2-local-rules#009
+  stats: 1 blocks, 71 bytes, 1 citations
+
+== rule_examples.toml :: app2-local-rules#010
+  stats: 1 blocks, 60 bytes, 2 citations
+
+== rule_examples.toml :: app2-local-rules#011
+  stats: 1 blocks, 60 bytes, 2 citations
+
+== rule_examples.toml :: app2-local-rules#012
+  stats: 1 blocks, 53 bytes, 2 citations
+
+== rule_examples.toml :: app2-local-rules#013
+  stats: 1 blocks, 71 bytes, 2 citations
+
+== rule_examples.toml :: app2-local-rules#014
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: app2-local-rules#015
+  stats: 1 blocks, 40 bytes, 1 citations
+
+== rule_examples.toml :: app2-local-rules#016
+  stats: 1 blocks, 71 bytes, 3 citations
+
+== rule_examples.toml :: app2-local-rules#017
+  stats: 1 blocks, 71 bytes, 3 citations
+
+== rule_examples.toml :: app2-local-rules#018
+  stats: 1 blocks, 52 bytes, 2 citations
+
+== rule_examples.toml :: app2-local-rules#019
+  stats: 1 blocks, 50 bytes, 2 citations
+
+== rule_examples.toml :: app2-local-rules#020
+  stats: 1 blocks, 50 bytes, 1 citations
+  - court-abbreviation-form [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 35..43 line 1 col 36
+    msg: "Mo. banc" should be written "Mo."
+    snippet: "Mo. banc"
+    suggest: "Mo."
+
+== rule_examples.toml :: app2-local-rules#021
+  stats: 1 blocks, 53 bytes, 1 citations
+  - court-abbreviation-form [warning] Indigo R12.2, T9
+    at: block 0 (paragraph 1) 35..46 line 1 col 36
+    msg: "Mo. en banc" should be written "Mo."
+    snippet: "Mo. en banc"
+    suggest: "Mo."
+
+== rule_examples.toml :: app6-tax#001
+  stats: 1 blocks, 27 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#002
+  stats: 1 blocks, 23 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#003
+  stats: 1 blocks, 26 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#004
+  stats: 1 blocks, 43 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#005
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#006
+  stats: 1 blocks, 48 bytes, 1 citations
+  - court-parenthetical-unnecessary [warning] Indigo R12.3.1
+    at: block 0 (paragraph 1) 37..41 line 1 col 38
+    msg: omit the court: T.C. is published only by the United States Tax Court
+    snippet: "T.C."
+    suggest: ""
+
+== rule_examples.toml :: app6-tax#007
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#008
+  stats: 1 blocks, 73 bytes, 1 citations
+  - case-name-abbreviation [warning] Indigo R11.3.1
+    at: block 0 (paragraph 1) 10..42 line 1 col 11
+    msg: the Commissioner of Internal Revenue is written "Comm'r" in a case name, without "of Internal Revenue"
+    snippet: "Commissioner of Internal Revenue"
+    suggest: "Comm'r"
+
+== rule_examples.toml :: app6-tax#009
+  stats: 1 blocks, 33 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#010
+  stats: 1 blocks, 66 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#011
+  stats: 1 blocks, 30 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#012
+  stats: 1 blocks, 64 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#013
+  stats: 1 blocks, 63 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#014
+  stats: 1 blocks, 33 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#015
+  stats: 1 blocks, 40 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#016
+  stats: 1 blocks, 65 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#017
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#018
+  stats: 1 blocks, 157 bytes, 2 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 0 (paragraph 1) 100..156 line 1 col 100
+    msg: full citation has no case name
+    snippet: "106 A.F.T.R.2d (RIA) 2010-5373 (S.D. Ohio July 21, 2010)"
+  - date-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 0..68 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Hendrix v. United States, No. 2:09-cv-00132, 2010 WL 2900391, 2010-2"
+  - page-range-over-elided [warning] Indigo R5.1.2
+    at: block 0 (paragraph 1) 62..68 line 1 col 63
+    msg: a page span keeps the last two digits of the concluding number: 2010-12, not 2010-2
+    snippet: "2010-2"
+    suggest: "2010-12"
+  - pincite-star-page [warning] Indigo R12.4.1
+    at: block 0 (paragraph 1) 62..68 line 1 col 63
+    msg: a database pinpoint is a star page: at *2010-2
+    snippet: "2010-2"
+    suggest: "*2010-2"
+
+== rule_examples.toml :: app6-tax#019
+  stats: 1 blocks, 152 bytes, 2 citations
+  - case-name-missing [warning] Indigo R11.1
+    at: block 0 (paragraph 1) 100..151 line 1 col 100
+    msg: full citation has no case name
+    snippet: "106 A.F.T.R.2d (RIA) 5373 (S.D. Ohio July 21, 2010)"
+  - date-missing [error] Indigo R12.1
+    at: block 0 (paragraph 1) 0..68 line 1 col 1
+    msg: full citation has no court-and-date parenthetical
+    snippet: "Hendrix v. United States, No. 2:09-cv-00132, 2010 WL 2900391, 2010-2"
+  - page-range-over-elided [warning] Indigo R5.1.2
+    at: block 0 (paragraph 1) 62..68 line 1 col 63
+    msg: a page span keeps the last two digits of the concluding number: 2010-12, not 2010-2
+    snippet: "2010-2"
+    suggest: "2010-12"
+  - pincite-star-page [warning] Indigo R12.4.1
+    at: block 0 (paragraph 1) 62..68 line 1 col 63
+    msg: a database pinpoint is a star page: at *2010-2
+    snippet: "2010-2"
+    suggest: "*2010-2"
+
+== rule_examples.toml :: app6-tax#020
+  stats: 1 blocks, 38 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#021
+  stats: 1 blocks, 17 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#022
+  stats: 1 blocks, 31 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#023
+  stats: 1 blocks, 61 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#024
+  stats: 1 blocks, 52 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#025
+  stats: 1 blocks, 47 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#026
+  stats: 1 blocks, 57 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#027
+  stats: 1 blocks, 56 bytes, 1 citations
+  - court-parenthetical-unnecessary [warning] Indigo R12.3.1
+    at: block 0 (paragraph 1) 41..49 line 1 col 42
+    msg: omit the court: Fed. Cl. is published only by the United States Court of Federal Claims
+    snippet: "Fed. Cl."
+    suggest: ""
+
+== rule_examples.toml :: app6-tax#028
+  stats: 1 blocks, 49 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#029
+  stats: 1 blocks, 41 bytes, 1 citations
+
+== rule_examples.toml :: app6-tax#030
+  stats: 1 blocks, 43 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#031
+  stats: 1 blocks, 42 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#032
+  stats: 1 blocks, 37 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#033
+  stats: 1 blocks, 33 bytes, 0 citations
+
+== rule_examples.toml :: app6-tax#034
+  stats: 1 blocks, 49 bytes, 0 citations
+

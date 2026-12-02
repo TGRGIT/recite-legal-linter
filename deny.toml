@@ -1,0 +1,114 @@
+# cargo-deny: what the dependency graph may contain.
+#
+# Run by CI's `checks` job on every pull request, and locally with `make deny` (needs
+# `cargo install cargo-deny`). Four checks, and two of them exist for this project's
+# particular shape:
+#
+#   advisories  every crate in Cargo.lock against the RustSec database. A fix is normally
+#               `cargo update -p <crate>`; an `ignore` entry below is for when it is not,
+#               and each one says why and what would let it go.
+#   licenses    every crate's licence against the allow-list. The workspace is
+#               MIT OR Apache-2.0 and ships a binary that a visitor downloads, so the list
+#               is permissive licences only. A new licence is a decision, made here.
+#   bans        the boundary, as the dependency graph sees it. The command line's
+#               argument parser, thread pool and HTTP client may be depended on by
+#               `recite-cli` and nothing else; a `wrappers` list says so, and cargo-deny
+#               fails the moment `recite-core` (or any other crate) reaches for one. This
+#               is the same rule `tools/check-boundary.sh` greps recite-core's manifest
+#               for, checked against the resolved graph rather than the text — so a crate
+#               that pulls one in transitively is caught too.
+#   sources     crates.io only. No git dependencies: the linter and the site used to be
+#               joined by a git revision pinned in a Cargo.toml, and the pin drifted
+#               eighteen commits without anything going red.
+#
+# See docs/CI.md.
+
+[graph]
+# The graph is checked for every target the workspace is built for. Host-only crates
+# (`clap`'s terminal detection, say) and the browser-only ones (`wasm-bindgen`) are both
+# in scope, which is what lets the bans below see the whole picture.
+all-features = false
+
+[advisories]
+db-path = "$CARGO_HOME/advisory-dbs"
+db-urls = ["https://github.com/rustsec/advisory-db"]
+yanked = "deny"
+ignore = [
+  # Four findings in zip 2's extractors: ZipArchive::extract and the stream extractor
+  # keep SUID/SGID bits, follow symlinks out of the destination, and abort on a symlink
+  # entry that declares a large size. recite never
+  # extracts. The .docx reader opens parts by name in memory (by_name, by_index_raw)
+  # and nothing is written to disk. The fix is zip 9, which needs Rust 1.88 against
+  # this workspace's 1.85. These go when the MSRV moves, and this list is the reminder.
+  { id = "RUSTSEC-2026-0367", reason = "zip 2 extract() keeps SUID/SGID bits; recite never extracts, fix (zip 9) needs Rust 1.88" },
+  { id = "RUSTSEC-2026-0368", reason = "zip 2 extract() symlinks can escape the destination; recite never extracts, fix (zip 9) needs Rust 1.88" },
+  { id = "RUSTSEC-2026-0369", reason = "zip 2 extract() applies permissions through symlinks; recite never extracts, fix (zip 9) needs Rust 1.88" },
+  { id = "RUSTSEC-2026-0429", reason = "zip 2 extract() aborts on a large symlink entry; recite never extracts, fix (zip 9) needs Rust 1.88" },
+  # And two more since, in zip 2's readers rather than its extractors: AES-encrypted
+  # entries returned without their authentication code checked, and ZipStreamReader
+  # taking an entry's name from its local header rather than the central directory.
+  # recite builds zip with default features off and deflate alone, so it has no AES to
+  # decrypt with, and it reads a .docx through ZipArchive, by the central directory, and
+  # never through ZipStreamReader. The same fix, zip 9, and the same reason to wait.
+  { id = "RUSTSEC-2026-0545", reason = "zip 2 AES entries unauthenticated; recite builds zip without AES, fix (zip 9) needs Rust 1.88" },
+  { id = "RUSTSEC-2026-0548", reason = "zip 2 ZipStreamReader trusts local-header names; recite reads only through ZipArchive, fix (zip 9) needs Rust 1.88" },
+]
+
+[licenses]
+# Every licence a crate in Cargo.lock may be offered under. cargo-deny evaluates the
+# crate's SPDX expression, so a crate offering `MIT OR Apache-2.0` passes on either and
+# `r-efi`'s `MIT OR Apache-2.0 OR LGPL-2.1-or-later` passes on the first two without the
+# third ever being accepted.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-3-Clause",
+  "ISC",
+  "0BSD",
+  "Zlib",
+  "Unicode-3.0",
+  "Unlicense",
+  # The Mozilla root certificate bundle `webpki-roots` carries, reached through `ureq`
+  # in the command line only. Data, not code, and a permissive data licence.
+  "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.8
+
+[bans]
+# Two copies of a crate are two copies in the browser module, and a visitor downloads
+# both. A warning rather than a failure, because a duplicate is usually somebody
+# upstream's lockstep problem and the fix is waiting; the `size` job's budget is what
+# fails when it actually costs something.
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+# Every workspace crate but the command line is a path dependency of another without a
+# version, which cargo-deny reads as a wildcard. They are private, or dev-only, and a
+# path is the point: the seam that used to be a pinned git revision is now a directory.
+allow-wildcard-paths = true
+deny = [
+  # The terminal adapter's three. Anything else that depends on one of these has crossed
+  # the boundary in docs/ARCHITECTURE.md, and the browser build will find out last.
+  #
+  # `criterion` is the benchmark harness, a dev-dependency of the core, and it happens to
+  # use the same argument parser and thread pool. It is never compiled into anything
+  # that ships, so it is named as a wrapper; a crate that is compiled in would not be.
+  { crate = "clap", wrappers = ["recite-cli", "criterion"] },
+  { crate = "rayon", wrappers = ["recite-cli", "criterion"] },
+  { crate = "ureq", wrappers = ["recite-cli"] },
+  # There is one HTTP client in this workspace and it is above. These are the ones a
+  # contributor reaches for by habit, and none of them builds for the browser.
+  { crate = "reqwest" },
+  { crate = "hyper" },
+  { crate = "tokio" },
+  { crate = "async-std" },
+  { crate = "openssl" },
+  { crate = "openssl-sys" },
+  { crate = "native-tls" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

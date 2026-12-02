@@ -1,0 +1,7 @@
+# What a run makes. The corpora are rebuilt by tools/fuzz-seed.py and grown by
+# libFuzzer, and the artifacts are crashes to read, minimise and turn into tests.
+target/
+corpus/
+artifacts/
+coverage/
+logs/
