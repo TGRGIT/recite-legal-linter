@@ -2,6 +2,7 @@
 
 use std::ops::Range;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 
@@ -65,6 +66,53 @@ pub struct Document {
     pub source: Option<String>,
     /// Non-fatal problems noticed while reading the file (e.g. an unreadable footnote part).
     pub warnings: Vec<String>,
+    /// What [`Document::line_col`] needs to count a column without reading the line again
+    /// from its start, built from `source` the first time a column is asked for.
+    /// [`Columns::default`] is all a reader has to give it.
+    pub columns: Columns,
+}
+
+/// How far apart [`Columns`] keeps its running counts, in bytes: the most of a line that
+/// one column costs to read.
+const COLUMN_STRIDE: usize = 1024;
+
+/// A running count over a document's source that makes a column cheap to find.
+///
+/// A column is a count of characters, and the source is UTF-8, so a column is the bytes
+/// since the line began less the continuation bytes among them. Counting those from the
+/// start of the line for every finding is quadratic in the length of the line, and a
+/// line is as long as its author made it: text pasted out of a PDF, or exported from a
+/// database, is often one line of a megabyte or more, and thirty thousand citations on
+/// it took four seconds to locate where reading them took four tenths of one. So the
+/// count is kept at every kilobyte, once, and a column reads at most that much of the
+/// line.
+#[derive(Debug, Clone, Default)]
+pub struct Columns(OnceLock<Vec<usize>>);
+
+impl Columns {
+    /// How many UTF-8 continuation bytes `src` holds before `offset`, which must not be
+    /// past its end.
+    fn continuations_before(&self, src: &str, offset: usize) -> usize {
+        let bytes = src.as_bytes();
+        let marks = self.0.get_or_init(|| {
+            let mut marks = Vec::with_capacity(bytes.len() / COLUMN_STRIDE + 1);
+            let mut seen = 0usize;
+            marks.push(seen);
+            for chunk in bytes.chunks_exact(COLUMN_STRIDE) {
+                seen += continuations(chunk);
+                marks.push(seen);
+            }
+            marks
+        });
+        let mark = offset / COLUMN_STRIDE;
+        marks[mark] + continuations(&bytes[mark * COLUMN_STRIDE..offset])
+    }
+}
+
+/// How many of `bytes` are UTF-8 continuation bytes: the second and later bytes of a
+/// character that takes more than one.
+fn continuations(bytes: &[u8]) -> usize {
+    bytes.iter().filter(|b| (**b & 0xc0) == 0x80).count()
 }
 
 impl Document {
@@ -94,8 +142,12 @@ impl Document {
         };
         let line_start = self.line_starts[idx];
         let column = match self.source.as_deref() {
+            // The characters between two character boundaries are the bytes between
+            // them that do not continue a character.
             Some(src) if offset <= src.len() && src.is_char_boundary(offset) => {
-                src[line_start..offset].chars().count() + 1
+                let continued = self.columns.continuations_before(src, offset)
+                    - self.columns.continuations_before(src, line_start);
+                offset - line_start - continued + 1
             }
             _ => offset - line_start + 1,
         };
@@ -160,6 +212,7 @@ mod tests {
             line_starts: line_starts(text),
             source: Some(text.to_string()),
             warnings: vec![],
+            columns: Columns::default(),
         };
         let byte = text.find("400").unwrap();
         let (line, col) = doc.line_col(byte).unwrap();
@@ -184,9 +237,67 @@ mod tests {
             line_starts: line_starts(text),
             source: Some(text.to_string()),
             warnings: vec![],
+            columns: Columns::default(),
         };
         assert_eq!(doc.line_col(0), Some((1, 1)));
         assert_eq!(doc.line_col(4), Some((2, 1)));
         assert_eq!(doc.line_col(9), Some((3, 2)));
+    }
+
+    /// The column at every character boundary, counted the slow way: the characters since
+    /// the line began.
+    fn columns_the_slow_way(text: &str) -> Vec<(usize, (usize, usize))> {
+        let starts = line_starts(text);
+        text.char_indices()
+            .map(|(i, _)| i)
+            .chain([text.len()])
+            .map(|i| {
+                let line = starts.partition_point(|s| *s <= i) - 1;
+                (i, (line + 1, text[starts[line]..i].chars().count() + 1))
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_column_is_the_same_however_far_into_a_line_it_is() {
+        // Longer than several strides, with characters of one, two, three and four bytes
+        // falling across the stride boundaries, lines that start inside a stride, and an
+        // empty line.
+        let unit = "\u{a7} 12 \u{2014} see 400 F.2d 100; \u{1d4d0}x\u{e9}. ";
+        let mut text = unit.repeat(3 * COLUMN_STRIDE / unit.len() + 7);
+        text.push('\n');
+        text.push('\n');
+        text.push_str(&unit.repeat(COLUMN_STRIDE / unit.len() + 3));
+        text.push_str("\nlast \u{a7} line");
+        let doc = Document {
+            path: None,
+            format: SourceFormat::PlainText,
+            blocks: vec![],
+            line_starts: line_starts(&text),
+            source: Some(text.clone()),
+            warnings: vec![],
+            columns: Columns::default(),
+        };
+        for (offset, expected) in columns_the_slow_way(&text) {
+            assert_eq!(doc.line_col(offset), Some(expected), "at byte {offset}");
+        }
+    }
+
+    #[test]
+    fn an_offset_inside_a_character_or_past_the_end_still_answers() {
+        let text = "a\u{a7}b";
+        let doc = Document {
+            path: None,
+            format: SourceFormat::PlainText,
+            blocks: vec![],
+            line_starts: line_starts(text),
+            source: Some(text.to_string()),
+            warnings: vec![],
+            columns: Columns::default(),
+        };
+        // Neither is a place a finding can start, and neither may panic: each falls back
+        // to counting bytes, as it did before.
+        assert_eq!(doc.line_col(2), Some((1, 3)));
+        assert_eq!(doc.line_col(text.len() + 5), Some((1, text.len() + 6)));
     }
 }

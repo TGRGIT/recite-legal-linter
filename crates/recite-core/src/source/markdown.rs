@@ -8,7 +8,7 @@
 use std::path::PathBuf;
 use std::{cmp, mem};
 
-use super::{Block, BlockKind, Document, Segment, SourceFormat, Style, StyleSpan};
+use super::{Block, BlockKind, Columns, Document, Segment, SourceFormat, Style, StyleSpan};
 
 /// One emphasis delimiter run found in the source.
 #[derive(Debug, Clone, Copy)]
@@ -326,6 +326,7 @@ pub fn parse(text: &str, path: Option<PathBuf>) -> Document {
         line_starts: super::line_starts(text),
         source: Some(text.to_string()),
         warnings: Vec::new(),
+        columns: Columns::default(),
     }
 }
 

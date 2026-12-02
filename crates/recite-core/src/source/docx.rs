@@ -36,7 +36,7 @@ use quick_xml::events::{BytesStart, Event};
 use quick_xml::{escape, Reader};
 use zip::ZipArchive;
 
-use super::{Block, BlockKind, Document, SourceFormat, Style, StyleSpan};
+use super::{Block, BlockKind, Columns, Document, SourceFormat, Style, StyleSpan};
 use crate::error::{ReciteError, Result};
 use crate::source;
 
@@ -1196,6 +1196,7 @@ pub fn parse(bytes: &[u8], path: Option<PathBuf>, opts: &DocxOptions) -> Result<
         line_starts: Vec::new(),
         source: None,
         warnings,
+        columns: Columns::default(),
     })
 }
 
