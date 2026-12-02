@@ -12,8 +12,10 @@ rounded up. The three that take minutes of CPU — the test suite, the browser b
 the benchmark pair — each get a runner and run in parallel; everything that takes
 seconds runs back to back on one runner in `checks`.
 Every runner is `ubuntu-latest` but the browser build's, which is `ubuntu-24.04` until its
-pinned Playwright installs a Chromium on 26.04; there is no macOS, Windows or iOS build,
-and nothing here needs one.
+pinned Playwright installs a Chromium on 26.04; there is no macOS, Windows or iOS build
+in it, and nothing it checks needs one. The two workflows that do build for macOS and
+Windows, the release and the Action's own test, gate nothing and are
+[further down](#releases-and-the-action).
 
 This file says what each job is for, what it has actually caught, and how to set the
 protection up. `AGENTS.md` and `docs/ARCHITECTURE.md` say why the boundary the pipeline
@@ -149,6 +151,58 @@ until its new versions are audited or exempted, as above: run `cargo vet`, then
 `supply-chain/` to the Dependabot branch. A bump that moves a requirement in a manifest
 rather than only `Cargo.lock` — a 0.x crate's minor version, say — moves
 `fuzz/Cargo.lock` too: run `make locks` on the branch and commit it beside it.
+
+## Releases, and the Action
+
+Two more workflows, neither of which `gate` waits for, because neither runs on an
+ordinary change.
+
+**`.github/workflows/release.yml`** runs when a tag `vX.Y.Z` is pushed. It refuses a tag
+that is not the version in `Cargo.toml`, a version `CHANGELOG.md` has no section for, and
+a README whose quick start names another release, all before anything is built. Then it
+builds `recite` for five targets, each on a runner of that system: Linux on x86_64 and
+aarch64, against musl and linked statically; macOS on Apple silicon and, cross-compiled
+from the same runner, Intel; Windows on x86_64 with the C runtime linked in. Each binary
+is run before it is packaged: it must print the version and lint the sample brief to
+exit status 1. `tools/package.sh` makes the archive, with the licences and
+`THIRD-PARTY-NOTICES.md` beside the binary, as `make install` puts them. A last job, the
+only one with `contents: write`, creates the release with the archives and `SHA256SUMS`,
+its notes taken from that version's section of the changelog.
+
+Started by hand from the Actions tab, the same workflow is a rehearsal: everything above
+but the last job, with the archives left as an artifact named `release`. Run it before
+tagging if the targets have not been built for a while.
+
+To cut a release:
+
+1. Move the version: `[workspace.package]` in `Cargo.toml` and the two
+   `[workspace.dependencies]` entries that repeat it, then `make locks`; and the
+   `uses: TGRGIT/recite-legal-linter@vX.Y.Z` lines in the README.
+2. In `CHANGELOG.md`, turn `[Unreleased]` into `[X.Y.Z] - date`, start a new
+   `[Unreleased]`, and move the two link definitions at the foot.
+3. Merge that to `main` through a pull request, as anything else merges.
+4. Tag the merged commit and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+A release cannot be amended by pushing the tag again. If one is wrong, delete the
+release and the tag on GitHub, fix `main`, and tag the fixed commit.
+
+**`action.yml`**, at the root, makes the repository a GitHub Action: one step that runs
+`tools/action.sh`, which fetches a release for the runner it is on, checks it against
+`SHA256SUMS`, and runs `recite --format github`. The README's
+[Continuous integration](../README.md#continuous-integration) section is its
+documentation. Because it lives in this repository, `uses: …@vX.Y.Z` checks out the
+repository at that tag, and the script reads the version to fetch from that checkout's
+`Cargo.toml`: the Action at a tag runs the recite of that tag.
+
+**`.github/workflows/action-test.yml`** runs the Action whenever `action.yml`,
+`tools/action.sh`, `tools/package.sh` or the workflow itself changes, on Linux, macOS and
+Windows runners. It builds the checkout through the Action's `version: source`, packages
+that binary with `tools/package.sh` into a directory laid out as GitHub lays out a
+release, and points the Action at it through `RECITE_RELEASES_URL`, so the download, the
+checksum and the unpacking are run on every system before any real release depends on
+them. It is a workflow of its own because a release build on three systems is minutes
+that an ordinary pull request should not pay for; shellcheck over the two scripts is in
+`checks`, on every change, with the rest.
 
 ## Adding a job
 

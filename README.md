@@ -9,8 +9,25 @@ rule it comes from. Four manuals are supported: the **ALWD Guide to Legal Citati
 It runs in two places. On the command line, over a directory of briefs. And in a browser
 tab, compiled to WebAssembly — the same linter, the same rules, the same findings — so
 that a document can be checked without being uploaded anywhere. `web/` is that
-application; `docs/ARCHITECTURE.md` is how one linter serves both, and
+application, live at [recite.cooney.be](https://recite.cooney.be);
+`docs/ARCHITECTURE.md` is how one linter serves both, and
 `docs/rules/` explains every rule it applies.
+
+## Quick start
+
+Get the binary from a [release](https://github.com/TGRGIT/recite-legal-linter/releases/latest), with cargo, or from a
+checkout. [Install](#install) has the other systems and the details.
+
+```bash
+# a release, here for Linux on x86_64; aarch64, macOS and Windows are beside it
+curl -sSfL https://github.com/TGRGIT/recite-legal-linter/releases/latest/download/recite-x86_64-unknown-linux-musl.tar.gz | tar -xz
+# or with a Rust toolchain
+cargo install --locked --git https://github.com/TGRGIT/recite-legal-linter recite-cli
+# or in a checkout of this repository
+make build
+```
+
+Then give it a document, or a directory of them:
 
 ```
 $ recite brief.docx
@@ -25,6 +42,15 @@ brief.docx:footnote 2 warning[reporter-series-year]  ALWD 19.4(a) — cases — 
   suggestion: "F.3d"
 
 error 1 error, 1 warning in 1 file — 214 citations checked against ALWD Guide to Legal Citation in 31 ms
+```
+
+In a GitHub workflow the same findings are annotations on the lines they are about, and
+an error fails the check ([Continuous integration](#continuous-integration)):
+
+```yaml
+- uses: TGRGIT/recite-legal-linter@v0.1.0
+  with:
+    paths: briefs
 ```
 
 ## Errors and warnings
@@ -46,6 +72,37 @@ Every rule's severity is configurable, so a house style that treats spacing as
 non-negotiable can promote it, and one that does not care can switch it off.
 
 ## Install
+
+**A release.** Each [release](https://github.com/TGRGIT/recite-legal-linter/releases) carries
+`recite` built for five systems:
+
+| System | Archive |
+|---|---|
+| Linux, x86_64 | `recite-x86_64-unknown-linux-musl.tar.gz` |
+| Linux, aarch64 | `recite-aarch64-unknown-linux-musl.tar.gz` |
+| macOS, Apple silicon | `recite-aarch64-apple-darwin.tar.gz` |
+| macOS, Intel | `recite-x86_64-apple-darwin.tar.gz` |
+| Windows, x86_64 | `recite-x86_64-pc-windows-msvc.zip` |
+
+An archive unpacks to one directory, `recite-VERSION-TARGET/`, holding the binary, this
+README, `recite.example.toml`, both licences and the third-party notices; put the binary
+somewhere on your `PATH`. The Linux binaries are linked statically, so one runs on any
+distribution and in any container. The macOS binaries are not signed: one downloaded by
+a browser is quarantined until `xattr -d com.apple.quarantine recite` releases it, and
+one fetched with `curl` is not. `SHA256SUMS`, published beside the archives, has the
+checksum of each:
+
+```bash
+base=https://github.com/TGRGIT/recite-legal-linter/releases/latest/download
+curl -sSfLO "$base/recite-x86_64-unknown-linux-musl.tar.gz" -O "$base/SHA256SUMS"
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+**With cargo.** The `cargo install --git` line above builds the same binary from this
+repository, with Rust 1.85 or later. recite is not published on crates.io, so
+`cargo install recite-cli`, without `--git`, does not find it.
+
+**From a checkout.**
 
 ```bash
 make build      # release binary at target/release/recite
@@ -792,6 +849,40 @@ topic — `cases — reporter series`, `statutes — section symbol` — which i
 even if the number is off. The Bluebook numbers are given for the 21st edition.
 
 ## Continuous integration
+
+On GitHub, the Action at the root of this repository is a step. It fetches the release
+of recite it was published with, built for the runner it is on, checks the download
+against that release's `SHA256SUMS`, and runs `recite --format github`:
+
+```yaml
+- uses: actions/checkout@v7
+- uses: TGRGIT/recite-legal-linter@v0.1.0
+  with:
+    paths: |
+      briefs
+      memos/Opening Brief.docx
+    schema: bluebook
+    warnings-as-errors: true
+    args: --ignore court-unknown
+```
+
+| Input | Default | |
+|---|---|---|
+| `paths` | `.` | Files and directories, one to a line, so a name may have a space in it |
+| `schema` | | `alwd`, `bluebook`, `indigo` or `mcgill`. Empty leaves it to each file's `recite.toml` |
+| `warnings-as-errors` | `false` | `true` is `recite -W`: a warning fails the step too |
+| `args` | | Anything else `recite` takes, split on white space |
+| `version` | | Empty is the release the Action was published with. `latest` is the newest; `0.1.0` is that one; `source` builds the Action's own checkout with cargo, on a runner that has a Rust toolchain |
+
+The step's result is recite's [exit status](#usage), which it also gives as the output
+`status`: it passes at `0` and fails at `1` or `2`, so an error in a brief stops the
+merge and so does a brief that could not be read. Releases are built for Linux and macOS
+runners on x86_64 and aarch64, and for Windows on x86_64; anywhere else, `version:
+source`. Set `COURT_LISTENER_API_KEY` in the job's `env` to switch on the
+[lookup](#verifying-citations-against-courtlistener); nothing leaves the runner without
+it.
+
+Anywhere else it is one command:
 
 ```yaml
 - run: recite --format github --schema alwd briefs/
