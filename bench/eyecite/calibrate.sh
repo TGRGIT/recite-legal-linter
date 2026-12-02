@@ -5,8 +5,8 @@
 # RESULTS_DIR/calib.jsonl (recite: three runs of `--citations -j1` over the first 20,000
 # opinions of shard 0) and RESULTS_DIR/calib-eyecite.jsonl (eyecite with Hyperscan, one
 # worker, on the first 1,500). A cloud machine can be replaced by another of the same
-# model that is a quarter faster or slower; make_poster.py scales every throughput row
-# measured on another boot to the reference boot by these.
+# model that is a quarter faster or slower; a throughput row measured on another boot is
+# scaled to the reference boot by these.
 set -euo pipefail
 BULK=$1; R=$2; RECITE=$3; PY=$4
 HERE=$(cd "$(dirname "$0")" && pwd)

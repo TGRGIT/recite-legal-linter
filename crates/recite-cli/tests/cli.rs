@@ -922,6 +922,12 @@ fn an_unreadable_subdirectory_does_not_abort_the_run() {
     {
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(&locked, Permissions::from_mode(0o000)).unwrap();
+        // Root reads a directory whatever its mode says, as a container build usually
+        // is, so there is nothing unreadable to test there.
+        if fs::read_dir(&locked).is_ok() {
+            fs::set_permissions(&locked, Permissions::from_mode(0o755)).unwrap();
+            return;
+        }
     }
     let o = recite(&["--no-config", &d.path().display().to_string()]);
     #[cfg(unix)]
