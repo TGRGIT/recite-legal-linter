@@ -1,8 +1,8 @@
 # Changelog
 
 What each release of recite changed, newest first. The version is the workspace's, in
-`Cargo.toml`, and a release is the tag `v` and that number. Before 1.0 a minor version may
-change what a rule reports; a patch version does not.
+`Cargo.toml`, and a release is the tag `v` and that number. A release's notes on GitHub
+are its section here.
 
 ## [Unreleased]
 
