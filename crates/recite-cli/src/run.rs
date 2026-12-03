@@ -25,6 +25,9 @@ use crate::{catalog_ui, clock, cloud, courtlistener, fsio};
 pub(crate) const EXIT_OK: u8 = 0;
 pub(crate) const EXIT_FINDINGS: u8 = 1;
 pub(crate) const EXIT_TOOL_ERROR: u8 = 2;
+/// The reader of standard output closed it before the run had finished writing: 128 plus
+/// the number of SIGPIPE, which is what a shell reports for a process that signal ended.
+pub(crate) const EXIT_PIPE_CLOSED: u8 = 141;
 
 pub(crate) fn run() -> Result<u8, ReciteError> {
     use std::io::IsTerminal;
@@ -412,10 +415,22 @@ pub(crate) fn report_failures(failures: &[Failure]) {
     }
 }
 
+/// The name a failed write to standard output is reported under.
+const STDOUT: &str = "<stdout>";
+
 /// A write to standard output that failed, as the error type the run reports.
 pub(crate) fn stdout_err(e: io::Error) -> ReciteError {
     ReciteError::Io {
-        path: PathBuf::from("<stdout>"),
+        path: PathBuf::from(STDOUT),
         source: e,
     }
+}
+
+/// Whether `e` is a write to standard output that failed because its reader had gone.
+pub(crate) fn stdout_closed(e: &ReciteError) -> bool {
+    matches!(
+        e,
+        ReciteError::Io { path, source }
+            if path.as_os_str() == STDOUT && source.kind() == io::ErrorKind::BrokenPipe
+    )
 }

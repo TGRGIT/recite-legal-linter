@@ -93,7 +93,10 @@ tool itself failed — a file it could not read, a bad configuration, an unknown
 or a [CourtListener lookup](#verifying-citations-against-courtlistener) that could not
 finish. A file that could not be read is named on stderr, counted in the summary line, and
 listed under `failures` in JSON output and as an annotation in GitHub output, so a lost
-file never reads as a clean one; a lookup that stopped is reported the same way. `--only <rule>` switches the rule on even if a schema profile or the
+file never reads as a clean one; a lookup that stopped is reported the same way. When the
+reader of standard output closes it early, as `recite --list-rules | head` does, recite
+stops without a message and exits `141`, the status a shell gives a process a closed pipe
+ended. `--only <rule>` switches the rule on even if a schema profile or the
 config file had turned it off. Colour follows `NO_COLOR` as well as the terminal.
 
 ## Manuals

@@ -39,6 +39,12 @@ mod run;
 fn main() -> ExitCode {
     match run::run() {
         Ok(code) => ExitCode::from(code),
+        // Whoever was reading standard output stopped: `recite --list-rules | head`,
+        // or a pager closed at the first screen. That is the reader's decision and
+        // nothing went wrong here, so nothing is printed, and the status is the one a
+        // shell gives a process the closed pipe ended, which a script knows how to
+        // treat. The run was cut short, so it is neither 0 nor 1: there is no verdict.
+        Err(e) if run::stdout_closed(&e) => ExitCode::from(run::EXIT_PIPE_CLOSED),
         Err(e) => {
             eprintln!("recite: {e}");
             ExitCode::from(run::EXIT_TOOL_ERROR)
