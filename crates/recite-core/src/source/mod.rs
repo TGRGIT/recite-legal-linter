@@ -16,7 +16,7 @@ mod style;
 mod utf8;
 
 pub use block::{Block, BlockKind};
-pub use document::{line_starts, Document, SourceFormat};
+pub use document::{line_starts, Columns, Document, SourceFormat};
 pub(crate) use segment::push_folded;
 pub use segment::{folds_to_space, Segment};
 pub use style::{Emphasis, Style, StyleSpan};

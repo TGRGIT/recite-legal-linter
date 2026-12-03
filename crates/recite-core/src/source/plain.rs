@@ -23,7 +23,7 @@ use std::path::PathBuf;
 
 use regex::Regex;
 
-use super::{Block, BlockKind, Document, Segment, SourceFormat};
+use super::{Block, BlockKind, Columns, Document, Segment, SourceFormat};
 
 /// `..., 676 F.2d` — a volume and a reporter abbreviation, with nothing following them.
 ///
@@ -431,6 +431,7 @@ pub fn parse(text: &str, path: Option<PathBuf>) -> Document {
         line_starts: super::line_starts(text),
         source: Some(text.to_string()),
         warnings: Vec::new(),
+        columns: Columns::default(),
     }
 }
 

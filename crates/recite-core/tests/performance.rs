@@ -187,6 +187,29 @@ fn lint_time_is_linear_within_one_paragraph() {
     );
 }
 
+/// A column is counted from where its line begins, and a line is as long as its author
+/// made it: text pasted out of a PDF or exported from a database is often a single line.
+/// Counting each citation's column from the start of that line was quadratic, and too
+/// small to see at the size the test above uses: at 32,000 citations on one line,
+/// locating them took ten times as long as reading them.
+#[test]
+#[cfg_attr(debug_assertions, ignore = "timings are only meaningful in release")]
+fn locating_citations_is_linear_in_the_length_of_a_line() {
+    let linter = common::linter();
+    let cite = "Roe v. Wade, 410 U.S. 113, 120 (1973). ";
+    let small = cite.repeat(4_000);
+    let large = cite.repeat(32_000);
+    let ds = best_of(3, || linter.lint_str(&small, None).unwrap());
+    let dl = best_of(3, || linter.lint_str(&large, None).unwrap());
+    let ratio = dl.as_secs_f64() / ds.as_secs_f64();
+    println!("8x citations on one line -> {ratio:.2}x time ({ds:?} -> {dl:?})");
+    assert!(
+        ratio < 16.0,
+        "8x the citations on one line took {ratio:.1}x the time; each one's column is \
+         being counted from the start of the line"
+    );
+}
+
 /// Splitting a document into paragraphs must not change its cost by an order of
 /// magnitude — the same text is the same work.
 #[test]

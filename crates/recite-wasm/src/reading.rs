@@ -8,7 +8,7 @@
 
 use std::path::PathBuf;
 
-use recite::source::{Block, BlockKind, Document, SourceFormat, Style};
+use recite::source::{Block, BlockKind, Columns, Document, SourceFormat, Style};
 use recite_reading::{Emphasis, ReadBlock, Reading};
 
 /// Build a `recite` document from a reading, and the page each block came from.
@@ -59,6 +59,7 @@ pub(crate) fn into_document(reading: Reading, path: PathBuf) -> (Document, Vec<u
         line_starts: Vec::new(),
         source: None,
         warnings: reading.warnings,
+        columns: Columns::default(),
     };
     (document, pages)
 }
