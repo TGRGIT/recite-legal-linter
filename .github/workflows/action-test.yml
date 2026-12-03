@@ -1,0 +1,157 @@
+# The Action at the root of the repository (action.yml, tools/action.sh), run for real.
+#
+# A workflow of its own, and not a job in ci.yml, because of what it costs and how
+# seldom it can break. It builds recite in release on three systems, minutes each, and
+# the only changes that can break it are changes to the four files below; ci.yml runs on
+# every pull request and is billed for every minute. So it runs when one of those files
+# changes, and `gate` does not wait for it. shellcheck over the two scripts is in ci.yml's
+# `checks`, with the other scripts, on every change.
+#
+# Three systems because the Action promises three, and the script is bash on all of
+# them: bash 3.2 on the Mac, Git's bash on Windows, where a path has a drive letter and
+# an archive is a .zip. None of that can be found out on Linux.
+#
+# What each run proves, in order:
+#   1. `version: source` builds this checkout and lints the sample brief to its verdict;
+#   2. tools/package.sh turns that binary into what a release publishes;
+#   3. the Action, pointed at that release, downloads it, checks it against SHA256SUMS,
+#      unpacks it and gets the same verdict, which is the path every user takes and the
+#      one that cannot otherwise be run before the first release exists;
+#   4. paths one to a line, with a space in one of them, and a clean result.
+name: Action
+
+on:
+  pull_request:
+    paths:
+      - action.yml
+      - tools/action.sh
+      - tools/package.sh
+      - .github/workflows/action-test.yml
+  push:
+    branches: [main]
+    paths:
+      - action.yml
+      - tools/action.sh
+      - tools/package.sh
+      - .github/workflows/action-test.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+permissions:
+  contents: read
+
+jobs:
+  action:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # `target` is the archive the Action must ask for on that runner, written out
+          # here, so that the mapping in tools/action.sh is checked against something
+          # other than itself.
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            exe: .exe
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      # 1. From source. The sample brief has errors in it, so the step fails, and is
+      # allowed to: what is asserted is the status the Action reports.
+      - name: The Action, building this checkout
+        id: source
+        uses: ./
+        continue-on-error: true
+        with:
+          version: source
+          paths: web/public/samples/sample-brief.docx
+          args: --no-config --offline
+      - name: It found the sample brief's errors
+        env:
+          STATUS: ${{ steps.source.outputs.status }}
+        run: test "$STATUS" = 1
+
+      # 2. A release, made of the binary just built, laid out as GitHub lays one out:
+      # RELEASES/download/vX.Y.Z/ARCHIVE beside its SHA256SUMS. curl reads a file: address
+      # as it reads an https: one, so nothing has to be served.
+      - name: Make a release of it
+        env:
+          TARGET: ${{ matrix.target }}
+          EXE: ${{ matrix.exe }}
+        run: |
+          # `pwd -W` is Git for Windows' way of saying D:/a/_temp; elsewhere it fails and
+          # plain `pwd` is already what a file: address wants.
+          temp=$(cd "$RUNNER_TEMP" && { pwd -W 2> /dev/null || pwd; })
+          # Where tools/action.sh's `cargo install --root` left it.
+          built="$RUNNER_TEMP/recite-action/bin/recite$EXE"
+          version=$("$built" --version | cut -d ' ' -f 2)
+          release="$temp/releases/download/v$version"
+          # The Action clears its working directory when it starts, so the binary is
+          # packaged now, before it runs again.
+          bash tools/package.sh "$version" "$TARGET" "$built" "$release"
+          cd "$release"
+          if command -v sha256sum > /dev/null; then
+            sha256sum recite-* > SHA256SUMS
+          else
+            shasum -a 256 recite-* > SHA256SUMS
+          fi
+          ls -l
+          cat SHA256SUMS
+          # And again where `version: latest` looks, for step 4.
+          mkdir -p "$temp/releases/latest/download"
+          cp recite-* SHA256SUMS "$temp/releases/latest/download/"
+          echo "RECITE_RELEASES_URL=file:///${temp#/}/releases" >> "$GITHUB_ENV"
+
+      # 3. The default: the release this checkout is, downloaded.
+      - name: The Action, downloading that release
+        id: download
+        uses: ./
+        continue-on-error: true
+        with:
+          paths: web/public/samples/sample-brief.docx
+          args: --no-config --offline
+      - name: It found the same errors
+        env:
+          STATUS: ${{ steps.download.outputs.status }}
+        run: test "$STATUS" = 1
+
+      # 4. `version: latest`, two paths, one with a space in it, and nothing wrong in
+      # either: status 0, and this time the step itself must pass.
+      - name: Two clean files
+        run: |
+          mkdir -p "$RUNNER_TEMP/Matter 123"
+          echo 'Roe v. Wade, 410 U.S. 113, 120 (1973).' > "$RUNNER_TEMP/Matter 123/Opening Brief.txt"
+          echo 'Brown v. Bd. of Educ., 347 U.S. 483, 495 (1954).' > "$RUNNER_TEMP/reply.txt"
+      - name: The Action, on two paths and every other input
+        id: clean
+        uses: ./
+        with:
+          version: latest
+          schema: bluebook
+          warnings-as-errors: true
+          args: --no-config --offline
+          paths: |
+            ${{ runner.temp }}/Matter 123/Opening Brief.txt
+            ${{ runner.temp }}/reply.txt
+      - name: It found nothing
+        env:
+          STATUS: ${{ steps.clean.outputs.status }}
+        run: test "$STATUS" = 0

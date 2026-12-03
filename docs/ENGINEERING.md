@@ -202,9 +202,13 @@ it is the day an `xtask` earns its place; none has yet.
 | `crates/recite-cli/tests/cli.rs` | the rule counts the README quotes, against `--list-rules` | — |
 | `tools/check-links.py` | every link between the repository's documents resolves, by path and by GitHub's heading anchor; nothing is fetched | yes: documents with every kind of link it must accept and refuse |
 | the `checks` job | the generated reporter and court tables are what the importer produces from the pinned upstream versions | — |
+| `.github/workflows/release.yml` | a release's tag is the version in `Cargo.toml`, and `CHANGELOG.md` and the README's quick start name it; each binary is run before it is published | — |
+| `.github/workflows/action-test.yml` | the Action builds a checkout, and downloads, checks and unpacks a release, to recite's own exit status, on Linux, macOS and Windows runners | — |
 
 **Held by:** CI's `checks` and `browser` jobs; `make check`, `make imports`,
-`make size`, `make smoke`, `make perf`, `make bench-compare` locally.
+`make size`, `make smoke`, `make perf`, `make bench-compare` locally. The last two rows
+are workflows of their own, which run on a tag and on a change to the Action
+(`docs/CI.md`).
 
 **Not yet:**
 
@@ -384,8 +388,8 @@ do; `cargo vet` prints today's figures. Most of the weight is in `windows-sys` a
 other platform bindings, and `cargo vet suggest` orders it by size. The `cargo-deny`,
 `cargo-vet` and `cargo-llvm-cov` binaries are pinned by version and checksum rather than
 fetched through an action; `wasm-pack`, Playwright and the nightly are pinned; the
-workflow runs with `permissions: contents: read`; `actionlint` reads the workflow and
-`shellcheck` every script it runs.
+workflows run with `permissions: contents: read`, but for the one job that creates a
+release; `actionlint` reads the workflows and `shellcheck` every script they run.
 
 **Held by:** `deny.toml`, `supply-chain/` and `cargo vet`, `tools/wasm-imports.sh`, the
 Worker's tests, the `url_policy`, `connect_link` and `connect_machine` fuzz targets,

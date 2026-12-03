@@ -1,0 +1,265 @@
+# A release: `recite` built for five targets, packaged, checksummed and published.
+#
+# Pushing a tag `vX.Y.Z` is the decision to release, and this is everything that follows
+# from it. Nothing here runs on a pull request or on `main`: ci.yml has already held the
+# tagged commit to the whole pipeline, and a release is that commit, built.
+#
+# Four jobs, and the split is by what each may do. `version` reads; it refuses a tag that
+# is not the version in Cargo.toml before anything is built. `build` compiles, once per
+# target, each on the system it is for. `assets` gathers what they built and writes
+# SHA256SUMS. `release` is the only job that may write to the repository, and it does one
+# thing with that: create the release.
+#
+# Run by hand (`workflow_dispatch`), it is a rehearsal: everything is built, run, packaged
+# and checksummed, the archives are left as an artifact to download and try, and
+# `release` is skipped. That is how to find out that a target has stopped building
+# before the day it matters.
+#
+# docs/CI.md says how to cut a release, and what the Action at the root of the
+# repository (action.yml) expects to find in one.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# Two runs for one tag would race to create the same release. The second waits; it is
+# never cancelled, because a half-published release is worse than a late one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+# No `RUSTFLAGS: -D warnings` here, unlike ci.yml. The commit was held to that when it
+# merged, and a lint that arrived in a later stable toolchain is not a reason for a tag
+# pushed today to produce nothing.
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: the tag is the version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      # The version is the workspace's, in Cargo.toml, and `recite --version` prints it.
+      # A tag that says anything else would publish a binary that disagrees with the
+      # release it was downloaded from, so the tag is checked against it first, while
+      # the cost of being wrong is a few seconds.
+      #
+      # Two more things a release promises are checked in the same breath: CHANGELOG.md
+      # says what is in it, because the release's notes are that section; and the
+      # README's quick start names this release, because that is the line people copy.
+      - name: Read the version, and hold the tag to it
+        id: version
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\(.*\)"$/\1/p' Cargo.toml)
+          if [ -z "$version" ]; then
+            echo "::error::no version under [workspace.package] in Cargo.toml"
+            exit 1
+          fi
+          echo "version $version"
+          bad=0
+          if [ "$EVENT" = push ] && [ "$REF_NAME" != "v$version" ]; then
+            echo "::error::the tag is $REF_NAME and Cargo.toml says $version: tag v$version, or move the version first"
+            bad=1
+          fi
+          if ! grep -Fq "## [$version]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no section \"## [$version]\", and that section is the release's notes"
+            bad=1
+          fi
+          if ! grep -Fq "recite-legal-linter@v$version" README.md; then
+            echo "::error::README.md's quick start does not name v$version"
+            bad=1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          exit "$bad"
+
+  build:
+    name: ${{ matrix.target }}
+    needs: version
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      # One target that fails says nothing about the others, and a rehearsal wants to
+      # hear about all of them.
+      fail-fast: false
+      matrix:
+        include:
+          # Linux is built against musl and linked statically, so that one binary runs
+          # on every distribution and in every container, whatever its libc. Each
+          # architecture is built on a runner of that architecture: there is no
+          # cross-compiler to keep.
+          - target: x86_64-unknown-linux-musl
+            os: ubuntu-latest
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-24.04-arm
+          # Both Macs from the Apple-silicon runner. The Intel build is cross-compiled,
+          # which for this target is only a different `--target`: the system's own
+          # compiler and linker serve both.
+          - target: aarch64-apple-darwin
+            os: macos-latest
+          - target: x86_64-apple-darwin
+            os: macos-latest
+            cross: true
+          # The C runtime linked in, so that the binary starts on a Windows that has
+          # never had the Visual C++ redistributable installed.
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+            exe: .exe
+            rustflags: -C target-feature=+crt-static
+    defaults:
+      run:
+        # The Windows runner's default is PowerShell; the steps are written once.
+        shell: bash
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      TARGET: ${{ matrix.target }}
+      BINARY: target/${{ matrix.target }}/release/recite${{ matrix.exe }}
+      # `ring`, under rustls, compiles C and assembly, and for a musl target its build
+      # script looks for a compiler named for a cross toolchain. Ubuntu's musl-tools
+      # installs the native one as `musl-gcc`, so it is named here. Read only for the
+      # target in the variable's name; the other builds never look.
+      CC_x86_64_unknown_linux_musl: musl-gcc
+      CC_aarch64_unknown_linux_musl: musl-gcc
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      # No Swatinem/rust-cache: a release is built a few times a year, from nothing, and
+      # a cache that old would have been evicted anyway.
+      - name: Install musl's C compiler
+        if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - name: Build
+        env:
+          RUSTFLAGS: ${{ matrix.rustflags }}
+        run: cargo build --release --locked -p recite-cli --target "$TARGET"
+      # The binary that is about to be published, run: it says the version the release
+      # will carry, and it lints the sample brief to the verdict that brief has, which
+      # is errors (exit status 1). A build that links and then cannot start, or starts
+      # and finds nothing, stops here.
+      #
+      # The Intel Mac build is run through Rosetta where the runner has it. Where it has
+      # not, the build is published unrun and the log says so.
+      - name: Run it
+        env:
+          CROSS: ${{ matrix.cross }}
+        run: |
+          if [ "$CROSS" = true ] && ! arch -x86_64 /usr/bin/true 2> /dev/null; then
+            echo "::warning::$TARGET is cross-compiled and this runner cannot run it: published unrun"
+            exit 0
+          fi
+          said=$("$BINARY" --version)
+          if [ "$said" != "recite $VERSION" ]; then
+            echo "::error::the binary says \"$said\", not \"recite $VERSION\""
+            exit 1
+          fi
+          status=0
+          "$BINARY" --no-config --offline web/public/samples/sample-brief.docx > /dev/null || status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "::error::recite exited $status on the sample brief; its findings are exit status 1"
+            exit 1
+          fi
+      # What "static" was promised to mean, checked: a musl build that had picked up a
+      # dynamic dependency would run here and fail in somebody's Alpine container.
+      - name: The Linux binary is static
+        if: contains(matrix.target, 'musl')
+        run: |
+          file "$BINARY"
+          file "$BINARY" | grep -Eq 'static(ally|-pie) linked'
+      - name: Package
+        run: bash tools/package.sh "$VERSION" "$TARGET" "$BINARY" dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: recite-${{ matrix.target }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  assets:
+    name: gather, and SHA256SUMS
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: recite-*
+          path: dist
+          merge-multiple: true
+      # One line per archive, in the form `sha256sum -c` reads. tools/action.sh checks
+      # its download against this file before it runs anything.
+      - name: SHA256SUMS
+        working-directory: dist
+        run: |
+          ls -l
+          sha256sum recite-* > SHA256SUMS
+          cat SHA256SUMS
+          test "$(wc -l < SHA256SUMS)" -eq 5
+      # What a rehearsal leaves behind, and what `release` publishes.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: publish
+    # A tag, and only a tag. A run started by hand has built and checked everything
+    # above and stops here.
+    if: github.event_name == 'push'
+    needs: [version, assets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The one job that writes, and the one permission it needs to create a release.
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      # For CHANGELOG.md, at the tag.
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: dist
+      # The release's notes are this version's section of the changelog: from its
+      # heading to the next version's, or to the link definitions at the foot.
+      - name: The notes, from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && (/^## \[/ || /^\[[^]]+\]: /) { exit }
+            on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+      # `gh` is on the hosted image, and with the job's own token it needs no action from
+      # anybody else. `--verify-tag` refuses to invent a tag that was not pushed. A
+      # version with a hyphen in it (1.0.0-rc.1) is a pre-release, which keeps it from
+      # becoming what `releases/latest` answers with.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          flags=()
+          case "$VERSION" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "recite $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "${flags[@]}"

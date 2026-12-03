@@ -1,0 +1,73 @@
+# recite as a step in somebody else's workflow:
+#
+#   - uses: actions/checkout@v7
+#   - uses: TGRGIT/recite-legal-linter@v0.1.0
+#     with:
+#       paths: briefs
+#
+# It fetches the release of recite this Action was published with, built for the runner
+# it is on, checks the download against the release's SHA256SUMS, and runs
+# `recite --format github`, so each finding is an annotation on the line it is about. The
+# step fails when recite finds an error (exit status 1) or cannot do its work (2), which
+# is what stops the merge.
+#
+# One step, and the step is tools/action.sh: the logic is a script so that shellcheck
+# reads it in CI with the others. Every input reaches it through the environment. None
+# is written into the script's text with `${{ }}`, which would make an input code.
+name: recite
+description: Lint the legal citations in .docx, Markdown and plain-text documents against ALWD, the Bluebook, the Indigo Book or the McGill Guide
+branding:
+  icon: book-open
+  color: gray-dark
+
+inputs:
+  paths:
+    description: >-
+      The files and directories to lint, one to a line. A directory is searched for
+      .docx, .docm, .md and .txt.
+    required: false
+    default: "."
+  schema:
+    description: >-
+      The citation manual: alwd, bluebook, indigo or mcgill. Left empty, each file's
+      recite.toml decides, and ALWD where there is none.
+    required: false
+    default: ""
+  warnings-as-errors:
+    description: Fail the step on warnings as well as errors (recite -W).
+    required: false
+    default: "false"
+  args:
+    description: >-
+      Further arguments for recite, split on white space: `--ignore court-unknown
+      --offline`, say. An argument that itself contains a space cannot be given this
+      way; put the setting in recite.toml.
+    required: false
+    default: ""
+  version:
+    description: >-
+      Which recite to run. Empty: the release this Action was published with. `latest`:
+      the newest release. A number such as `0.1.0`: that release. `source`: build the
+      Action's own checkout with cargo, which needs a Rust toolchain on the runner.
+    required: false
+    default: ""
+
+outputs:
+  status:
+    description: "recite's exit status: 0 no errors, 1 findings, 2 the tool could not do its work."
+    value: ${{ steps.recite.outputs.status }}
+
+runs:
+  using: composite
+  steps:
+    - id: recite
+      # `bash FILE` rather than the file itself: a checkout on a Windows runner need not
+      # keep the executable bit, and bash does not need it.
+      shell: bash
+      env:
+        RECITE_PATHS: ${{ inputs.paths }}
+        RECITE_SCHEMA: ${{ inputs.schema }}
+        RECITE_WARNINGS_AS_ERRORS: ${{ inputs.warnings-as-errors }}
+        RECITE_ARGS: ${{ inputs.args }}
+        RECITE_VERSION: ${{ inputs.version }}
+      run: bash "$GITHUB_ACTION_PATH/tools/action.sh"
