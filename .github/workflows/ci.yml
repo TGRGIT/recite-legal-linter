@@ -326,6 +326,13 @@ jobs:
 
       - name: Build the modules
         run: ./web/build.sh
+      # The check wrangler runs before a deploy, here over the one real build CI makes:
+      # the `checks` job's dry run is of an unbuilt tree and lets it through.
+      - name: A deploy would accept them
+        run: node tools/built.mjs
+        working-directory: web
+        env:
+          WRANGLER_COMMAND: deploy
       # What the module can reach is exactly its import section, so the import section
       # is pinned: an allow-list of the host functions each module may ask the page for.
       # A clock, a random source or a fetch arriving through wasm-bindgen shows up here

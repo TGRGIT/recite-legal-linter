@@ -33,10 +33,11 @@ not_found_handling = "404-page"
 
 # The WebAssembly modules in public/pkg/ are built by web/build.sh and are not committed,
 # and wrangler uploads whatever public/ holds: deployed without them, every page loads
-# and the linter never does. So this runs before every `wrangler deploy` and `wrangler
-# dev` and refuses when they are missing. It checks; it does not build, which takes
-# minutes and would run again each time `wrangler dev` saw a file change. Run wrangler
-# from web/, which is where the command is looked for.
+# and the linter never does. So this runs first, and a `wrangler deploy` without them is
+# refused; `wrangler dev` is told and carries on, because a dev server whose build
+# command fails stops answering. It checks; it does not build, which takes minutes and
+# would run again each time `wrangler dev` saw a change in src/. Run wrangler from web/,
+# which is where the command is looked for.
 [build]
 command = "node tools/built.mjs"
 

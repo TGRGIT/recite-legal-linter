@@ -37,7 +37,8 @@ cd web && npx wrangler deploy
 names. Without it the deploy succeeds and the site is dead, because the page loads and
 the linter behind it answers 404; the page then says the linter could not be loaded. The
 check does not build, and it does not know whether a build is stale: after a `git pull`,
-`make wasm` again. Run wrangler from `web/`.
+`make wasm` again. Run wrangler from `web/`. `wrangler dev` runs the same check and only
+reports it, since a dev server whose build command fails stops answering.
 
 That is the whole first-time setup, and it deploys a working site. Citation
 verification is the one thing it leaves off — see **The CourtListener key** below, which
