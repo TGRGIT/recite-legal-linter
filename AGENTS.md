@@ -17,7 +17,7 @@ crates/recite-testkit   fixtures, dev only.
 web/                    the site and its Cloudflare Worker. See web/AGENTS.md.
 fuzz/                   libFuzzer targets, a workspace of their own. See docs/FUZZING.md.
 action.yml              recite as a GitHub Action: one step, tools/action.sh. A release is
-                        .github/workflows/release.yml, on a tag. See docs/CI.md.
+                        .github/workflows/release.yml, from `main`. See docs/CI.md.
 ```
 
 **The rule:** `recite-core` is compiled to `wasm32-unknown-unknown` and run inside a

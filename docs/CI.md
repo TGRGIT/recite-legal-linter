@@ -154,24 +154,35 @@ rather than only `Cargo.lock` — a 0.x crate's minor version, say — moves
 
 ## Releases, and the Action
 
-Two more workflows, neither of which `gate` waits for, because neither runs on an
-ordinary change.
+Two more workflows, neither of which `gate` waits for: the first runs after it, and the
+second only on a change to the Action.
 
-**`.github/workflows/release.yml`** runs when a tag `vX.Y.Z` is pushed. It refuses a tag
-that is not the version in `Cargo.toml`, a version `CHANGELOG.md` has no section for, and
-a README whose quick start names another release, all before anything is built. Then it
+**`.github/workflows/release.yml`** runs after `ci.yml` has passed on a push to `main`,
+and nowhere else: releases come from `main` only, and nobody pushes a tag. Its first job
+reads the version in `Cargo.toml` and asks whether that version has a release. Nearly
+always it has, and the run ends there, a few seconds in. When it has not, which is
+normally the commit that moved the version, the job refuses a version `CHANGELOG.md` has no section
+for and a README whose quick start names another release, all before anything is built.
+Then it
 builds `recite` for five targets, each on a runner of that system: Linux on x86_64 and
 aarch64, against musl and linked statically; macOS on Apple silicon and, cross-compiled
 from the same runner, Intel; Windows on x86_64 with the C runtime linked in. Each binary
 is run before it is packaged: it must print the version and lint the sample brief to
 exit status 1. `tools/package.sh` makes the archive, with the licences and
-`THIRD-PARTY-NOTICES.md` beside the binary, as `make install` puts them. A last job, the
-only one with `contents: write`, creates the release with the archives and `SHA256SUMS`,
-its notes taken from that version's section of the changelog.
+`THIRD-PARTY-NOTICES.md` beside the binary, as `make install` puts them. The `release`
+job, the only one with `contents: write`, creates the release with the archives and
+`SHA256SUMS`, its notes taken from that version's section of the changelog, and with it
+the tag `vX.Y.Z`, on the commit CI passed and the archives were built from.
+
+What it follows is a run of CI, so what is released has been through the whole pipeline
+as a commit of `main`, not only as a pull request. A tag `vX.Y.Z` that somebody pushed
+by hand, with no release, is refused rather than adopted, since it need not be on that
+commit.
 
 Started by hand from the Actions tab, the same workflow is a rehearsal: everything above
-but the last job, with the archives left as an artifact named `release`. Run it before
-tagging if the targets have not been built for a while.
+but the last job, with the archives left as an artifact named `release`. Run it
+before moving the version if the targets have not been built for a while. It can be
+started on any branch, which is how a change to the workflow is tried before it merges.
 
 To cut a release:
 
@@ -180,11 +191,24 @@ To cut a release:
    `uses: TGRGIT/recite-legal-linter@vX.Y.Z` lines in the README.
 2. In `CHANGELOG.md`, turn `[Unreleased]` into `[X.Y.Z] - date`, start a new
    `[Unreleased]`, and move the two link definitions at the foot.
-3. Merge that to `main` through a pull request, as anything else merges.
-4. Tag the merged commit and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. Merge that to `main` through a pull request, as anything else merges. That is the
+   decision, and the last thing anybody does: when CI has passed on the merged commit,
+   the release and its tag follow.
 
-A release cannot be amended by pushing the tag again. If one is wrong, delete the
-release and the tag on GitHub, fix `main`, and tag the fixed commit.
+A release cannot be amended. If one is wrong, delete the release and the tag on GitHub
+and fix `main`: the next commit of `main` to pass CI carries a version with no release,
+and is released.
+
+One rule here is GitHub's. The token a workflow is given cannot create a tag on a commit
+whose `.github/workflows` differs from the default branch's. So if a change to a
+workflow merges after the commit that moved the version and before its release is
+published, that commit is not released from: the `version` job says so and stops, or,
+if the change landed while the targets were building, the `release` job fails with a
+403. Either way the newer commit carries the same unreleased version, and when CI passes
+on it, its run makes the release, so the tag is on the newer commit. Running the
+failed run again does not help; nothing needs doing but to wait for the newer one. To
+keep the tag on the commit that moved the version, merge nothing else until the release
+is out, which is about a quarter of an hour.
 
 **`action.yml`**, at the root, makes the repository a GitHub Action: one step that runs
 `tools/action.sh`, which fetches a release for the runner it is on, checks it against
