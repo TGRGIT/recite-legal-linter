@@ -1,14 +1,15 @@
 # Changelog
 
 What each release of recite changed, newest first. The version is the workspace's, in
-`Cargo.toml`, and a release is the tag `v` and that number. A release's notes on GitHub
-are its section here.
+`Cargo.toml`, and a release is the tag `v` and that number, made from `main` when a
+commit there carries a version with no release. A release's notes on GitHub are its
+section here.
 
 ## [Unreleased]
 
 Nothing yet.
 
-## [0.1.0] - 2026-12-02
+## [0.1.0] - 2026-12-08
 
 The first public release.
 

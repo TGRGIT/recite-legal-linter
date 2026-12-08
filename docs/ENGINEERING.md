@@ -202,13 +202,13 @@ it is the day an `xtask` earns its place; none has yet.
 | `crates/recite-cli/tests/cli.rs` | the rule counts the README quotes, against `--list-rules` | — |
 | `tools/check-links.py` | every link between the repository's documents resolves, by path and by GitHub's heading anchor; nothing is fetched | yes: documents with every kind of link it must accept and refuse |
 | the `checks` job | the generated reporter and court tables are what the importer produces from the pinned upstream versions | — |
-| `.github/workflows/release.yml` | a release's tag is the version in `Cargo.toml`, and `CHANGELOG.md` and the README's quick start name it; each binary is run before it is published | — |
+| `.github/workflows/release.yml` | a release is a commit of `main` that CI passed, named for the version in `Cargo.toml`, and `CHANGELOG.md` and the README's quick start name it; each binary is run before it is published | — |
 | `.github/workflows/action-test.yml` | the Action builds a checkout, and downloads, checks and unpacks a release, to recite's own exit status, on Linux, macOS and Windows runners | — |
 
 **Held by:** CI's `checks` and `browser` jobs; `make check`, `make imports`,
 `make size`, `make smoke`, `make perf`, `make bench-compare` locally. The last two rows
-are workflows of their own, which run on a tag and on a change to the Action
-(`docs/CI.md`).
+are workflows of their own, which run after CI passes on `main` and on a change to the
+Action (`docs/CI.md`).
 
 **Not yet:**
 

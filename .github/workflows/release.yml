@@ -1,38 +1,64 @@
-# A release: `recite` built for five targets, packaged, checksummed and published.
+# A release: `recite` built for five targets, packaged, checksummed, tagged and published.
 #
-# Pushing a tag `vX.Y.Z` is the decision to release, and this is everything that follows
-# from it. Nothing here runs on a pull request or on `main`: ci.yml has already held the
-# tagged commit to the whole pipeline, and a release is that commit, built.
+# Releases come from `main` and from nowhere else, and nobody pushes a tag. The decision
+# to release is the pull request that moves the version in Cargo.toml: when ci.yml has
+# passed on a commit of `main`, this workflow runs after it, and if that commit's version
+# has no release yet, this is everything that follows. So a release is a commit of `main`
+# that the whole pipeline has held, built; and a version that is already released, which
+# is nearly every commit, costs one job of a few seconds.
 #
-# Four jobs, and the split is by what each may do. `version` reads; it refuses a tag that
-# is not the version in Cargo.toml before anything is built. `build` compiles, once per
+# Four jobs, and the split is by what each may do. `version` reads; it decides whether
+# there is anything to release before anything is built. `build` compiles, once per
 # target, each on the system it is for. `assets` gathers what they built and writes
 # SHA256SUMS. `release` is the only job that may write to the repository, and it does one
-# thing with that: create the release.
+# thing with that: create the release, and with it the tag `vX.Y.Z` on the commit that
+# was built.
 #
 # Run by hand (`workflow_dispatch`), it is a rehearsal: everything is built, run, packaged
 # and checksummed, the archives are left as an artifact to download and try, and
 # `release` is skipped. That is how to find out that a target has stopped building
-# before the day it matters.
+# before the day it matters. It can be run from any branch, which is how a change to this
+# file is tried before it merges.
 #
 # docs/CI.md says how to cut a release, and what the Action at the root of the
 # repository (action.yml) expects to find in one.
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  # `workflow_run` is read from the default branch's copy of this file, whatever branch
+  # the run it follows was for, and `branches` filters on a name that a fork's branch
+  # can share. The `version` job's `if` is what holds it to a push to this repository's
+  # own `main`.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
-# Two runs for one tag would race to create the same release. The second waits; it is
-# never cancelled, because a half-published release is worse than a late one.
+# Two commits of `main` that carry one unreleased version would race to create the same
+# release. The second run waits for the first, and by then finds the version released.
+# Nothing is cancelled in progress, because a half-published release is worse than a late
+# one. A group holds one run waiting: a third gives the second's place to itself, which
+# loses nothing, since the newer commit carries the same version.
+#
+# Only a run that can release is in that group, by the same test as the `version` job's
+# `if`. Every other run CI completes (a failure, a pull request) is in a group of its
+# own, so that it cannot take the waiting place of one that matters. Rehearsals queue
+# apart, a ref each.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: >-
+    ${{ github.workflow }}-${{
+      github.event_name == 'workflow_dispatch' && github.ref ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository) && 'main' ||
+      github.run_id }}
   cancel-in-progress: false
 
-# No `RUSTFLAGS: -D warnings` here, unlike ci.yml. The commit was held to that when it
-# merged, and a lint that arrived in a later stable toolchain is not a reason for a tag
-# pushed today to produce nothing.
+# No `RUSTFLAGS: -D warnings` here, unlike ci.yml. The commit was held to that by the run
+# this one follows, and a lint that arrived in a stable toolchain since is not a reason
+# for a rehearsal to produce nothing.
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
@@ -42,38 +68,116 @@ permissions:
 
 jobs:
   version:
-    name: the tag is the version
+    name: is there a release to make
+    # After CI: only a run that passed, for a push, to `main`, of this repository. A pull
+    # request from a fork whose branch is named `main` completes a CI run too, and is
+    # none of those things.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       version: ${{ steps.version.outputs.version }}
+      sha: ${{ steps.version.outputs.sha }}
+      build: ${{ steps.version.outputs.build }}
+      publish: ${{ steps.version.outputs.publish }}
     steps:
+      # The commit CI passed on, which need not be the newest commit of `main` by now.
+      # A rehearsal has no such run, and takes the ref it was started on.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       # The version is the workspace's, in Cargo.toml, and `recite --version` prints it.
-      # A tag that says anything else would publish a binary that disagrees with the
-      # release it was downloaded from, so the tag is checked against it first, while
-      # the cost of being wrong is a few seconds.
+      # The release is named for it, `vX.Y.Z`, so the two cannot disagree. If that
+      # release exists there is nothing to do, and that is the answer for every commit
+      # but the one that moved the version.
       #
-      # Two more things a release promises are checked in the same breath: CHANGELOG.md
-      # says what is in it, because the release's notes are that section; and the
-      # README's quick start names this release, because that is the line people copy.
-      - name: Read the version, and hold the tag to it
+      # Two more things a release promises are checked before anything is built, while
+      # the cost of being wrong is a few seconds: CHANGELOG.md says what is in it,
+      # because the release's notes are that section; and the README's quick start
+      # names this release, because that is the line people copy.
+      #
+      # A tag `vX.Y.Z` with no release is one somebody pushed by hand. It is refused
+      # rather than adopted: it may point at a commit that is not this one, and the
+      # release would silently be of that commit.
+      #
+      # Both questions are asked so that failing to ask is not an answer. This step runs
+      # for every commit of `main`, and one day GitHub will not reply: that must not read
+      # as "no release", which would end in telling somebody to delete a release's tag.
+      #
+      # The last question is GitHub's rule, not this project's. The token a workflow is
+      # given may not create a tag on a commit whose `.github/workflows` is not the
+      # default branch's: it answers 403, and here that would be at the last step, with
+      # five targets built. So a commit that `main` has since moved its workflows past
+      # is not released from. The newer commit carries the same unreleased version, and
+      # its own run makes the release.
+      - name: Read the version, and ask whether it is released
         id: version
         env:
+          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
-          REF_NAME: ${{ github.ref_name }}
         run: |
           version=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\(.*\)"$/\1/p' Cargo.toml)
           if [ -z "$version" ]; then
             echo "::error::no version under [workspace.package] in Cargo.toml"
             exit 1
           fi
-          echo "version $version"
-          bad=0
-          if [ "$EVENT" = push ] && [ "$REF_NAME" != "v$version" ]; then
-            echo "::error::the tag is $REF_NAME and Cargo.toml says $version: tag v$version, or move the version first"
-            bad=1
+          sha=$(git rev-parse HEAD)
+          echo "version $version, at $sha"
+          {
+            echo "version=$version"
+            echo "sha=$sha"
+          } >> "$GITHUB_OUTPUT"
+
+          released=false
+          if answer=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$version" --jq .tag_name 2>&1); then
+            released=true
+          elif ! printf '%s\n' "$answer" | grep -q 'HTTP 404'; then
+            echo "::error::could not ask whether $version is released: $(printf '%s\n' "$answer" | tail -n 1)"
+            exit 1
           fi
+          tagged=false
+          asked=0
+          git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null || asked=$?
+          case "$asked" in
+            0) tagged=true ;;
+            2) ;;
+            *)
+              echo "::error::could not ask whether there is a tag v$version"
+              exit 1
+              ;;
+          esac
+
+          if [ "$EVENT" = workflow_dispatch ]; then
+            echo "::notice::a rehearsal of $version: built and packaged, not published"
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif [ "$released" = true ]; then
+            echo "::notice::$version is released already: nothing to do"
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$tagged" = true ]; then
+            echo "::error::there is a tag v$version and no release of it. This workflow makes the tag itself, on the commit it built: delete that one (git push origin :refs/tags/v$version) and run this again"
+            exit 1
+          else
+            git fetch --quiet --depth 1 origin main
+            if ! git diff --quiet "$sha" FETCH_HEAD -- .github/workflows; then
+              echo "::warning::$version has no release, and is not released from $sha: main's workflows have changed since, and GitHub does not let this token tag such a commit. The run for the newer commit makes the release"
+              echo "build=false" >> "$GITHUB_OUTPUT"
+              echo "publish=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::notice::$version has no release: building it from $sha"
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+          bad=0
           if ! grep -Fq "## [$version]" CHANGELOG.md; then
             echo "::error::CHANGELOG.md has no section \"## [$version]\", and that section is the release's notes"
             bad=1
@@ -82,12 +186,12 @@ jobs:
             echo "::error::README.md's quick start does not name v$version"
             bad=1
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
           exit "$bad"
 
   build:
     name: ${{ matrix.target }}
     needs: version
+    if: needs.version.outputs.build == 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -134,6 +238,8 @@ jobs:
       CC_aarch64_unknown_linux_musl: musl-gcc
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.sha }}
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -218,20 +324,24 @@ jobs:
 
   release:
     name: publish
-    # A tag, and only a tag. A run started by hand has built and checked everything
-    # above and stops here.
-    if: github.event_name == 'push'
+    # A version of `main` with no release, and only that. A rehearsal has built and
+    # checked everything above and stops here.
+    if: needs.version.outputs.publish == 'true'
     needs: [version, assets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # The one job that writes, and the one permission it needs to create a release.
+    # The one job that writes, and the one permission it needs to create a release and
+    # the tag it is named for.
     permissions:
       contents: write
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      SHA: ${{ needs.version.outputs.sha }}
     steps:
-      # For CHANGELOG.md, at the tag.
+      # For CHANGELOG.md, at the commit that was built.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.sha }}
       - uses: actions/download-artifact@v8
         with:
           name: release
@@ -247,19 +357,21 @@ jobs:
           cat "$RUNNER_TEMP/notes.md"
           test -s "$RUNNER_TEMP/notes.md"
       # `gh` is on the hosted image, and with the job's own token it needs no action from
-      # anybody else. `--verify-tag` refuses to invent a tag that was not pushed. A
-      # version with a hyphen in it (1.0.0-rc.1) is a pre-release, which keeps it from
-      # becoming what `releases/latest` answers with.
-      - name: Create the release
+      # anybody else. `--target` is the commit the archives were built from, and creating
+      # the release creates the tag there: `version` has already refused a tag of this
+      # name that somebody else made. If `main`'s workflows changed while this was
+      # building, GitHub refuses the tag here (403), and the newer commit's run is the
+      # one that publishes. A version with a hyphen in it (1.0.0-rc.1) is a
+      # pre-release, which keeps it from becoming what `releases/latest` answers with.
+      - name: Create the release, and its tag
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
           flags=()
           case "$VERSION" in *-*) flags+=(--prerelease) ;; esac
-          gh release create "$TAG" dist/* \
+          gh release create "v$VERSION" dist/* \
             --repo "$GITHUB_REPOSITORY" \
-            --verify-tag \
+            --target "$SHA" \
             --title "recite $VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md" \
             "${flags[@]}"
