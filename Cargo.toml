@@ -35,7 +35,7 @@ recite-testkit = { path = "crates/recite-testkit" }
 console_error_panic_hook = "0.1"
 criterion = { version = "0.7", features = ["html_reports"] }
 proptest = "1"
-quick-xml = "0.41"
+quick-xml = "0.42"
 # Unicode support trimmed to what the patterns actually use. `unicode-perl` keeps
 # `\b`, `\s`, `\d` and `\w` Unicode-aware, which matters in a document full of curly
 # quotation marks and section symbols, and `unicode-case` keeps the two `(?i)` patterns
