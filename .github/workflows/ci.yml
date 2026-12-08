@@ -278,8 +278,13 @@ jobs:
         working-directory: web
       - run: npm test
         working-directory: web
+      # wrangler.toml refuses a deploy without the WebAssembly modules (web/tools/built.mjs).
+      # This job does not build them, and a dry run uploads nothing: the question here is
+      # whether the configuration parses and the Worker bundles.
       - run: npx wrangler deploy --dry-run
         working-directory: web
+        env:
+          RECITE_WEB_UNBUILT: allow
 
   browser:
     name: the browser build

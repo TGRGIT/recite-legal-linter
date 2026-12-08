@@ -7,7 +7,10 @@ section here.
 
 ## [Unreleased]
 
-Nothing yet.
+- **The site refuses to deploy without its linter.** `wrangler deploy` and `wrangler dev`
+  in `web/` now stop when the WebAssembly modules have not been built, instead of
+  publishing a page whose linter answers 404. Where that has happened anyway, the page
+  says the linter could not be loaded rather than "unknown error".
 
 ## [0.1.0] - 2026-12-08
 

@@ -4,6 +4,9 @@
  * this is the one place the page and the module meet.
  */
 
+/** What `onCrash` is told when the worker never started. */
+export const NOT_LOADED = 'it could not be loaded, because this site was deployed without it or the connection dropped';
+
 /**
  * Start the worker. `onCrash(message)` is for a worker that died of something no call
  * was waiting on; it has to reach the reader wherever they are.
@@ -20,7 +23,10 @@ export function createLinter({ onCrash }) {
     if (data.error) entry.reject(new Error(data.error));
     else entry.resolve(data.result);
   };
-  worker.onerror = (event) => onCrash(event.message ?? 'unknown error');
+  // A worker whose own module could not be fetched dies with a bare `error` event: no
+  // message, no file, no line. That is a site deployed without its WebAssembly modules,
+  // or a connection that dropped while they loaded, and it is worth saying which.
+  worker.onerror = (event) => onCrash(event.message || NOT_LOADED);
 
   return function call(op, payload) {
     const id = nextId++;
