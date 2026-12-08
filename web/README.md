@@ -16,7 +16,7 @@ Worker serves a static page and has no route that would accept a document.
 cargo test          # the PDF reader's layout inference, which is where the risk is
 npm install
 npm run dev         # http://localhost:8787
-npm run deploy      # to your Cloudflare account — see DEPLOY.md
+npm run deploy      # build, then to your Cloudflare account — see DEPLOY.md
 ```
 
 Live at **[recite.cooney.be](https://recite.cooney.be)**. Public deliberately: there is

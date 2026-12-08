@@ -7,8 +7,8 @@
   "scripts": {
     "build": "./build.sh",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "check": "wrangler deploy --dry-run",
+    "deploy": "./build.sh && wrangler deploy",
+    "check": "RECITE_WEB_UNBUILT=allow wrangler deploy --dry-run",
     "test": "node --test src/*.test.js test/*.test.js"
   },
   "devDependencies": {
